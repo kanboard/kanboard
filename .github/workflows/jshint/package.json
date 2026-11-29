@@ -1,0 +1,8 @@
+{
+  "name": "kanboard-jshint",
+  "private": true,
+  "description": "Locked jshint install used by the Linters workflow",
+  "devDependencies": {
+    "jshint": "2.13.6"
+  }
+}

@@ -49,4 +49,4 @@ jobs:
       run: ./vendor/bin/phpunit -c tests/units.postgres.xml
       env:
         DB_HOSTNAME: 127.0.0.1
-        DB_PORT: ${{ job.services.postgres.ports[5432] }}
+        DB_PORT: ${{ job.services.postgres.ports['5432'] }}
