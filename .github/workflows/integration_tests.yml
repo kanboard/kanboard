@@ -27,7 +27,7 @@ jobs:
     - name: Setup document root
       run: |
         sudo rm -rf /var/www/html
-        sudo cp -R $GITHUB_WORKSPACE /var/www/html
+        sudo cp -R "$GITHUB_WORKSPACE" /var/www/html
         sudo cp tests/configs/config.sqlite.php /var/www/html/config.php
         sudo chown -R www-data:www-data /var/www/html/data
         ls -l /var/www/html/
@@ -67,7 +67,7 @@ jobs:
     - name: Link document root
       run: |
         sudo rm -rf /var/www/html
-        sudo cp -R $GITHUB_WORKSPACE /var/www/html
+        sudo cp -R "$GITHUB_WORKSPACE" /var/www/html
         sudo cp tests/configs/config.postgres.php /var/www/html/config.php
         sudo chown -R www-data:www-data /var/www/html/data
         ls -l /var/www/html/
@@ -75,7 +75,7 @@ jobs:
       run: ./vendor/bin/phpunit -c tests/integration.postgres.xml
       env:
         DB_HOSTNAME: 127.0.0.1
-        DB_PORT: ${{ job.services.postgres.ports[5432] }}
+        DB_PORT: ${{ job.services.postgres.ports['5432'] }}
     - name: Archive Error Logs
       if: always()
       uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -118,7 +118,7 @@ jobs:
     - name: Link document root
       run: |
         sudo rm -rf /var/www/html
-        sudo cp -R $GITHUB_WORKSPACE /var/www/html
+        sudo cp -R "$GITHUB_WORKSPACE" /var/www/html
         sudo cp tests/configs/config.mysql.php /var/www/html/config.php
         sudo chown -R www-data:www-data /var/www/html/data
         ls -l /var/www/html/
@@ -126,7 +126,7 @@ jobs:
       run: ./vendor/bin/phpunit -c tests/integration.mysql.xml
       env:
         DB_HOSTNAME: 127.0.0.1
-        DB_PORT: ${{ job.services.mysql.ports[3306] }}
+        DB_PORT: ${{ job.services.mysql.ports['3306'] }}
     - name: Archive Error Logs
       if: always()
       uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

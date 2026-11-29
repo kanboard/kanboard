@@ -1,5 +1,5 @@
 name: Close Stale Pull Requests
-permissions: read-all
+permissions: {}
 
 on:
   schedule:
