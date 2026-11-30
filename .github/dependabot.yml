@@ -32,14 +32,3 @@ updates:
       docker:
         patterns:
           - "*"
-
-  - package-ecosystem: "npm"
-    directory: "/.github/workflows/jshint"
-    schedule:
-      interval: "weekly"
-    cooldown:
-      default-days: 7
-    groups:
-      npm:
-        patterns:
-          - "*"

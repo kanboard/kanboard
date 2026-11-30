@@ -16,9 +16,9 @@ jobs:
           persist-credentials: false
           fetch-depth: 0
       - name: Install jshint
-        run: npm ci --ignore-scripts --no-audit --no-fund --prefix .github/workflows/jshint
+        run: npm install -g --ignore-scripts --no-audit --no-fund jshint@2.13.6 # zizmor: ignore[adhoc-packages]
       - name: Run jshint
-        run: .github/workflows/jshint/node_modules/.bin/jshint ./assets/js/core ./assets/js/components
+        run: jshint ./assets/js/core ./assets/js/components
 
   php-cs-fixer:
     runs-on: ubuntu-latest
