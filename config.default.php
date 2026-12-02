@@ -270,6 +270,9 @@ define('HTTP_PROXY_EXCLUDE', 'localhost');
 // Set to false to allow self-signed certificates
 define('HTTP_VERIFY_SSL_CERTIFICATE', true);
 
+// HTTP client backend: 'curl' or 'socket' ('curl' falls back to 'socket' when the cURL extension is missing)
+define('HTTP_CLIENT_BACKEND', 'curl');
+
 // TOTP (2FA) issuer name
 define('TOTP_ISSUER', 'Kanboard');
 

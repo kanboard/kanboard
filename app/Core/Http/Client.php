@@ -231,7 +231,7 @@ class Client extends Base
                 $followRedirects = false;
             }
 
-            if (function_exists('curl_version')) {
+            if (self::backend() === 'cURL') {
                 if (DEBUG) {
                     $this->logger->debug('HttpClient::doRequest: cURL detected');
                 }
@@ -481,7 +481,26 @@ class Client extends Base
      */
     public static function backend()
     {
-        return function_exists('curl_version') ? 'cURL' : 'socket';
+        return self::selectBackend(HTTP_CLIENT_BACKEND, function_exists('curl_version'));
+    }
+
+    /**
+     * Choose between cURL and socket backends
+     *
+     * Unknown values are treated like "curl".
+     *
+     * @access private
+     * @param  string $configuredBackend  Configured backend (HTTP_CLIENT_BACKEND): "curl" or "socket"
+     * @param  bool   $curlAvailable      Whether the cURL extension is loaded
+     * @return string
+     */
+    private static function selectBackend($configuredBackend, $curlAvailable)
+    {
+        if (strtolower(trim((string) $configuredBackend)) === 'socket') {
+            return 'socket';
+        }
+
+        return $curlAvailable ? 'cURL' : 'socket';
     }
 
     /**
