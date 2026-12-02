@@ -288,6 +288,32 @@ class ClientTest extends Base
         $client->postFormAsync('https://example.org/', array('key' => 'value'));
     }
 
+    public function testBackendMatchesEnvironment()
+    {
+        $expected = function_exists('curl_version') && HTTP_CLIENT_BACKEND !== 'socket' ? 'cURL' : 'socket';
+
+        $this->assertSame($expected, Client::backend());
+    }
+
+    public function testSelectBackend()
+    {
+        $client = new Client($this->container);
+
+        // curl: use cURL when available, otherwise fall back to socket
+        $this->assertSame('cURL', $this->invokePrivateMethod($client, 'selectBackend', array('curl', true)));
+        $this->assertSame('socket', $this->invokePrivateMethod($client, 'selectBackend', array('curl', false)));
+
+        // socket: always socket
+        $this->assertSame('socket', $this->invokePrivateMethod($client, 'selectBackend', array('socket', true)));
+        $this->assertSame('socket', $this->invokePrivateMethod($client, 'selectBackend', array('socket', false)));
+        $this->assertSame('socket', $this->invokePrivateMethod($client, 'selectBackend', array(' Socket ', true)));
+
+        // unknown values behave like curl
+        $this->assertSame('cURL', $this->invokePrivateMethod($client, 'selectBackend', array('guzzle', true)));
+        $this->assertSame('socket', $this->invokePrivateMethod($client, 'selectBackend', array('guzzle', false)));
+        $this->assertSame('cURL', $this->invokePrivateMethod($client, 'selectBackend', array('', true)));
+    }
+
     public function testCurlConnectToPinsIpAddress()
     {
         $client = new Client($this->container);
