@@ -13,6 +13,7 @@ use Kanboard\Model\TaskCreationModel;
 use Kanboard\Model\TaskFinderModel;
 use Kanboard\Model\TaskModel;
 use Kanboard\Model\TaskProjectMoveModel;
+use Kanboard\Model\TaskStatusModel;
 use Kanboard\Model\TaskTagModel;
 use Kanboard\Model\UserModel;
 
@@ -95,6 +96,33 @@ class TaskProjectMoveModelTest extends Base
         $this->assertEquals(2, $task['project_id']);
         $this->assertEquals(5, $task['column_id']);
         $this->assertEquals(3, $task['position']);
+    }
+
+    public function testMoveAnotherProjectAppendsAfterPositionGap()
+    {
+        $taskProjectMoveModel = new TaskProjectMoveModel($this->container);
+        $taskCreationModel = new TaskCreationModel($this->container);
+        $taskFinderModel = new TaskFinderModel($this->container);
+        $taskStatusModel = new TaskStatusModel($this->container);
+        $projectModel = new ProjectModel($this->container);
+
+        $this->assertEquals(1, $projectModel->create(array('name' => 'test1')));
+        $this->assertEquals(2, $projectModel->create(array('name' => 'test2')));
+
+        // A(1) is closed, B(2) and C(3) are open
+        $this->assertEquals(1, $taskCreationModel->create(array('title' => 'A', 'project_id' => 2)));
+        $this->assertEquals(2, $taskCreationModel->create(array('title' => 'B', 'project_id' => 2)));
+        $this->assertEquals(3, $taskCreationModel->create(array('title' => 'C', 'project_id' => 2)));
+        $this->assertTrue($taskStatusModel->close(1));
+
+        $this->assertEquals(4, $taskCreationModel->create(array('title' => 'D', 'project_id' => 1)));
+
+        $this->assertTrue($taskProjectMoveModel->moveToProject(4, 2));
+
+        $task = $taskFinderModel->getById(4);
+        $this->assertEquals(5, $task['column_id']);
+        $this->assertEquals(4, $task['position']);
+        $this->assertEquals(3, $taskFinderModel->getById(3)['position']);
     }
 
     public function testMoveAnotherProjectCountsOnlyDestinationSwimlane()
