@@ -28,6 +28,7 @@ class TaskProjectMoveModel extends TaskDuplicationModel
         $values = $this->prepare($project_id, $swimlane_id, $column_id, $category_id, $owner_id, $task);
 
         $this->checkDestinationProjectValues($values);
+        $values['position'] = $this->taskFinderModel->countByColumnAndSwimlaneId($project_id, $values['column_id'], $values['swimlane_id']) + 1;
         $this->tagDuplicationModel->syncTaskTagsToAnotherProject($task_id, $project_id);
 
         if ($this->db->table(TaskModel::TABLE)->eq('id', $task_id)->update($values)) {
@@ -55,7 +56,6 @@ class TaskProjectMoveModel extends TaskDuplicationModel
         $values['is_active'] = 1;
         $values['project_id'] = $project_id;
         $values['column_id'] = $column_id !== null ? $column_id : $task['column_id'];
-        $values['position'] = $this->taskFinderModel->countByColumnId($project_id, $values['column_id']) + 1;
         $values['swimlane_id'] = $swimlane_id !== null ? $swimlane_id : $task['swimlane_id'];
         $values['category_id'] = $category_id !== null ? $category_id : $task['category_id'];
         $values['owner_id'] = $owner_id !== null ? $owner_id : $task['owner_id'];
