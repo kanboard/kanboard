@@ -9,7 +9,6 @@
     <?php else: ?>
         <p><?= t('Select the new status of the subtask: "%s"', $subtask_inprogress['title']) ?></p>
         <?= $this->form->radios('status', $status_list) ?>
-        <?= $this->form->hidden('id', $subtask_inprogress) ?>
     <?php endif ?>
 
     <?= $this->modal->submitButtons() ?>

@@ -44,12 +44,14 @@ class SubtaskRestrictionController extends BaseController
         $task = $this->getTask();
         $subtask = $this->getSubtask($task);
         $values = $this->request->getValues();
+        $status = isset($values['status']) ? (int) $values['status'] : null;
+        $subtaskInProgress = $this->subtaskStatusModel->getSubtaskInProgress($this->userSession->getId());
 
-        if (! empty($values)) {
+        if (! empty($subtaskInProgress) && in_array($status, array(SubtaskModel::STATUS_TODO, SubtaskModel::STATUS_DONE), true)) {
             // Change status of the previous "in progress" subtask
             $this->subtaskModel->update(array(
-                'id'      => $values['id'],
-                'status'  => $values['status'],
+                'id'      => $subtaskInProgress['id'],
+                'status'  => $status,
             ));
 
             // Set the current subtask to "in progress"
