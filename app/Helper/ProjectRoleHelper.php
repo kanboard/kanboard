@@ -109,6 +109,24 @@ class ProjectRoleHelper extends Base
     }
 
     /**
+     * Return true if the user can move a task out of the project
+     *
+     * @param  int $projectId
+     * @return bool
+     */
+    public function canMoveTaskToAnotherProject($projectId)
+    {
+        $role = $this->getProjectUserRole($projectId);
+
+        if ($this->role->isCustomProjectRole($role)) {
+            $sortableColumns = $this->columnMoveRestrictionCacheDecorator->getSortableColumns($projectId, $role);
+            return empty($sortableColumns) && $this->isAllowedToMoveTask($projectId, $role);
+        }
+
+        return true;
+    }
+
+    /**
      * Return true if the user can create a task for the given column
      *
      * @param  int $projectId

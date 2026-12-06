@@ -8,6 +8,7 @@ use Kanboard\Core\Http\Request;
 use Kanboard\Core\Http\Response;
 use Kanboard\Core\Security\Role;
 use Kanboard\Core\Template;
+use Kanboard\Model\ColumnMoveRestrictionModel;
 use Kanboard\Model\ColumnRestrictionModel;
 use Kanboard\Model\ProjectModel;
 use Kanboard\Model\ProjectRoleModel;
@@ -75,6 +76,64 @@ class TaskDuplicationControllerTest extends Base
         } catch (AccessForbiddenException $e) {
             $this->assertEquals(1, $this->container['taskFinderModel']->getProjectId(1));
         }
+    }
+
+    public function testMoveToProjectWithSourceCustomRole()
+    {
+        $this->createProjects(Role::PROJECT_MEMBER, 'Custom Role');
+        $this->buildRequest(5, true);
+
+        $controller = new TaskDuplicationController($this->container);
+        $controller->move();
+
+        $this->assertEquals(2, $this->container['taskFinderModel']->getProjectId(1));
+    }
+
+    public function testMoveToProjectWithSourceTaskMoveRestriction()
+    {
+        $this->createProjects(Role::PROJECT_MEMBER, 'Custom Role');
+        $projectRoleRestrictionModel = new ProjectRoleRestrictionModel($this->container);
+        $this->assertEquals(1, $projectRoleRestrictionModel->create(1, 1, ProjectRoleRestrictionModel::RULE_TASK_MOVE));
+        $this->buildRequest(5, false);
+
+        $controller = new TaskDuplicationController($this->container);
+
+        try {
+            $controller->move();
+            $this->fail('A custom role without task move must not be able to move a task out of the project');
+        } catch (AccessForbiddenException $e) {
+            $this->assertEquals(1, $this->container['taskFinderModel']->getProjectId(1));
+        }
+    }
+
+    public function testMoveToProjectWithSourceColumnMoveRestriction()
+    {
+        $this->createProjects(Role::PROJECT_MEMBER, 'Custom Role');
+        $columnMoveRestrictionModel = new ColumnMoveRestrictionModel($this->container);
+        $this->assertEquals(1, $columnMoveRestrictionModel->create(1, 1, 1, 2));
+        $this->buildRequest(5, false);
+
+        $controller = new TaskDuplicationController($this->container);
+
+        try {
+            $controller->move();
+            $this->fail('A custom role limited to moves between columns must not be able to move a task out of the project');
+        } catch (AccessForbiddenException $e) {
+            $this->assertEquals(1, $this->container['taskFinderModel']->getProjectId(1));
+        }
+    }
+
+    public function testMoveFormWithSourceTaskMoveRestriction()
+    {
+        $this->createProjects(Role::PROJECT_MEMBER, 'Custom Role');
+        $projectRoleRestrictionModel = new ProjectRoleRestrictionModel($this->container);
+        $this->assertEquals(1, $projectRoleRestrictionModel->create(1, 1, ProjectRoleRestrictionModel::RULE_TASK_MOVE));
+        $this->buildDestinationRequest(false);
+
+        $controller = new TaskDuplicationController($this->container);
+
+        $this->expectException(AccessForbiddenException::class);
+        $controller->move();
     }
 
     public function testCopyWithColumnRestrictionOnColumnMatchedByTitle()
@@ -235,7 +294,7 @@ class TaskDuplicationControllerTest extends Base
         );
     }
 
-    private function buildDestinationRequest()
+    private function buildDestinationRequest($expectHtml = true)
     {
         $this->container['request'] = new Request(
             $this->container,
@@ -249,7 +308,7 @@ class TaskDuplicationControllerTest extends Base
             ->getMock();
 
         $this->container['response']->expects($this->never())->method('redirect');
-        $this->container['response']->expects($this->once())->method('html');
+        $this->container['response']->expects($expectHtml ? $this->once() : $this->never())->method('html');
     }
 
     private function captureTemplateParams()
@@ -298,7 +357,7 @@ class TaskDuplicationControllerTest extends Base
             ->method('html');
     }
 
-    private function createProjects($destinationRole)
+    private function createProjects($destinationRole, $sourceRole = Role::PROJECT_MEMBER)
     {
         $projectModel = new ProjectModel($this->container);
         $projectRoleModel = new ProjectRoleModel($this->container);
@@ -309,7 +368,11 @@ class TaskDuplicationControllerTest extends Base
         $this->assertEquals(2, $userModel->create(array('username' => 'user')));
         $this->assertEquals(1, $projectModel->create(array('name' => 'Source')));
         $this->assertEquals(2, $projectModel->create(array('name' => 'Destination')));
-        $this->assertTrue($projectUserRoleModel->addUser(1, 2, Role::PROJECT_MEMBER));
+        if ($sourceRole === 'Custom Role') {
+            $this->assertEquals(1, $projectRoleModel->create(1, 'Custom Role'));
+        }
+
+        $this->assertTrue($projectUserRoleModel->addUser(1, 2, $sourceRole));
 
         if ($destinationRole === 'Custom Role') {
             $this->assertEquals(1, $projectRoleModel->create(2, 'Custom Role'));
