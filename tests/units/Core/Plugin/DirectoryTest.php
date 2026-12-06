@@ -59,4 +59,32 @@ class DirectoryTest extends Base
         $this->assertCount(1, $availablePlugins);
         $this->assertEquals('Plugin A', $availablePlugins[0]['title']);
     }
+
+    public function testIsAvailableArchiveUrl()
+    {
+        $plugins = array(
+            'PluginA' => array(
+                'compatible_version' => '>=1.0.30',
+                'remote_install' => true,
+                'download' => 'https://example.org/PluginA-1.0.0.zip',
+            ),
+            'PluginB' => array(
+                'compatible_version' => '>=1.0.30',
+                'remote_install' => false,
+                'download' => 'https://example.org/PluginB-1.0.0.zip',
+            ),
+        );
+
+        $this->container['httpClient']
+            ->expects($this->exactly(4))
+            ->method('getJson')
+            ->with('api_url')
+            ->willReturn($plugins);
+
+        $pluginDirectory = new Directory($this->container);
+        $this->assertTrue($pluginDirectory->isAvailableArchiveUrl('https://example.org/PluginA-1.0.0.zip', 'api_url'));
+        $this->assertFalse($pluginDirectory->isAvailableArchiveUrl('https://example.org/PluginB-1.0.0.zip', 'api_url'));
+        $this->assertFalse($pluginDirectory->isAvailableArchiveUrl('http://169.254.169.254/latest/meta-data/', 'api_url'));
+        $this->assertFalse($pluginDirectory->isAvailableArchiveUrl('', 'api_url'));
+    }
 }
