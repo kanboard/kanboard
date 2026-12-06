@@ -54,4 +54,36 @@ class TaskProcedureTest extends BaseProcedureTest
         $this->assertTrue($this->app->closeTask($this->taskId));
         $this->assertTrue($this->app->openTask($this->taskId));
     }
+
+    public function testRemoveTaskPermissions()
+    {
+        $projectId = $this->manager->createProject(array(
+            'name' => 'Project to test task removal',
+            'owner_id' => $this->managerUserId,
+        ));
+
+        $this->assertNotFalse($projectId);
+        $this->assertTrue($this->manager->addProjectUser($projectId, $this->userUserId, 'project-member'));
+
+        $managerTaskId = $this->manager->createTask('Task created by the manager', $projectId);
+        $this->assertNotFalse($managerTaskId);
+
+        $this->assertFalse($this->user->removeTask($managerTaskId));
+        $this->assertNotNull($this->app->getTask($managerTaskId));
+
+        $userTaskId = $this->user->createTask('Task created by the user', $projectId);
+        $this->assertNotFalse($userTaskId);
+
+        $this->assertTrue($this->user->removeTask($userTaskId));
+        $this->assertNull($this->app->getTask($userTaskId));
+
+        $userTaskId = $this->user->createTask('Another task created by the user', $projectId);
+        $this->assertNotFalse($userTaskId);
+
+        $this->assertTrue($this->manager->removeTask($userTaskId));
+        $this->assertNull($this->app->getTask($userTaskId));
+
+        $this->assertTrue($this->app->removeTask($managerTaskId));
+        $this->assertNull($this->app->getTask($managerTaskId));
+    }
 }

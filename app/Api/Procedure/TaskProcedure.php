@@ -68,6 +68,15 @@ class TaskProcedure extends BaseProcedure
     public function removeTask($task_id)
     {
         TaskAuthorization::getInstance($this->container)->check($this->getClassName(), 'removeTask', $task_id);
+
+        if ($this->userSession->isLogged()) {
+            $task = $this->taskFinderModel->getById($task_id);
+
+            if (! $this->helper->projectRole->canRemoveTask($task)) {
+                return false;
+            }
+        }
+
         return $this->taskModel->remove($task_id);
     }
 
