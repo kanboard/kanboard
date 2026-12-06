@@ -68,7 +68,7 @@ class UserModel extends Base
     public function isValidSession($userID, $sessionRole, $credentialsFingerprint = '')
     {
         $user = $this->db->table(self::TABLE)
-            ->columns('password')
+            ->columns('password', 'twofactor_secret')
             ->eq('id', $userID)
             ->eq('is_active', 1)
             ->eq('role', $sessionRole)
@@ -78,8 +78,20 @@ class UserModel extends Base
             return false;
         }
 
-        // Sessions opened before the last password change are no longer valid
-        return $credentialsFingerprint === hash('sha256', (string) $user['password']);
+        // Sessions opened before the last credentials change are no longer valid
+        return $credentialsFingerprint === $this->getCredentialsFingerprint($user);
+    }
+
+    /**
+     * Get a fingerprint of the user credentials: the password and the two factor secret
+     *
+     * @access public
+     * @param  array  $user
+     * @return string
+     */
+    public function getCredentialsFingerprint(array $user)
+    {
+        return hash('sha256', (string) ($user['password'] ?? '') . (string) ($user['twofactor_secret'] ?? ''));
     }
 
     public function has2FA($username)
@@ -351,13 +363,13 @@ class UserModel extends Base
         $result = $this->db->table(self::TABLE)->eq('id', $values['id'])->update($updates);
 
         // prepare() removed the field if no new password was submitted
-        $passwordChanged = $result && isset($values['password']);
+        $credentialsChanged = $result && (isset($values['password']) || isset($values['twofactor_secret']));
 
-        if ($passwordChanged) {
+        if ($credentialsChanged) {
             $this->rememberMeSessionModel->removeAll($values['id']);
         }
 
-        $this->userSession->refresh($values['id'], $passwordChanged);
+        $this->userSession->refresh($values['id'], $credentialsChanged);
         return $result;
     }
 
