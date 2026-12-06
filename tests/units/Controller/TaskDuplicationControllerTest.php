@@ -139,6 +139,102 @@ class TaskDuplicationControllerTest extends Base
         $this->assertSame(array(6, 7, 8), array_keys($params['task_duplication/copy']['columns_list']));
     }
 
+    public function testDuplicateAsMember()
+    {
+        $this->createProject(Role::PROJECT_MEMBER);
+        $this->buildDuplicateRequest(true);
+
+        $controller = new TaskDuplicationController($this->container);
+        $controller->duplicate();
+
+        $this->assertEquals(2, $this->container['taskFinderModel']->countByProjectId(1));
+    }
+
+    public function testDuplicateWithTaskCreationRestriction()
+    {
+        $this->createProject('Custom Role');
+        $projectRoleRestrictionModel = new ProjectRoleRestrictionModel($this->container);
+        $this->assertEquals(1, $projectRoleRestrictionModel->create(1, 1, ProjectRoleRestrictionModel::RULE_TASK_CREATION));
+        $this->buildDuplicateRequest(false);
+
+        $controller = new TaskDuplicationController($this->container);
+
+        try {
+            $controller->duplicate();
+            $this->fail('A custom role without task creation must not be able to duplicate a task');
+        } catch (AccessForbiddenException $e) {
+            $this->assertEquals(1, $this->container['taskFinderModel']->countByProjectId(1));
+        }
+    }
+
+    public function testDuplicateWithColumnRestriction()
+    {
+        $this->createProject('Custom Role');
+        $columnRestrictionModel = new ColumnRestrictionModel($this->container);
+        $this->assertEquals(1, $columnRestrictionModel->create(1, 1, 1, ColumnRestrictionModel::RULE_BLOCK_TASK_CREATION));
+        $this->buildDuplicateRequest(false);
+
+        $controller = new TaskDuplicationController($this->container);
+
+        try {
+            $controller->duplicate();
+            $this->fail('The column restriction must be applied when duplicating a task');
+        } catch (AccessForbiddenException $e) {
+            $this->assertEquals(1, $this->container['taskFinderModel']->countByProjectId(1));
+        }
+    }
+
+    private function buildDuplicateRequest($expectRedirect)
+    {
+        $this->container['request'] = new Request(
+            $this->container,
+            array('REQUEST_METHOD' => 'GET'),
+            array(
+                'task_id' => 1,
+                'confirmation' => 'yes',
+                'csrf_token' => $this->container['token']->getCSRFToken(),
+            )
+        );
+
+        $this->container['response'] = $this->getMockBuilder(Response::class)
+            ->setConstructorArgs(array($this->container))
+            ->onlyMethods(array('redirect', 'html'))
+            ->getMock();
+
+        $this->container['response']
+            ->expects($expectRedirect ? $this->once() : $this->never())
+            ->method('redirect');
+
+        $this->container['response']
+            ->expects($this->never())
+            ->method('html');
+    }
+
+    private function createProject($role)
+    {
+        $projectModel = new ProjectModel($this->container);
+        $projectRoleModel = new ProjectRoleModel($this->container);
+        $projectUserRoleModel = new ProjectUserRoleModel($this->container);
+        $taskCreationModel = new TaskCreationModel($this->container);
+        $userModel = new UserModel($this->container);
+
+        $this->assertEquals(2, $userModel->create(array('username' => 'user')));
+        $this->assertEquals(1, $projectModel->create(array('name' => 'Project')));
+
+        if ($role === 'Custom Role') {
+            $this->assertEquals(1, $projectRoleModel->create(1, 'Custom Role'));
+        }
+
+        $this->assertTrue($projectUserRoleModel->addUser(1, 2, $role));
+        $this->assertEquals(1, $taskCreationModel->create(array('project_id' => 1, 'title' => 'Task')));
+
+        $_SESSION['user'] = array(
+            'id' => 2,
+            'role' => Role::APP_USER,
+            'username' => 'user',
+        );
+    }
+
     private function buildDestinationRequest()
     {
         $this->container['request'] = new Request(

@@ -2,6 +2,8 @@
 
 namespace Kanboard\Controller;
 
+use Kanboard\Core\Controller\AccessForbiddenException;
+
 /**
  * Task Duplication controller
  *
@@ -18,6 +20,10 @@ class TaskDuplicationController extends BaseController
     public function duplicate()
     {
         $task = $this->getTask();
+
+        if (! $this->helper->projectRole->canCreateTaskInColumn($task['project_id'], $task['column_id'])) {
+            throw new AccessForbiddenException();
+        }
 
         if ($this->request->getStringParam('confirmation') === 'yes') {
             $this->checkCSRFParam();
