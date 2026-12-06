@@ -92,6 +92,42 @@ class DatabaseAuthTest extends Base
         $this->assertFalse($provider->isValidSession());
     }
 
+    public function testIsValidSessionAfterTwoFactorChange()
+    {
+        $userModel = new UserModel($this->container);
+        $userSession = new UserSession($this->container);
+        $provider = new DatabaseAuth($this->container);
+
+        $this->assertEquals(2, $userModel->create(array('username' => 'user1', 'password' => 'password')));
+
+        $userSession->initialize($userModel->getById(2));
+        $fingerprintWithoutTwoFactor = $userSession->getCredentialsFingerprint();
+
+        $this->assertTrue($userModel->update(array(
+            'id' => 2,
+            'twofactor_activated' => 1,
+            'twofactor_secret' => 'JBSWY3DPEHPK3PXP',
+        )));
+
+        $this->assertTrue($provider->isValidSession());
+        $fingerprintWithTwoFactor = $userSession->getCredentialsFingerprint();
+
+        $_SESSION['user']['credentials_fingerprint'] = $fingerprintWithoutTwoFactor;
+        $this->assertFalse($provider->isValidSession());
+
+        $_SESSION['user']['credentials_fingerprint'] = $fingerprintWithTwoFactor;
+        $this->assertTrue($userModel->update(array(
+            'id' => 2,
+            'twofactor_activated' => 0,
+            'twofactor_secret' => '',
+        )));
+
+        $this->assertTrue($provider->isValidSession());
+
+        $_SESSION['user']['credentials_fingerprint'] = $fingerprintWithTwoFactor;
+        $this->assertFalse($provider->isValidSession());
+    }
+
     public function testIsValidSessionAfterOrdinaryUpdate()
     {
         $userModel = new UserModel($this->container);
