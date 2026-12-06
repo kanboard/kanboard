@@ -66,7 +66,7 @@ if ($userRole === Role::APP_USER && $comment['visibility'] !== Role::APP_USER) {
 
     <div class="comment-content">
         <div class="markdown">
-            <?= $this->text->markdown($comment['comment'], isset($is_public) && $is_public) ?>
+            <?= $this->text->markdown($comment['comment'], isset($is_public) && $is_public, $task['project_id']) ?>
         </div>
         <template id="comment-reply-content-<?= $comment['id'] ?>">
             <textarea><?= $this->text->e($this->text->reply($comment['name'] ?: $comment['username'], $comment['comment'])) ?></textarea>

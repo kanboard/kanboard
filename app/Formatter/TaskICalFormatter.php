@@ -210,7 +210,7 @@ class TaskICalFormatter extends BaseFormatter implements FormatterInterface
             ->setModified($this->toDateTime($task['date_modification']))
             ->setSummary(t('#%d', $task['id']).' '.$task['title'])
             ->setDescription((string) $task['description'])
-            ->setDescriptionHtml($this->helper->text->markdown($task['description'], $this->isPublicLink))
+            ->setDescriptionHtml($this->helper->text->markdown($task['description'], $this->isPublicLink, $task['project_id']))
             ->setUrl($this->helper->url->to('TaskViewController', 'show', array('task_id' => $task['id']), '', true));
 
         return $component;

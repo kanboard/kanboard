@@ -52,6 +52,11 @@ class TextHelperTest extends Base
 
         $this->assertEquals(
             '<p>Task <a href="http://localhost/?controller=TaskViewController&amp;action=readonly&amp;token='.$project['token'].'&amp;task_id=1">#1</a></p>',
+            $textHelper->markdown('Task #1', true, 1)
+        );
+
+        $this->assertEquals(
+            '<p>Task #1</p>',
             $textHelper->markdown('Task #1', true)
         );
 
@@ -72,6 +77,28 @@ class TextHelperTest extends Base
         $this->assertEquals(
             '<p><a href="?controller=TaskViewController&amp;action=show&amp;task_id=123">#123</a> extra text not consumed</p>',
             $textHelper->markdown('#123 extra text not consumed')
+        );
+    }
+
+    public function testMarkdownPublicTaskLinkFromAnotherProject()
+    {
+        $textHelper = new TextHelper($this->container);
+        $projectModel = new ProjectModel($this->container);
+        $taskCreationModel = new TaskCreationModel($this->container);
+
+        $this->assertEquals(1, $projectModel->create(array('name' => 'Project A')));
+        $this->assertEquals(2, $projectModel->create(array('name' => 'Project B')));
+        $this->assertTrue($projectModel->enablePublicAccess(1));
+        $this->assertTrue($projectModel->enablePublicAccess(2));
+        $this->assertEquals(1, $taskCreationModel->create(array('title' => 'Task A', 'project_id' => 1)));
+        $this->assertEquals(2, $taskCreationModel->create(array('title' => 'Task B', 'project_id' => 2)));
+        $projectB = $projectModel->getById(2);
+
+        $this->assertEquals('<p>See #2</p>', $textHelper->markdown('See #2', true, 1));
+
+        $this->assertEquals(
+            '<p>See <a href="http://localhost/?controller=TaskViewController&amp;action=readonly&amp;token='.$projectB['token'].'&amp;task_id=2">#2</a></p>',
+            $textHelper->markdown('See #2', true, 2)
         );
     }
 

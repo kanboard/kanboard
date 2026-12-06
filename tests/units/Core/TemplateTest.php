@@ -69,7 +69,7 @@ class TemplateTest extends Base
                 'visibility' => Role::APP_USER,
                 'comment' => '</textarea></template><base href="http://127.0.0.1:8899/">',
             ),
-            'task' => array('id' => 1),
+            'task' => array('id' => 1, 'project_id' => 1),
             'editable' => false,
             'hide_actions' => true,
         ));

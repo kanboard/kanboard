@@ -70,7 +70,7 @@
     <?php if (! empty($changes['description'])): ?>
         <p><strong><?= t('The description has been modified:') ?></strong></p>
         <?php if (isset($public)): ?>
-            <div class="markdown"><?= $this->text->markdown($task['description'], true) ?></div>
+            <div class="markdown"><?= $this->text->markdown($task['description'], true, $task['project_id']) ?></div>
         <?php else: ?>
             <div class="markdown"><?= $this->text->markdown($task['description']) ?></div>
         <?php endif ?>
