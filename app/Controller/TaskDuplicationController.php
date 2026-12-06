@@ -52,6 +52,10 @@ class TaskDuplicationController extends BaseController
     {
         $task = $this->getTask();
 
+        if (! $this->helper->projectRole->canMoveTaskToAnotherProject($task['project_id'])) {
+            throw new AccessForbiddenException(e('You are not allowed to move this task.'));
+        }
+
         if ($this->request->isPost()) {
             $values = $this->request->getValues();
             list($valid, ) = $this->taskValidator->validateProjectModification($values);

@@ -394,6 +394,79 @@ class ProjectRoleHelperTest extends Base
         $this->assertFalse($projectRoleHelper->isDraggable($task));
     }
 
+    public function testCanMoveTaskToAnotherProject()
+    {
+        $projectRoleHelper = new ProjectRoleHelper($this->container);
+        $projectModel = new ProjectModel($this->container);
+        $projectUserRole = new ProjectUserRoleModel($this->container);
+        $userModel = new UserModel($this->container);
+        $projectRoleModel = new ProjectRoleModel($this->container);
+
+        $_SESSION['user'] = array(
+            'id' => 2,
+            'role' => Role::APP_USER,
+        );
+
+        $this->assertEquals(2, $userModel->create(array('username' => 'user')));
+        $this->assertEquals(1, $projectModel->create(array('name' => 'Member')));
+        $this->assertEquals(2, $projectModel->create(array('name' => 'Custom')));
+
+        $this->assertTrue($projectUserRole->addUser(1, 2, Role::PROJECT_MEMBER));
+        $this->assertEquals(1, $projectRoleModel->create(2, 'Custom Role'));
+        $this->assertTrue($projectUserRole->addUser(2, 2, 'Custom Role'));
+
+        $this->assertTrue($projectRoleHelper->canMoveTaskToAnotherProject(1));
+        $this->assertTrue($projectRoleHelper->canMoveTaskToAnotherProject(2));
+    }
+
+    public function testCanMoveTaskToAnotherProjectWithTaskMoveRestriction()
+    {
+        $projectRoleHelper = new ProjectRoleHelper($this->container);
+        $projectModel = new ProjectModel($this->container);
+        $projectUserRole = new ProjectUserRoleModel($this->container);
+        $userModel = new UserModel($this->container);
+        $projectRoleModel = new ProjectRoleModel($this->container);
+        $projectRoleRestrictionModel = new ProjectRoleRestrictionModel($this->container);
+
+        $_SESSION['user'] = array(
+            'id' => 2,
+            'role' => Role::APP_USER,
+        );
+
+        $this->assertEquals(2, $userModel->create(array('username' => 'user')));
+        $this->assertEquals(1, $projectModel->create(array('name' => 'Test')));
+
+        $this->assertEquals(1, $projectRoleModel->create(1, 'Custom Role'));
+        $this->assertTrue($projectUserRole->addUser(1, 2, 'Custom Role'));
+        $this->assertEquals(1, $projectRoleRestrictionModel->create(1, 1, ProjectRoleRestrictionModel::RULE_TASK_MOVE));
+
+        $this->assertFalse($projectRoleHelper->canMoveTaskToAnotherProject(1));
+    }
+
+    public function testCanMoveTaskToAnotherProjectWithColumnMoveRestriction()
+    {
+        $projectRoleHelper = new ProjectRoleHelper($this->container);
+        $projectModel = new ProjectModel($this->container);
+        $projectUserRole = new ProjectUserRoleModel($this->container);
+        $userModel = new UserModel($this->container);
+        $projectRoleModel = new ProjectRoleModel($this->container);
+        $columnMoveRestrictionModel = new ColumnMoveRestrictionModel($this->container);
+
+        $_SESSION['user'] = array(
+            'id' => 2,
+            'role' => Role::APP_USER,
+        );
+
+        $this->assertEquals(2, $userModel->create(array('username' => 'user')));
+        $this->assertEquals(1, $projectModel->create(array('name' => 'Test')));
+
+        $this->assertEquals(1, $projectRoleModel->create(1, 'Custom Role'));
+        $this->assertTrue($projectUserRole->addUser(1, 2, 'Custom Role'));
+        $this->assertEquals(1, $columnMoveRestrictionModel->create(1, 1, 1, 2));
+
+        $this->assertFalse($projectRoleHelper->canMoveTaskToAnotherProject(1));
+    }
+
     public function testCanRemoveTask()
     {
         $taskCreationModel = new TaskCreationModel($this->container);
