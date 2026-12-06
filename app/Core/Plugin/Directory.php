@@ -28,6 +28,25 @@ class Directory extends BaseCore
     }
 
     /**
+     * Check if an archive URL belongs to an available plugin
+     *
+     * @access public
+     * @param  string $archiveUrl
+     * @param  string $url
+     * @return bool
+     */
+    public function isAvailableArchiveUrl($archiveUrl, $url = PLUGIN_API_URL)
+    {
+        foreach ($this->getAvailablePlugins($url) as $plugin) {
+            if (isset($plugin['download']) && $plugin['download'] === $archiveUrl) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /**
      * Filter plugins
      *
      * @param array  $plugin
