@@ -455,13 +455,15 @@ class TaskFinderModel extends Base
      *
      * @access public
      * @param  integer $task_id
+     * @param  integer $project_id
      * @return string
      */
-    public function getProjectToken($task_id)
+    public function getProjectToken($task_id, $project_id)
     {
         return $this->db
             ->table(TaskModel::TABLE)
             ->eq(TaskModel::TABLE.'.id', $task_id)
+            ->eq(TaskModel::TABLE.'.project_id', $project_id)
             ->join(ProjectModel::TABLE, 'id', 'project_id')
             ->findOneColumn(ProjectModel::TABLE.'.token');
     }

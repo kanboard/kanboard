@@ -44,11 +44,12 @@ class TextHelper extends Base
      *
      * @param  string    $text
      * @param  boolean   $isPublicLink
+     * @param  integer   $projectId
      * @return string
      */
-    public function markdown($text, $isPublicLink = false)
+    public function markdown($text, $isPublicLink = false, $projectId = 0)
     {
-        $parser = new Markdown($this->container, $isPublicLink);
+        $parser = new Markdown($this->container, $isPublicLink, $projectId);
         $parser->setSafeMode(true);
         $parser->setMarkupEscaped(MARKDOWN_ESCAPE_HTML);
         $parser->setBreaksEnabled(true);

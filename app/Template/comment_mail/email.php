@@ -1,3 +1,3 @@
-<?= $this->text->markdown($email['comment'], true) ?>
+<?= $this->text->markdown($email['comment'], true, $task['project_id']) ?>
 
 <?= $this->render('notification/footer', array('task' => $task)) ?>

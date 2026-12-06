@@ -16,7 +16,7 @@
 
 <?php if (! empty($task['description'])): ?>
     <h2><?= t('Description') ?></h2>
-    <?= $this->text->markdown($task['description'], true) ?: t('There is no description.') ?>
+    <?= $this->text->markdown($task['description'], true, $task['project_id']) ?: t('There is no description.') ?>
 <?php endif ?>
 
 <?= $this->render('notification/footer', array('task' => $task)) ?>

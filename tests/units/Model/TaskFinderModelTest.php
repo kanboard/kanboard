@@ -300,14 +300,20 @@ class TaskFinderModelTest extends Base
 
         $this->assertEquals(1, $projectModel->create(array('name' => 'Project #1')));
         $this->assertEquals(2, $projectModel->create(array('name' => 'Project #2')));
+        $this->assertEquals(3, $projectModel->create(array('name' => 'Project #3')));
 
         $this->assertTrue($projectModel->enablePublicAccess(1));
+        $this->assertTrue($projectModel->enablePublicAccess(3));
 
         $this->assertEquals(1, $taskCreationModel->create(array('title' => 'Task #1', 'project_id' => 1)));
         $this->assertEquals(2, $taskCreationModel->create(array('title' => 'Task #2', 'project_id' => 2)));
+        $this->assertEquals(3, $taskCreationModel->create(array('title' => 'Task #3', 'project_id' => 3)));
 
         $project = $projectModel->getById(1);
-        $this->assertEquals($project['token'], $taskFinderModel->getProjectToken(1));
-        $this->assertEmpty($taskFinderModel->getProjectToken(2));
+        $this->assertEquals($project['token'], $taskFinderModel->getProjectToken(1, 1));
+        $this->assertEmpty($taskFinderModel->getProjectToken(2, 2));
+        $this->assertEmpty($taskFinderModel->getProjectToken(3, 1));
+        $this->assertEmpty($taskFinderModel->getProjectToken(1, 3));
+        $this->assertEmpty($taskFinderModel->getProjectToken(1, 0));
     }
 }
