@@ -42,6 +42,8 @@ class ProjectRoleRestrictionController extends BaseController
         $project = $this->getProject();
         $values = $this->request->getValues();
 
+        $this->checkProjectRole($project, $values['role_id'] ?? 0);
+
         $restriction_id = $this->projectRoleRestrictionModel->create(
             $project['id'],
             $values['role_id'],

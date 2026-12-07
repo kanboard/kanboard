@@ -94,6 +94,36 @@ abstract class BaseController extends Base
     }
 
     /**
+     * Check that a custom role belongs to the project
+     *
+     * @access protected
+     * @param  array   $project
+     * @param  integer $role_id
+     * @throws AccessForbiddenException
+     */
+    protected function checkProjectRole(array $project, $role_id)
+    {
+        if (empty($this->projectRoleModel->getById($project['id'], $role_id))) {
+            throw new AccessForbiddenException();
+        }
+    }
+
+    /**
+     * Check that a column belongs to the project
+     *
+     * @access protected
+     * @param  array   $project
+     * @param  integer $column_id
+     * @throws AccessForbiddenException
+     */
+    protected function checkProjectColumn(array $project, $column_id)
+    {
+        if ((int) $this->columnModel->getProjectId($column_id) !== (int) $project['id']) {
+            throw new AccessForbiddenException();
+        }
+    }
+
+    /**
      * Common method to get a task for task views
      *
      * @access protected
