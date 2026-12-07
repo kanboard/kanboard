@@ -150,6 +150,42 @@ class CustomFilterControllerTest extends Base
         $this->assertEquals('Updated filter', $filter['name']);
     }
 
+    public function testConfirmRejectsPrivateFilterOfAnotherUserForPlainMember()
+    {
+        $this->createProjectsAndFilter();
+        $this->assertTrue($this->container['projectUserRoleModel']->addUser(1, 3, Role::PROJECT_MEMBER));
+        $this->buildRequest('GET', 1, 1);
+        $this->expectHtmlResponse($this->never());
+
+        $this->expectException(AccessForbiddenException::class);
+
+        (new CustomFilterController($this->container))->confirm();
+    }
+
+    public function testConfirmAllowsProjectManagerForFilterOfAnotherUser()
+    {
+        $this->createProjectsAndFilter();
+        $this->assertTrue($this->container['projectUserRoleModel']->addUser(1, 3, Role::PROJECT_MANAGER));
+        $this->buildRequest('GET', 1, 1);
+        $html = $this->expectHtmlResponse($this->once());
+
+        (new CustomFilterController($this->container))->confirm();
+
+        $this->assertStringContainsString('Victim filter', $html->value);
+    }
+
+    public function testConfirmAllowsFilterOwner()
+    {
+        $this->createProjectsAndFilter();
+        $this->container['userSession']->initialize($this->container['userModel']->getById(2));
+        $this->buildRequest('GET', 1, 1);
+        $html = $this->expectHtmlResponse($this->once());
+
+        (new CustomFilterController($this->container))->confirm();
+
+        $this->assertStringContainsString('Victim filter', $html->value);
+    }
+
     public function testSaveIgnoresSharingRequestedByPlainMember()
     {
         $this->createProjectsAndFilter();
@@ -194,6 +230,26 @@ class CustomFilterControllerTest extends Base
         )));
 
         $this->container['userSession']->initialize($this->container['userModel']->getById(3));
+    }
+
+    private function expectHtmlResponse($expectation)
+    {
+        $html = new \stdClass();
+        $html->value = null;
+
+        $this->container['response'] = $this->getMockBuilder(Response::class)
+            ->setConstructorArgs(array($this->container))
+            ->onlyMethods(array('html'))
+            ->getMock();
+
+        $this->container['response']
+            ->expects($expectation)
+            ->method('html')
+            ->willReturnCallback(function ($data) use ($html) {
+                $html->value = $data;
+            });
+
+        return $html;
     }
 
     private function buildRequest($method, $projectId, $filterId, array $values = array())

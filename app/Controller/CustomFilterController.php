@@ -91,6 +91,8 @@ class CustomFilterController extends BaseController
         $project = $this->getProject();
         $filter = $this->getCustomFilter($project);
 
+        $this->checkPermission($project, $filter);
+
         $this->response->html($this->helper->layout->project('custom_filter/remove', array(
             'project' => $project,
             'filter' => $filter,
