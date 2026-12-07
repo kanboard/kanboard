@@ -5,6 +5,7 @@ namespace Kanboard\Controller;
 use Kanboard\Core\Controller\AccessForbiddenException;
 use Kanboard\Core\Controller\PageNotFoundException;
 use Kanboard\Core\Security\Role;
+use Kanboard\Model\TaskModel;
 use Kanboard\Model\UserMetadataModel;
 
 /**
@@ -30,19 +31,15 @@ class TaskViewController extends BaseController
 
         $task = $this->taskFinderModel->getDetails($this->request->getIntegerParam('task_id'));
 
-        if (empty($task)) {
+        if (empty($task) || $task['project_id'] != $project['id'] || $task['is_active'] != TaskModel::STATUS_OPEN) {
             throw PageNotFoundException::getInstance()->withoutLayout();
-        }
-
-        if ($task['project_id'] != $project['id']) {
-            throw AccessForbiddenException::getInstance()->withoutLayout();
         }
 
         $links = $this->taskLinkModel->getAllGroupedByLabel($task['id']);
 
         foreach ($links as $label => $grouped_links) {
             $links[$label] = array_values(array_filter($grouped_links, function ($link) use ($task) {
-                return $link['project_id'] == $task['project_id'];
+                return $link['project_id'] == $task['project_id'] && $link['is_active'] == TaskModel::STATUS_OPEN;
             }));
         }
 

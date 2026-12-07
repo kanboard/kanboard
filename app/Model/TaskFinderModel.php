@@ -464,6 +464,7 @@ class TaskFinderModel extends Base
             ->table(TaskModel::TABLE)
             ->eq(TaskModel::TABLE.'.id', $task_id)
             ->eq(TaskModel::TABLE.'.project_id', $project_id)
+            ->eq(TaskModel::TABLE.'.is_active', TaskModel::STATUS_OPEN)
             ->join(ProjectModel::TABLE, 'id', 'project_id')
             ->findOneColumn(ProjectModel::TABLE.'.token');
     }
