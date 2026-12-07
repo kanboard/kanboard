@@ -35,7 +35,7 @@ class BoardAjaxController extends BaseController
             throw new AccessForbiddenException(e("You don't have the permission to move this task"));
         }
 
-        if (! $this->helper->projectRole->canMoveTask($project_id, $task['column_id'], $values['dst_column_id'])) {
+        if (! $this->helper->projectRole->canMoveTask($project_id, $task['column_id'], $values['dst_column_id'], $task['owner_id'])) {
             throw new AccessForbiddenException(e("You don't have the permission to move this task"));
         }
 
