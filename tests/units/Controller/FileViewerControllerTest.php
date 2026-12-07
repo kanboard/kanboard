@@ -64,6 +64,56 @@ class FileViewerControllerTest extends Base
         $controller->download();
     }
 
+    public function testBrowserSandboxesSvgFile()
+    {
+        $this->createFixtures();
+
+        $taskFileModel = new TaskFileModel($this->container);
+        $this->assertEquals(2, $taskFileModel->create(1, 'drawing.svg', 'tasks/1/drawing.svg', 42));
+
+        $this->buildRequest(array('task_id' => 1, 'file_id' => 2));
+
+        $this->container['response']
+            ->expects($this->once())
+            ->method('withContentSecurityPolicy')
+            ->with(array(
+                'default-src' => "'none'",
+                'style-src' => "'unsafe-inline'",
+                'img-src' => 'data:',
+                'sandbox' => '',
+            ));
+
+        $this->container['objectStorage']
+            ->expects($this->once())
+            ->method('output')
+            ->with('tasks/1/drawing.svg');
+
+        $controller = new FileViewerController($this->container);
+        $controller->browser();
+    }
+
+    public function testBrowserDoesNotSandboxPdfFile()
+    {
+        $this->createFixtures();
+
+        $taskFileModel = new TaskFileModel($this->container);
+        $this->assertEquals(2, $taskFileModel->create(1, 'manual.pdf', 'tasks/1/manual.pdf', 42));
+
+        $this->buildRequest(array('task_id' => 1, 'file_id' => 2));
+
+        $this->container['response']
+            ->expects($this->never())
+            ->method('withContentSecurityPolicy');
+
+        $this->container['objectStorage']
+            ->expects($this->once())
+            ->method('output')
+            ->with('tasks/1/manual.pdf');
+
+        $controller = new FileViewerController($this->container);
+        $controller->browser();
+    }
+
     private function expectDownload()
     {
         $this->container['response']
@@ -95,7 +145,7 @@ class FileViewerControllerTest extends Base
         $this->container['response'] = $this
             ->getMockBuilder(Response::class)
             ->setConstructorArgs(array($this->container))
-            ->onlyMethods(array('withFileDownload', 'send'))
+            ->onlyMethods(array('withFileDownload', 'withContentSecurityPolicy', 'send'))
             ->getMock();
 
         $this->container['objectStorage'] = $this

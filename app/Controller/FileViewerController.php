@@ -107,7 +107,18 @@ class FileViewerController extends BaseController
     public function browser()
     {
         $file = $this->getFile();
-        $this->renderFileWithCache($file, $this->helper->file->getBrowserViewType($file['name']));
+        $mimetype = $this->helper->file->getBrowserViewType($file['name']);
+
+        if ($mimetype === 'image/svg+xml') {
+            $this->response->withContentSecurityPolicy(array(
+                'default-src' => "'none'",
+                'style-src' => "'unsafe-inline'",
+                'img-src' => 'data:',
+                'sandbox' => '',
+            ));
+        }
+
+        $this->renderFileWithCache($file, $mimetype);
     }
 
     /**
