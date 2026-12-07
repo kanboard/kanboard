@@ -19,7 +19,7 @@ class BoardTooltipController extends BaseController
     {
         $task = $this->getTask();
         $this->response->html($this->template->render('board/tooltip_tasklinks', array(
-            'links' => $this->taskLinkModel->getAllGroupedByLabel($task['id']),
+            'links' => $this->taskLinkModel->getAllGroupedByLabel($task['id'], $this->userSession->getId()),
             'task' => $task,
         )));
     }
