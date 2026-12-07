@@ -394,6 +394,39 @@ class ProjectRoleHelperTest extends Base
         $this->assertFalse($projectRoleHelper->isDraggable($task));
     }
 
+    public function testCanMoveTaskWithOnlyAssignedColumnMoveRestriction()
+    {
+        $projectRoleHelper = new ProjectRoleHelper($this->container);
+        $projectModel = new ProjectModel($this->container);
+        $projectUserRole = new ProjectUserRoleModel($this->container);
+        $userModel = new UserModel($this->container);
+        $projectRoleModel = new ProjectRoleModel($this->container);
+        $columnMoveRestrictionModel = new ColumnMoveRestrictionModel($this->container);
+
+        $_SESSION['user'] = array(
+            'id' => 2,
+            'role' => Role::APP_USER,
+        );
+
+        $this->assertEquals(2, $userModel->create(array('username' => 'user2')));
+        $this->assertEquals(3, $userModel->create(array('username' => 'user3')));
+        $this->assertEquals(1, $projectModel->create(array('name' => 'Test')));
+
+        $this->assertEquals(1, $projectRoleModel->create(1, 'Custom Role'));
+        $this->assertEquals(1, $columnMoveRestrictionModel->create(1, 1, 1, 2, true));
+        $this->assertTrue($projectUserRole->addUser(1, 2, 'Custom Role'));
+
+        // Assigned to current user (id=2): allowed between columns 1 and 2, denied to column 3
+        $this->assertTrue($projectRoleHelper->canMoveTask(1, 1, 2, 2));
+        $this->assertTrue($projectRoleHelper->canMoveTask(1, 2, 1, 2));
+        $this->assertFalse($projectRoleHelper->canMoveTask(1, 1, 3, 2));
+
+        // Unassigned (owner_id=0) or assigned to another user (owner_id=3): denied
+        $this->assertFalse($projectRoleHelper->canMoveTask(1, 1, 2, 0));
+        $this->assertFalse($projectRoleHelper->canMoveTask(1, 1, 2, 3));
+        $this->assertFalse($projectRoleHelper->canMoveTask(1, 1, 1, 0));
+    }
+
     public function testCanMoveTaskToAnotherProject()
     {
         $projectRoleHelper = new ProjectRoleHelper($this->container);

@@ -60,7 +60,7 @@ class ProjectRoleHelper extends Base
             foreach ($sortableColumns as $column) {
                 if ($column['src_column_id'] == $columnId || $column['dst_column_id'] == $columnId) {
                     if ($column['only_assigned'] == 1 && $assigneeId !== null && $assigneeId != $this->userSession->getId()) {
-                        return false;
+                        continue;
                     }
 
                     return true;
@@ -76,28 +76,32 @@ class ProjectRoleHelper extends Base
     /**
      * Check if the user can move a task
      *
-     * @param  int $projectId
-     * @param  int $srcColumnId
-     * @param  int $dstColumnId
+     * @param  int      $projectId
+     * @param  int      $srcColumnId
+     * @param  int      $dstColumnId
+     * @param  int|null $assigneeId
      * @return bool|int
      */
-    public function canMoveTask($projectId, $srcColumnId, $dstColumnId)
+    public function canMoveTask($projectId, $srcColumnId, $dstColumnId, $assigneeId = null)
     {
         $role = $this->getProjectUserRole($projectId);
 
         if ($this->role->isCustomProjectRole($role)) {
             if ($srcColumnId == $dstColumnId) {
-                return true;
+                return $this->isSortableColumn($projectId, $srcColumnId, $assigneeId);
             }
 
             $sortableColumns = $this->columnMoveRestrictionCacheDecorator->getSortableColumns($projectId, $role);
 
             foreach ($sortableColumns as $column) {
-                if ($column['src_column_id'] == $srcColumnId && $column['dst_column_id'] == $dstColumnId) {
-                    return true;
-                }
+                if (
+                    ($column['src_column_id'] == $srcColumnId && $column['dst_column_id'] == $dstColumnId) ||
+                    ($column['dst_column_id'] == $srcColumnId && $column['src_column_id'] == $dstColumnId)
+                ) {
+                    if ($column['only_assigned'] == 1 && $assigneeId !== null && $assigneeId != $this->userSession->getId()) {
+                        continue;
+                    }
 
-                if ($column['dst_column_id'] == $srcColumnId && $column['src_column_id'] == $dstColumnId) {
                     return true;
                 }
             }
