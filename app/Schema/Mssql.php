@@ -8,7 +8,12 @@ use PDO;
 use Kanboard\Core\Security\Token;
 use Kanboard\Core\Security\Role;
 
-const VERSION = 3;
+const VERSION = 4;
+
+function version_4(PDO $pdo)
+{
+    $pdo->exec('ALTER TABLE dbo.invites ADD date_expiration bigint DEFAULT 0 NOT NULL');
+}
 
 function version_3(PDO $pdo)
 {

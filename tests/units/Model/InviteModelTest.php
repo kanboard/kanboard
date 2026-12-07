@@ -30,6 +30,39 @@ class InviteModelTest extends Base
         $inviteModel->createInvites(array('user@domain1.tld', '', 'user@domain2.tld'), 1);
     }
 
+    public function testGetByToken()
+    {
+        $inviteModel = new InviteModel($this->container);
+        $inviteModel->createInvites(array('user@domain1.tld'), 1);
+
+        $token = $this->container['db']->table(InviteModel::TABLE)->eq('email', 'user@domain1.tld')->findOneColumn('token');
+        $invite = $inviteModel->getByToken($token);
+
+        $this->assertNotEmpty($invite);
+        $this->assertEquals('user@domain1.tld', $invite['email']);
+        $this->assertEquals(1, $invite['project_id']);
+        $this->assertEqualsWithDelta(time() + InviteModel::DURATION, $invite['date_expiration'], 5);
+    }
+
+    public function testGetByTokenWhenExpired()
+    {
+        $inviteModel = new InviteModel($this->container);
+        $inviteModel->createInvites(array('user@domain1.tld'), 1);
+
+        $token = $this->container['db']->table(InviteModel::TABLE)->eq('email', 'user@domain1.tld')->findOneColumn('token');
+        $this->assertTrue($this->container['db']->table(InviteModel::TABLE)->eq('token', $token)->update(array('date_expiration' => strtotime('-1 day'))));
+
+        $this->assertEmpty($inviteModel->getByToken($token));
+    }
+
+    public function testGetByTokenWithUnknownToken()
+    {
+        $inviteModel = new InviteModel($this->container);
+        $inviteModel->createInvites(array('user@domain1.tld'), 1);
+
+        $this->assertEmpty($inviteModel->getByToken('foobar'));
+    }
+
     public function testRemove()
     {
         $inviteModel = new InviteModel($this->container);
