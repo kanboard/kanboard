@@ -119,6 +119,27 @@ class ConfigModel extends SettingModel
     }
 
     /**
+     * Generate the API and webhook tokens when they are missing
+     *
+     * @access public
+     */
+    public function generateMissingTokens()
+    {
+        $generated = false;
+
+        foreach (array('api_token', 'webhook_token') as $option) {
+            if ($this->get($option) === '') {
+                $this->regenerateToken($option);
+                $generated = true;
+            }
+        }
+
+        if ($generated) {
+            $this->memoryCache->flush();
+        }
+    }
+
+    /**
      * Prepare data before save
      *
      * @access public

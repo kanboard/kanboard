@@ -8,7 +8,12 @@ use PDO;
 use Kanboard\Core\Security\Token;
 use Kanboard\Core\Security\Role;
 
-const VERSION = 139;
+const VERSION = 140;
+
+function version_140(PDO $pdo)
+{
+    rotate_leaked_tokens($pdo);
+}
 
 function version_139(PDO $pdo)
 {
