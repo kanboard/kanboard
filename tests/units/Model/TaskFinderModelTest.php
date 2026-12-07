@@ -12,6 +12,7 @@ use Kanboard\Model\ProjectModel;
 use Kanboard\Model\ProjectUserRoleModel;
 use Kanboard\Model\SubtaskModel;
 use Kanboard\Model\TaskModel;
+use Kanboard\Model\TaskStatusModel;
 use Kanboard\Model\UserMetadataModel;
 use Kanboard\Model\UserModel;
 
@@ -315,5 +316,9 @@ class TaskFinderModelTest extends Base
         $this->assertEmpty($taskFinderModel->getProjectToken(3, 1));
         $this->assertEmpty($taskFinderModel->getProjectToken(1, 3));
         $this->assertEmpty($taskFinderModel->getProjectToken(1, 0));
+
+        $taskStatusModel = new TaskStatusModel($this->container);
+        $this->assertTrue($taskStatusModel->close(1));
+        $this->assertEmpty($taskFinderModel->getProjectToken(1, 1));
     }
 }

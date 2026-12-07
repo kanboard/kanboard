@@ -30,7 +30,7 @@
                             <strong><?= t('Complexity:') ?></strong> <span><?= $this->text->e($task['score']) ?></span>
                         </li>
                     <?php endif ?>
-                    <?php if ($project['is_public']): ?>
+                    <?php if ($project['is_public'] && $task['is_active'] == 1): ?>
                     <li>
                         <small>
                             <?= $this->url->icon('external-link', t('Public link'), 'TaskViewController', 'readonly', array('task_id' => $task['id'], 'token' => $project['token']), false, '', '', true) ?>
