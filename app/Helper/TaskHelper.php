@@ -250,7 +250,7 @@ class TaskHelper extends Base
         if (! empty($task['reference'])) {
             $reference = $this->helper->text->e($task['reference']);
 
-            if (filter_var($task['reference'], FILTER_VALIDATE_URL) !== false) {
+            if (filter_var($task['reference'], FILTER_VALIDATE_URL) !== false && preg_match('/^https?:\/\//i', $task['reference'])) {
                 return sprintf('<a href="%s" target=_blank">%s</a>', $reference, $reference);
             }
 

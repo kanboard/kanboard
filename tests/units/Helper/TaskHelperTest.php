@@ -28,4 +28,14 @@ class TaskHelperTest extends Base
             $helper->renderPriority(-6)
         );
     }
+
+    public function testRenderReference()
+    {
+        $helper = new TaskHelper($this->container);
+
+        $this->assertSame('', $helper->renderReference(array('reference' => '')));
+        $this->assertSame('ABC-123', $helper->renderReference(array('reference' => 'ABC-123')));
+        $this->assertSame('javascript://x%0Aalert(document.cookie)', $helper->renderReference(array('reference' => 'javascript://x%0Aalert(document.cookie)')));
+        $this->assertStringStartsWith('<a href="https://example.org/"', $helper->renderReference(array('reference' => 'https://example.org/')));
+    }
 }
