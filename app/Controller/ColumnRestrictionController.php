@@ -46,6 +46,9 @@ class ColumnRestrictionController extends BaseController
         list($valid, $errors) = $this->columnRestrictionValidator->validateCreation($values);
 
         if ($valid) {
+            $this->checkProjectRole($project, $values['role_id']);
+            $this->checkProjectColumn($project, $values['column_id']);
+
             $restriction_id = $this->columnRestrictionModel->create(
                 $project['id'],
                 $values['role_id'],
