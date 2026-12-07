@@ -23,7 +23,7 @@ class UserViewController extends BaseController
     {
         $user = $this->userModel->getById($this->request->getIntegerParam('user_id'));
 
-        if (empty($user)) {
+        if (empty($user) || ! $this->canViewProfile($user['id'])) {
             throw new PageNotFoundException();
         }
 
@@ -231,5 +231,21 @@ class UserViewController extends BaseController
             'user'  => $user,
             'title' => t('Public access'),
         )));
+    }
+
+    private function canViewProfile($user_id)
+    {
+        $current_user_id = $this->userSession->getId();
+
+        if ($this->userSession->isAdmin() || $current_user_id == $user_id) {
+            return true;
+        }
+
+        $shared_projects = array_intersect_key(
+            $this->projectUserRoleModel->getProjectsByUser($current_user_id),
+            $this->projectUserRoleModel->getProjectsByUser($user_id)
+        );
+
+        return ! empty($shared_projects);
     }
 }
