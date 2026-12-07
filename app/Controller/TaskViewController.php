@@ -82,7 +82,7 @@ class TaskViewController extends BaseController
             'images' => $this->taskFileModel->getAllImages($task['id']),
             'comments' => $this->commentModel->getAll($task['id'], $commentSortingDirection),
             'subtasks' => $subtasks,
-            'internal_links' => $this->taskLinkModel->getAllGroupedByLabel($task['id']),
+            'internal_links' => $this->taskLinkModel->getAllGroupedByLabel($task['id'], $this->userSession->getId()),
             'external_links' => $this->taskExternalLinkModel->getAll($task['id']),
             'link_label_list' => $this->linkModel->getList(0, false),
             'tags' => $this->taskTagModel->getTagsByTask($task['id']),
