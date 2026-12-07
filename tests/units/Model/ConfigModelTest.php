@@ -15,6 +15,36 @@ class ConfigModelTest extends Base
         $this->assertNotEquals($token, $configModel->getOption('api_token'));
     }
 
+    public function testGenerateMissingTokens()
+    {
+        $configModel = new ConfigModel($this->container);
+        $this->assertTrue($configModel->save(array('api_token' => '')));
+        $this->assertTrue($this->container['db']->table('settings')->eq('option', 'webhook_token')->remove());
+        $this->assertSame('', $configModel->get('api_token'));
+        $this->assertSame('', $configModel->get('webhook_token'));
+
+        $configModel->generateMissingTokens();
+
+        $this->assertMatchesRegularExpression('/^[0-9a-f]{60}$/', $configModel->get('api_token'));
+        $this->assertMatchesRegularExpression('/^[0-9a-f]{60}$/', $configModel->get('webhook_token'));
+        $this->assertSame($configModel->get('api_token'), $configModel->getOption('api_token'));
+        $this->assertSame($configModel->get('webhook_token'), $configModel->getOption('webhook_token'));
+    }
+
+    public function testGenerateMissingTokensKeepsExistingTokens()
+    {
+        $configModel = new ConfigModel($this->container);
+        $apiToken = $configModel->getOption('api_token');
+        $webhookToken = $configModel->getOption('webhook_token');
+        $this->assertNotEmpty($apiToken);
+        $this->assertNotEmpty($webhookToken);
+
+        $configModel->generateMissingTokens();
+
+        $this->assertSame($apiToken, $configModel->getOption('api_token'));
+        $this->assertSame($webhookToken, $configModel->getOption('webhook_token'));
+    }
+
     public function testCRUDOperations()
     {
         $configModel = new ConfigModel($this->container);

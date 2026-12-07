@@ -84,7 +84,9 @@ class AuthenticationMiddleware extends Base implements MiddlewareInterface
      */
     private function isAppAuthenticated($username, $password)
     {
-        return $username === 'jsonrpc' && hash_equals($this->getApiToken(), $password);
+        $token = $this->getApiToken();
+
+        return $username === 'jsonrpc' && $token !== '' && hash_equals($token, $password);
     }
 
     /**

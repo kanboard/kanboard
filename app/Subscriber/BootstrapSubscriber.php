@@ -16,6 +16,7 @@ class BootstrapSubscriber extends BaseSubscriber implements EventSubscriberInter
     public function execute()
     {
         $this->logger->debug('Subscriber executed: '.__METHOD__);
+        $this->configModel->generateMissingTokens();
         $this->languageModel->loadCurrentLanguage();
         $this->timezoneModel->setCurrentTimezone();
         $this->actionManager->attachEvents();

@@ -54,7 +54,9 @@ abstract class BaseController extends Base
      */
     protected function checkWebhookToken()
     {
-        if (! hash_equals($this->configModel->get('webhook_token'), $this->request->getStringParam('token'))) {
+        $token = $this->configModel->get('webhook_token');
+
+        if ($token === '' || ! hash_equals($token, $this->request->getStringParam('token'))) {
             throw AccessForbiddenException::getInstance()->withoutLayout();
         }
     }
