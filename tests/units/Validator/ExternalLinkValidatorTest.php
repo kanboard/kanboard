@@ -31,6 +31,21 @@ class ExternalLinkValidatorTest extends Base
 
         $result = $externalLinkValidator->validateCreation(array('task_id' => 1, 'title' => 'Title', 'link_type' => 'weblink', 'dependency' => 'related'));
         $this->assertFalse($result[0]);
+
+        $result = $externalLinkValidator->validateCreation(array('url' => 'javascript://x%0Aalert(document.cookie)', 'task_id' => 1, 'title' => 'Title', 'link_type' => 'file', 'dependency' => 'related'));
+        $this->assertFalse($result[0]);
+
+        $result = $externalLinkValidator->validateCreation(array('url' => 'JavaScript://x%0Aalert(1)', 'task_id' => 1, 'title' => 'Title', 'link_type' => 'file', 'dependency' => 'related'));
+        $this->assertFalse($result[0]);
+
+        $result = $externalLinkValidator->validateCreation(array('url' => 'data://text/html;base64,PHNjcmlwdD5hbGVydCgxKTwvc2NyaXB0Pg==', 'task_id' => 1, 'title' => 'Title', 'link_type' => 'file', 'dependency' => 'related'));
+        $this->assertFalse($result[0]);
+
+        $result = $externalLinkValidator->validateCreation(array('url' => 'vbscript://x', 'task_id' => 1, 'title' => 'Title', 'link_type' => 'file', 'dependency' => 'related'));
+        $this->assertFalse($result[0]);
+
+        $result = $externalLinkValidator->validateCreation(array('url' => 'file:///tmp/test.txt', 'task_id' => 1, 'title' => 'Title', 'link_type' => 'file', 'dependency' => 'related'));
+        $this->assertTrue($result[0]);
     }
 
     public function testValidateModification()
