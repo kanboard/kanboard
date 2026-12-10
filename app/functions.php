@@ -302,7 +302,6 @@ function n($value)
  * Sanitize a file path
  *
  * @param  string $path
- * @return string|false
  */
 function sanitize_path(string $path): string|false
 {

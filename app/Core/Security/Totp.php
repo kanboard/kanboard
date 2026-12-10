@@ -19,7 +19,6 @@ class Totp
      *
      * @access public
      * @param  integer $length
-     * @return string
      */
     public function generateSecret(int $length = 16): string
     {
@@ -62,7 +61,6 @@ class Totp
      * @access public
      * @param  string  $key      Binary key
      * @param  integer $counter
-     * @return string
      */
     public function hotp(string $key, int $counter): string
     {
@@ -78,7 +76,6 @@ class Totp
      *
      * @access public
      * @param  string $input
-     * @return string
      */
     public function base32Decode(string $input): string
     {
@@ -109,7 +106,6 @@ class Totp
      * @param  string $label
      * @param  string $secret  Base32 encoded secret
      * @param  string $issuer
-     * @return string
      */
     public function getKeyUri(string $label, string $secret, string $issuer): string
     {

@@ -98,7 +98,6 @@ class QrCode
      * @param  string  $data
      * @param  integer $moduleSize  Size of a module in pixels
      * @param  integer $margin      Quiet zone in modules
-     * @return string
      */
     public function renderSvg(string $data, int $moduleSize = 6, int $margin = 4): string
     {
