@@ -294,8 +294,6 @@ function n($value)
 
 /**
  * Sanitize a file path
- *
- * @return string|false
  */
 function sanitize_path(string $path): string|false
 {
