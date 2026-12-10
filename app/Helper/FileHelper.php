@@ -79,7 +79,6 @@ class FileHelper extends Base
      * Return the image mimetype based on the file extension
      *
      * @access public
-     * @param  $filename
      * @return string
      */
     public function getImageMimeType($filename)
@@ -123,7 +122,6 @@ class FileHelper extends Base
      * Return the browser view mime-type based on the file extension.
      *
      * @access public
-     * @param  $filename
      * @return string
      */
     public function getBrowserViewType($filename)

@@ -41,7 +41,6 @@ class UserModel extends Base
      * Remove sensitive columns from a user row
      *
      * @access public
-     * @param  array $user
      * @return array
      */
     public function removePrivateColumns(array $user)
@@ -86,7 +85,6 @@ class UserModel extends Base
      * Get a fingerprint of the user credentials: the password and the two factor secret
      *
      * @access public
-     * @param  array  $user
      * @return string
      */
     public function getCredentialsFingerprint(array $user)

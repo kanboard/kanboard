@@ -21,7 +21,6 @@ class ProjectPermissionModel extends Base
      * Get query for project users overview
      *
      * @access public
-     * @param  array    $project_ids
      * @param  string   $role
      * @return \PicoDb\Table
      */

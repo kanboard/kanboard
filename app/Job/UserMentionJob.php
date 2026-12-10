@@ -18,7 +18,6 @@ class UserMentionJob extends BaseJob
      *
      * @param  string       $text
      * @param  string       $eventName
-     * @param  GenericEvent $event
      * @return $this
      */
     public function withParams($text, $eventName, GenericEvent $event)
@@ -32,7 +31,6 @@ class UserMentionJob extends BaseJob
      *
      * @param string       $text
      * @param string       $eventName
-     * @param array        $eventData
      */
     public function execute($text, $eventName, array $eventData)
     {

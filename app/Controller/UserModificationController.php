@@ -16,8 +16,6 @@ class UserModificationController extends BaseController
      * Display a form to edit user information
      *
      * @access public
-     * @param array $values
-     * @param array $errors
      * @throws \Kanboard\Core\Controller\AccessForbiddenException
      * @throws \Kanboard\Core\Controller\PageNotFoundException
      */

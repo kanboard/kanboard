@@ -16,8 +16,6 @@ class TaskImportController extends BaseController
     /**
      * Upload the file and ask settings
      *
-     * @param array $values
-     * @param array $errors
      * @throws \Kanboard\Core\Controller\PageNotFoundException
      */
     public function show(array $values = array(), array $errors = array())

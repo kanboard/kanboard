@@ -42,7 +42,6 @@ class Markdown extends Parsedown
      * Constructor
      *
      * @access public
-     * @param  Container  $container
      * @param  boolean    $isPublicLink
      * @param  integer    $projectId
      */
@@ -72,7 +71,6 @@ class Markdown extends Parsedown
      * Replace "#123" by a link to the task
      *
      * @access public
-     * @param  array  $Excerpt
      * @return array|null
      */
     protected function inlineTaskLink(array $Excerpt)
@@ -101,7 +99,6 @@ class Markdown extends Parsedown
      * Replace "@username" by a link to the user
      *
      * @access public
-     * @param  array  $Excerpt
      * @return array|null
      */
     protected function inlineUserLink(array $Excerpt)

@@ -16,7 +16,6 @@ class ProjectHeaderHelper extends Base
      * Get current search query
      *
      * @access public
-     * @param  array  $project
      * @return string
      */
     public function getSearchQuery(array $project)
@@ -30,7 +29,6 @@ class ProjectHeaderHelper extends Base
      * Render project header (views switcher and search box)
      *
      * @access public
-     * @param  array  $project
      * @param  string $controller
      * @param  string $action
      * @param  bool   $boardView

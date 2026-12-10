@@ -16,7 +16,6 @@ class FileViewerController extends BaseController
      * Get file content from object storage
      *
      * @access protected
-     * @param  array $file
      * @return string
      */
     protected function getFileContent(array $file)
@@ -36,9 +35,6 @@ class FileViewerController extends BaseController
 
     /**
      * Output file with cache
-     *
-     * @param array $file
-     * @param $mimetype
      */
     protected function renderFileWithCache(array $file, $mimetype)
     {

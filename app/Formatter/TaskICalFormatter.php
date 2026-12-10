@@ -58,7 +58,6 @@ class TaskICalFormatter extends BaseFormatter implements FormatterInterface
      * Set calendar object
      *
      * @access public
-     * @param  Calendar $calendar
      * @return $this
      */
     public function setCalendar(Calendar $calendar)
@@ -73,7 +72,6 @@ class TaskICalFormatter extends BaseFormatter implements FormatterInterface
      * A feed is fetched without session, the current timezone is not the one of its owner.
      *
      * @access public
-     * @param  DateTimeZone $timezone
      * @return $this
      */
     public function setTimezone(DateTimeZone $timezone)
@@ -99,7 +97,6 @@ class TaskICalFormatter extends BaseFormatter implements FormatterInterface
      * Transform results to iCal events
      *
      * @access public
-     * @param  Table  $query
      * @param  string $startColumn
      * @param  string $endColumn
      * @return $this
@@ -133,7 +130,6 @@ class TaskICalFormatter extends BaseFormatter implements FormatterInterface
      * Transform results to all day iCal events
      *
      * @access public
-     * @param  Table $query
      * @return $this
      */
     public function addTasksWithDueDateOnly(Table $query)
@@ -156,7 +152,6 @@ class TaskICalFormatter extends BaseFormatter implements FormatterInterface
      * Transform results to iCal to-dos
      *
      * @access public
-     * @param  Table $query
      * @return $this
      */
     public function addTasksWithoutDates(Table $query)
@@ -172,7 +167,6 @@ class TaskICalFormatter extends BaseFormatter implements FormatterInterface
      * Get common events for task iCal events
      *
      * @access protected
-     * @param  array   $task
      * @param  string  $uid
      * @return Event
      */
@@ -185,7 +179,6 @@ class TaskICalFormatter extends BaseFormatter implements FormatterInterface
      * Get iCal to-do for a task
      *
      * @access protected
-     * @param  array   $task
      * @param  string  $uid
      * @return Todo
      */
@@ -200,7 +193,6 @@ class TaskICalFormatter extends BaseFormatter implements FormatterInterface
      * @access private
      * @template T of Component
      * @param  T     $component
-     * @param  array $task
      * @return T
      */
     private function setTaskProperties(Component $component, array $task)
@@ -220,7 +212,6 @@ class TaskICalFormatter extends BaseFormatter implements FormatterInterface
      * Get a unique identifier for a task component, the host of the application URL makes it global
      *
      * @access protected
-     * @param  array  $task
      * @param  string $type
      * @return string
      */
@@ -246,7 +237,6 @@ class TaskICalFormatter extends BaseFormatter implements FormatterInterface
      * A date at midnight has no time, like the due dates shown on the board
      *
      * @access private
-     * @param  DateTimeImmutable $date
      * @return bool
      */
     private function isDateOnly(DateTimeImmutable $date)

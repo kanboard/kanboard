@@ -77,8 +77,6 @@ function explode_csv_field($str)
 /**
  * Associate another dict to a dict based on a common key
  *
- * @param array  $input
- * @param array  $relations
  * @param string $relation
  * @param string $column
  */
@@ -107,7 +105,6 @@ function array_merge_relation(array &$input, array &$relations, $relation, $colu
  *   3 => [['k1' => 3, 'k2' => 4]],
  * ]
  *
- * @param  array   $input
  * @param  string  $column
  * @return array
  */
@@ -138,7 +135,6 @@ function array_column_index(array &$input, $column)
  *   3 => ['k1' => 3, 'k2' => 4],
  * ]
  *
- * @param  array   $input
  * @param  string  $column
  * @return array
  */
@@ -164,7 +160,6 @@ function array_column_index_unique(array &$input, $column)
  *
  * array_column_sum($input, 'column') returns 5
  *
- * @param  array   $input
  * @param  string  $column
  * @return double
  */
@@ -259,7 +254,6 @@ function convert_php_size_to_bytes($value)
 /**
  * Get file extension
  *
- * @param  $filename
  * @return string
  */
 function get_file_extension($filename)
@@ -301,7 +295,6 @@ function n($value)
 /**
  * Sanitize a file path
  *
- * @param  string $path
  * @return string|false
  */
 function sanitize_path(string $path): string|false

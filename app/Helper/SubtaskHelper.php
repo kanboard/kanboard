@@ -26,7 +26,6 @@ class SubtaskHelper extends Base
     /**
      * Render subtask title
      *
-     * @param  array $subtask
      * @return string
      */
     public function renderTitle(array $subtask)
@@ -46,8 +45,6 @@ class SubtaskHelper extends Base
      * Get the link to toggle subtask status
      *
      * @access public
-     * @param  array  $task
-     * @param  array  $subtask
      * @param  string $fragment
      * @param  int    $userId
      * @return string

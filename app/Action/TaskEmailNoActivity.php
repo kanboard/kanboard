@@ -105,7 +105,6 @@ class TaskEmailNoActivity extends Base
      *
      * @access private
      * @param  integer $task_id
-     * @param  array   $user
      * @return boolean
      */
     private function sendEmail($task_id, array $user)

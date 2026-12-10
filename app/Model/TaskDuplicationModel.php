@@ -82,7 +82,6 @@ class TaskDuplicationModel extends Base
      * Check if the assignee and the category are available in the destination project
      *
      * @access public
-     * @param  array      $values
      * @return array
      */
     public function checkDestinationProjectValues(array &$values)

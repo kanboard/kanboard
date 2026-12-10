@@ -17,7 +17,6 @@ class TaskFinderModel extends Base
      * Get query for project user overview
      *
      * @access public
-     * @param array    $project_ids
      * @param integer  $is_active
      * @return \PicoDb\Table
      */
@@ -170,7 +169,6 @@ class TaskFinderModel extends Base
      *
      * @access public
      * @param  integer   $project_id
-     * @param  array     $status
      * @return array
      */
     public function getAllIds($project_id, array $status = array(TaskModel::STATUS_OPEN))
@@ -405,7 +403,6 @@ class TaskFinderModel extends Base
      * @access public
      * @param  integer $project_id Project id
      * @param  integer $column_id Column id
-     * @param  array   $status
      * @return int
      */
     public function countByColumnId($project_id, $column_id, array $status = array(TaskModel::STATUS_OPEN))

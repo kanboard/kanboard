@@ -17,8 +17,6 @@ class CommentController extends BaseController
      * Add comment form
      *
      * @access public
-     * @param array $values
-     * @param array $errors
      * @throws AccessForbiddenException
      * @throws PageNotFoundException
      */
@@ -65,8 +63,6 @@ class CommentController extends BaseController
      * Edit a comment
      *
      * @access public
-     * @param array $values
-     * @param array $errors
      * @throws AccessForbiddenException
      * @throws PageNotFoundException
      */

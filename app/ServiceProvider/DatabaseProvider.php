@@ -20,7 +20,6 @@ class DatabaseProvider implements ServiceProviderInterface
      * Register provider
      *
      * @access public
-     * @param  Container $container
      * @return Container
      */
     public function register(Container $container)
@@ -80,7 +79,6 @@ class DatabaseProvider implements ServiceProviderInterface
      *
      * @static
      * @access public
-     * @param  Database $db
      * @return int
      */
     public static function getSchemaVersion(Database $db)
@@ -94,7 +92,6 @@ class DatabaseProvider implements ServiceProviderInterface
      * @static
      * @access public
      * @throws RuntimeException
-     * @param  Database $db
      * @return bool
      */
     public static function runMigrations(Database $db)

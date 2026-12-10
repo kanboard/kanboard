@@ -22,7 +22,6 @@ class GroupManager
      * Register a new group backend provider
      *
      * @access public
-     * @param  GroupBackendProviderInterface $provider
      * @return GroupManager
      */
     public function register(GroupBackendProviderInterface $provider)
@@ -53,7 +52,6 @@ class GroupManager
      * Remove duplicated groups
      *
      * @access protected
-     * @param  array $groups
      * @return GroupProviderInterface[]
      */
     protected function removeDuplicates(array $groups)

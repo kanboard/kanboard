@@ -127,7 +127,6 @@ class GroupModel extends Base
      * Update existing group
      *
      * @access public
-     * @param  array $values
      * @return boolean
      */
     public function update(array $values)

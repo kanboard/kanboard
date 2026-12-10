@@ -295,7 +295,6 @@ class TaskPositionModel extends Base
      * Fire events
      *
      * @access private
-     * @param  array     $task
      * @param  integer   $new_column_id
      * @param  integer   $new_position
      * @param  integer   $new_swimlane_id

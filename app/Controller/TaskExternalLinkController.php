@@ -17,8 +17,6 @@ class TaskExternalLinkController extends BaseController
      * First creation form
      *
      * @access public
-     * @param array $values
-     * @param array $errors
      * @throws PageNotFoundException
      * @throws \Kanboard\Core\Controller\AccessForbiddenException
      */
@@ -101,8 +99,6 @@ class TaskExternalLinkController extends BaseController
      * Edit form
      *
      * @access public
-     * @param  array $values
-     * @param  array $errors
      * @throws ExternalLinkProviderNotFound
      * @throws PageNotFoundException
      * @throws \Kanboard\Core\Controller\AccessForbiddenException

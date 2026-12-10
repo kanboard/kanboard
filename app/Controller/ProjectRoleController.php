@@ -29,8 +29,6 @@ class ProjectRoleController extends BaseController
     /**
      * Show form to create new role
      *
-     * @param  array $values
-     * @param  array $errors
      * @throws AccessForbiddenException
      */
     public function create(array $values = array(), array $errors = array())
@@ -72,8 +70,6 @@ class ProjectRoleController extends BaseController
     /**
      * Show form to change existing role
      *
-     * @param  array $values
-     * @param  array $errors
      * @throws AccessForbiddenException
      */
     public function edit(array $values = array(), array $errors = array())

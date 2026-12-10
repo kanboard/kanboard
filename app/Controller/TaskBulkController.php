@@ -12,9 +12,6 @@ class TaskBulkController extends BaseController
 {
     /**
      * Show the form
-     *
-     * @param array $values
-     * @param array $errors
      */
     public function show(array $values = array(), array $errors = array())
     {
@@ -67,9 +64,6 @@ class TaskBulkController extends BaseController
 
     /**
      * Create all tasks
-     *
-     * @param array $project
-     * @param array $values
      */
     protected function createTasks(array $project, array $values)
     {

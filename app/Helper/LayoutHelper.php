@@ -83,7 +83,6 @@ class LayoutHelper extends Base
      *
      * @access public
      * @param  string $template
-     * @param  array  $params
      * @param  string $sidebar
      * @return string
      */
@@ -103,7 +102,6 @@ class LayoutHelper extends Base
      *
      * @access public
      * @param  string $template
-     * @param  array  $params
      * @return string
      */
     public function projectUser($template, array $params)
@@ -117,7 +115,6 @@ class LayoutHelper extends Base
      *
      * @access public
      * @param  string $template
-     * @param  array  $params
      * @return string
      */
     public function config($template, array $params)
@@ -138,7 +135,6 @@ class LayoutHelper extends Base
      *
      * @access public
      * @param  string $template
-     * @param  array  $params
      * @return string
      */
     public function plugin($template, array $params)
@@ -151,7 +147,6 @@ class LayoutHelper extends Base
      *
      * @access public
      * @param  string $template
-     * @param  array  $params
      * @return string
      */
     public function dashboard($template, array $params)
@@ -164,7 +159,6 @@ class LayoutHelper extends Base
      *
      * @access public
      * @param  string $template
-     * @param  array  $params
      * @return string
      */
     public function analytic($template, array $params)
@@ -200,7 +194,6 @@ class LayoutHelper extends Base
      * @param  string $sublayout
      * @param  string $sidebar
      * @param  string $template
-     * @param  array  $params
      * @param  bool   $ignoreAjax
      * @return string
      */

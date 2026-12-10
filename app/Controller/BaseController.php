@@ -97,7 +97,6 @@ abstract class BaseController extends Base
      * Check that a custom role belongs to the project
      *
      * @access protected
-     * @param  array   $project
      * @param  integer $role_id
      * @throws AccessForbiddenException
      */
@@ -112,7 +111,6 @@ abstract class BaseController extends Base
      * Check that a column belongs to the project
      *
      * @access protected
-     * @param  array   $project
      * @param  integer $column_id
      * @throws AccessForbiddenException
      */

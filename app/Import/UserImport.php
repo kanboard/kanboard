@@ -50,7 +50,6 @@ class UserImport extends Base
      * Import a single row
      *
      * @access public
-     * @param  array   $row
      * @param  integer $line_number
      */
     public function import(array $row, $line_number)
@@ -77,7 +76,6 @@ class UserImport extends Base
      * Format row before validation
      *
      * @access public
-     * @param  array   $row
      * @return array
      */
     public function prepare(array $row)
@@ -108,7 +106,6 @@ class UserImport extends Base
      * Validate user creation
      *
      * @access public
-     * @param  array   $values
      * @return boolean
      */
     public function validateCreation(array $values)

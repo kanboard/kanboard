@@ -14,8 +14,6 @@ class UserCredentialController extends BaseController
      * Password modification form
      *
      * @access public
-     * @param array $values
-     * @param array $errors
      * @throws \Kanboard\Core\Controller\AccessForbiddenException
      * @throws \Kanboard\Core\Controller\PageNotFoundException
      */
@@ -69,8 +67,6 @@ class UserCredentialController extends BaseController
      * Display a form to edit authentication
      *
      * @access public
-     * @param array $values
-     * @param array $errors
      * @throws \Kanboard\Core\Controller\AccessForbiddenException
      * @throws \Kanboard\Core\Controller\PageNotFoundException
      */

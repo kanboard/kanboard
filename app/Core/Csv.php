@@ -105,7 +105,6 @@ class Csv
      *
      * @static
      * @access public
-     * @param  array  $rows
      * @param  bool   $addBOM
      */
     public static function output(array $rows, $addBOM = false)
@@ -118,7 +117,6 @@ class Csv
      * Define column mapping between CSV and SQL columns
      *
      * @access public
-     * @param  array $columns
      * @return Csv
      */
     public function setColumnMapping(array $columns)
@@ -160,7 +158,6 @@ class Csv
      *
      * @access public
      * @param  string    $filename
-     * @param  array     $rows
      * @param  bool      $addBOM
      * @return Csv
      */
@@ -204,7 +201,6 @@ class Csv
      * Associate columns header with row values
      *
      * @access private
-     * @param  array $row
      * @return array
      */
     private function associateColumns(array $row)
@@ -229,7 +225,6 @@ class Csv
      * Filter empty rows
      *
      * @access private
-     * @param  array $row
      * @return array
      */
     private function filterRow(array $row)

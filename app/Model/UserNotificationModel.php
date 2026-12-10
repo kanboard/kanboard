@@ -19,7 +19,6 @@ class UserNotificationModel extends Base
      *
      * @access public
      * @param  string $event_name
-     * @param  array  $event_data
      */
     public function sendNotifications($event_name, array $event_data)
     {
@@ -38,7 +37,6 @@ class UserNotificationModel extends Base
      * @access public
      * @param  array     $user        User
      * @param  string    $event_name
-     * @param  array     $event_data
      */
     public function sendUserNotification(array $user, $event_name, array $event_data)
     {
@@ -68,8 +66,6 @@ class UserNotificationModel extends Base
      * Return true if the application role of the user allows to see the comment
      *
      * @access private
-     * @param  array $user
-     * @param  array $comment
      * @return bool
      */
     private function canSeeComment(array $user, array $comment)

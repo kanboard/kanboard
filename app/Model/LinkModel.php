@@ -149,7 +149,6 @@ class LinkModel extends Base
      * Update a link
      *
      * @access public
-     * @param  array   $values
      * @return boolean
      */
     public function update(array $values)

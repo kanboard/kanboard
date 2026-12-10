@@ -71,7 +71,6 @@ class TaskProjectMoveModel extends TaskDuplicationModel
      * @param  integer $column_id
      * @param  integer $category_id
      * @param  integer $owner_id
-     * @param  array   $task
      * @return array
      */
     protected function prepare($project_id, $swimlane_id, $column_id, $category_id, $owner_id, array $task)

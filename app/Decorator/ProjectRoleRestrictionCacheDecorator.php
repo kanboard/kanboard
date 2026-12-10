@@ -27,9 +27,6 @@ class ProjectRoleRestrictionCacheDecorator
 
     /**
      * ColumnMoveRestrictionDecorator constructor.
-     *
-     * @param CacheInterface                  $cache
-     * @param ProjectRoleRestrictionModel     $projectRoleRestrictionModel
      */
     public function __construct(CacheInterface $cache, ProjectRoleRestrictionModel $projectRoleRestrictionModel)
     {

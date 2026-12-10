@@ -134,7 +134,6 @@ class DateParser extends Base
      * Get available formats (visible in settings)
      *
      * @access public
-     * @param  array  $formats
      * @return array
      */
     public function getAvailableFormats(array $formats)
@@ -218,9 +217,6 @@ class DateParser extends Base
      * Return true if the date is within the date range
      *
      * @access public
-     * @param  DateTime  $date
-     * @param  DateTime  $start
-     * @param  DateTime  $end
      * @return boolean
      */
     public function withinDateRange(DateTime $date, DateTime $start, DateTime $end)
@@ -233,8 +229,6 @@ class DateParser extends Base
      * Minutes are rounded to the nearest quarter
      *
      * @access public
-     * @param  DateTime $d1
-     * @param  DateTime $d2
      * @return float
      */
     public function getHours(DateTime $d1, DateTime $d2)

@@ -47,7 +47,6 @@ abstract class BaseCommand extends Command
      * Constructor
      *
      * @access public
-     * @param  \Pimple\Container   $container
      */
     public function __construct(Container $container)
     {

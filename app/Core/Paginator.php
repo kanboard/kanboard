@@ -127,7 +127,6 @@ class Paginator
      * Constructor
      *
      * @access public
-     * @param  \Pimple\Container   $container
      */
     public function __construct(Container $container)
     {
@@ -138,7 +137,6 @@ class Paginator
      * Set a PicoDb query
      *
      * @access public
-     * @param  \PicoDb\Table
      * @return $this
      */
     public function setQuery(Table $query)
@@ -151,7 +149,6 @@ class Paginator
     /**
      * Set Formatter
      *
-     * @param  FormatterInterface $formatter
      * @return $this
      */
     public function setFormatter(FormatterInterface $formatter)
@@ -196,7 +193,6 @@ class Paginator
      * @access public
      * @param  string      $controller
      * @param  string      $action
-     * @param  array       $params
      * @param  string      $anchor
      * @return $this
      */
@@ -213,7 +209,6 @@ class Paginator
      * Add manually items
      *
      * @access public
-     * @param  array       $items
      * @return $this
      */
     public function setCollection(array $items)

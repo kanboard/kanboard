@@ -14,8 +14,6 @@ class GroupCreationController extends BaseController
      * Display a form to create a new group
      *
      * @access public
-     * @param array $values
-     * @param array $errors
      */
     public function show(array $values = array(), array $errors = array())
     {

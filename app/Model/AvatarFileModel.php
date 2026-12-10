@@ -80,7 +80,6 @@ class AvatarFileModel extends Base
      *
      * @access public
      * @param  integer $user_id
-     * @param  array   $file
      * @return boolean
      */
     public function uploadImageFile($user_id, array $file)

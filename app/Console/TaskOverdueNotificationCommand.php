@@ -77,7 +77,6 @@ class TaskOverdueNotificationCommand extends BaseCommand
      * Send all overdue tasks for one user in one email
      *
      * @access public
-     * @param  array $tasks
      * @return array
      */
     public function sendGroupOverdueTaskNotifications(array $tasks)
@@ -97,7 +96,6 @@ class TaskOverdueNotificationCommand extends BaseCommand
      * Send all overdue tasks in one email to project manager(s)
      *
      * @access public
-     * @param  array $tasks
      * @return array
      */
     public function sendOverdueTaskNotificationsToManagers(array $tasks)
@@ -125,7 +123,6 @@ class TaskOverdueNotificationCommand extends BaseCommand
      * Send overdue tasks
      *
      * @access public
-     * @param  array $tasks
      * @return array
      */
     public function sendOverdueTaskNotifications(array $tasks)
@@ -145,8 +142,6 @@ class TaskOverdueNotificationCommand extends BaseCommand
      * Send overdue tasks for a given user
      *
      * @access public
-     * @param  array   $user
-     * @param  array   $tasks
      */
     public function sendUserOverdueTaskNotifications(array $user, array $tasks)
     {
@@ -173,8 +168,6 @@ class TaskOverdueNotificationCommand extends BaseCommand
      * Send overdue tasks for a project manager(s)
      *
      * @access public
-     * @param  array   $manager
-     * @param  array   $tasks
      */
     public function sendUserOverdueTaskNotificationsToManagers(array $manager, array $tasks)
     {
@@ -189,7 +182,6 @@ class TaskOverdueNotificationCommand extends BaseCommand
      * Group a collection of records by a column
      *
      * @access public
-     * @param  array   $collection
      * @param  string  $column
      * @return array
      */

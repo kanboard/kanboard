@@ -22,7 +22,6 @@ class Authorization
      * Constructor
      *
      * @access public
-     * @param  AccessMap  $accessMap
      */
     public function __construct(AccessMap $accessMap)
     {

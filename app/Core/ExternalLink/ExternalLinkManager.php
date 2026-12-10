@@ -49,7 +49,6 @@ class ExternalLinkManager extends Base
      * Providers are registered in a LIFO queue
      *
      * @access public
-     * @param  ExternalLinkProviderInterface $provider
      * @return ExternalLinkManager
      */
     public function register(ExternalLinkProviderInterface $provider)
@@ -142,7 +141,6 @@ class ExternalLinkManager extends Base
      * Set form values
      *
      * @access public
-     * @param  array $values
      * @return ExternalLinkManager
      */
     public function setUserInput(array $values)

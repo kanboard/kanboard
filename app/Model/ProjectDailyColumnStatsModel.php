@@ -114,8 +114,6 @@ class ProjectDailyColumnStatsModel extends Base
      * Build aggregate
      *
      * @access private
-     * @param  array   $metrics
-     * @param  array   $columns
      * @param  string  $field
      * @return array
      */
@@ -136,8 +134,6 @@ class ProjectDailyColumnStatsModel extends Base
      * Build one row of the aggregate
      *
      * @access private
-     * @param  array   $metrics
-     * @param  array   $column_ids
      * @param  string  $day
      * @param  string  $field
      * @return array
@@ -157,7 +153,6 @@ class ProjectDailyColumnStatsModel extends Base
      * Find the value in the metrics
      *
      * @access private
-     * @param  array   $metrics
      * @param  string  $day
      * @param  string  $column_id
      * @param  string  $field

@@ -291,7 +291,6 @@ abstract class FileModel extends Base
      *
      * @access public
      * @param  integer  $id
-     * @param  array    $files
      * @return bool
      */
     public function uploadFiles($id, array $files)
@@ -324,7 +323,6 @@ abstract class FileModel extends Base
      *
      * @access public
      * @param  integer $id
-     * @param  array   $file
      * @throws Exception
      */
     public function uploadFile($id, array $file)

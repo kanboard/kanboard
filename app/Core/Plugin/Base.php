@@ -22,7 +22,6 @@ abstract class Base extends \Kanboard\Core\Base
      * Override default CSP rules
      *
      * @access public
-     * @param  array  $rules
      */
     public function setContentSecurityPolicy(array $rules)
     {

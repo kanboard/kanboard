@@ -160,7 +160,6 @@ class TaskRecurrenceModel extends TaskDuplicationModel
      * Shift a date by a number of months, keeping the day within the target month
      *
      * @access private
-     * @param  DateTime $date
      * @param  integer  $months
      */
     private function shiftMonths(DateTime $date, $months)

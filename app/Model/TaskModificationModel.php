@@ -16,7 +16,6 @@ class TaskModificationModel extends Base
      * Update a task
      *
      * @access public
-     * @param  array     $values
      * @param  boolean   $fire_events
      * @return boolean
      */
@@ -56,8 +55,6 @@ class TaskModificationModel extends Base
      * Fire events
      *
      * @access protected
-     * @param  array $task
-     * @param  array $changes
      */
     protected function fireEvents(array $task, array $changes)
     {
@@ -82,8 +79,6 @@ class TaskModificationModel extends Base
      * Return true if the task have been modified
      *
      * @access protected
-     * @param  array $task
-     * @param  array $changes
      * @return bool
      */
     protected function isModified(array $task, array $changes)
@@ -97,8 +92,6 @@ class TaskModificationModel extends Base
      * Return true if the field is the only modified value
      *
      * @access protected
-     * @param  array  $task
-     * @param  array  $changes
      * @return bool
      */
     protected function isAssigneeChanged(array $task, array $changes)
@@ -112,7 +105,6 @@ class TaskModificationModel extends Base
      * Prepare data before task modification
      *
      * @access protected
-     * @param  array  $values
      */
     protected function prepare(array &$values)
     {
@@ -132,8 +124,6 @@ class TaskModificationModel extends Base
      * Update tags
      *
      * @access protected
-     * @param  array  $values
-     * @param  array  $original_task
      */
     protected function updateTags(array &$values, array $original_task, $remove_other_tags = true)
     {

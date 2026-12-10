@@ -34,7 +34,6 @@ class User
      * Constructor
      *
      * @access public
-     * @param  Query $query
      * @param  Group  $group
      */
     public function __construct(Query $query, ?Group $group = null)
@@ -48,7 +47,6 @@ class User
      *
      * @static
      * @access public
-     * @param  Client    $client
      * @param  string    $username
      * @return LdapUserProvider
      */
@@ -84,7 +82,6 @@ class User
      * 2) Otherwise, use memberOf
      *
      * @access protected
-     * @param  Entry   $entry
      * @return string[]
      */
     protected function getGroups(Entry $entry)

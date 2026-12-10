@@ -27,7 +27,6 @@ class ActionManager extends Base
      * Register a new automatic action
      *
      * @access public
-     * @param  ActionBase $action
      * @return ActionManager
      */
     public function register(ActionBase $action)
@@ -77,7 +76,6 @@ class ActionManager extends Base
      * Get all available action parameters
      *
      * @access public
-     * @param  array  $actions
      * @return array
      */
     public function getAvailableParameters(array $actions)

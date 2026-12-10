@@ -20,7 +20,6 @@ class JobHandler extends Base
      * Serialize a job
      *
      * @access public
-     * @param  BaseJob $job
      * @return Job
      */
     public function serializeJob(BaseJob $job)
@@ -36,7 +35,6 @@ class JobHandler extends Base
      * Execute a job
      *
      * @access public
-     * @param Job $job
      */
     public function executeJob(Job $job)
     {

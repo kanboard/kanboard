@@ -32,7 +32,6 @@ class LdapUserPhotoSubscriber extends BaseSubscriber implements EventSubscriberI
      * Save the user profile photo from LDAP to the object storage
      *
      * @access public
-     * @param  UserProfileSyncEvent $event
      */
     public function syncUserPhoto(UserProfileSyncEvent $event)
     {

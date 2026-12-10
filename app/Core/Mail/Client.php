@@ -26,7 +26,6 @@ class Client extends Base
      * Constructor
      *
      * @access public
-     * @param  \Pimple\Container   $container
      */
     public function __construct(Container $container)
     {

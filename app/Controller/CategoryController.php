@@ -32,9 +32,6 @@ class CategoryController extends BaseController
 
     /**
      * Show form to create new category
-     *
-     * @param array $values
-     * @param array $errors
      */
     public function create(array $values = array(), array $errors = array())
     {
@@ -78,8 +75,6 @@ class CategoryController extends BaseController
      * Edit a category (display the form)
      *
      * @access public
-     * @param  array $values
-     * @param  array $errors
      * @throws PageNotFoundException
      */
     public function edit(array $values = array(), array $errors = array())

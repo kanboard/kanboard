@@ -37,7 +37,6 @@ class HookHelper extends Base
      *
      * @access public
      * @param  string  $hook
-     * @param  array   $variables
      * @return string
      */
     public function render($hook, array $variables = array())
@@ -68,7 +67,6 @@ class HookHelper extends Base
      * @access public
      * @param  string $hook
      * @param  string $template
-     * @param  array  $variables
      * @return $this
      */
     public function attach($hook, $template, array $variables = array())
@@ -89,7 +87,6 @@ class HookHelper extends Base
      * @access public
      * @param  string   $hook
      * @param  string   $template
-     * @param  Closure  $callable
      * @return $this
      */
     public function attachCallable($hook, $template, Closure $callable)

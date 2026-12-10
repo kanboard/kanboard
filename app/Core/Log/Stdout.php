@@ -14,8 +14,6 @@ class Stdout extends Base
      * Logs with an arbitrary level.
      *
      * @param mixed  $level
-     * @param string|\Stringable $message
-     * @param array  $context
      */
     public function log($level, string|\Stringable $message, array $context = array()): void
     {

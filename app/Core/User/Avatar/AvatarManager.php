@@ -22,7 +22,6 @@ class AvatarManager
      * Register a new Avatar provider
      *
      * @access public
-     * @param  AvatarProviderInterface $provider
      * @return $this
      */
     public function register(AvatarProviderInterface $provider)

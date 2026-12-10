@@ -35,7 +35,6 @@ class ActionParameterModel extends Base
      * Get all params for a list of actions
      *
      * @access public
-     * @param  array $action_ids
      * @return array
      */
     public function getAllByActions(array $action_ids)
@@ -48,7 +47,6 @@ class ActionParameterModel extends Base
      * Build params dictionary
      *
      * @access private
-     * @param  array  $params
      * @return array
      */
     private function toDictionary(array $params)
@@ -79,7 +77,6 @@ class ActionParameterModel extends Base
      *
      * @access public
      * @param  integer $action_id
-     * @param  array  $values
      * @return boolean
      */
     public function create($action_id, array $values)
@@ -105,7 +102,6 @@ class ActionParameterModel extends Base
      * @access public
      * @param  integer  $project_id
      * @param  integer  $action_id
-     * @param  array    $params
      * @return boolean
      */
     public function duplicateParameters($project_id, $action_id, array $params)

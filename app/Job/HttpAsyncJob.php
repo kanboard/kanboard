@@ -17,7 +17,6 @@ class HttpAsyncJob extends BaseJob
      * @param string $method
      * @param string $url
      * @param string $content
-     * @param array  $headers
      * @param bool   $raiseForErrors
      * @param bool   $blockPrivateNetworks
      * @return $this
@@ -35,7 +34,6 @@ class HttpAsyncJob extends BaseJob
      * @param string $method
      * @param string $url
      * @param string $content
-     * @param array  $headers
      * @param bool   $raiseForErrors
      * @param bool   $blockPrivateNetworks
      */

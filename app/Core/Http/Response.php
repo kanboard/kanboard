@@ -86,7 +86,6 @@ class Response extends Base
      * Set header Content-Security-Policy
      *
      * @access public
-     * @param  array  $policies
      * @return $this
      */
     public function withContentSecurityPolicy(array $policies = array())
@@ -402,7 +401,6 @@ class Response extends Base
      * @access public
      * @param  string  $data
      * @param  integer $statusCode
-     * @param  string  $fileName
      */
     public function pdf($data, int $statusCode = 200, string $fileName = "")
     {

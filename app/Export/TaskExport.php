@@ -105,9 +105,6 @@ class TaskExport extends Base
      * Format the output of a task array
      *
      * @access protected
-     * @param  array  $task
-     * @param  array  $colors
-     * @param  array  $tags
      * @return array
      */
     protected function format(array &$task, array $colors, array &$tags)

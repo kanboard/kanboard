@@ -36,7 +36,6 @@ class AuthSubscriber extends BaseSubscriber implements EventSubscriberInterface
      * After Login callback
      *
      * @access public
-     * @param  AuthSuccessEvent $event
      */
     public function afterLogin(AuthSuccessEvent $event)
     {
@@ -95,7 +94,6 @@ class AuthSubscriber extends BaseSubscriber implements EventSubscriberInterface
      * Increment failed login counter
      *
      * @access public
-     * @param AuthFailureEvent $event
      */
     public function onLoginFailure(AuthFailureEvent $event)
     {

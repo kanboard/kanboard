@@ -49,7 +49,6 @@ class Directory extends BaseCore
     /**
      * Filter plugins
      *
-     * @param array  $plugin
      * @param string $appVersion
      * @return bool
      */
@@ -61,7 +60,6 @@ class Directory extends BaseCore
     /**
      * Filter plugins
      *
-     * @param array  $plugin
      * @return bool
      */
     public function isInstallable(array $plugin)

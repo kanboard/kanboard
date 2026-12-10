@@ -19,7 +19,6 @@ class TaskSuggestMenuFormatter extends BaseFormatter implements FormatterInterfa
     /**
      * Limit number of results
      *
-     * @param  $limit
      * @return $this
      */
     public function withLimit($limit)

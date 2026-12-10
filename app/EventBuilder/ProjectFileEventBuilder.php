@@ -54,7 +54,6 @@ class ProjectFileEventBuilder extends BaseEventBuilder
      * @access public
      * @param  string $author
      * @param  string $eventName
-     * @param  array  $eventData
      * @return string
      */
     public function buildTitleWithAuthor($author, $eventName, array $eventData)
@@ -67,7 +66,6 @@ class ProjectFileEventBuilder extends BaseEventBuilder
      *
      * @access public
      * @param  string $eventName
-     * @param  array  $eventData
      * @return string
      */
     public function buildTitleWithoutAuthor($eventName, array $eventData)

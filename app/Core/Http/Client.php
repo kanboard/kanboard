@@ -114,7 +114,6 @@ class Client extends Base
      *
      * @access public
      * @param  string     $url
-     * @param  array      $data
      * @param  string[]   $headers
      * @param  bool       $raiseForErrors
      * @param  bool       $followRedirects
@@ -137,7 +136,6 @@ class Client extends Base
      *
      * @access public
      * @param  string     $url
-     * @param  array      $data
      * @param  string[]   $headers
      * @param  bool       $raiseForErrors
      */
@@ -158,7 +156,6 @@ class Client extends Base
      *
      * @access public
      * @param  string     $url
-     * @param  array      $data
      * @param  string[]   $headers
      * @param  bool       $raiseForErrors
      * @return string
@@ -179,7 +176,6 @@ class Client extends Base
      *
      * @access public
      * @param  string     $url
-     * @param  array      $data
      * @param  string[]   $headers
      * @param  bool       $raiseForErrors
      */

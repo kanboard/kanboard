@@ -184,7 +184,6 @@ class CommentModel extends Base
      * Clamp the visibility field so it never exceeds the current user's role
      *
      * @access protected
-     * @param  array $values
      * @return array
      */
     protected function clampVisibility(array $values)

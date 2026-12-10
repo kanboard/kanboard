@@ -296,7 +296,6 @@ class ProjectModel extends Base
      * Get stats for each column of a project
      *
      * @access public
-     * @param  array    $project
      * @return array
      */
     public function getColumnStats(array &$project)
@@ -315,7 +314,6 @@ class ProjectModel extends Base
      * Apply column stats to a collection of projects (filter callback)
      *
      * @access public
-     * @param  array    $projects
      * @return array
      */
     public function applyColumnStats(array $projects)
@@ -352,7 +350,6 @@ class ProjectModel extends Base
      * Get query for list of project without column statistics
      *
      * @access public
-     * @param  array $projectIds
      * @return \PicoDb\Table
      */
     public function getQueryByProjectIds(array $projectIds)

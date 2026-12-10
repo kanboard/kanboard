@@ -72,7 +72,6 @@ class QrCode
      * Encode data and return the matrix of modules (true is dark)
      *
      * @access public
-     * @param  string $data
      * @return bool[][]
      */
     public function encode(string $data): array
@@ -95,7 +94,6 @@ class QrCode
      * Encode data and render it as an SVG image
      *
      * @access public
-     * @param  string  $data
      * @param  integer $moduleSize  Size of a module in pixels
      * @param  integer $margin      Quiet zone in modules
      * @return string
@@ -190,8 +188,6 @@ class QrCode
      * Build the data codewords: ECI header, mode indicator, character count, data, terminator and padding
      *
      * @access private
-     * @param  string  $header
-     * @param  string  $data
      * @param  integer $version
      * @return int[]
      */

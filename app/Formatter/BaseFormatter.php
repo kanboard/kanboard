@@ -25,7 +25,6 @@ abstract class BaseFormatter extends Base
      * Set query
      *
      * @access public
-     * @param  Table $query
      * @return $this
      */
     public function withQuery(Table $query)

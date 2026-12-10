@@ -60,7 +60,6 @@ class TaskEventBuilder extends BaseEventBuilder
     /**
      * Set task
      *
-     * @param  array $task
      * @return $this
      */
     public function withTask(array $task)
@@ -72,7 +71,6 @@ class TaskEventBuilder extends BaseEventBuilder
     /**
      * Set values
      *
-     * @param  array $values
      * @return $this
      */
     public function withValues(array $values)
@@ -84,7 +82,6 @@ class TaskEventBuilder extends BaseEventBuilder
     /**
      * Set changes
      *
-     * @param  array $changes
      * @return $this
      */
     public function withChanges(array $changes)
@@ -128,7 +125,6 @@ class TaskEventBuilder extends BaseEventBuilder
      * @access public
      * @param  string $author
      * @param  string $eventName
-     * @param  array  $eventData
      * @return string
      */
     public function buildTitleWithAuthor($author, $eventName, array $eventData)
@@ -197,7 +193,6 @@ class TaskEventBuilder extends BaseEventBuilder
      *
      * @access public
      * @param  string $eventName
-     * @param  array  $eventData
      * @return string
      */
     public function buildTitleWithoutAuthor($eventName, array $eventData)

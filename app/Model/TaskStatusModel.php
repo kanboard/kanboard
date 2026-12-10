@@ -65,7 +65,6 @@ class TaskStatusModel extends Base
      * Close multiple tasks
      *
      * @access public
-     * @param  array   $task_ids
      */
     public function closeMultipleTasks(array $task_ids)
     {

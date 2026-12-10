@@ -22,7 +22,6 @@ class UserManager
      * Register a new group backend provider
      *
      * @access public
-     * @param  UserBackendProviderInterface $provider
      * @return $this
      */
     public function register(UserBackendProviderInterface $provider)
@@ -53,7 +52,6 @@ class UserManager
      * Remove duplicated users
      *
      * @access protected
-     * @param  array $users
      * @return UserProviderInterface[]
      */
     protected function removeDuplicates(array $users)

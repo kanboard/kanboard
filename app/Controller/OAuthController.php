@@ -64,7 +64,6 @@ class OAuthController extends BaseController
      * Link the account
      *
      * @access protected
-     * @param  OAuthAuthenticationProviderInterface $provider
      */
     protected function link(OAuthAuthenticationProviderInterface $provider)
     {

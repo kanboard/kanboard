@@ -30,7 +30,6 @@ class ProjectRoleHelper extends Base
     /**
      * Return true if the task can be moved by the logged user
      *
-     * @param array $task
      * @return bool
      */
     public function isDraggable(array &$task)
@@ -176,7 +175,6 @@ class ProjectRoleHelper extends Base
      * Regular users can't remove tasks from other people
      *
      * @public
-     * @param  array $task
      * @return bool
      */
     public function canRemoveTask(array $task)
@@ -202,7 +200,6 @@ class ProjectRoleHelper extends Base
      * Return true if the user can change assignee
      *
      * @public
-     * @param  array $task
      * @return bool
      */
     public function canChangeAssignee(array $task)
@@ -220,7 +217,6 @@ class ProjectRoleHelper extends Base
      * Return true if the user can update a task
      *
      * @public
-     * @param  array $task
      * @return bool
      */
     public function canUpdateTask(array $task)
