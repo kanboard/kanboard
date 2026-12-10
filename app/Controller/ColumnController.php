@@ -33,8 +33,6 @@ class ColumnController extends BaseController
      * Show form to create a new column
      *
      * @access public
-     * @param array $values
-     * @param array $errors
      * @throws \Kanboard\Core\Controller\PageNotFoundException
      */
     public function create(array $values = array(), array $errors = array())
@@ -90,8 +88,6 @@ class ColumnController extends BaseController
      * Display a form to edit a column
      *
      * @access public
-     * @param array $values
-     * @param array $errors
      */
     public function edit(array $values = array(), array $errors = array())
     {

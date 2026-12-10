@@ -18,7 +18,6 @@ class UserSync extends Base
      * Synchronize user profile
      *
      * @access public
-     * @param  UserProviderInterface $user
      * @return array|null
      */
     public function synchronize(UserProviderInterface $user)
@@ -39,8 +38,6 @@ class UserSync extends Base
      * Update user profile
      *
      * @access public
-     * @param  array    $profile
-     * @param  array    $properties
      * @return array
      */
     private function updateUser(array $profile, array $properties)
@@ -60,8 +57,6 @@ class UserSync extends Base
      * Create user
      *
      * @access public
-     * @param  UserProviderInterface  $user
-     * @param  array                  $properties
      * @return array
      */
     private function createUser(UserProviderInterface $user, array $properties)

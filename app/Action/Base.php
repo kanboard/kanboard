@@ -183,7 +183,6 @@ abstract class Base extends \Kanboard\Core\Base
      * Check if an action is executable (right project and required parameters)
      *
      * @access public
-     * @param  array   $data
      * @param  string  $eventName
      * @return bool
      */
@@ -246,7 +245,6 @@ abstract class Base extends \Kanboard\Core\Base
      * Execute the action
      *
      * @access public
-     * @param  \Kanboard\Event\GenericEvent   $event
      * @param  string                         $eventName
      * @return bool
      */

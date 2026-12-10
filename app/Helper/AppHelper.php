@@ -41,7 +41,6 @@ class AppHelper extends Base
      * Render Javascript component
      *
      * @param  string $name
-     * @param  array  $params
      * @return string
      */
     public function component($name, array $params = array())

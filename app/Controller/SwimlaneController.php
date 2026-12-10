@@ -34,8 +34,6 @@ class SwimlaneController extends BaseController
      * Create a new swimlane
      *
      * @access public
-     * @param array $values
-     * @param array $errors
      * @throws \Kanboard\Core\Controller\PageNotFoundException
      */
     public function create(array $values = array(), array $errors = array())
@@ -79,8 +77,6 @@ class SwimlaneController extends BaseController
      * Edit a swimlane (display the form)
      *
      * @access public
-     * @param array $values
-     * @param array $errors
      * @throws \Kanboard\Core\Controller\PageNotFoundException
      */
     public function edit(array $values = array(), array $errors = array())

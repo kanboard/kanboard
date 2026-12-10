@@ -58,7 +58,6 @@ abstract class Base extends AbstractLogger
      *
      * @access protected
      * @param  string $message
-     * @param  array $context
      * @return string
      */
     protected function interpolate($message, array $context = array())
@@ -79,7 +78,6 @@ abstract class Base extends AbstractLogger
      *
      * @param  mixed  $level
      * @param  string $message
-     * @param  array  $context
      * @return string
      */
     protected function formatMessage($level, $message, array $context = array())

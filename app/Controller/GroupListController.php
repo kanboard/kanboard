@@ -71,8 +71,6 @@ class GroupListController extends BaseController
      * Form to associate a user to a group
      *
      * @access public
-     * @param array $values
-     * @param array $errors
      */
     public function associate(array $values = array(), array $errors = array())
     {

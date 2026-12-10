@@ -126,7 +126,6 @@ class Lexer
      * Build map of tokens and matches
      *
      * @access protected
-     * @param  array  $tokens
      * @return array
      */
     protected function map(array $tokens)

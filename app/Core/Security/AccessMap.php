@@ -52,7 +52,6 @@ class AccessMap
      *
      * @access public
      * @param  string $role
-     * @param  array  $subroles
      * @return AccessMap
      */
     public function setRoleHierarchy($role, array $subroles)
@@ -90,7 +89,6 @@ class AccessMap
      * Get the highest role from a list
      *
      * @access public
-     * @param  array  $roles
      * @return string
      */
     public function getHighestRole(array $roles)

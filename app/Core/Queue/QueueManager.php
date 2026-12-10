@@ -24,7 +24,6 @@ class QueueManager extends Base
      * Set queue driver
      *
      * @access public
-     * @param  Queue $queue
      * @return $this
      */
     public function setQueue(Queue $queue)
@@ -37,7 +36,6 @@ class QueueManager extends Base
      * Send a new job to the queue
      *
      * @access public
-     * @param  BaseJob $job
      * @return $this
      */
     public function push(BaseJob $job)

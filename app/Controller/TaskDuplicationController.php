@@ -123,7 +123,6 @@ class TaskDuplicationController extends BaseController
      * Choose destination when move/copy task to another project
      *
      * @access private
-     * @param  array   $task
      * @param  string  $template
      */
     private function chooseDestination(array $task, $template)

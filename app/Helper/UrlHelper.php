@@ -98,7 +98,6 @@ class UrlHelper extends Base
      * @param  string $label
      * @param  string $controller
      * @param  string $action
-     * @param  array $params
      * @return string
      */
     public function absoluteLink($label, $controller, $action, array $params = array())

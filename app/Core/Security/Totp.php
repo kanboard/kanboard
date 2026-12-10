@@ -77,7 +77,6 @@ class Totp
      * Decode a base32 string (RFC 4648), invalid characters are ignored
      *
      * @access public
-     * @param  string $input
      * @return string
      */
     public function base32Decode(string $input): string
@@ -106,9 +105,7 @@ class Totp
      * Get the otpauth:// key URI used by authenticator apps
      *
      * @access public
-     * @param  string $label
      * @param  string $secret  Base32 encoded secret
-     * @param  string $issuer
      * @return string
      */
     public function getKeyUri(string $label, string $secret, string $issuer): string

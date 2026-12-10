@@ -53,7 +53,6 @@ class TagModel extends Base
      * Get all global tags and tags for the given project IDs
      *
      * @access public
-     * @param  array $project_ids
      * @return array
      */
     public function getAllByProjectIds(array $project_ids)

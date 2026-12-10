@@ -29,8 +29,6 @@ class CurrencyController extends BaseController
      * Add or change currency rate
      *
      * @access public
-     * @param array $values
-     * @param array $errors
      */
     public function create(array $values = array(), array $errors = array())
     {
@@ -68,8 +66,6 @@ class CurrencyController extends BaseController
      * Change reference currency
      *
      * @access public
-     * @param array $values
-     * @param array $errors
      */
     public function change(array $values = array(), array $errors = array())
     {

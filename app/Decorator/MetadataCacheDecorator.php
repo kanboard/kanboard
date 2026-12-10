@@ -36,8 +36,6 @@ class MetadataCacheDecorator
     /**
      * Constructor
      *
-     * @param CacheInterface     $cache
-     * @param MetadataModel      $metadataModel
      * @param string             $cachePrefix
      * @param integer            $entityId
      */
@@ -70,9 +68,6 @@ class MetadataCacheDecorator
 
     /**
      * Set new metadata value
-     *
-     * @param $key
-     * @param $value
      */
     public function set($key, $value)
     {

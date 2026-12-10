@@ -131,7 +131,6 @@ class Route extends Base
      * @access public
      * @param  string   $controller
      * @param  string   $action
-     * @param  array    $params
      * @param  string   $plugin
      * @return string
      */
@@ -170,7 +169,6 @@ class Route extends Base
      * Find url params
      *
      * @access public
-     * @param  array $items
      * @return array
      */
     public function findParams(array $items)

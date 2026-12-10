@@ -52,8 +52,6 @@ class Logger extends AbstractLogger implements LoggerAwareInterface
 
     /**
      * Sets a logger instance on the object
-     *
-     * @param  LoggerInterface $logger
      */
     public function setLogger(LoggerInterface $logger): void
     {
@@ -64,8 +62,6 @@ class Logger extends AbstractLogger implements LoggerAwareInterface
      * Proxy method to the real loggers
      *
      * @param  mixed   $level
-     * @param  string|\Stringable $message
-     * @param  array   $context
      */
     public function log($level, string|\Stringable $message, array $context = array()): void
     {

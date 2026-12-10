@@ -29,12 +29,6 @@ class Request extends Base
      * Constructor
      *
      * @access public
-     * @param \Pimple\Container $container
-     * @param array $server
-     * @param array $get
-     * @param array $post
-     * @param array $files
-     * @param array $cookies
      */
     public function __construct(Container $container, array $server = array(), array $get = array(), array $post = array(), array $files = array(), array $cookies = array())
     {
@@ -48,8 +42,6 @@ class Request extends Base
 
     /**
      * Set GET parameters
-     *
-     * @param array $params
      */
     public function setParams(array $params)
     {
@@ -124,7 +116,6 @@ class Request extends Base
     /**
      * Get POST value without modification
      *
-     * @param  $name
      * @return mixed|null
      */
     public function getRawValue($name)
@@ -295,7 +286,6 @@ class Request extends Base
      * Get remote user
      *
      * @access public
-     * @param  array $trustedProxyNetworks
      * @return string
      */
     public function getRemoteUser(array $trustedProxyNetworks = [])
@@ -310,7 +300,6 @@ class Request extends Base
      * Get remote email
      *
      * @access public
-     * @param  array $trustedProxyNetworks
      * @return string
      */
     public function getRemoteEmail(array $trustedProxyNetworks = [])
@@ -325,7 +314,6 @@ class Request extends Base
      * Get remote user full name
      *
      * @access public
-     * @param  array $trustedProxyNetworks
      * @return string
      */
     public function getRemoteName(array $trustedProxyNetworks = [])
@@ -467,7 +455,6 @@ class Request extends Base
      *
      * @access protected
      * @param  string $header
-     * @param  array  $trustedProxyNetworks
      * @return string
      */
     protected function resolveForwardedClientIp($header, array $trustedProxyNetworks)
@@ -536,7 +523,6 @@ class Request extends Base
      * Check if an IP address belongs to a trusted proxy network
      *
      * @access public
-     * @param  array       $trustedProxyNetworks
      * @return bool
      */
     public function isTrustedProxy(array $trustedProxyNetworks = [])
@@ -561,7 +547,6 @@ class Request extends Base
      *
      * @access protected
      * @param string $ipAddress
-     * @param array $networks
      * @return bool
      */
     protected function isIpInNetworks($ipAddress, array $networks)

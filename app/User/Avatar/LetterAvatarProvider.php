@@ -24,7 +24,6 @@ class LetterAvatarProvider extends Base implements AvatarProviderInterface
      * Render avatar html
      *
      * @access public
-     * @param  array $user
      * @param  int   $size
      * @return string
      */
@@ -49,7 +48,6 @@ class LetterAvatarProvider extends Base implements AvatarProviderInterface
      * Determine if the provider is active
      *
      * @access public
-     * @param  array $user
      * @return boolean
      */
     public function isActive(array $user)

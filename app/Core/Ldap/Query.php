@@ -30,7 +30,6 @@ class Query
      * Constructor
      *
      * @access public
-     * @param  Client $client
      */
     public function __construct(Client $client)
     {
@@ -43,7 +42,6 @@ class Query
      * @access public
      * @param  string    $baseDn
      * @param  string    $filter
-     * @param  array     $attributes
      * @param  integer   $limit
      * @return $this
      */

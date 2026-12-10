@@ -45,7 +45,6 @@ class Template
      * Template constructor
      *
      * @access public
-     * @param  Helper $helper
      */
     public function __construct(Helper $helper)
     {

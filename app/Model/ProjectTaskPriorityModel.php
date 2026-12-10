@@ -16,7 +16,6 @@ class ProjectTaskPriorityModel extends Base
      * Get Priority range from a project
      *
      * @access public
-     * @param  array $project
      * @return array
      */
     public function getPriorities(array $project)

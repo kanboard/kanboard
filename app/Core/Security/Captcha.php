@@ -49,8 +49,6 @@ class Captcha
      * Compare the expected phrase with the user input (case-insensitive, 0/o and 1/l are equivalent)
      *
      * @access public
-     * @param  string $expected
-     * @param  string $input
      * @return boolean
      */
     public function comparePhrases(string $expected, string $input): bool
@@ -66,7 +64,6 @@ class Captcha
      * Render the phrase as a JPEG image
      *
      * @access public
-     * @param  string $phrase
      * @return string
      */
     public function render(string $phrase): string

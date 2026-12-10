@@ -18,10 +18,6 @@ class TaskEventJob extends BaseJob
      * Set job params
      *
      * @param  int    $taskId
-     * @param  array  $eventNames
-     * @param  array  $changes
-     * @param  array  $values
-     * @param  array  $task
      * @return $this
      */
     public function withParams($taskId, array $eventNames, array $changes = array(), array $values = array(), array $task = array())
@@ -34,10 +30,6 @@ class TaskEventJob extends BaseJob
      * Execute job
      *
      * @param  int    $taskId
-     * @param  array  $eventNames
-     * @param  array  $changes
-     * @param  array  $values
-     * @param  array  $task
      */
     public function execute($taskId, array $eventNames, array $changes = array(), array $values = array(), array $task = array())
     {
@@ -60,7 +52,6 @@ class TaskEventJob extends BaseJob
      *
      * @access protected
      * @param  string    $eventName
-     * @param  TaskEvent $event
      */
     protected function fireEvent($eventName, TaskEvent $event)
     {

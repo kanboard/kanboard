@@ -48,8 +48,6 @@ class LinkController extends BaseController
      * Add new link label
      *
      * @access public
-     * @param array $values
-     * @param array $errors
      */
     public function create(array $values = array(), array $errors = array())
     {
@@ -87,8 +85,6 @@ class LinkController extends BaseController
      * Edit form
      *
      * @access public
-     * @param  array $values
-     * @param  array $errors
      * @throws PageNotFoundException
      */
     public function edit(array $values = array(), array $errors = array())

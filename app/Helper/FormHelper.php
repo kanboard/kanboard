@@ -44,7 +44,6 @@ class FormHelper extends Base
      * @param  array $options Options
      * @param  array $values Form values
      * @param  array $errors Form errors
-     * @param  array $attributes
      * @param  string $class CSS class
      * @return string
      */
@@ -152,7 +151,6 @@ class FormHelper extends Base
      * @param  string  $value       Form value
      * @param  boolean $checked     Field selected or not
      * @param  string  $class       CSS class
-     * @param  array   $attributes
      * @return string
      */
     public function checkbox($name, $label, $value, $checked = false, $class = '', array $attributes = array())
@@ -222,7 +220,6 @@ class FormHelper extends Base
      * @param  string  $name     Field name
      * @param  array   $values   Form values
      * @param  array   $errors   Form errors
-     * @param  array   $attributes
      * @return string
      */
     public function textEditor($name, $values = array(), array $errors = array(), array $attributes = array())
@@ -263,7 +260,6 @@ class FormHelper extends Base
      *
      * @access public
      * @param  string  $name
-     * @param  array   $errors
      * @param  boolean $multiple
      * @return string
      */
@@ -389,9 +385,6 @@ class FormHelper extends Base
      * @access public
      * @param  string $label
      * @param  string $name
-     * @param  array  $values
-     * @param  array  $errors
-     * @param  array  $attributes
      * @return string
      */
     public function date($label, $name, array $values, array $errors = array(), array $attributes = array())
@@ -410,9 +403,6 @@ class FormHelper extends Base
      * @access public
      * @param  string $label
      * @param  string $name
-     * @param  array  $values
-     * @param  array  $errors
-     * @param  array  $attributes
      * @return string
      */
     public function datetime($label, $name, array $values, array $errors = array(), array $attributes = array())

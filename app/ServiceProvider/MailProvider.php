@@ -16,8 +16,6 @@ class MailProvider implements ServiceProviderInterface
 {
     /**
      * Registers services on the given container.
-     *
-     * @param Container $container
      */
     public function register(Container $container)
     {

@@ -18,8 +18,6 @@ class UserCreationController extends BaseController
      * Display a form to create a new user
      *
      * @access public
-     * @param array $values
-     * @param array $errors
      */
     public function show(array $values = array(), array $errors = array())
     {
@@ -53,8 +51,6 @@ class UserCreationController extends BaseController
 
     /**
      * Create user
-     *
-     * @param array $values
      */
     protected function createUser(array $values)
     {

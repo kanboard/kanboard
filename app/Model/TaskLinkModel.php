@@ -72,7 +72,6 @@ class TaskLinkModel extends Base
      * Get the opposite task link (use the unique index task_has_links_unique)
      *
      * @access public
-     * @param  array     $task_link
      * @return array
      */
     public function getOppositeTaskLink(array $task_link)

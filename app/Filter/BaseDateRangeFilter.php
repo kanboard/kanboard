@@ -24,7 +24,6 @@ abstract class BaseDateRangeFilter extends BaseFilter
      * Set DateParser object
      *
      * @access public
-     * @param  DateParser $dateParser
      * @return $this
      */
     public function setDateParser(DateParser $dateParser)

@@ -59,7 +59,6 @@ class LexerBuilder
      * Add a filter
      *
      * @access public
-     * @param  FilterInterface $filter
      * @param  bool            $default
      * @return LexerBuilder
      */
@@ -83,7 +82,6 @@ class LexerBuilder
      * Set the query
      *
      * @access public
-     * @param  Table $query
      * @return LexerBuilder
      */
     public function withQuery(Table $query)
@@ -117,8 +115,6 @@ class LexerBuilder
      * Apply filters to the query
      *
      * @access protected
-     * @param  FilterInterface $filter
-     * @param  array           $values
      */
     protected function applyFilters(FilterInterface $filter, array $values)
     {

@@ -35,7 +35,6 @@ class BoardColumnFormatter extends BaseFormatter implements FormatterInterface
      * Set columns
      *
      * @access public
-     * @param  array $columns
      * @return $this
      */
     public function withColumns(array $columns)
@@ -48,7 +47,6 @@ class BoardColumnFormatter extends BaseFormatter implements FormatterInterface
      * Set tasks
      *
      * @access public
-     * @param  array $tasks
      * @return $this
      */
     public function withTasks(array $tasks)
@@ -61,7 +59,6 @@ class BoardColumnFormatter extends BaseFormatter implements FormatterInterface
      * Set tags
      *
      * @access public
-     * @param  array $tags
      * @return $this
      */
     public function withTags(array $tags)
@@ -74,7 +71,6 @@ class BoardColumnFormatter extends BaseFormatter implements FormatterInterface
      * Set task count by swimlane and column
      *
      * @access public
-     * @param  array $taskCountBySwimlaneAndColumn
      * @return $this
      */
     public function withTaskCountBySwimlaneAndColumn(array $taskCountBySwimlaneAndColumn)

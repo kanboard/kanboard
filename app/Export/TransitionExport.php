@@ -56,7 +56,6 @@ class TransitionExport extends Base
      * Format the output of a transition array
      *
      * @access protected
-     * @param  array     $transition
      * @return array
      */
     protected function format(array $transition)

@@ -22,7 +22,6 @@ class Entries
      * Constructor
      *
      * @access public
-     * @param  array $entries
      */
     public function __construct(array $entries)
     {

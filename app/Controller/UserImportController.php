@@ -15,9 +15,6 @@ class UserImportController extends BaseController
 {
     /**
      * Upload the file and ask settings
-     *
-     * @param array $values
-     * @param array $errors
      */
     public function show(array $values = array(), array $errors = array())
     {
@@ -65,9 +62,6 @@ class UserImportController extends BaseController
 
     /**
      * Process file
-     *
-     * @param array $values
-     * @param       $filename
      */
     private function importFile(array $values, $filename)
     {

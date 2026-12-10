@@ -106,7 +106,6 @@ class TaskModel extends Base
      *
      * @access public
      * @param  integer $project_id
-     * @param  array   $values
      * @return boolean
      */
     public function hasValidProjectReferences($project_id, array $values)
@@ -150,8 +149,6 @@ class TaskModel extends Base
      * Get task progress based on the column position
      *
      * @access public
-     * @param  array $task
-     * @param  array $columns
      * @return integer
      */
     public function getProgress(array $task, array $columns)

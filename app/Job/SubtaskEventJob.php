@@ -16,8 +16,6 @@ class SubtaskEventJob extends BaseJob
      * Set job params
      *
      * @param  int   $subtaskId
-     * @param  array $eventNames
-     * @param  array $values
      * @return $this
      */
     public function withParams($subtaskId, array $eventNames, array $values = array())
@@ -30,8 +28,6 @@ class SubtaskEventJob extends BaseJob
      * Execute job
      *
      * @param  int   $subtaskId
-     * @param  array $eventNames
-     * @param  array $values
      */
     public function execute($subtaskId, array $eventNames, array $values = array())
     {

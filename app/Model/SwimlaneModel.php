@@ -264,7 +264,6 @@ class SwimlaneModel extends Base
      *
      * @access public
      * @param  integer $swimlaneId
-     * @param  array   $values
      * @return bool
      */
     public function update($swimlaneId, array $values)

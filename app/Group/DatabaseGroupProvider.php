@@ -24,7 +24,6 @@ class DatabaseGroupProvider implements GroupProviderInterface
      * Constructor
      *
      * @access public
-     * @param  array $group
      */
     public function __construct(array $group)
     {

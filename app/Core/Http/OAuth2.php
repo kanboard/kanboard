@@ -30,7 +30,6 @@ class OAuth2 extends Base
      * @param  string  $callbackUrl
      * @param  string  $authUrl
      * @param  string  $tokenUrl
-     * @param  array   $scopes
      * @return OAuth2
      */
     public function createService($clientId, $secret, $callbackUrl, $authUrl, $tokenUrl, array $scopes)

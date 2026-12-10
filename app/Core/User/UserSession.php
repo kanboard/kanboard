@@ -40,7 +40,6 @@ class UserSession extends Base
      * Update user session
      *
      * @access public
-     * @param  array  $user
      */
     public function initialize(array $user)
     {

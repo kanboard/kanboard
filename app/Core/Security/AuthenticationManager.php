@@ -40,7 +40,6 @@ class AuthenticationManager extends Base
      * Register a new authentication provider
      *
      * @access public
-     * @param  AuthenticationProviderInterface $provider
      * @return AuthenticationManager
      */
     public function register(AuthenticationProviderInterface $provider)

@@ -17,7 +17,6 @@ class UserMentionFormatter extends BaseFormatter implements FormatterInterface
     /**
      * Set users
      *
-     * @param array $users
      * @return $this
      */
     public function withUsers(array $users)

@@ -31,7 +31,6 @@ class GroupSync extends Base
      *
      * @access protected
      * @param integer  $userId
-     * @param array    $userGroups
      * @param string[] $externalGroupIds
      */
     protected function addGroups($userId, array $userGroups, array $externalGroupIds)
@@ -51,7 +50,6 @@ class GroupSync extends Base
      *
      * @access protected
      * @param integer  $userId
-     * @param array    $userGroups
      * @param string[] $externalGroupIds
      */
     protected function removeGroups($userId, array $userGroups, array $externalGroupIds)

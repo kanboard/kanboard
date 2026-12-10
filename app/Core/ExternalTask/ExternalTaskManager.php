@@ -15,7 +15,6 @@ class ExternalTaskManager
     /**
      * Register a new task provider
      *
-     * @param ExternalTaskProviderInterface $externalTaskProvider
      * @return $this
      */
     public function register(ExternalTaskProviderInterface $externalTaskProvider)

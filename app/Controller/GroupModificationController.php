@@ -14,8 +14,6 @@ class GroupModificationController extends BaseController
      * Display a form to update a group
      *
      * @access public
-     * @param array $values
-     * @param array $errors
      */
     public function show(array $values = array(), array $errors = array())
     {

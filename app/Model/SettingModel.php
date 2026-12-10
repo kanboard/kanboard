@@ -24,7 +24,6 @@ abstract class SettingModel extends Base
      *
      * @abstract
      * @access public
-     * @param  array $values
      * @return array
      */
     abstract public function prepare(array $values);
@@ -77,7 +76,6 @@ abstract class SettingModel extends Base
      * Update or insert new settings
      *
      * @access public
-     * @param  array    $values
      * @return boolean
      */
     public function save(array $values)

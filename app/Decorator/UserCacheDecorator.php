@@ -27,9 +27,6 @@ class UserCacheDecorator
 
     /**
      * UserCacheDecorator constructor.
-     *
-     * @param CacheInterface $cache
-     * @param UserModel      $userModel
      */
     public function __construct(CacheInterface $cache, UserModel $userModel)
     {

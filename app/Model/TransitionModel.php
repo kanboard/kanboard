@@ -24,7 +24,6 @@ class TransitionModel extends Base
      *
      * @access public
      * @param  integer $user_id
-     * @param  array   $task_event
      * @return bool
      */
     public function save($user_id, array $task_event)

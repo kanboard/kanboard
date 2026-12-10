@@ -63,8 +63,6 @@ class Hook
      *
      * @access public
      * @param  string  $hook
-     * @param  array   $values
-     * @param  array   $params
      * @return array
      */
     public function merge($hook, array &$values, array $params = array())
@@ -85,7 +83,6 @@ class Hook
      *
      * @access public
      * @param  string  $hook
-     * @param  array   $params
      * @return mixed
      */
     public function first($hook, array $params = array())

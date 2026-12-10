@@ -33,7 +33,6 @@ interface FilterInterface
      * Set query
      *
      * @access public
-     * @param  Table $query
      * @return FilterInterface
      */
     public function withQuery(Table $query);

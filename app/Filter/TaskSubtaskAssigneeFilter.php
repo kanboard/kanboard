@@ -50,7 +50,6 @@ class TaskSubtaskAssigneeFilter extends BaseFilter implements FilterInterface
      * Set database object
      *
      * @access public
-     * @param  Database $db
      * @return TaskSubtaskAssigneeFilter
      */
     public function setDatabase(Database $db)
@@ -102,7 +101,6 @@ class TaskSubtaskAssigneeFilter extends BaseFilter implements FilterInterface
      * Apply subquery filter
      *
      * @access protected
-     * @param  Table $subquery
      * @return Table
      */
     protected function applySubQueryFilter(Table $subquery)

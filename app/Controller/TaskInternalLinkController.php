@@ -18,8 +18,6 @@ class TaskInternalLinkController extends BaseController
      * Creation form
      *
      * @access public
-     * @param array $values
-     * @param array $errors
      * @throws PageNotFoundException
      * @throws \Kanboard\Core\Controller\AccessForbiddenException
      */
@@ -86,8 +84,6 @@ class TaskInternalLinkController extends BaseController
      * Edit form
      *
      * @access public
-     * @param array $values
-     * @param array $errors
      * @throws PageNotFoundException
      * @throws \Kanboard\Core\Controller\AccessForbiddenException
      */

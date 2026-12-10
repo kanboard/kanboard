@@ -24,7 +24,6 @@ class DatabaseUserProvider implements UserProviderInterface
      * Constructor
      *
      * @access public
-     * @param  array $user
      */
     public function __construct(array $user)
     {

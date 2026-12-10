@@ -16,8 +16,6 @@ class ProjectCreationController extends BaseController
      * Display a form to create a new project
      *
      * @access public
-     * @param array $values
-     * @param array $errors
      */
     public function create(array $values = array(), array $errors = array())
     {
@@ -37,8 +35,6 @@ class ProjectCreationController extends BaseController
      * Display a form to create a private project
      *
      * @access public
-     * @param array $values
-     * @param array $errors
      */
     public function createPrivate(array $values = array(), array $errors = array())
     {
@@ -91,7 +87,6 @@ class ProjectCreationController extends BaseController
      * the form does not ask for a personal project.
      *
      * @access private
-     * @param  array $values
      * @return boolean
      */
     private function isDestinationProjectPrivate(array $values)
@@ -151,7 +146,6 @@ class ProjectCreationController extends BaseController
      * Create or duplicate a project
      *
      * @access private
-     * @param  array  $values
      * @return boolean|integer
      */
     private function createOrDuplicate(array $values)
@@ -167,7 +161,6 @@ class ProjectCreationController extends BaseController
      * Save a new project
      *
      * @access private
-     * @param  array  $values
      * @return boolean|integer
      */
     private function createNewProject(array $values)
@@ -187,7 +180,6 @@ class ProjectCreationController extends BaseController
      * Create from another project
      *
      * @access private
-     * @param  array  $values
      * @return boolean|integer
      */
     private function duplicateNewProject(array $values)

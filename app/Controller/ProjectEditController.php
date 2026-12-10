@@ -14,8 +14,6 @@ class ProjectEditController extends BaseController
      * Edit project
      *
      * @access public
-     * @param array $values
-     * @param array $errors
      */
     public function show(array $values = array(), array $errors = array())
     {
@@ -59,8 +57,6 @@ class ProjectEditController extends BaseController
      * Prepare form values
      *
      * @access private
-     * @param  array  $project
-     * @param  array  $values
      * @return array
      */
     private function prepareValues(array $project, array $values)

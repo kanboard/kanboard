@@ -36,8 +36,6 @@ class ProjectPermissionController extends BaseController
      * Show all permissions
      *
      * @access public
-     * @param array $values
-     * @param array $errors
      * @throws AccessForbiddenException
      */
     public function index(array $values = array(), array $errors = array())

@@ -19,7 +19,6 @@ class TwoFactorController extends UserViewController
      * Only the current user can access to 2FA settings
      *
      * @access private
-     * @param  array $user
      * @throws AccessForbiddenException
      */
     private function checkCurrentUser(array $user)

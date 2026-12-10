@@ -17,8 +17,6 @@ class SubtaskController extends BaseController
      * Creation form
      *
      * @access public
-     * @param array $values
-     * @param array $errors
      * @throws AccessForbiddenException
      * @throws PageNotFoundException
      */
@@ -42,7 +40,6 @@ class SubtaskController extends BaseController
      * Prepare form values
      *
      * @access protected
-     * @param  array $task
      * @return array
      */
     protected function prepareValues(array $task)
@@ -117,8 +114,6 @@ class SubtaskController extends BaseController
      * Edit form
      *
      * @access public
-     * @param array $values
-     * @param array $errors
      * @throws AccessForbiddenException
      * @throws PageNotFoundException
      */

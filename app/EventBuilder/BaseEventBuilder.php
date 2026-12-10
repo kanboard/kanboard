@@ -27,7 +27,6 @@ abstract class BaseEventBuilder extends Base
      * @access public
      * @param  string $author
      * @param  string $eventName
-     * @param  array  $eventData
      * @return string
      */
     abstract public function buildTitleWithAuthor($author, $eventName, array $eventData);
@@ -37,7 +36,6 @@ abstract class BaseEventBuilder extends Base
      *
      * @access public
      * @param  string $eventName
-     * @param  array  $eventData
      * @return string
      */
     abstract public function buildTitleWithoutAuthor($eventName, array $eventData);

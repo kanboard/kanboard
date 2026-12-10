@@ -26,7 +26,6 @@ class TaskColorFilter extends BaseFilter implements FilterInterface
      * Set color model object
      *
      * @access public
-     * @param  ColorModel $colorModel
      * @return TaskColorFilter
      */
     public function setColorModel(ColorModel $colorModel)

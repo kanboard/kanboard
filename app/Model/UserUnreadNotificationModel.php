@@ -25,7 +25,6 @@ class UserUnreadNotificationModel extends Base
      * @access public
      * @param  integer   $user_id
      * @param  string    $event_name
-     * @param  array     $event_data
      */
     public function create($user_id, $event_name, array $event_data)
     {

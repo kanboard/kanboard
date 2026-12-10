@@ -19,7 +19,6 @@ class EventIteratorBuilder implements Iterator
      * Set builder
      *
      * @access public
-     * @param  BaseEventBuilder $builder
      * @return $this
      */
     public function withBuilder(BaseEventBuilder $builder)

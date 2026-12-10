@@ -143,7 +143,6 @@ class ConfigModel extends SettingModel
      * Prepare data before save
      *
      * @access public
-     * @param  array $values
      * @return array
      */
     public function prepare(array $values)

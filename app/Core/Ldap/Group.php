@@ -25,7 +25,6 @@ class Group
      * Constructor
      *
      * @access public
-     * @param  Query   $query
      */
     public function __construct(Query $query)
     {
@@ -37,7 +36,6 @@ class Group
      *
      * @static
      * @access public
-     * @param  Client    $client
      * @param  string    $query
      * @return LdapGroupProvider[]
      */

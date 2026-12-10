@@ -19,7 +19,6 @@ class ProjectNotificationModel extends Base
      * @access public
      * @param  integer  $project_id
      * @param  string   $event_name
-     * @param  array    $event_data
      */
     public function sendNotifications($project_id, $event_name, array $event_data)
     {
@@ -42,7 +41,6 @@ class ProjectNotificationModel extends Base
      * so they receive only the comments that standard users can see.
      *
      * @access private
-     * @param  array $event_data
      * @return bool
      */
     private function hasRestrictedComment(array $event_data)
@@ -55,7 +53,6 @@ class ProjectNotificationModel extends Base
      *
      * @access public
      * @param  integer   $project_id
-     * @param  array     $values
      */
     public function saveSettings($project_id, array $values)
     {

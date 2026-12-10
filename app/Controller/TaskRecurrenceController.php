@@ -16,8 +16,6 @@ class TaskRecurrenceController extends BaseController
      * Edit recurrence form
      *
      * @access public
-     * @param array $values
-     * @param array $errors
      * @throws \Kanboard\Core\Controller\AccessForbiddenException
      * @throws \Kanboard\Core\Controller\PageNotFoundException
      */

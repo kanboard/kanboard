@@ -15,7 +15,6 @@ class UserProperty
      *
      * @static
      * @access public
-     * @param  UserProviderInterface $user
      * @return array
      */
     public static function getProperties(UserProviderInterface $user)
@@ -38,8 +37,6 @@ class UserProperty
      *
      * @static
      * @access public
-     * @param  array  $profile
-     * @param  array  $properties
      * @return array
      */
     public static function filterProperties(array $profile, array $properties)

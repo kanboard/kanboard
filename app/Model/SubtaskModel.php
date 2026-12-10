@@ -124,7 +124,6 @@ class SubtaskModel extends Base
     /**
      * Get subtasks for a list of tasks
      *
-     * @param array $taskIds
      * @return array
      */
     public function getAllByTaskIds(array $taskIds)
@@ -141,7 +140,6 @@ class SubtaskModel extends Base
     /**
      * Get subtasks for a list of tasks and a given assignee
      *
-     * @param  array   $taskIds
      * @param  integer $userId
      * @return array
      */
@@ -234,7 +232,6 @@ class SubtaskModel extends Base
      * Update a subtask
      *
      * @access public
-     * @param  array $values
      * @param  bool  $fireEvent
      * @return bool
      */

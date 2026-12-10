@@ -46,7 +46,6 @@ class TaskCommentFilter extends BaseFilter implements FilterInterface
      * Set database object
      *
      * @access public
-     * @param  Database $db
      * @return $this
      */
     public function setDatabase(Database $db)

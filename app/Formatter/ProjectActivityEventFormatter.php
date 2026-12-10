@@ -67,7 +67,6 @@ class ProjectActivityEventFormatter extends BaseFormatter implements FormatterIn
      * Without a role and a logged-in user, only comments visible to standard users are shown.
      *
      * @access protected
-     * @param  array $comment
      * @return bool
      */
     protected function canSeeComment(array $comment)

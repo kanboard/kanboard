@@ -27,8 +27,6 @@ class TextHelper extends Base
     /**
      * Join with HTML escaping
      *
-     * @param  $glue
-     * @param  array $list
      * @return string
      */
     public function implode($glue, array $list)

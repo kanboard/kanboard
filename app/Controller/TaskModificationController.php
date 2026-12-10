@@ -98,8 +98,6 @@ class TaskModificationController extends BaseController
      * Display a form to edit a task
      *
      * @access public
-     * @param array $values
-     * @param array $errors
      * @throws \Kanboard\Core\Controller\AccessForbiddenException
      * @throws \Kanboard\Core\Controller\PageNotFoundException
      */

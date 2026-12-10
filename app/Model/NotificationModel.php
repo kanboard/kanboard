@@ -24,7 +24,6 @@ class NotificationModel extends Base
      * @access public
      * @param  string $eventAuthor
      * @param  string $eventName
-     * @param  array  $eventData
      * @return string
      */
     public function getTitleWithAuthor($eventAuthor, $eventName, array $eventData)
@@ -45,7 +44,6 @@ class NotificationModel extends Base
      *
      * @access public
      * @param  string $eventName
-     * @param  array  $eventData
      * @return string
      */
     public function getTitleWithoutAuthor($eventName, array $eventData)
@@ -66,7 +64,6 @@ class NotificationModel extends Base
      *
      * @access public
      * @param  string $eventName
-     * @param  array  $eventData
      * @return integer
      */
     public function getTaskIdFromEvent($eventName, array $eventData)

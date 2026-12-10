@@ -15,7 +15,6 @@ class NotificationJob extends BaseJob
     /**
      * Set job parameters
      *
-     * @param GenericEvent $event
      * @param string       $eventName
      * @return $this
      */
@@ -28,7 +27,6 @@ class NotificationJob extends BaseJob
     /**
      * Execute job
      *
-     * @param array  $eventData
      * @param string $eventName
      */
     public function execute(array $eventData, $eventName)
