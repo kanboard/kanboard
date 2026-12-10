@@ -31,7 +31,6 @@ class Captcha
      *
      * @access public
      * @param  integer $length
-     * @return string
      */
     public function generatePhrase(int $length = 5): string
     {
@@ -64,7 +63,6 @@ class Captcha
      * Render the phrase as a JPEG image
      *
      * @access public
-     * @return string
      */
     public function render(string $phrase): string
     {

@@ -314,7 +314,6 @@ class User
      * Get LDAP admin group DN
      *
      * @access public
-     * @return string
      */
     public function getGroupAdminDn(): string
     {
@@ -325,7 +324,6 @@ class User
      * Get LDAP application manager group DN
      *
      * @access public
-     * @return string
      */
     public function getGroupManagerDn(): string
     {
