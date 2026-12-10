@@ -4,13 +4,15 @@ namespace Kanboard\Core\Session;
 
 use PicoDb\Database;
 use SessionHandlerInterface;
+use SessionIdInterface;
+use SessionUpdateTimestampHandlerInterface;
 
 /**
  * Class SessionHandler
  *
  * @package Kanboard\Core\Session
  */
-class SessionHandler implements SessionHandlerInterface
+class SessionHandler implements SessionHandlerInterface, SessionIdInterface, SessionUpdateTimestampHandlerInterface
 {
     const TABLE = 'sessions';
 
@@ -28,6 +30,13 @@ class SessionHandler implements SessionHandlerInterface
     public function close()
     {
         return true;
+    }
+
+    #[\ReturnTypeWillChange]
+    public function create_sid()
+    {
+        // Same format as PHP's default session IDs. Calling session_create_id() here would call this method again.
+        return bin2hex(random_bytes(16));
     }
 
     #[\ReturnTypeWillChange]
@@ -74,6 +83,19 @@ class SessionHandler implements SessionHandlerInterface
         }
 
         return serialize($sanitized);
+    }
+
+    #[\ReturnTypeWillChange]
+    public function updateTimestamp($sessionID, $data)
+    {
+        return $this->write($sessionID, $data);
+    }
+
+    #[\ReturnTypeWillChange]
+    public function validateId($sessionID)
+    {
+        // Used by session.use_strict_mode: only accept sessions that read() can load.
+        return $this->read($sessionID) !== '';
     }
 
     #[\ReturnTypeWillChange]
