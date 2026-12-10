@@ -46,4 +46,40 @@ class SessionHandlerTest extends Base
         $this->assertSame($first, $handler->read('s1'));
         $this->assertSame($second, $handler->read('s2'));
     }
+
+    public function testCreateSidReturnsRandomIds()
+    {
+        $handler = new SessionHandler($this->container['db']);
+        $first = $handler->create_sid();
+
+        $this->assertMatchesRegularExpression('/^[0-9a-f]{32}$/', $first);
+        $this->assertNotSame($first, $handler->create_sid());
+    }
+
+    public function testValidateId()
+    {
+        $handler = new SessionHandler($this->container['db']);
+        $this->assertFalse($handler->validateId('UnknownSessionId'));
+
+        $this->assertTrue($handler->write('ValidSessionId', serialize(['SomeKey' => 'SomeValue'])));
+        $this->assertTrue($handler->validateId('ValidSessionId'));
+
+        $this->container['db']->table(SessionHandler::TABLE)->eq('id', 'ValidSessionId')->update(['expire_at' => 1]);
+        $this->assertFalse($handler->validateId('ValidSessionId'));
+    }
+
+    public function testUpdateTimestampExtendsSession()
+    {
+        $handler = new SessionHandler($this->container['db']);
+        $data = serialize(['SomeKey' => 'SomeValue']);
+        $this->assertTrue($handler->write('TimestampSessionId', $data));
+
+        $this->container['db']->table(SessionHandler::TABLE)->eq('id', 'TimestampSessionId')->update(['expire_at' => 1]);
+
+        $this->assertTrue($handler->updateTimestamp('TimestampSessionId', $data));
+        $this->assertSame($data, $handler->read('TimestampSessionId'));
+
+        $expireAt = $this->container['db']->table(SessionHandler::TABLE)->eq('id', 'TimestampSessionId')->findOneColumn('expire_at');
+        $this->assertGreaterThan(time(), (int) $expireAt);
+    }
 }
