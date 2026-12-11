@@ -156,9 +156,7 @@ class TaskLinkModel extends Base
         $result = array();
 
         foreach ($links as $link) {
-            if (! isset($result[$link['label']])) {
-                $result[$link['label']] = array();
-            }
+            $result[$link['label']] ??= array();
 
             $result[$link['label']][] = $link;
         }

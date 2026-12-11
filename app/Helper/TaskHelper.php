@@ -315,9 +315,7 @@ class TaskHelper extends Base
 
     public function getProgress($task)
     {
-        if (! isset($this->columns[$task['project_id']])) {
-            $this->columns[$task['project_id']] = $this->columnModel->getList($task['project_id']);
-        }
+        $this->columns[$task['project_id']] ??= $this->columnModel->getList($task['project_id']);
 
         return $this->taskModel->getProgress($task, $this->columns[$task['project_id']]);
     }

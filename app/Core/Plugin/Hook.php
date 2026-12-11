@@ -27,9 +27,7 @@ class Hook
      */
     public function on($hook, $value)
     {
-        if (! isset($this->hooks[$hook])) {
-            $this->hooks[$hook] = array();
-        }
+        $this->hooks[$hook] ??= array();
 
         $this->hooks[$hook][] = $value;
     }

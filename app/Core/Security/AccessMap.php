@@ -140,9 +140,7 @@ class AccessMap
         $controller = strtolower($controller);
         $method = strtolower($method);
 
-        if (! isset($this->map[$controller])) {
-            $this->map[$controller] = array();
-        }
+        $this->map[$controller] ??= array();
 
         $this->map[$controller][$method] = $role;
 

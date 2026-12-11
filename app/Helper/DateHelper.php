@@ -100,9 +100,7 @@ class DateHelper extends Base
      */
     public function age($timestamp, $now = null)
     {
-        if ($now === null) {
-            $now = time();
-        }
+        $now ??= time();
 
         $diff = $now - $timestamp;
 
