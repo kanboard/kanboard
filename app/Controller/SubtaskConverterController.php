@@ -23,6 +23,7 @@ class SubtaskConverterController extends BaseController
 
     public function save()
     {
+        $this->checkCSRFParam();
         $task = $this->getTask();
         $subtask = $this->getSubtask($task);
 
