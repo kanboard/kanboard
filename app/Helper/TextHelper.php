@@ -98,7 +98,7 @@ class TextHelper extends Base
      */
     public function contains($haystack, $needle)
     {
-        return strpos($haystack, $needle) !== false;
+        return str_contains($haystack, $needle);
     }
 
     /**

@@ -37,7 +37,7 @@ class WebhookNotification extends Base implements NotificationInterface
         if (! empty($url)) {
             $httpClient = WEBHOOK_ALLOW_PRIVATE_NETWORKS ? $this->httpClient : $this->httpClient->withPrivateNetworksBlocked();
 
-            if (strpos($url, '?') !== false) {
+            if (str_contains($url, '?')) {
                 $url .= '&token='.$token;
             } else {
                 $url .= '?token='.$token;

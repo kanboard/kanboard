@@ -19,7 +19,7 @@ class Version
      */
     public static function isCompatible($pluginCompatibleVersion, $appVersion = APP_VERSION)
     {
-        if (strpos($appVersion, 'master') !== false || strpos($appVersion, 'main') !== false) {
+        if (str_contains($appVersion, 'master') || str_contains($appVersion, 'main')) {
             return true;
         }
 

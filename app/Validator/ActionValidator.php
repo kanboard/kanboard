@@ -77,7 +77,7 @@ class ActionValidator extends BaseValidator
     public function validateDestinationProjects($user_id, array $params)
     {
         foreach ($params as $name => $value) {
-            if (strpos($name, 'project_id') !== false && ! $this->canCreateTaskInDestination((int) $value, $user_id, $params)) {
+            if (str_contains($name, 'project_id') && ! $this->canCreateTaskInDestination((int) $value, $user_id, $params)) {
                 return false;
             }
         }
@@ -100,7 +100,7 @@ class ActionValidator extends BaseValidator
      */
     private function isValidParameter($project_id, $name, $value)
     {
-        if (strpos($name, 'project_id') !== false) {
+        if (str_contains($name, 'project_id')) {
             return $this->isValidId($value);
         }
 
@@ -140,13 +140,13 @@ class ActionValidator extends BaseValidator
      */
     private function getProjectValues($project_id, $name)
     {
-        if (strpos($name, 'column_id') !== false) {
+        if (str_contains($name, 'column_id')) {
             return $this->columnModel->getList($project_id);
-        } elseif (strpos($name, 'swimlane_id') !== false) {
+        } elseif (str_contains($name, 'swimlane_id')) {
             return $this->swimlaneModel->getList($project_id);
-        } elseif (strpos($name, 'category_id') !== false) {
+        } elseif (str_contains($name, 'category_id')) {
             return $this->categoryModel->getList($project_id);
-        } elseif (strpos($name, 'user_id') !== false || strpos($name, 'owner_id') !== false) {
+        } elseif (str_contains($name, 'user_id') || str_contains($name, 'owner_id')) {
             return $this->projectUserRoleModel->getAssignableUsersList($project_id);
         }
 

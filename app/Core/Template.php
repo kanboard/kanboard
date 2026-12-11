@@ -110,7 +110,7 @@ class Template
         $plugin = '';
         $template = isset($this->overrides[$template]) ? $this->overrides[$template] : $template;
 
-        if (strpos($template, ':') !== false) {
+        if (str_contains($template, ':')) {
             list($plugin, $template) = explode(':', $template);
         }
 

@@ -31,7 +31,7 @@ class UserNameFilter extends BaseFilter implements FilterInterface
             ->ilike('name', '%'.$this->value.'%');
 
         // Email addresses are matched exactly to avoid exposing them through partial searches
-        if (strpos($this->value, '@') !== false) {
+        if (str_contains($this->value, '@')) {
             $this->query->eq('LOWER('.UserModel::TABLE.'.email)', strtolower($this->value));
         }
 
