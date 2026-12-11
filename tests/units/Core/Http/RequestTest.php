@@ -426,6 +426,23 @@ class RequestTest extends Base
         $this->assertFalse($request->isTrustedProxy(['2001:db8::/128']));
     }
 
+    public function testIsTrustedProxyIgnoresNetworksWithInvalidMask()
+    {
+        $request = new Request($this->container, ['REMOTE_ADDR' => '203.0.113.5']);
+
+        $this->assertFalse($request->isTrustedProxy(['10.0.0.0/eight']));
+        $this->assertFalse($request->isTrustedProxy(['10.0.0.0/-8']));
+        $this->assertFalse($request->isTrustedProxy(['10.0.0.0/33']));
+        $this->assertTrue($request->isTrustedProxy(['10.0.0.0/eight', '203.0.113.0/24']));
+        $this->assertTrue($request->isTrustedProxy(['0.0.0.0/0']));
+
+        $request = new Request($this->container, ['REMOTE_ADDR' => '2001:db8::abcd']);
+
+        $this->assertFalse($request->isTrustedProxy(['2001:db9::/abc']));
+        $this->assertFalse($request->isTrustedProxy(['2001:db9::/129']));
+        $this->assertTrue($request->isTrustedProxy(['2001:db9::/abc', '2001:db8::/32']));
+    }
+
     public function testIsSafeRedirectUriRejectsEmptyString()
     {
         $request = new Request($this->container);
