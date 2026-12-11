@@ -20,7 +20,7 @@ class CaptchaModel extends Base
 
         $data[$ipAddress]['failed_login']++;
         if ($data[$ipAddress]['failed_login'] >= BRUTEFORCE_CAPTCHA) {
-            $data[$ipAddress]['lock_expiration_date'] = time() + BRUTEFORCE_LOCKDOWN_DURATION;
+            $data[$ipAddress]['lock_expiration_date'] = time() + BRUTEFORCE_LOCKDOWN_DURATION * 60;
         }
 
         $this->setCaptchaData($data);
