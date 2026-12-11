@@ -461,7 +461,7 @@ class Client extends Base
         $status = 200;
 
         foreach ($lines as $line) {
-            if (strpos($line, 'HTTP/1') === 0) {
+            if (str_starts_with($line, 'HTTP/1')) {
                 $status = (int) substr($line, 9, 3);
             }
         }

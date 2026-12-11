@@ -62,7 +62,7 @@ class Loader extends \Kanboard\Core\Base
             $dir = new DirectoryIterator(PLUGINS_DIR);
 
             foreach ($dir as $fileInfo) {
-                if ($fileInfo->isDir() && substr($fileInfo->getFilename(), 0, 1) !== '.') {
+                if ($fileInfo->isDir() && !str_starts_with($fileInfo->getFilename(), '.')) {
                     $pluginName = $fileInfo->getFilename();
                     $this->initializePlugin($pluginName);
                 }

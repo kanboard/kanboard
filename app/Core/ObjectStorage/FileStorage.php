@@ -190,7 +190,7 @@ class FileStorage implements ObjectStorageInterface
 
     private function validateBasePath(string $filePath)
     {
-        if (strpos($filePath, $this->baseDir) !== 0) {
+        if (!str_starts_with($filePath, $this->baseDir)) {
             throw new ObjectStorageException('File '.$filePath.' is not in base directory: '.$this->baseDir);
         }
     }

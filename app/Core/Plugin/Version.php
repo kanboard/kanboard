@@ -27,7 +27,7 @@ class Version
         $pluginCompatibleVersion = str_replace('v', '', $pluginCompatibleVersion);
 
         foreach (array('>=', '>', '<=', '<') as $operator) {
-            if (strpos($pluginCompatibleVersion, $operator) === 0) {
+            if (str_starts_with($pluginCompatibleVersion, $operator)) {
                 $pluginVersion = substr($pluginCompatibleVersion, strlen($operator));
                 return version_compare($appVersion, $pluginVersion, $operator);
             }
