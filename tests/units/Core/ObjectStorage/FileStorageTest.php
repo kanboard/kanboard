@@ -23,6 +23,7 @@ class FileStorageTest extends Base
     {
         // Clean up temporary directory after tests
         $this->removeDirectory($this->tempDir);
+        $this->removeDirectory($this->tempDir . '_sibling');
     }
 
     private function removeDirectory($dir)
@@ -128,6 +129,21 @@ class FileStorageTest extends Base
     {
         $this->expectException(ObjectStorageException::class);
         $this->storage->get('../outside.txt');
+    }
+
+    public function testGetRejectsSiblingFolderWithSamePrefix()
+    {
+        mkdir($this->tempDir . '_sibling');
+        file_put_contents($this->tempDir . '_sibling' . DIRECTORY_SEPARATOR . 'file.txt', 'secret');
+
+        $this->expectException(ObjectStorageException::class);
+        $this->storage->get('../' . basename($this->tempDir) . '_sibling/file.txt');
+    }
+
+    public function testSanitizePathRejectsSiblingFolderWithSamePrefix()
+    {
+        $this->expectException(ObjectStorageException::class);
+        $this->storage->getSanitizedFilePath('../' . basename($this->tempDir) . '_sibling/file.txt');
     }
 
     public function testSanitizePathOutsideBaseDir()
