@@ -84,15 +84,14 @@ class FileHelper extends Base
     public function getImageMimeType($filename)
     {
         switch (get_file_extension($filename)) {
-            case 'jpeg':
-            case 'jpg':
-                return 'image/jpeg';
             case 'png':
                 return 'image/png';
             case 'gif':
                 return 'image/gif';
             case 'webp':
                 return 'image/webp';
+            case 'jpeg':
+            case 'jpg':
             default:
                 return 'image/jpeg';
         }
