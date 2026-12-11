@@ -108,9 +108,7 @@ class AverageTimeSpentColumnAnalytic extends Base
     {
         $columns = $this->transitionModel->getTimeSpentByTask($task['id']);
 
-        if (! isset($columns[$task['column_id']])) {
-            $columns[$task['column_id']] = 0;
-        }
+        $columns[$task['column_id']] ??= 0;
 
         $columns[$task['column_id']] += $this->getTaskTimeSpentInCurrentColumn($task);
 

@@ -135,9 +135,7 @@ class ProjectUserRoleModel extends Base
         $members = array_merge($userMembers, $groupMembers);
 
         foreach ($members as $user) {
-            if (! isset($users[$user['role']])) {
-                $users[$user['role']] = array();
-            }
+            $users[$user['role']] ??= array();
 
             $users[$user['role']][$user['id']] = $user['name'] ?: $user['username'];
         }

@@ -123,9 +123,7 @@ class LayoutHelper extends Base
             $params['values'] = $this->configModel->getAll();
         }
 
-        if (! isset($params['errors'])) {
-            $params['errors'] = array();
-        }
+        $params['errors'] ??= array();
 
         return $this->subLayout('config/layout', 'config/sidebar', $template, $params);
     }

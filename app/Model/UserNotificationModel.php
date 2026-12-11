@@ -98,9 +98,7 @@ class UserNotificationModel extends Base
         $groups = $this->getProjectGroupMembersWithNotificationEnabled($project_id, $exclude_user_id);
 
         foreach (array_merge($members, $groups) as $user) {
-            if (! isset($users[$user['id']])) {
-                $users[$user['id']] = $user;
-            }
+            $users[$user['id']] ??= $user;
         }
 
         return array_values($users);

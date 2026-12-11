@@ -16,9 +16,7 @@ class CaptchaModel extends Base
     public function incrementFailedLogin($ipAddress)
     {
         $data = $this->getCaptchaData();
-        if (!isset($data[$ipAddress])) {
-            $data[$ipAddress] = ['failed_login' => 0, 'expiration_date' => 0];
-        }
+        $data[$ipAddress] ??= ['failed_login' => 0, 'expiration_date' => 0];
 
         $data[$ipAddress]['failed_login']++;
         if ($data[$ipAddress]['failed_login'] >= BRUTEFORCE_CAPTCHA) {

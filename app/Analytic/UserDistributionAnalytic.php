@@ -30,13 +30,11 @@ class UserDistributionAnalytic extends Base
             $user = $users[$task['owner_id']] ?? $users[0];
             $total++;
 
-            if (! isset($metrics[$user])) {
-                $metrics[$user] = array(
-                    'nb_tasks' => 0,
-                    'percentage' => 0,
-                    'user' => $user,
-                );
-            }
+            $metrics[$user] ??= array(
+                'nb_tasks' => 0,
+                'percentage' => 0,
+                'user' => $user,
+            );
 
             $metrics[$user]['nb_tasks']++;
         }
