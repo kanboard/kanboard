@@ -11,7 +11,7 @@ use Kanboard\Core\Filter\FormatterInterface;
  */
 class TaskApiFormatter extends BaseFormatter implements FormatterInterface
 {
-    protected $task = null;
+    protected $task;
 
     public function withTask($task)
     {

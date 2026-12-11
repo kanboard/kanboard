@@ -23,7 +23,7 @@ class LdapAuth extends Base implements PasswordAuthenticationProviderInterface
      * @access protected
      * @var \Kanboard\User\LdapUserProvider
      */
-    protected $userInfo = null;
+    protected $userInfo;
 
     /**
      * Username

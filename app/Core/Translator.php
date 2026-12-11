@@ -26,7 +26,7 @@ class Translator
      * @access private
      * @var Translator
      */
-    private static $instance = null;
+    private static $instance;
 
     /**
      * Get instance

@@ -18,7 +18,7 @@ class QueueManager extends Base
     /**
      * @var Queue
      */
-    protected $queue = null;
+    protected $queue;
 
     /**
      * Set queue driver

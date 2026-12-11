@@ -22,7 +22,7 @@ class ReverseProxyAuth extends Base implements PreAuthenticationProviderInterfac
      * @access protected
      * @var \Kanboard\User\ReverseProxyUserProvider
      */
-    protected $userInfo = null;
+    protected $userInfo;
 
     /**
      * Get authentication provider name
