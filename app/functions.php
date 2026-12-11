@@ -313,7 +313,7 @@ function sanitize_path(string $path): string|false
     }
 
     // If path is not absolute, make it relative to current working directory
-    if ($driveLetter === '' && substr($path, 0, 1) !== '/') {
+    if ($driveLetter === '' && !str_starts_with($path, '/')) {
         $path = getcwd() . $dirSeparator . $path;
     }
 

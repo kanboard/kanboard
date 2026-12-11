@@ -25,7 +25,7 @@ abstract class BaseComparisonFilter extends BaseFilter
         );
 
         foreach ($operators as $operator => $method) {
-            if (strpos($this->value, $operator) === 0) {
+            if (str_starts_with($this->value, $operator)) {
                 $this->value = substr($this->value, strlen($operator));
                 return $method;
             }

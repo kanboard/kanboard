@@ -65,7 +65,7 @@ class FileLinkProvider extends BaseLinkProvider implements ExternalLinkProviderI
         }
 
         foreach ($this->excludedPrefixes as $prefix) {
-            if (strpos($this->userInput, $prefix) === 0) {
+            if (str_starts_with($this->userInput, $prefix)) {
                 return false;
             }
         }

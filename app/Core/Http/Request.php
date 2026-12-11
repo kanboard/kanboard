@@ -511,7 +511,7 @@ class Request extends Base
         foreach ($values as $key => $value) {
 
             // IE11 Workaround when submitting multipart/form-data
-            if (strpos($key, '-----------------------------') === 0) {
+            if (str_starts_with($key, '-----------------------------')) {
                 unset($values[$key]);
             }
         }

@@ -55,7 +55,7 @@ class WebLinkProvider extends BaseLinkProvider implements ExternalLinkProviderIn
      */
     public function match()
     {
-        $startWithHttp = strpos($this->userInput, 'http://') === 0 || strpos($this->userInput, 'https://') === 0;
+        $startWithHttp = str_starts_with($this->userInput, 'http://') || str_starts_with($this->userInput, 'https://');
         $validUrl = filter_var($this->userInput, FILTER_VALIDATE_URL);
 
         return $startWithHttp && $validUrl;

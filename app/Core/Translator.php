@@ -182,7 +182,7 @@ class Translator
 
         $realFilePath = realpath(implode(DIRECTORY_SEPARATOR, [$localeDir, $languageCode, 'translations.php']));
 
-        if ($realFilePath !== false && strpos($realFilePath, $baseDir) === 0) {
+        if ($realFilePath !== false && str_starts_with($realFilePath, $baseDir)) {
             self::$locales = array_merge(self::$locales, require($realFilePath));
             return true;
         }

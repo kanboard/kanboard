@@ -60,7 +60,7 @@
             <?php foreach ($role['column_restrictions'] as $restriction): ?>
                 <tr>
                     <td>
-                        <?php if (strpos($restriction['rule'], 'block') === 0): ?>
+                        <?php if (str_starts_with($restriction['rule'], 'block')): ?>
                             <i class="fa fa-ban fa-fw" aria-hidden="true"></i>
                         <?php else: ?>
                             <i class="fa fa-check-circle-o fa-fw" aria-hidden="true"></i>
