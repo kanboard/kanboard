@@ -90,7 +90,6 @@ abstract class BaseDateFilter extends BaseFilter
             case 'lte':
                 return $timestamp + 86399;
             case 'lt':
-                return $timestamp;
             case 'gte':
                 return $timestamp;
             case 'gt':

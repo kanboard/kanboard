@@ -59,11 +59,7 @@ class DatabaseProvider implements ServiceProviderInterface
                 $db = $this->getPostgresInstance();
                 break;
             case 'dblib':
-                $db = $this->getMssqlInstance();
-                break;
             case 'mssql':
-                $db = $this->getMssqlInstance();
-                break;
             case 'odbc':
                 $db = $this->getMssqlInstance();
                 break;
