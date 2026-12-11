@@ -40,7 +40,7 @@ class QueueManager extends Base
      */
     public function push(BaseJob $job)
     {
-        $jobClassName = get_class($job);
+        $jobClassName = $job::class;
 
         if ($this->queue !== null) {
             $this->logger->debug(__METHOD__.': Job pushed in queue: '.$jobClassName);
