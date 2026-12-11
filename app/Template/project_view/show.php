@@ -38,7 +38,7 @@
         <li><?= t('Column task limits are applied across swimlanes') ?></li>
     <?php endif ?>
 
-    <li><?= t('Task limit: ') ?><?= $project['task_limit'] ? $project['task_limit'] : '∞' ?></li>
+    <li><?= t('Task limit: ') ?><?= $project['task_limit'] ?: '∞' ?></li>
 </ul>
 
 <?php if (! empty($project['description'])): ?>
