@@ -54,8 +54,8 @@ class UserSession extends Base
 
         $user['id'] = (int) $user['id'];
         $user['credentials_fingerprint'] = $fingerprint;
-        $user['is_ldap_user'] = isset($user['is_ldap_user']) ? (bool) $user['is_ldap_user'] : false;
-        $user['twofactor_activated'] = isset($user['twofactor_activated']) ? (bool) $user['twofactor_activated'] : false;
+        $user['is_ldap_user'] = isset($user['is_ldap_user']) && (bool) $user['is_ldap_user'];
+        $user['twofactor_activated'] = isset($user['twofactor_activated']) && (bool) $user['twofactor_activated'];
 
         if (session_status() === PHP_SESSION_ACTIVE) {
             // Note: Do not delete the old session to avoid possible race condition and a PHP warning.

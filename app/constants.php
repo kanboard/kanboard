@@ -80,7 +80,7 @@ defined('LDAP_USER_ATTRIBUTE_GROUPS') or define('LDAP_USER_ATTRIBUTE_GROUPS', ge
 defined('LDAP_USER_ATTRIBUTE_PHOTO') or define('LDAP_USER_ATTRIBUTE_PHOTO', getenv('LDAP_USER_ATTRIBUTE_PHOTO') ?: '');
 defined('LDAP_USER_ATTRIBUTE_LANGUAGE') or define('LDAP_USER_ATTRIBUTE_LANGUAGE', getenv('LDAP_USER_ATTRIBUTE_LANGUAGE') ?: '');
 defined('LDAP_USER_CREATION') or define('LDAP_USER_CREATION', getenv('LDAP_USER_CREATION') ? strtolower(getenv('LDAP_USER_CREATION')) === 'true' : true);
-defined('LDAP_USER_DEFAULT_ROLE_MANAGER') or define('LDAP_USER_DEFAULT_ROLE_MANAGER', getenv('LDAP_USER_DEFAULT_ROLE_MANAGER') ? strtolower(getenv('LDAP_USER_DEFAULT_ROLE_MANAGER')) === 'true' : false);
+defined('LDAP_USER_DEFAULT_ROLE_MANAGER') or define('LDAP_USER_DEFAULT_ROLE_MANAGER', getenv('LDAP_USER_DEFAULT_ROLE_MANAGER') && strtolower(getenv('LDAP_USER_DEFAULT_ROLE_MANAGER')) === 'true');
 
 defined('LDAP_GROUP_ADMIN_DN') or define('LDAP_GROUP_ADMIN_DN', getenv('LDAP_GROUP_ADMIN_DN') ?: '');
 defined('LDAP_GROUP_MANAGER_DN') or define('LDAP_GROUP_MANAGER_DN', getenv('LDAP_GROUP_MANAGER_DN') ?: '');
@@ -188,7 +188,7 @@ defined('TRUSTED_PROXY_HEADERS') or define('TRUSTED_PROXY_HEADERS', getenv('TRUS
 defined('TRUSTED_PROXY_NETWORKS') or define('TRUSTED_PROXY_NETWORKS', getenv('TRUSTED_PROXY_NETWORKS') ?: '');
 
 // Allow private network access when fetching metadata for external links
-defined('EXTERNAL_LINK_ALLOW_PRIVATE_NETWORKS') or define('EXTERNAL_LINK_ALLOW_PRIVATE_NETWORKS', getenv('EXTERNAL_LINK_ALLOW_PRIVATE_NETWORKS') ? strtolower(getenv('EXTERNAL_LINK_ALLOW_PRIVATE_NETWORKS')) === 'true' : false);
+defined('EXTERNAL_LINK_ALLOW_PRIVATE_NETWORKS') or define('EXTERNAL_LINK_ALLOW_PRIVATE_NETWORKS', getenv('EXTERNAL_LINK_ALLOW_PRIVATE_NETWORKS') && strtolower(getenv('EXTERNAL_LINK_ALLOW_PRIVATE_NETWORKS')) === 'true');
 
 // Allow private network access for webhook notifications
-defined('WEBHOOK_ALLOW_PRIVATE_NETWORKS') or define('WEBHOOK_ALLOW_PRIVATE_NETWORKS', getenv('WEBHOOK_ALLOW_PRIVATE_NETWORKS') ? strtolower(getenv('WEBHOOK_ALLOW_PRIVATE_NETWORKS')) === 'true' : false);
+defined('WEBHOOK_ALLOW_PRIVATE_NETWORKS') or define('WEBHOOK_ALLOW_PRIVATE_NETWORKS', getenv('WEBHOOK_ALLOW_PRIVATE_NETWORKS') && strtolower(getenv('WEBHOOK_ALLOW_PRIVATE_NETWORKS')) === 'true');
