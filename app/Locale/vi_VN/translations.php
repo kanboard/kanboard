@@ -1473,4 +1473,8 @@ return [
     'This user is not allowed to be assigned to this task' => 'Không được phép chỉ định nhiệm vụ này cho người dùng này',
     'This user cannot be assigned to tasks of this project' => 'Không thể chỉ định nhiệm vụ của dự án này cho người dùng này',
     'Search task title, description, and comments by default' => 'Mặc định tìm kiếm trong tiêu đề, mô tả và bình luận của nhiệm vụ',
+    // 'Email (grouped per task)' => '',
+    // '%d updates on the task #%d: %s' => '',
+    // '%d updates on this task:' => '',
+    // 'Email (grouped per task): the notifications of a task are sent together in one email, at most %d minute(s) after the first one. Mentions, closing and reopening a task are sent at once. If both email methods are selected, only the grouped one is used.' => '',
 ];

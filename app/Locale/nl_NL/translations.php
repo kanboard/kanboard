@@ -1473,4 +1473,8 @@ return [
     'This user is not allowed to be assigned to this task' => 'Deze gebruiker mag niet aan deze taak worden toegewezen',
     'This user cannot be assigned to tasks of this project' => 'Deze gebruiker kan niet aan taken van dit project worden toegewezen',
     'Search task title, description, and comments by default' => 'Standaard zoeken in de titel, omschrijving en het commentaar van taken',
+    // 'Email (grouped per task)' => '',
+    // '%d updates on the task #%d: %s' => '',
+    // '%d updates on this task:' => '',
+    // 'Email (grouped per task): the notifications of a task are sent together in one email, at most %d minute(s) after the first one. Mentions, closing and reopening a task are sent at once. If both email methods are selected, only the grouped one is used.' => '',
 ];

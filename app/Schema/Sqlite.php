@@ -8,7 +8,32 @@ use Kanboard\Core\Security\Token;
 use Kanboard\Core\Security\Role;
 use PDO;
 
-const VERSION = 129;
+const VERSION = 130;
+
+function version_130(PDO $pdo)
+{
+    $pdo->exec('
+        CREATE TABLE user_has_pending_email_notifications (
+            id INTEGER PRIMARY KEY,
+            user_id INTEGER NOT NULL,
+            task_id INTEGER NOT NULL,
+            date_creation INTEGER NOT NULL,
+            event_name TEXT NOT NULL,
+            event_data TEXT NOT NULL,
+            author_label TEXT NOT NULL,
+            author_name TEXT NOT NULL,
+            author_email TEXT NOT NULL,
+            claim_token TEXT,
+            claim_date INTEGER,
+            attempts INTEGER NOT NULL DEFAULT 0,
+            FOREIGN KEY(user_id) REFERENCES users(id) ON DELETE CASCADE,
+            FOREIGN KEY(task_id) REFERENCES tasks(id) ON DELETE CASCADE
+        )
+    ');
+
+    $pdo->exec('CREATE INDEX user_has_pending_email_notifications_user_task_idx ON user_has_pending_email_notifications(user_id, task_id)');
+    $pdo->exec('CREATE INDEX user_has_pending_email_notifications_claim_idx ON user_has_pending_email_notifications(claim_token)');
+}
 
 function version_129(PDO $pdo)
 {
