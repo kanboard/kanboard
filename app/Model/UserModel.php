@@ -89,7 +89,7 @@ class UserModel extends Base
      */
     public function getCredentialsFingerprint(array $user)
     {
-        return hash('sha256', (string) ($user['password'] ?? '') . (string) ($user['twofactor_secret'] ?? ''));
+        return hash('sha256', ($user['password'] ?? '') . ($user['twofactor_secret'] ?? ''));
     }
 
     public function has2FA($username)
