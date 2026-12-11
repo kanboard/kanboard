@@ -57,7 +57,7 @@ class TaskExternalLinkController extends BaseController
                 'task' => $task,
             )));
 
-        } catch (ExternalLinkProviderNotFound $e) {
+        } catch (ExternalLinkProviderNotFound) {
             $errors = array('text' => array(t('Unable to fetch link information.')));
             $this->find($values, $errors);
         }

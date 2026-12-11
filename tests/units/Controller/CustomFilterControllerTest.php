@@ -38,7 +38,7 @@ class CustomFilterControllerTest extends Base
         try {
             (new CustomFilterController($this->container))->update();
             $this->fail('A filter from another project must be rejected');
-        } catch (AccessForbiddenException $e) {
+        } catch (AccessForbiddenException) {
             $this->assertSame($originalFilter, $this->container['customFilterModel']->getById(1));
         }
     }

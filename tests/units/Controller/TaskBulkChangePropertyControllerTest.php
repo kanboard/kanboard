@@ -31,7 +31,7 @@ class TaskBulkChangePropertyControllerTest extends Base
         try {
             (new TaskBulkChangePropertyController($this->container))->save();
             $this->fail('A custom role without assignee change permission must not be able to change the assignee');
-        } catch (AccessForbiddenException $e) {
+        } catch (AccessForbiddenException) {
             $this->assertEquals(2, $this->container['taskFinderModel']->getById(2)['owner_id']);
         }
     }
@@ -66,7 +66,7 @@ class TaskBulkChangePropertyControllerTest extends Base
         try {
             (new TaskBulkChangePropertyController($this->container))->save();
             $this->fail('A custom role limited to assigned tasks must not be able to update tasks assigned to someone else');
-        } catch (AccessForbiddenException $e) {
+        } catch (AccessForbiddenException) {
             $this->assertEquals(0, $this->container['taskFinderModel']->getById(1)['priority']);
         }
     }
@@ -97,7 +97,7 @@ class TaskBulkChangePropertyControllerTest extends Base
         try {
             (new TaskBulkChangePropertyController($this->container))->save();
             $this->fail('AccessForbiddenException was not thrown');
-        } catch (AccessForbiddenException $e) {
+        } catch (AccessForbiddenException) {
             $this->assertNotEquals('red', $this->container['taskFinderModel']->getById(2)['color_id']);
             $this->assertNotEquals('red', $this->container['taskFinderModel']->getById(1)['color_id']);
         }
@@ -115,7 +115,7 @@ class TaskBulkChangePropertyControllerTest extends Base
         try {
             (new TaskBulkChangePropertyController($this->container))->save();
             $this->fail('AccessForbiddenException was not thrown');
-        } catch (AccessForbiddenException $e) {
+        } catch (AccessForbiddenException) {
             $this->assertNotEquals('red', $this->container['taskFinderModel']->getById(1)['color_id']);
             $this->assertNotEquals('red', $this->container['taskFinderModel']->getById(3)['color_id']);
         }
@@ -157,7 +157,7 @@ class TaskBulkChangePropertyControllerTest extends Base
         try {
             $controller->save();
             $this->fail('AccessForbiddenException was not thrown');
-        } catch (AccessForbiddenException $e) {
+        } catch (AccessForbiddenException) {
         }
 
         $taskLinkModel = new TaskLinkModel($this->container);
@@ -203,7 +203,7 @@ class TaskBulkChangePropertyControllerTest extends Base
         try {
             $controller->save();
             $this->fail('AccessForbiddenException was not thrown');
-        } catch (AccessForbiddenException $e) {
+        } catch (AccessForbiddenException) {
         }
 
         $task = $this->container['taskFinderModel']->getById(1);
@@ -228,7 +228,7 @@ class TaskBulkChangePropertyControllerTest extends Base
         try {
             $controller->save();
             $this->fail('AccessForbiddenException was not thrown');
-        } catch (AccessForbiddenException $e) {
+        } catch (AccessForbiddenException) {
         }
 
         $task = $this->container['taskFinderModel']->getById(1);

@@ -40,7 +40,7 @@ class TaskBulkMoveColumnControllerTest extends Base
         try {
             $controller->save();
             $this->fail('AccessForbiddenException was not thrown');
-        } catch (AccessForbiddenException $e) {
+        } catch (AccessForbiddenException) {
         }
 
         $task = $this->container['taskFinderModel']->getById(2);
@@ -74,7 +74,7 @@ class TaskBulkMoveColumnControllerTest extends Base
         try {
             (new TaskBulkMoveColumnController($this->container))->save();
             $this->fail('Moving an unassigned task must be forbidden when only_assigned is enabled');
-        } catch (AccessForbiddenException $e) {
+        } catch (AccessForbiddenException) {
             $this->assertEquals(1, $this->container['taskFinderModel']->getById(2)['column_id']);
         }
 
@@ -83,7 +83,7 @@ class TaskBulkMoveColumnControllerTest extends Base
         try {
             (new TaskBulkMoveColumnController($this->container))->save();
             $this->fail('Moving another user task must be forbidden when only_assigned is enabled');
-        } catch (AccessForbiddenException $e) {
+        } catch (AccessForbiddenException) {
             $this->assertEquals(1, $this->container['taskFinderModel']->getById(3)['column_id']);
         }
     }
@@ -97,7 +97,7 @@ class TaskBulkMoveColumnControllerTest extends Base
         try {
             (new TaskBulkMoveColumnController($this->container))->save();
             $this->fail('AccessForbiddenException was not thrown');
-        } catch (AccessForbiddenException $e) {
+        } catch (AccessForbiddenException) {
             $this->assertEquals(1, $this->container['taskFinderModel']->getById(1)['column_id']);
             $this->assertEquals(1, $this->container['taskFinderModel']->getById(2)['column_id']);
         }

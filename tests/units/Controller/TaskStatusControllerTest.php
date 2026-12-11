@@ -37,7 +37,7 @@ class TaskStatusControllerTest extends Base
         try {
             (new TaskStatusController($this->container))->close();
             $this->fail('A custom role without open/close permission must not be able to close a task');
-        } catch (AccessForbiddenException $e) {
+        } catch (AccessForbiddenException) {
             $this->assertEquals(1, $this->container['taskFinderModel']->getById(1)['is_active']);
         }
     }
@@ -52,7 +52,7 @@ class TaskStatusControllerTest extends Base
         try {
             (new TaskStatusController($this->container))->open();
             $this->fail('A custom role without open/close permission must not be able to open a task');
-        } catch (AccessForbiddenException $e) {
+        } catch (AccessForbiddenException) {
             $this->assertEquals(0, $this->container['taskFinderModel']->getById(1)['is_active']);
         }
     }
@@ -76,7 +76,7 @@ class TaskStatusControllerTest extends Base
         try {
             (new TaskStatusController($this->container))->close();
             $this->fail('The column restriction must be applied');
-        } catch (AccessForbiddenException $e) {
+        } catch (AccessForbiddenException) {
             $this->assertEquals(1, $this->container['taskFinderModel']->getById(1)['is_active']);
         }
     }

@@ -100,7 +100,7 @@ class TaskCreationControllerTest extends Base
         try {
             $controller->duplicateProjects();
             $this->fail('A project viewer must not be able to duplicate a task into the project');
-        } catch (AccessForbiddenException $e) {
+        } catch (AccessForbiddenException) {
             // The allowed destination must not receive a copy either
             $this->assertEquals(0, $this->container['taskFinderModel']->countByProjectId(2));
             $this->assertEquals(0, $this->container['taskFinderModel']->countByProjectId(3));

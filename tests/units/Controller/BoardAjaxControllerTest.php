@@ -58,7 +58,7 @@ class BoardAjaxControllerTest extends Base
         try {
             $controller->save();
             $this->fail('AccessForbiddenException was not thrown');
-        } catch (AccessForbiddenException $e) {
+        } catch (AccessForbiddenException) {
         }
 
         $task = $this->container['taskFinderModel']->getById(1);
