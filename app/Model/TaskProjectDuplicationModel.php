@@ -73,10 +73,10 @@ class TaskProjectDuplicationModel extends TaskDuplicationModel
     {
         $values = $this->copyFields($task_id);
         $values['project_id'] = $project_id;
-        $values['column_id'] = $column_id !== null ? $column_id : $values['column_id'];
-        $values['swimlane_id'] = $swimlane_id !== null ? $swimlane_id : $values['swimlane_id'];
-        $values['category_id'] = $category_id !== null ? $category_id : $values['category_id'];
-        $values['owner_id'] = $owner_id !== null ? $owner_id : $values['owner_id'];
+        $values['column_id'] = $column_id ?? $values['column_id'];
+        $values['swimlane_id'] = $swimlane_id ?? $values['swimlane_id'];
+        $values['category_id'] = $category_id ?? $values['category_id'];
+        $values['owner_id'] = $owner_id ?? $values['owner_id'];
         return $values;
     }
 }

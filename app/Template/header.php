@@ -1,7 +1,7 @@
 <?php $_title = $this->render('header/title', array(
-    'project' => isset($project) ? $project : null,
-    'task' => isset($task) ? $task : null,
-    'description' => isset($description) ? $description : null,
+    'project' => $project ?? null,
+    'task' => $task ?? null,
+    'description' => $description ?? null,
     'title' => $title,
 )) ?>
 

@@ -11,9 +11,9 @@
         <?= $this->render('project_header/search', array(
             'project' => $project,
             'filters' => $filters,
-            'custom_filters_list' => isset($custom_filters_list) ? $custom_filters_list : array(),
-            'users_list' => isset($users_list) ? $users_list : array(),
-            'categories_list' => isset($categories_list) ? $categories_list : array(),
+            'custom_filters_list' => $custom_filters_list ?? array(),
+            'users_list' => $users_list ?? array(),
+            'categories_list' => $categories_list ?? array(),
         )) ?>
     </div>
 

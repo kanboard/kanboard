@@ -78,10 +78,10 @@ class TaskProjectMoveModel extends TaskDuplicationModel
         $values = array();
         $values['is_active'] = 1;
         $values['project_id'] = $project_id;
-        $values['column_id'] = $column_id !== null ? $column_id : $task['column_id'];
-        $values['swimlane_id'] = $swimlane_id !== null ? $swimlane_id : $task['swimlane_id'];
-        $values['category_id'] = $category_id !== null ? $category_id : $task['category_id'];
-        $values['owner_id'] = $owner_id !== null ? $owner_id : $task['owner_id'];
+        $values['column_id'] = $column_id ?? $task['column_id'];
+        $values['swimlane_id'] = $swimlane_id ?? $task['swimlane_id'];
+        $values['category_id'] = $category_id ?? $task['category_id'];
+        $values['owner_id'] = $owner_id ?? $task['owner_id'];
         $values['priority'] = $task['priority'];
         return $values;
     }
