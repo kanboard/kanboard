@@ -58,7 +58,7 @@ class Request extends Base
      */
     public function getStringParam($name, $default_value = '')
     {
-        return isset($this->get[$name]) ? $this->get[$name] : $default_value;
+        return $this->get[$name] ?? $default_value;
     }
 
     /**
@@ -84,7 +84,7 @@ class Request extends Base
     public function getValue($name)
     {
         $values = $this->getValues();
-        return isset($values[$name]) ? $values[$name] : null;
+        return $values[$name] ?? null;
     }
 
     /**
@@ -120,7 +120,7 @@ class Request extends Base
      */
     public function getRawValue($name)
     {
-        return isset($this->post[$name]) ? $this->post[$name] : null;
+        return $this->post[$name] ?? null;
     }
 
     /**
@@ -175,7 +175,7 @@ class Request extends Base
      */
     public function getFilePath($name)
     {
-        return isset($this->files[$name]['tmp_name']) ? $this->files[$name]['tmp_name'] : '';
+        return $this->files[$name]['tmp_name'] ?? '';
     }
 
     /**
@@ -187,7 +187,7 @@ class Request extends Base
      */
     public function getFileInfo($name)
     {
-        return isset($this->files[$name]) ? $this->files[$name] : array();
+        return $this->files[$name] ?? array();
     }
 
     /**
@@ -266,7 +266,7 @@ class Request extends Base
      */
     public function getCookie($name)
     {
-        return isset($this->cookies[$name]) ? $this->cookies[$name] : '';
+        return $this->cookies[$name] ?? '';
     }
 
     /**
@@ -503,7 +503,7 @@ class Request extends Base
      */
     public function getServerVariable($variable)
     {
-        return isset($this->server[$variable]) ? $this->server[$variable] : '';
+        return $this->server[$variable] ?? '';
     }
 
     protected function filterValues(array $values)

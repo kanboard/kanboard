@@ -228,13 +228,13 @@ class FormHelper extends Base
             'name' => $name,
             'css' => $this->errorClass($errors, $name),
             'required' => isset($attributes['required']) && $attributes['required'],
-            'tabindex' => isset($attributes['tabindex']) ? $attributes['tabindex'] : '-1',
+            'tabindex' => $attributes['tabindex'] ?? '-1',
             'labelPreview' => t('Preview'),
             'previewUrl' => $this->helper->url->to('TaskAjaxController', 'preview'),
             'labelWrite' => t('Write'),
             'labelTitle' => t('Title'),
             'placeholder' => t('Write your text in Markdown'),
-            'ariaLabel' => isset($attributes['aria-label']) ? $attributes['aria-label'] : '',
+            'ariaLabel' => $attributes['aria-label'] ?? '',
             'autofocus' => isset($attributes['autofocus']) && $attributes['autofocus'],
             'suggestOptions' => array(
                 'triggers' => array(

@@ -108,7 +108,7 @@ class Template
     public function getTemplateFile($template)
     {
         $plugin = '';
-        $template = isset($this->overrides[$template]) ? $this->overrides[$template] : $template;
+        $template = $this->overrides[$template] ?? $template;
 
         if (str_contains($template, ':')) {
             list($plugin, $template) = explode(':', $template);

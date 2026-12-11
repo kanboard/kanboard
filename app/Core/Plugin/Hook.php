@@ -43,7 +43,7 @@ class Hook
      */
     public function getListeners($hook)
     {
-        return isset($this->hooks[$hook]) ? $this->hooks[$hook] : array();
+        return $this->hooks[$hook] ?? array();
     }
 
     /**

@@ -15,11 +15,11 @@ class ModalHelper extends Base
     public function submitButtons(array $params = array())
     {
         return $this->helper->app->component('submit-buttons', array(
-            'submitLabel' => isset($params['submitLabel']) ? $params['submitLabel'] : t('Save'),
+            'submitLabel' => $params['submitLabel'] ?? t('Save'),
             'orLabel'     => t('or'),
             'cancelLabel' => t('cancel'),
-            'color'       => isset($params['color']) ? $params['color'] : 'blue',
-            'tabindex'    => isset($params['tabindex']) ? $params['tabindex'] : null,
+            'color'       => $params['color'] ?? 'blue',
+            'tabindex'    => $params['tabindex'] ?? null,
             'disabled'    => isset($params['disabled']) ? true : false,
         ));
     }

@@ -26,7 +26,7 @@ function concat_files(array $files)
 
 function session_get($key)
 {
-    return isset($_SESSION[$key]) ? $_SESSION[$key] : null;
+    return $_SESSION[$key] ?? null;
 }
 
 function session_set($key, $value)

@@ -126,8 +126,8 @@ class OAuth2 extends Base
 
             $response = json_decode($this->httpClient->postForm($this->tokenUrl, $params, array('Accept: application/json')), true);
 
-            $this->tokenType = isset($response['token_type']) ? $response['token_type'] : '';
-            $this->accessToken = isset($response['access_token']) ? $response['access_token'] : '';
+            $this->tokenType = $response['token_type'] ?? '';
+            $this->accessToken = $response['access_token'] ?? '';
         }
 
         return $this->accessToken;

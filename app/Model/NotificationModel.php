@@ -72,7 +72,7 @@ class NotificationModel extends Base
             return $eventData['tasks'][0]['id'];
         }
 
-        return isset($eventData['task']['id']) ? $eventData['task']['id'] : 0;
+        return $eventData['task']['id'] ?? 0;
     }
 
     /**

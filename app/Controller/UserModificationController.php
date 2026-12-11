@@ -48,20 +48,20 @@ class UserModificationController extends BaseController
         $user = $this->getUser();
         $values = $this->request->getValues();
         $taskSearchAllFieldsFormKey = str_replace('.', '_', UserMetadataModel::KEY_TASK_SEARCH_ALL_FIELDS);
-        $taskSearchAllFields = isset($values[$taskSearchAllFieldsFormKey]) ? $values[$taskSearchAllFieldsFormKey] : 0;
+        $taskSearchAllFields = $values[$taskSearchAllFieldsFormKey] ?? 0;
         unset($values[UserMetadataModel::KEY_TASK_SEARCH_ALL_FIELDS]);
         unset($values[$taskSearchAllFieldsFormKey]);
 
         if (! $this->userSession->isAdmin()) {
             $values = array(
                 'id' => $this->userSession->getId(),
-                'username' => isset($values['username']) ? $values['username'] : '',
-                'name' => isset($values['name']) ? $values['name'] : '',
-                'email' => isset($values['email']) ? $values['email'] : '',
-                'theme' => isset($values['theme']) ? $values['theme'] : '',
-                'timezone' => isset($values['timezone']) ? $values['timezone'] : '',
-                'language' => isset($values['language']) ? $values['language'] : '',
-                'filter' => isset($values['filter']) ? $values['filter'] : '',
+                'username' => $values['username'] ?? '',
+                'name' => $values['name'] ?? '',
+                'email' => $values['email'] ?? '',
+                'theme' => $values['theme'] ?? '',
+                'timezone' => $values['timezone'] ?? '',
+                'language' => $values['language'] ?? '',
+                'filter' => $values['filter'] ?? '',
             );
         }
 

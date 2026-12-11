@@ -215,7 +215,7 @@ class CommentModel extends Base
             return $values;
         }
 
-        $visibility = isset($values['visibility']) ? $values['visibility'] : Role::APP_USER;
+        $visibility = $values['visibility'] ?? Role::APP_USER;
         $userRole = $this->userSession->getRole();
 
         if ($userRole === Role::APP_MANAGER && $visibility === Role::APP_ADMIN) {

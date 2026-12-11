@@ -27,7 +27,7 @@ class UserDistributionAnalytic extends Base
         $users = $this->projectUserRoleModel->getAssignableUsersList($project_id);
 
         foreach ($tasks as $task) {
-            $user = isset($users[$task['owner_id']]) ? $users[$task['owner_id']] : $users[0];
+            $user = $users[$task['owner_id']] ?? $users[0];
             $total++;
 
             if (! isset($metrics[$user])) {
