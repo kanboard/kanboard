@@ -329,10 +329,10 @@ class SubtaskModel extends Base
         $this->prepare($values);
 
         $values['position'] = $this->getLastPosition($values['task_id']) + 1;
-        $values['status'] = $values['status'] ?? self::STATUS_TODO;
-        $values['time_estimated'] = $values['time_estimated'] ?? 0;
-        $values['time_spent'] = $values['time_spent'] ?? 0;
-        $values['user_id'] = $values['user_id'] ?? 0;
+        $values['status'] ??= self::STATUS_TODO;
+        $values['time_estimated'] ??= 0;
+        $values['time_spent'] ??= 0;
+        $values['user_id'] ??= 0;
         $this->hook->reference('model:subtask:creation:prepare', $values);
     }
 }
