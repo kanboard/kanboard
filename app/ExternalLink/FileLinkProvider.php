@@ -60,7 +60,7 @@ class FileLinkProvider extends BaseLinkProvider implements ExternalLinkProviderI
      */
     public function match()
     {
-        if (strpos($this->userInput, '://') === false) {
+        if (!str_contains($this->userInput, '://')) {
             return false;
         }
 

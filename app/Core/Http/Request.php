@@ -563,7 +563,7 @@ class Request extends Base
             }
 
             $mask = null;
-            if (strpos($network, '/') !== false) {
+            if (str_contains($network, '/')) {
                 list($networkAddress, $mask) = explode('/', $network, 2);
             } else {
                 $networkAddress = $network;

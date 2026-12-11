@@ -590,7 +590,7 @@ class Client extends Base
 
         if (filter_var($host, FILTER_VALIDATE_IP) !== false) {
             $ipAddresses = [$host];
-        } elseif (strpos($host, ':') !== false || $this->isNumericHost($host)) {
+        } elseif (str_contains($host, ':') || $this->isNumericHost($host)) {
             // Invalid IPv6 literal, or alternative IPv4 notation (decimal, octal, hexadecimal, shortened)
             // that libraries interpret differently
             return null;
@@ -748,7 +748,7 @@ class Client extends Base
      */
     private function getCurlConnectTo($ipAddress)
     {
-        return '::'.(strpos($ipAddress, ':') !== false ? '['.$ipAddress.']' : $ipAddress).':';
+        return '::'.(str_contains($ipAddress, ':') ? '['.$ipAddress.']' : $ipAddress).':';
     }
 
     /**
@@ -774,7 +774,7 @@ class Client extends Base
         }
 
         $pinnedUrl = strtolower($components['scheme']).'://'.$userInfo;
-        $pinnedUrl .= (strpos($ipAddress, ':') !== false ? '['.$ipAddress.']' : $ipAddress).$port;
+        $pinnedUrl .= (str_contains($ipAddress, ':') ? '['.$ipAddress.']' : $ipAddress).$port;
         $pinnedUrl .= isset($components['path']) ? $components['path'] : '/';
         $pinnedUrl .= isset($components['query']) ? '?'.$components['query'] : '';
 

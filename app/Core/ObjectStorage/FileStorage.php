@@ -152,7 +152,7 @@ class FileStorage implements ObjectStorageInterface
 
     private function createFolder(string $key)
     {
-        $folder = strpos($key, DIRECTORY_SEPARATOR) !== false ? $this->baseDir.DIRECTORY_SEPARATOR.dirname($key) : $this->baseDir;
+        $folder = str_contains($key, DIRECTORY_SEPARATOR) ? $this->baseDir.DIRECTORY_SEPARATOR.dirname($key) : $this->baseDir;
 
         if (! is_dir($folder) && ! mkdir($folder, 0o755, true)) {
             throw new ObjectStorageException('Unable to create folder: '.$folder);
