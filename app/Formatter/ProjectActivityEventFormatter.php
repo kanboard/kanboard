@@ -72,7 +72,7 @@ class ProjectActivityEventFormatter extends BaseFormatter implements FormatterIn
     protected function canSeeComment(array $comment)
     {
         $visibility = $comment['visibility'] ?? Role::APP_USER;
-        $role = $this->role !== null ? $this->role : $this->userSession->getRole();
+        $role = $this->role ?? $this->userSession->getRole();
 
         switch ($visibility) {
             case Role::APP_USER:

@@ -51,8 +51,8 @@ class Client extends Base
                 $recipientName,
                 $subject,
                 $html,
-                is_null($authorName) ? $this->getAuthorName() : $authorName,
-                is_null($authorEmail) ? $this->getAuthorEmail() : $authorEmail
+                $authorName ?? $this->getAuthorName(),
+                $authorEmail ?? $this->getAuthorEmail()
             ));
         }
 
