@@ -78,7 +78,7 @@ class UserSession extends Base
     public function getCredentialsFingerprint()
     {
         $user = session_get('user');
-        return isset($user['credentials_fingerprint']) ? $user['credentials_fingerprint'] : '';
+        return $user['credentials_fingerprint'] ?? '';
     }
 
     /**

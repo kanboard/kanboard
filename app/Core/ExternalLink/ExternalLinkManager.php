@@ -107,7 +107,7 @@ class ExternalLinkManager extends Base
     {
         $provider = $this->getProvider($type);
         $dependencies = $provider->getDependencies();
-        return isset($dependencies[$dependency]) ? $dependencies[$dependency] : $dependency;
+        return $dependencies[$dependency] ?? $dependency;
     }
 
     /**

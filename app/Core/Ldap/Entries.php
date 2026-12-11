@@ -57,6 +57,6 @@ class Entries
      */
     public function getFirstEntry()
     {
-        return new Entry(isset($this->entries[0]) ? $this->entries[0] : array());
+        return new Entry($this->entries[0] ?? array());
     }
 }

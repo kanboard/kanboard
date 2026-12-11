@@ -68,7 +68,7 @@ class Entry
             return $default;
         }
 
-        return isset($this->entry[$attribute][0]) ? $this->entry[$attribute][0] : $default;
+        return $this->entry[$attribute][0] ?? $default;
     }
 
     /**
@@ -79,7 +79,7 @@ class Entry
      */
     public function getDn()
     {
-        return isset($this->entry['dn']) ? $this->entry['dn'] : '';
+        return $this->entry['dn'] ?? '';
     }
 
     /**

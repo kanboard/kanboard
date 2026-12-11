@@ -64,7 +64,7 @@ class SubtaskController extends BaseController
         $task = $this->getTask();
         $values = $this->request->getValues();
         $values['task_id'] = $task['id'];
-        $subtasks = explode("\r\n", isset($values['title']) ? $values['title'] : '');
+        $subtasks = explode("\r\n", $values['title'] ?? '');
         $subtasksAdded = 0;
 
         foreach ($subtasks as $subtask) {

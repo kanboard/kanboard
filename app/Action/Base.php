@@ -176,7 +176,7 @@ abstract class Base extends \Kanboard\Core\Base
      */
     public function getParam($name, $default = null)
     {
-        return isset($this->params[$name]) ? $this->params[$name] : $default;
+        return $this->params[$name] ?? $default;
     }
 
     /**

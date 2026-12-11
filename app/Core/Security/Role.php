@@ -71,6 +71,6 @@ class Role
     public function getRoleName($role)
     {
         $roles = $this->getApplicationRoles() + $this->getProjectRoles();
-        return isset($roles[$role]) ? $roles[$role] : t('Unknown');
+        return $roles[$role] ?? t('Unknown');
     }
 }

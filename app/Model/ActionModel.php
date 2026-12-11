@@ -108,7 +108,7 @@ class ActionModel extends Base
     private function attachParamsToActions(array &$actions, array &$params)
     {
         foreach ($actions as &$action) {
-            $action['params'] = isset($params[$action['id']]) ? $params[$action['id']] : array();
+            $action['params'] = $params[$action['id']] ?? array();
         }
 
         return $actions;

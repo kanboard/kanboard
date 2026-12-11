@@ -63,7 +63,7 @@ class MetadataCacheDecorator
             $this->cache->set($this->getCacheKey(), $metadata);
         }
 
-        return isset($metadata[$key]) ? $metadata[$key] : $default;
+        return $metadata[$key] ?? $default;
     }
 
     /**

@@ -44,8 +44,8 @@ class UserCredentialController extends BaseController
         if (! $this->userSession->isAdmin()) {
             $values = array(
                 'id' => $this->userSession->getId(),
-                'password' => isset($values['password']) ? $values['password'] : '',
-                'confirmation' => isset($values['confirmation']) ? $values['confirmation'] : '',
+                'password' => $values['password'] ?? '',
+                'confirmation' => $values['confirmation'] ?? '',
             );
         }
 

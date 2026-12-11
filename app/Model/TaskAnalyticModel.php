@@ -51,7 +51,7 @@ class TaskAnalyticModel extends Base
         $sums = $this->transitionModel->getTimeSpentByTask($task['id']);
 
         foreach ($columns as $column_id => $column_title) {
-            $time_spent = isset($sums[$column_id]) ? $sums[$column_id] : 0;
+            $time_spent = $sums[$column_id] ?? 0;
 
             if ($task['column_id'] == $column_id) {
                 $time_spent += ($task['date_completed'] ?: time()) - $task['date_moved'];

@@ -102,7 +102,7 @@ class BoardColumnFormatter extends BaseFormatter implements FormatterInterface
             if (empty($this->taskCountBySwimlaneAndColumn)) {
                 $column['column_nb_open_tasks'] = $column['nb_open_tasks'];
             } else {
-                $column['column_nb_open_tasks'] = isset($this->taskCountBySwimlaneAndColumn[$this->swimlaneId][$column['id']]) ? $this->taskCountBySwimlaneAndColumn[$this->swimlaneId][$column['id']] : 0;
+                $column['column_nb_open_tasks'] = $this->taskCountBySwimlaneAndColumn[$this->swimlaneId][$column['id']] ?? 0;
             }
         }
 

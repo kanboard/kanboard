@@ -70,8 +70,8 @@ class UserNotificationModel extends Base
      */
     private function canSeeComment(array $user, array $comment)
     {
-        $visibility = isset($comment['visibility']) ? $comment['visibility'] : Role::APP_USER;
-        $role = isset($user['role']) ? $user['role'] : '';
+        $visibility = $comment['visibility'] ?? Role::APP_USER;
+        $role = $user['role'] ?? '';
 
         switch ($visibility) {
             case Role::APP_USER:

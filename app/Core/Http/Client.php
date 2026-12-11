@@ -775,7 +775,7 @@ class Client extends Base
 
         $pinnedUrl = strtolower($components['scheme']).'://'.$userInfo;
         $pinnedUrl .= (str_contains($ipAddress, ':') ? '['.$ipAddress.']' : $ipAddress).$port;
-        $pinnedUrl .= isset($components['path']) ? $components['path'] : '/';
+        $pinnedUrl .= $components['path'] ?? '/';
         $pinnedUrl .= isset($components['query']) ? '?'.$components['query'] : '';
 
         $headers = array_values(array_filter($headers, function ($header) {

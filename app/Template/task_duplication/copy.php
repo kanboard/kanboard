@@ -17,7 +17,7 @@
         <?= $this->app->component('select-dropdown-autocomplete', array(
             'name'         => 'project_id',
             'items'        => $projects_list,
-            'defaultValue' => isset($values['project_id']) ? $values['project_id'] : null,
+            'defaultValue' => $values['project_id'] ?? null,
             'placeholder'  => t('Choose a project'),
             'replace'      => array(
                 'regex' => 'PROJECT_ID',

@@ -73,7 +73,7 @@ class MailNotification extends Base implements NotificationInterface
     {
         return sprintf(
             '[%s] %s',
-            isset($eventData['project_name']) ? $eventData['project_name'] : $eventData['task']['project_name'],
+            $eventData['project_name'] ?? $eventData['task']['project_name'],
             $this->notificationModel->getTitleWithoutAuthor($eventName, $eventData)
         );
     }

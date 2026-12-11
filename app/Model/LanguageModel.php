@@ -196,7 +196,7 @@ class LanguageModel extends Base
 
         $lang = $this->getCurrentLanguage();
 
-        return isset($languages[$lang]) ? $languages[$lang] : 'en';
+        return $languages[$lang] ?? 'en';
     }
 
     /**

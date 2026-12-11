@@ -39,7 +39,7 @@ class MemoryCache extends BaseCache
      */
     public function get($key)
     {
-        return isset($this->storage[$key]) ? $this->storage[$key] : null;
+        return $this->storage[$key] ?? null;
     }
 
     /**

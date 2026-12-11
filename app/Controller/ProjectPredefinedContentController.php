@@ -31,7 +31,7 @@ class ProjectPredefinedContentController extends BaseController
         $values = array(
             'id' => $project['id'],
             'name' => $project['name'],
-            'predefined_email_subjects' => isset($values['predefined_email_subjects']) ? $values['predefined_email_subjects'] : '',
+            'predefined_email_subjects' => $values['predefined_email_subjects'] ?? '',
         );
 
         list($valid, $errors) = $this->projectValidator->validateModification($values);
