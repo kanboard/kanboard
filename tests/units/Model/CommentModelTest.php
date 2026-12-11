@@ -3,6 +3,7 @@
 namespace KanboardTests\units\Model;
 
 use KanboardTests\units\Base;
+use Kanboard\Core\Security\Role;
 use Kanboard\Model\TaskCreationModel;
 use Kanboard\Model\ProjectModel;
 use Kanboard\Model\CommentModel;
@@ -106,5 +107,16 @@ class CommentModelTest extends Base
 
         $this->assertEquals(1, $commentModel->getProjectId(1));
         $this->assertSame(0, $commentModel->getProjectId(2));
+    }
+
+    public function testGetVisibilitiesByRole()
+    {
+        $this->assertSame(array(Role::APP_USER, Role::APP_MANAGER, Role::APP_ADMIN), CommentModel::getVisibilitiesByRole(Role::APP_ADMIN));
+        $this->assertSame(array(Role::APP_USER, Role::APP_MANAGER), CommentModel::getVisibilitiesByRole(Role::APP_MANAGER));
+        $this->assertSame(array(Role::APP_USER), CommentModel::getVisibilitiesByRole(Role::APP_USER));
+        $this->assertSame(array(Role::APP_USER), CommentModel::getVisibilitiesByRole(''));
+        $this->assertSame(array(Role::APP_USER), CommentModel::getVisibilitiesByRole(null));
+        $this->assertSame(array(Role::APP_USER), CommentModel::getVisibilitiesByRole('unknown'));
+        $this->assertSame(array(Role::APP_USER), CommentModel::getVisibilitiesByRole(true));
     }
 }

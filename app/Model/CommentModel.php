@@ -31,6 +31,29 @@ class CommentModel extends Base
     const EVENT_USER_MENTION = 'comment.user.mention';
 
     /**
+     * Get the comment visibilities that an application role is allowed to see
+     *
+     * Unknown or empty roles only see comments visible to standard users.
+     *
+     * @static
+     * @access public
+     * @param  string|null $role
+     * @return string[]
+     */
+    public static function getVisibilitiesByRole($role)
+    {
+        if ($role === Role::APP_ADMIN) {
+            return array(Role::APP_USER, Role::APP_MANAGER, Role::APP_ADMIN);
+        }
+
+        if ($role === Role::APP_MANAGER) {
+            return array(Role::APP_USER, Role::APP_MANAGER);
+        }
+
+        return array(Role::APP_USER);
+    }
+
+    /**
      * Get projectId from commentId
      *
      * @access public

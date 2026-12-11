@@ -158,6 +158,7 @@ class FilterProvider implements ServiceProviderInterface
                 ->withFilter(
                     TaskCommentFilter::getInstance()
                     ->setDatabase($c['db'])
+                    ->setCurrentUserRole($c['userSession']->getRole())
                 )
                 ->withFilter(
                     TaskCreationDateFilter::getInstance()
@@ -225,7 +226,8 @@ class FilterProvider implements ServiceProviderInterface
                 )
                 ->withFilter(
                     TaskSearchFilter::getInstance()
-                    ->setDatabase($c['db']),
+                    ->setDatabase($c['db'])
+                    ->setCurrentUserRole($c['userSession']->getRole()),
                     $isSearchAllFieldsEnabled
                 )
                 ->withFilter(new TaskTitleFilter(), ! $isSearchAllFieldsEnabled)
