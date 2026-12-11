@@ -44,7 +44,7 @@ abstract class BaseProcedure extends Base
 
     protected function getClassName()
     {
-        $reflection = new ReflectionClass(get_called_class());
+        $reflection = new ReflectionClass(static::class);
         return $reflection->getShortName();
     }
 }

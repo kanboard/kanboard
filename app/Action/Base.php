@@ -53,7 +53,7 @@ abstract class Base extends \Kanboard\Core\Base
      */
     final public function getName()
     {
-        return '\\'.get_called_class();
+        return '\\'.static::class;
     }
 
     /**

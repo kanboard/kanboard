@@ -76,7 +76,7 @@ abstract class Base extends \Kanboard\Core\Base
      */
     public function getPluginName()
     {
-        return ucfirst(substr(get_called_class(), 16, -7));
+        return ucfirst(substr(static::class, 16, -7));
     }
 
     /**
