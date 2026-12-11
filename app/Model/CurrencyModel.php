@@ -82,7 +82,7 @@ class CurrencyModel extends Base
         $reference = $this->configModel->get('application_currency', 'USD');
 
         if ($reference !== $currency) {
-            $rates = $rates ?? $this->db->hashtable(self::TABLE)->getAll('currency', 'rate');
+            $rates ??= $this->db->hashtable(self::TABLE)->getAll('currency', 'rate');
             $rate = $rates[$currency] ?? 1;
 
             return $rate * $price;
