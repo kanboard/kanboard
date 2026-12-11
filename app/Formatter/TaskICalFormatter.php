@@ -33,7 +33,7 @@ class TaskICalFormatter extends BaseFormatter implements FormatterInterface
      * @access protected
      * @var DateTimeZone|null
      */
-    protected $timezone = null;
+    protected $timezone;
 
     /**
      * Render the task descriptions for readers without account

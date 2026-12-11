@@ -7,10 +7,10 @@ use PHPUnit\Framework\TestCase;
 
 abstract class BaseProcedureTest extends TestCase
 {
-    protected $app = null;
-    protected $admin = null;
-    protected $manager = null;
-    protected $user = null;
+    protected $app;
+    protected $admin;
+    protected $manager;
+    protected $user;
 
     protected $adminUserId = 0;
     protected $managerUserId = 0;

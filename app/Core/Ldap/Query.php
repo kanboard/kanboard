@@ -16,7 +16,7 @@ class Query
      * @access protected
      * @var Client
      */
-    protected $client = null;
+    protected $client;
 
     /**
      * Query result

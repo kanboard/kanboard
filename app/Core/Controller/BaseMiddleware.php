@@ -15,7 +15,7 @@ abstract class BaseMiddleware extends Base
     /**
      * @var BaseMiddleware
      */
-    protected $nextMiddleware = null;
+    protected $nextMiddleware;
 
     /**
      * Execute middleware

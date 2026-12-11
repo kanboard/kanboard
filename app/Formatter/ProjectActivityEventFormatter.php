@@ -13,7 +13,7 @@ class ProjectActivityEventFormatter extends BaseFormatter implements FormatterIn
      * @access protected
      * @var string|null
      */
-    protected $role = null;
+    protected $role;
 
     /**
      * Set the application role used to filter comments

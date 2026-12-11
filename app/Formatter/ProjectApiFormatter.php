@@ -11,7 +11,7 @@ use Kanboard\Core\Filter\FormatterInterface;
  */
 class ProjectApiFormatter extends BaseFormatter implements FormatterInterface
 {
-    protected $project = null;
+    protected $project;
 
     public function withProject($project)
     {
