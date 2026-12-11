@@ -147,7 +147,7 @@ class ConfigModel extends SettingModel
      */
     public function prepare(array $values)
     {
-        if (! empty($values['application_url']) && substr($values['application_url'], -1) !== '/') {
+        if (! empty($values['application_url']) && !str_ends_with($values['application_url'], '/')) {
             $values['application_url'] = $values['application_url'].'/';
         }
 
