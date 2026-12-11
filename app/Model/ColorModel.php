@@ -132,11 +132,7 @@ class ColorModel extends Base
      */
     public function getColorProperties($color_id)
     {
-        if (isset($this->default_colors[$color_id])) {
-            return $this->default_colors[$color_id];
-        }
-
-        return $this->default_colors[$this->getDefaultColor()];
+        return $this->default_colors[$color_id] ?? $this->default_colors[$this->getDefaultColor()];
     }
 
     /**
