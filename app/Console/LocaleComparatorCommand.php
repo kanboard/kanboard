@@ -25,7 +25,7 @@ class LocaleComparatorCommand extends BaseCommand
         $it->rewind();
 
         while ($it->valid()) {
-            if (! $it->isDot() && substr($it->key(), -4) === '.php') {
+            if (! $it->isDot() && str_ends_with($it->key(), '.php')) {
                 $strings = array_merge($strings, $this->search($it->key()));
             }
 
