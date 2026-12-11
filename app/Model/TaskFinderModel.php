@@ -283,7 +283,7 @@ class TaskFinderModel extends Base
      */
     public function getProjectId($task_id)
     {
-        return (int) $this->db->table(TaskModel::TABLE)->eq('id', $task_id)->findOneColumn('project_id') ?: 0;
+        return (int) $this->db->table(TaskModel::TABLE)->eq('id', $task_id)->findOneColumn('project_id');
     }
 
     /**
