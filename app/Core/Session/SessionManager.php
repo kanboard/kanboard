@@ -100,7 +100,7 @@ class SessionManager extends Base
     {
         // Session cookie: HttpOnly and secure flags
         session_set_cookie_params(
-            SESSION_DURATION,
+            max(0, SESSION_DURATION),
             $this->getCookiePath(),
             null,
             $this->request->isHTTPS(),
