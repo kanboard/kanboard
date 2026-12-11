@@ -22,7 +22,7 @@ class ActionManagerTest extends Base
         $actionTaskClose = new TaskClose($this->container);
 
         $actionManager->register($actionTaskClose);
-        $this->assertInstanceOf(get_class($actionTaskClose), $actionManager->getAction($actionTaskClose->getName()));
+        $this->assertInstanceOf($actionTaskClose::class, $actionManager->getAction($actionTaskClose->getName()));
     }
 
     public function testGetActionNotFound()
@@ -78,7 +78,7 @@ class ActionManagerTest extends Base
         $actionManager = new ActionManager($this->container);
         $actionManager->register($actionTaskAssignColorColumn);
 
-        $events = $actionManager->getCompatibleEvents('\\'.get_class($actionTaskAssignColorColumn));
+        $events = $actionManager->getCompatibleEvents('\\'.$actionTaskAssignColorColumn::class);
         $this->assertCount(2, $events);
         $this->assertArrayHasKey(TaskModel::EVENT_CREATE, $events);
         $this->assertArrayHasKey(TaskModel::EVENT_MOVE_COLUMN, $events);
@@ -110,7 +110,7 @@ class ActionManagerTest extends Base
         $actionManager->attachEvents();
         $listeners = $this->dispatcher->getListeners(TaskModel::EVENT_CREATE);
         $this->assertCount(1, $listeners);
-        $this->assertInstanceOf(get_class($actionTaskAssignColorColumn), $listeners[0][0]);
+        $this->assertInstanceOf($actionTaskAssignColorColumn::class, $listeners[0][0]);
 
         $this->assertEquals(1, $listeners[0][0]->getProjectId());
     }
@@ -151,7 +151,7 @@ class ActionManagerTest extends Base
 
         $listeners = $this->dispatcher->getListeners(TaskModel::EVENT_MOVE_COLUMN);
         $this->assertCount(1, $listeners);
-        $this->assertInstanceOf(get_class($actionTaskAssignColorColumn), $listeners[0][0]);
+        $this->assertInstanceOf($actionTaskAssignColorColumn::class, $listeners[0][0]);
 
         $this->assertEquals(2, $listeners[0][0]->getProjectId());
     }
@@ -223,6 +223,6 @@ class ActionManagerTest extends Base
 
         $listeners = $this->dispatcher->getListeners(TaskModel::EVENT_CREATE);
         $this->assertCount(1, $listeners);
-        $this->assertNotInstanceOf(get_class($actionTaskAssignColorColumn), $listeners[0]);
+        $this->assertNotInstanceOf($actionTaskAssignColorColumn::class, $listeners[0]);
     }
 }

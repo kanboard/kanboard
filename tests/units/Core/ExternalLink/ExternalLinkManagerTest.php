@@ -18,8 +18,8 @@ class ExternalLinkManagerTest extends Base
         $externalLinkManager->register($webLinkProvider);
         $externalLinkManager->register($attachmentLinkProvider);
 
-        $this->assertInstanceOf(get_class($webLinkProvider), $externalLinkManager->getProvider($webLinkProvider->getType()));
-        $this->assertInstanceOf(get_class($attachmentLinkProvider), $externalLinkManager->getProvider($attachmentLinkProvider->getType()));
+        $this->assertInstanceOf($webLinkProvider::class, $externalLinkManager->getProvider($webLinkProvider->getType()));
+        $this->assertInstanceOf($attachmentLinkProvider::class, $externalLinkManager->getProvider($attachmentLinkProvider->getType()));
     }
 
     public function testGetProviderNotFound()

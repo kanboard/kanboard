@@ -40,7 +40,7 @@ abstract class Base extends TestCase
         date_default_timezone_set('UTC');
         $_SESSION = array();
         $testName = method_exists($this, 'name') ? $this->name() : $this->getName();
-        $test = get_class($this)."::".$testName;
+        $test = $this::class."::".$testName;
 
         if (DB_DRIVER === 'mysql') {
             $pdo = new PDO('mysql:host='.DB_HOSTNAME, DB_USERNAME, DB_PASSWORD);
@@ -131,7 +131,7 @@ abstract class Base extends TestCase
     protected function tearDown(): void
     {
         $testName = method_exists($this, 'name') ? $this->name() : $this->getName();
-        $test = get_class($this)."::".$testName;
+        $test = $this::class."::".$testName;
         foreach ($this->container['db']->getLogMessages() as $msg) {
             $this->container['logger']->debug('SQL: '.$msg);
         }

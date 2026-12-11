@@ -25,7 +25,7 @@ class JobHandler extends Base
     public function serializeJob(BaseJob $job)
     {
         return new Job(array(
-            'class' => get_class($job),
+            'class' => $job::class,
             'params' => $job->getJobParams(),
             'user_id' => $this->userSession->getId(),
         ));
