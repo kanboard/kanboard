@@ -18,7 +18,7 @@ class ProjectCreationControllerTest extends Base
         try {
             (new ProjectCreationController($this->container))->save();
             $this->fail('A team project created by a regular user must be rejected');
-        } catch (AccessForbiddenException $e) {
+        } catch (AccessForbiddenException) {
             $this->assertEmpty($this->container['projectModel']->getAll());
         }
     }
@@ -55,7 +55,7 @@ class ProjectCreationControllerTest extends Base
         try {
             (new ProjectCreationController($this->container))->save();
             $this->fail('A personal project must be rejected when they are disabled');
-        } catch (AccessForbiddenException $e) {
+        } catch (AccessForbiddenException) {
             $this->assertEmpty($this->container['projectModel']->getAll());
         }
     }
@@ -94,7 +94,7 @@ class ProjectCreationControllerTest extends Base
         try {
             (new ProjectCreationController($this->container))->save();
             $this->fail('A personal project must be rejected when they are disabled');
-        } catch (AccessForbiddenException $e) {
+        } catch (AccessForbiddenException) {
             $this->assertCount(1, $this->container['projectModel']->getAll());
         }
     }

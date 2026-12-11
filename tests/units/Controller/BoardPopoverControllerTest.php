@@ -39,7 +39,7 @@ class BoardPopoverControllerTest extends Base
         try {
             (new BoardPopoverController($this->container))->closeColumnTasks();
             $this->fail('The column restriction must be applied');
-        } catch (AccessForbiddenException $e) {
+        } catch (AccessForbiddenException) {
             $this->assertEquals(1, $this->container['taskFinderModel']->getById(1)['is_active']);
             $this->assertEquals(1, $this->container['taskFinderModel']->getById(2)['is_active']);
         }

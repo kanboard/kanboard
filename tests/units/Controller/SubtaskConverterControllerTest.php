@@ -24,7 +24,7 @@ class SubtaskConverterControllerTest extends Base
         try {
             (new SubtaskConverterController($this->container))->save();
             $this->fail('The conversion must require a valid CSRF token');
-        } catch (AccessForbiddenException $e) {
+        } catch (AccessForbiddenException) {
             $this->assertNotEmpty($this->container['subtaskModel']->getById(1));
             $this->assertEmpty($this->container['taskFinderModel']->getById(2));
         }
@@ -38,7 +38,7 @@ class SubtaskConverterControllerTest extends Base
         try {
             (new SubtaskConverterController($this->container))->save();
             $this->fail('The conversion must require a valid CSRF token');
-        } catch (AccessForbiddenException $e) {
+        } catch (AccessForbiddenException) {
             $this->assertNotEmpty($this->container['subtaskModel']->getById(1));
             $this->assertEmpty($this->container['taskFinderModel']->getById(2));
         }

@@ -23,7 +23,7 @@ class ActionCreationControllerTest extends Base
         try {
             $controller->save();
             $this->fail('An action with an inaccessible destination project must be rejected');
-        } catch (AccessForbiddenException $e) {
+        } catch (AccessForbiddenException) {
             $this->assertEmpty($this->container['actionModel']->getAllByProject(1));
         }
     }
@@ -38,7 +38,7 @@ class ActionCreationControllerTest extends Base
         try {
             $controller->save();
             $this->fail('An action with a destination project where the user cannot create tasks must be rejected');
-        } catch (AccessForbiddenException $e) {
+        } catch (AccessForbiddenException) {
             $this->assertEmpty($this->container['actionModel']->getAllByProject(1));
         }
     }

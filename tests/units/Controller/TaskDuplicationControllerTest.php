@@ -41,7 +41,7 @@ class TaskDuplicationControllerTest extends Base
         try {
             $controller->copy();
             $this->fail('A project viewer must not be able to copy a task into the project');
-        } catch (AccessForbiddenException $e) {
+        } catch (AccessForbiddenException) {
             $this->assertEquals(0, $this->container['taskFinderModel']->countByProjectId(2));
         }
     }
@@ -56,7 +56,7 @@ class TaskDuplicationControllerTest extends Base
         try {
             $controller->move();
             $this->fail('A project viewer must not be able to move a task into the project');
-        } catch (AccessForbiddenException $e) {
+        } catch (AccessForbiddenException) {
             $this->assertEquals(1, $this->container['taskFinderModel']->getProjectId(1));
         }
     }
@@ -73,7 +73,7 @@ class TaskDuplicationControllerTest extends Base
         try {
             $controller->move();
             $this->fail('A custom role without task creation must not be able to move a task into the project');
-        } catch (AccessForbiddenException $e) {
+        } catch (AccessForbiddenException) {
             $this->assertEquals(1, $this->container['taskFinderModel']->getProjectId(1));
         }
     }
@@ -101,7 +101,7 @@ class TaskDuplicationControllerTest extends Base
         try {
             $controller->move();
             $this->fail('A custom role without task move must not be able to move a task out of the project');
-        } catch (AccessForbiddenException $e) {
+        } catch (AccessForbiddenException) {
             $this->assertEquals(1, $this->container['taskFinderModel']->getProjectId(1));
         }
     }
@@ -118,7 +118,7 @@ class TaskDuplicationControllerTest extends Base
         try {
             $controller->move();
             $this->fail('A custom role limited to moves between columns must not be able to move a task out of the project');
-        } catch (AccessForbiddenException $e) {
+        } catch (AccessForbiddenException) {
             $this->assertEquals(1, $this->container['taskFinderModel']->getProjectId(1));
         }
     }
@@ -150,7 +150,7 @@ class TaskDuplicationControllerTest extends Base
         try {
             $controller->copy();
             $this->fail('The column restriction of the destination column must be applied');
-        } catch (AccessForbiddenException $e) {
+        } catch (AccessForbiddenException) {
             $this->assertEquals(0, $this->container['taskFinderModel']->countByProjectId(2));
         }
     }
@@ -221,7 +221,7 @@ class TaskDuplicationControllerTest extends Base
         try {
             $controller->duplicate();
             $this->fail('A custom role without task creation must not be able to duplicate a task');
-        } catch (AccessForbiddenException $e) {
+        } catch (AccessForbiddenException) {
             $this->assertEquals(1, $this->container['taskFinderModel']->countByProjectId(1));
         }
     }
@@ -238,7 +238,7 @@ class TaskDuplicationControllerTest extends Base
         try {
             $controller->duplicate();
             $this->fail('The column restriction must be applied when duplicating a task');
-        } catch (AccessForbiddenException $e) {
+        } catch (AccessForbiddenException) {
             $this->assertEquals(1, $this->container['taskFinderModel']->countByProjectId(1));
         }
     }

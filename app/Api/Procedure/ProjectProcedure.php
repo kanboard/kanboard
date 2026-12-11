@@ -144,7 +144,7 @@ class ProjectProcedure extends BaseProcedure
 
         try {
             ProjectAuthorization::getInstance($this->container)->check($this->getClassName(), $method, $project['id']);
-        } catch (AccessDeniedException $e) {
+        } catch (AccessDeniedException) {
             return false;
         }
 
