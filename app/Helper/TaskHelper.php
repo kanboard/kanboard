@@ -111,8 +111,7 @@ class TaskHelper extends Base
 
     public function renderColorField(array $values)
     {
-        $html = $this->helper->form->colorSelect('color_id', $values);
-        return $html;
+        return $this->helper->form->colorSelect('color_id', $values);
     }
 
     public function renderAssigneeField(array $users, array $values, array $errors = array(), array $attributes = array())

@@ -49,9 +49,7 @@ class SubtaskController extends BaseController
             'user_id' => $task['owner_id'],
             'another_subtask' => $this->request->getIntegerParam('another_subtask', 0)
         );
-
-        $values = $this->hook->merge('controller:subtask:form:default', $values, array('default_values' => $values));
-        return $values;
+        return $this->hook->merge('controller:subtask:form:default', $values, array('default_values' => $values));
     }
 
     /**

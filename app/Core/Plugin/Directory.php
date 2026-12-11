@@ -23,8 +23,7 @@ class Directory extends BaseCore
     {
         $plugins = $this->httpClient->getJson($url);
         $plugins = array_filter($plugins, array($this, 'isCompatible'));
-        $plugins = array_filter($plugins, array($this, 'isInstallable'));
-        return $plugins;
+        return array_filter($plugins, array($this, 'isInstallable'));
     }
 
     /**

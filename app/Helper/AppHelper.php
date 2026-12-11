@@ -151,9 +151,8 @@ class AppHelper extends Base
         $format = $this->dateParser->getUserDateFormat();
         $format = str_replace('m', 'mm', $format);
         $format = str_replace('Y', 'yy', $format);
-        $format = str_replace('d', 'dd', $format);
 
-        return $format;
+        return str_replace('d', 'dd', $format);
     }
 
     /**
@@ -168,9 +167,8 @@ class AppHelper extends Base
         $format = str_replace('H', 'HH', $format);
         $format = str_replace('i', 'mm', $format);
         $format = str_replace('g', 'h', $format);
-        $format = str_replace('a', 'tt', $format);
 
-        return $format;
+        return str_replace('a', 'tt', $format);
     }
 
     /**

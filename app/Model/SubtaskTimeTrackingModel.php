@@ -41,8 +41,7 @@ class SubtaskTimeTrackingModel extends Base
         // in SubtaskModel::getQuery()
         $sql = substr_replace($sql, $user_id, strpos($sql, '?'), 1);
         $sql = substr_replace($sql, 0, strpos($sql, '?'), 1);
-        $sql = substr_replace($sql, SubtaskModel::TABLE.'.id', strpos($sql, '?'), 1);
-        return $sql;
+        return substr_replace($sql, SubtaskModel::TABLE.'.id', strpos($sql, '?'), 1);
     }
 
     /**

@@ -60,7 +60,7 @@ class TransitionExport extends Base
      */
     protected function format(array $transition)
     {
-        $values = array(
+        return array(
             (int) $transition['id'],
             $transition['title'],
             $transition['src_column'],
@@ -69,7 +69,5 @@ class TransitionExport extends Base
             date($this->dateParser->getUserDateTimeFormat(), $transition['date']),
             round($transition['time_spent'] / 3600, 2)
         );
-
-        return $values;
     }
 }
