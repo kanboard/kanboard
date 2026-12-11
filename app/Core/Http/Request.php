@@ -580,7 +580,13 @@ class Request extends Base
             }
 
             $maxMask = strlen($networkBinary) * 8;
-            $mask = ($mask === null || $mask === '') ? $maxMask : max(0, min((int) $mask, $maxMask));
+            if ($mask === null || $mask === '') {
+                $mask = $maxMask;
+            } elseif (ctype_digit($mask) && (int) $mask <= $maxMask) {
+                $mask = (int) $mask;
+            } else {
+                continue;
+            }
 
             if ($this->ipMatchesNetwork($ipBinary, $networkBinary, $mask)) {
                 return true;
