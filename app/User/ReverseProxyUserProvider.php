@@ -117,11 +117,7 @@ class ReverseProxyUserProvider implements UserProviderInterface
             return Role::APP_ADMIN;
         }
 
-        if (isset($this->userProfile['role'])) {
-            return $this->userProfile['role'];
-        }
-
-        return Role::APP_USER;
+        return $this->userProfile['role'] ?? Role::APP_USER;
     }
 
     /**
