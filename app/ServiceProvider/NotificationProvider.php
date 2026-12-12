@@ -25,14 +25,14 @@ class NotificationProvider implements ServiceProviderInterface
      */
     public function register(Container $container)
     {
-        $container['userNotificationTypeModel'] = function ($container) {
+        $container['userNotificationTypeModel'] = function ($container): UserNotificationTypeModel {
             $type = new UserNotificationTypeModel($container);
             $type->setType(MailNotification::TYPE, t('Email'), '\Kanboard\Notification\MailNotification');
             $type->setType(WebNotification::TYPE, t('Web'), '\Kanboard\Notification\WebNotification');
             return $type;
         };
 
-        $container['projectNotificationTypeModel'] = function ($container) {
+        $container['projectNotificationTypeModel'] = function ($container): ProjectNotificationTypeModel {
             $type = new ProjectNotificationTypeModel($container);
             $type->setType('webhook', 'Webhook', '\Kanboard\Notification\WebhookNotification', true);
             $type->setType('activity_stream', 'ActivityStream', '\Kanboard\Notification\ActivityStreamNotification', true);

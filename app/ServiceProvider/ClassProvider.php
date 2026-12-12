@@ -172,15 +172,15 @@ class ClassProvider implements ServiceProviderInterface
     {
         Tool::buildDIC($container, $this->classes);
 
-        $container['paginator'] = $container->factory(function ($c) {
+        $container['paginator'] = $container->factory(function ($c): Paginator {
             return new Paginator($c);
         });
 
-        $container['oauth'] = $container->factory(function ($c) {
+        $container['oauth'] = $container->factory(function ($c): OAuth2 {
             return new OAuth2($c);
         });
 
-        $container['httpClient'] = function ($c) {
+        $container['httpClient'] = function ($c): HttpClient {
             return new HttpClient($c);
         };
 

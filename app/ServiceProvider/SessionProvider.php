@@ -23,11 +23,11 @@ class SessionProvider implements ServiceProviderInterface
      */
     public function register(Container $container)
     {
-        $container['sessionManager'] = function ($c) {
+        $container['sessionManager'] = function ($c): SessionManager {
             return new SessionManager($c);
         };
 
-        $container['flash'] = function ($c) {
+        $container['flash'] = function ($c): FlashMessage {
             return new FlashMessage($c);
         };
 

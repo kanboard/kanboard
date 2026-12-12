@@ -70,7 +70,7 @@ class FilterProvider implements ServiceProviderInterface
 
     public function createUserFilter(Container $container)
     {
-        $container['userQuery'] = $container->factory(function ($c) {
+        $container['userQuery'] = $container->factory(function ($c): QueryBuilder {
             $builder = new QueryBuilder();
             $builder->withQuery($c['db']->table(UserModel::TABLE));
             return $builder;
@@ -81,25 +81,25 @@ class FilterProvider implements ServiceProviderInterface
 
     public function createProjectFilter(Container $container)
     {
-        $container['projectGroupRoleQuery'] = $container->factory(function ($c) {
+        $container['projectGroupRoleQuery'] = $container->factory(function ($c): QueryBuilder {
             $builder = new QueryBuilder();
             $builder->withQuery($c['db']->table(ProjectGroupRoleModel::TABLE));
             return $builder;
         });
 
-        $container['projectUserRoleQuery'] = $container->factory(function ($c) {
+        $container['projectUserRoleQuery'] = $container->factory(function ($c): QueryBuilder {
             $builder = new QueryBuilder();
             $builder->withQuery($c['db']->table(ProjectUserRoleModel::TABLE));
             return $builder;
         });
 
-        $container['projectQuery'] = $container->factory(function ($c) {
+        $container['projectQuery'] = $container->factory(function ($c): QueryBuilder {
             $builder = new QueryBuilder();
             $builder->withQuery($c['db']->table(ProjectModel::TABLE));
             return $builder;
         });
 
-        $container['projectActivityLexer'] = $container->factory(function ($c) {
+        $container['projectActivityLexer'] = $container->factory(function ($c): LexerBuilder {
             $builder = new LexerBuilder();
             $builder
                 ->withQuery($c['projectActivityModel']->getQuery())
@@ -119,7 +119,7 @@ class FilterProvider implements ServiceProviderInterface
             return $builder;
         });
 
-        $container['projectActivityQuery'] = $container->factory(function ($c) {
+        $container['projectActivityQuery'] = $container->factory(function ($c): QueryBuilder {
             $builder = new QueryBuilder();
             $builder->withQuery($c['projectActivityModel']->getQuery());
 
@@ -131,13 +131,13 @@ class FilterProvider implements ServiceProviderInterface
 
     public function createTaskFilter(Container $container)
     {
-        $container['taskQuery'] = $container->factory(function ($c) {
+        $container['taskQuery'] = $container->factory(function ($c): QueryBuilder {
             $builder = new QueryBuilder();
             $builder->withQuery($c['taskFinderModel']->getExtendedQuery());
             return $builder;
         });
 
-        $container['taskLexer'] = $container->factory(function ($c) {
+        $container['taskLexer'] = $container->factory(function ($c): LexerBuilder {
             $builder = new LexerBuilder();
             $isSearchAllFieldsEnabled = $c['userMetadataCacheDecorator']->get(UserMetadataModel::KEY_TASK_SEARCH_ALL_FIELDS, 0) == 1;
 

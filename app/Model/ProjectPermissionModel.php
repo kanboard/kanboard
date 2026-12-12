@@ -105,7 +105,7 @@ class ProjectPermissionModel extends Base
     public function getMembersWithEmail($project_id)
     {
         $members = $this->getMembers($project_id);
-        return array_filter($members, function (array $user) {
+        return array_filter($members, function (array $user): bool {
             return ! empty($user['email']);
         });
     }

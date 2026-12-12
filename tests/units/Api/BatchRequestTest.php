@@ -17,7 +17,7 @@ class BatchRequestTest extends TestCase
             {"jsonrpc": "2.0", "method": "getVersion", "id": 3}
         ]');
 
-        $server->register('getVersion', function () {
+        $server->register('getVersion', function (): string {
             return '1.2.3';
         });
 
@@ -42,7 +42,7 @@ class BatchRequestTest extends TestCase
             {"jsonrpc": "2.0", "method": "getProjectById", "id": 2}
         ]');
 
-        $server->register('getVersion', function () {
+        $server->register('getVersion', function (): string {
             return '1.2.3';
         });
 

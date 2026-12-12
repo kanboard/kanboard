@@ -164,7 +164,7 @@ class ProjectUserRoleModel extends Base
 
         $directUserIds = array_flip($this->db->table(self::TABLE)->eq('project_id', $project_id)->findAllByColumn('user_id'));
 
-        $groupMembers = array_filter($this->projectGroupRoleModel->getAssignableUsers($project_id), function (array $user) use ($directUserIds) {
+        $groupMembers = array_filter($this->projectGroupRoleModel->getAssignableUsers($project_id), function (array $user) use ($directUserIds): bool {
             return ! isset($directUserIds[$user['id']]);
         });
 

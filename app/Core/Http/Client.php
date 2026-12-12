@@ -775,7 +775,7 @@ class Client extends Base
         $pinnedUrl .= $components['path'] ?? '/';
         $pinnedUrl .= isset($components['query']) ? '?'.$components['query'] : '';
 
-        $headers = array_values(array_filter($headers, function ($header) {
+        $headers = array_values(array_filter($headers, function ($header): bool {
             return stripos(ltrim($header), 'host:') !== 0;
         }));
 
