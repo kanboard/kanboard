@@ -41,9 +41,8 @@ class ProjectNotificationModel extends Base
      * so they receive only the comments that standard users can see.
      *
      * @access private
-     * @return bool
      */
-    private function hasRestrictedComment(array $event_data)
+    private function hasRestrictedComment(array $event_data): bool
     {
         return isset($event_data['comment']['visibility']) && $event_data['comment']['visibility'] !== Role::APP_USER;
     }

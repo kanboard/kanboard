@@ -39,12 +39,12 @@ function session_remove($key)
     unset($_SESSION[$key]);
 }
 
-function session_exists($key)
+function session_exists($key): bool
 {
     return isset($_SESSION[$key]);
 }
 
-function session_is_true($key)
+function session_is_true($key): bool
 {
     return isset($_SESSION[$key]) && $_SESSION[$key] === true;
 }

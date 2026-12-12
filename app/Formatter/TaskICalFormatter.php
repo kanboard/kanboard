@@ -237,9 +237,8 @@ class TaskICalFormatter extends BaseFormatter implements FormatterInterface
      * A date at midnight has no time, like the due dates shown on the board
      *
      * @access private
-     * @return bool
      */
-    private function isDateOnly(DateTimeImmutable $date)
+    private function isDateOnly(DateTimeImmutable $date): bool
     {
         return $date->format('Hi') === '0000';
     }

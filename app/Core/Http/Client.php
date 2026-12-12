@@ -668,9 +668,8 @@ class Client extends Base
      *
      * @access private
      * @param  string     $host
-     * @return bool
      */
-    private function isNumericHost($host)
+    private function isNumericHost($host): bool
     {
         $labels = explode('.', $host);
         return preg_match('/^(0x[0-9a-f]*|[0-9]+)$/i', end($labels)) === 1;

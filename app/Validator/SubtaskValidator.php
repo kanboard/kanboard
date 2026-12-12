@@ -118,9 +118,8 @@ class SubtaskValidator extends BaseValidator
      *
      * @access private
      * @param  array $values Form values
-     * @return boolean
      */
-    private function isValidAssignee(array $values)
+    private function isValidAssignee(array $values): bool
     {
         if (empty($values['user_id'])) {
             return true;

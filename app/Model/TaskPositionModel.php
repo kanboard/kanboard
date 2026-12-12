@@ -141,9 +141,8 @@ class TaskPositionModel extends Base
      * @param  integer    $new_column_id
      * @param  integer    $original_swimlane_id
      * @param  integer    $new_swimlane_id
-     * @return boolean
      */
-    private function saveSwimlaneChange($project_id, $task_id, $position, $original_column_id, $new_column_id, $original_swimlane_id, $new_swimlane_id)
+    private function saveSwimlaneChange($project_id, $task_id, $position, $original_column_id, $new_column_id, $original_swimlane_id, $new_swimlane_id): bool
     {
         $this->db->startTransaction();
         $r1 = $this->saveTaskPositions($project_id, $task_id, 0, $original_column_id, $original_swimlane_id);
@@ -164,9 +163,8 @@ class TaskPositionModel extends Base
      * @param  integer    $swimlane_id
      * @param  integer    $original_column_id
      * @param  integer    $new_column_id
-     * @return boolean
      */
-    private function saveColumnChange($project_id, $task_id, $position, $swimlane_id, $original_column_id, $new_column_id)
+    private function saveColumnChange($project_id, $task_id, $position, $swimlane_id, $original_column_id, $new_column_id): bool
     {
         $this->db->startTransaction();
         $r1 = $this->saveTaskPositions($project_id, $task_id, 0, $original_column_id, $swimlane_id);

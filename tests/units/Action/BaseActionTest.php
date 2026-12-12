@@ -32,7 +32,7 @@ class DummyAction extends \Kanboard\Action\Base
         return true;
     }
 
-    public function hasRequiredCondition(array $data)
+    public function hasRequiredCondition(array $data): bool
     {
         return $data['p1'] == $this->getParam('p1');
     }
