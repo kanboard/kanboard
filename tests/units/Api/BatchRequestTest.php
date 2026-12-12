@@ -21,7 +21,7 @@ class BatchRequestTest extends TestCase
             return '1.2.3';
         });
 
-        $server->register('getProjectById', function () {
+        $server->register('getProjectById', function (): never {
             throw new AccessDeniedException('Forbidden');
         });
 
@@ -46,7 +46,7 @@ class BatchRequestTest extends TestCase
             return '1.2.3';
         });
 
-        $server->register('getProjectById', function () {
+        $server->register('getProjectById', function (): never {
             throw new AuthenticationFailureException('Wrong credentials');
         });
 
