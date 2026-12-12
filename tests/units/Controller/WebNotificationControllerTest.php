@@ -67,7 +67,7 @@ class WebNotificationControllerTest extends Base
         );
     }
 
-    private function buildRequest($sessionUserId, $requestedUserId): void
+    private function buildRequest(int $sessionUserId, int $requestedUserId): void
     {
         $this->container['userSession']->initialize($this->container['userModel']->getById($sessionUserId));
         $this->container['request'] = new Request(

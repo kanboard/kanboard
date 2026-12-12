@@ -40,7 +40,7 @@ class SubtaskRestrictionControllerTest extends Base
         $this->assertSubtaskStatus(2, SubtaskModel::STATUS_TODO);
     }
 
-    private function assertSubtaskStatus($subtask_id, $status): void
+    private function assertSubtaskStatus(int $subtask_id, $status): void
     {
         $subtask = $this->container['subtaskModel']->getById($subtask_id);
         $this->assertEquals($status, $subtask['status']);

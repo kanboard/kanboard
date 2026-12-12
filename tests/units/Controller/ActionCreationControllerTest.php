@@ -108,7 +108,7 @@ class ActionCreationControllerTest extends Base
         $this->assertEquals(['column_id' => 1, 'project_id' => 2], $actions[0]['params']);
     }
 
-    private function buildSaveRequest($destination_project_id): void
+    private function buildSaveRequest(int $destination_project_id): void
     {
         $this->container['request'] = new Request(
             $this->container,

@@ -252,7 +252,7 @@ class CustomFilterControllerTest extends Base
         return $html;
     }
 
-    private function buildRequest(string $method, $projectId, $filterId, array $values = []): void
+    private function buildRequest(string $method, int $projectId, int $filterId, array $values = []): void
     {
         $this->container['request'] = new Request(
             $this->container,

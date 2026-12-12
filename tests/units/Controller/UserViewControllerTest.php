@@ -88,7 +88,7 @@ class UserViewControllerTest extends Base
         $this->getProfile(2, 1, false);
     }
 
-    private function getProfile($viewer_id, $user_id, $visible = true)
+    private function getProfile(int $viewer_id, int $user_id, $visible = true)
     {
         $this->container['userSession']->initialize($this->container['userModel']->getById($viewer_id));
 

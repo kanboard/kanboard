@@ -53,7 +53,7 @@ class ColumnMoveRestrictionControllerTest extends Base
         (new ColumnMoveRestrictionController($this->container))->save();
     }
 
-    private function buildRequest($roleId, $srcColumnId, $dstColumnId, $redirectExpectation): void
+    private function buildRequest(int $roleId, int $srcColumnId, int $dstColumnId, $redirectExpectation): void
     {
         $this->container['request'] = new Request(
             $this->container,

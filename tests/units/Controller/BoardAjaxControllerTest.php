@@ -103,7 +103,7 @@ class BoardAjaxControllerTest extends Base
             ->with(400);
     }
 
-    private function createProjects($role, $columnId): void
+    private function createProjects($role, int $columnId): void
     {
         $projectModel = new ProjectModel($this->container);
         $projectUserRoleModel = new ProjectUserRoleModel($this->container);

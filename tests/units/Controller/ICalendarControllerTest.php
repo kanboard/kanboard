@@ -545,7 +545,7 @@ class ICalendarControllerTest extends Base
         $this->assertEquals(2, $this->createTask(2, 'Private task', 1));
     }
 
-    private function createTask($projectId, string $title, $ownerId)
+    private function createTask(int $projectId, string $title, int $ownerId)
     {
         return $this->container['taskCreationModel']->create([
             'project_id' => $projectId,
@@ -556,7 +556,7 @@ class ICalendarControllerTest extends Base
         ]);
     }
 
-    private function createTaskWithoutDates($projectId, string $title, $ownerId)
+    private function createTaskWithoutDates(int $projectId, string $title, int $ownerId)
     {
         return $this->container['taskCreationModel']->create([
             'project_id' => $projectId,

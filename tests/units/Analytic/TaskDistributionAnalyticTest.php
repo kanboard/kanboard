@@ -48,7 +48,7 @@ class TaskDistributionAnalyticTest extends Base
         $this->assertEquals($expected, $taskDistributionModel->build(1));
     }
 
-    private function createTasks($column_id, $nb_active, $nb_inactive): void
+    private function createTasks(int $column_id, int $nb_active, int $nb_inactive): void
     {
         $taskCreationModel = new TaskCreationModel($this->container);
 

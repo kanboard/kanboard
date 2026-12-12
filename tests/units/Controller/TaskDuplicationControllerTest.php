@@ -326,7 +326,7 @@ class TaskDuplicationControllerTest extends Base
         return $params;
     }
 
-    private function buildRequest($columnId, $expectRedirect): void
+    private function buildRequest(int $columnId, $expectRedirect): void
     {
         $this->container['request'] = new Request(
             $this->container,

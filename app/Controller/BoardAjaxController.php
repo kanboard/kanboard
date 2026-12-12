@@ -122,7 +122,7 @@ class BoardAjaxController extends BaseController
      * @access private
      * @param  int $mode
      */
-    private function changeDisplayMode($mode): void
+    private function changeDisplayMode(int $mode): void
     {
         $this->checkReusableGETCSRFParam();
         $project_id = $this->request->getIntegerParam('project_id');
