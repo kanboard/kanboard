@@ -454,7 +454,7 @@ class Client extends Base
         return $context;
     }
 
-    private function getStatusCode(array $lines)
+    private function getStatusCode(array $lines): int
     {
         $status = 200;
 

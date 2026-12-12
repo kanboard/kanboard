@@ -158,7 +158,7 @@ class ProjectDailyColumnStatsModel extends Base
      * @param  string  $field
      * @return integer
      */
-    private function findValueInMetrics(array &$metrics, $day, $column_id, $field)
+    private function findValueInMetrics(array &$metrics, $day, $column_id, $field): int
     {
         foreach ($metrics as $metric) {
             if ($metric['day'] === $day && $metric['column_id'] == $column_id) {
