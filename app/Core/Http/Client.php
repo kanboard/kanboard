@@ -488,7 +488,7 @@ class Client extends Base
      * @param  bool   $curlAvailable      Whether the cURL extension is loaded
      * @return string
      */
-    private static function selectBackend($configuredBackend, $curlAvailable): string
+    private static function selectBackend($configuredBackend, bool $curlAvailable): string
     {
         if (strtolower(trim((string) $configuredBackend)) === 'socket') {
             return 'socket';
