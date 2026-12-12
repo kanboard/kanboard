@@ -38,7 +38,6 @@
             <?= $this->form->hidden('user_id', $values) ?>
             <?= $this->form->hidden('username', $values) ?>
             <?= $this->form->hidden('external_id', $values) ?>
-            <?= $this->form->hidden('external_id_column', $values) ?>
 
             <?= $this->form->label(t('Name'), 'name') ?>
             <?= $this->form->text('name', $values, $errors, array(
@@ -46,7 +45,7 @@
                     'placeholder="'.t('Enter user name...').'"',
                     'title="'.t('Enter user name...').'"',
                     'data-dst-field="user_id"',
-                    'data-dst-extra-fields="external_id,external_id_column,username"',
+                    'data-dst-extra-fields="external_id,username"',
                     'data-search-url="'.$this->url->href('UserAjaxController', 'autocomplete').'"',
                 ),
                 'autocomplete') ?>

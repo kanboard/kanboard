@@ -69,8 +69,8 @@ class ProjectPermissionController extends BaseController
         $project = $this->getProject();
         $values = $this->request->getValues();
 
-        if (empty($values['user_id']) && ! empty($values['external_id']) && ! empty($values['external_id_column'])) {
-            $values['user_id'] = $this->userModel->getOrCreateExternalUserId($values['username'], $values['name'], $values['external_id_column'], $values['external_id']);
+        if (empty($values['user_id']) && ! empty($values['username']) && ! empty($values['external_id'])) {
+            $values['user_id'] = $this->getExternalUserId($values['username'], $values['external_id']);
         }
 
         if (empty($values['user_id'])) {
@@ -82,6 +82,25 @@ class ProjectPermissionController extends BaseController
         }
 
         $this->response->redirect($this->helper->url->to('ProjectPermissionController', 'index', array('project_id' => $project['id'])));
+    }
+
+    /**
+     * Get or create the local user of an external user returned by the user backends
+     *
+     * @access private
+     * @param  string  $username
+     * @param  string  $externalId
+     * @return integer
+     */
+    private function getExternalUserId($username, $externalId)
+    {
+        foreach ($this->userManager->find($username) as $user) {
+            if ($user->getExternalIdColumn() !== '' && $user->getUsername() === $username && (string) $user->getExternalId() === $externalId) {
+                return $this->userModel->getOrCreateExternalUserId($user->getUsername(), $user->getName(), $user->getExternalIdColumn(), $user->getExternalId());
+            }
+        }
+
+        return 0;
     }
 
     /**
