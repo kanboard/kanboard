@@ -47,7 +47,7 @@ class SqliteLikeTest extends Base
         $this->assertNull($this->query("SELECT 'x' LIKE NULL"));
     }
 
-    private function query($sql)
+    private function query(string $sql)
     {
         $value = $this->container['db']->getConnection()->query($sql)->fetchColumn();
         return $value === null ? null : (int) $value;

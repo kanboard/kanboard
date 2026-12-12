@@ -42,7 +42,7 @@ class TaskStatusController extends BaseController
      * @param  string $failure_message
      * @throws AccessForbiddenException
      */
-    private function changeStatus($method, $template, $success_message, $failure_message): void
+    private function changeStatus(string $method, string $template, $success_message, $failure_message): void
     {
         $task = $this->getTask();
 

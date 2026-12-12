@@ -155,7 +155,7 @@ class AnalyticController extends BaseController
      * @param string $column
      * @param string $title
      */
-    private function commonAggregateMetrics($template, $column, $title): void
+    private function commonAggregateMetrics(string $template, string $column, $title): void
     {
         $project = $this->getProject();
         list($from, $to) = $this->getDates();

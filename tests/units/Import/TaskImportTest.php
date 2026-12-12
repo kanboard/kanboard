@@ -58,7 +58,7 @@ class TaskImportTest extends Base
         }
     }
 
-    private function buildRow($title, $assignee, $creator)
+    private function buildRow(string $title, string $assignee, string $creator)
     {
         $taskImport = new TaskImport($this->container);
         $row = array_fill_keys(array_keys($taskImport->getColumnMapping()), '');

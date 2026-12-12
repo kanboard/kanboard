@@ -40,7 +40,7 @@ class UserNameFilterTest extends Base
         $this->assertSame([], $this->findUsernames('%@example.com'));
     }
 
-    private function findUsernames($search)
+    private function findUsernames(string $search)
     {
         $query = $this->container['db']->table(UserModel::TABLE);
 

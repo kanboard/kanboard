@@ -125,7 +125,7 @@ class TaskDuplicationController extends BaseController
      * @access private
      * @param  string  $template
      */
-    private function chooseDestination(array $task, $template): void
+    private function chooseDestination(array $task, string $template): void
     {
         $values = [];
         $projects_list = $this->projectUserRoleModel->getActiveProjectsByUser($this->userSession->getId());

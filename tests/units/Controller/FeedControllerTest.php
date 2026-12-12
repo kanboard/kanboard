@@ -59,7 +59,7 @@ class FeedControllerTest extends Base
         ];
     }
 
-    private function renderFeed($action, $token)
+    private function renderFeed(string $action, $token)
     {
         $this->container['request'] = new Request($this->container, ['REQUEST_METHOD' => 'GET'], ['token' => $token]);
 

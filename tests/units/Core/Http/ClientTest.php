@@ -30,7 +30,7 @@ class ClientTest extends Base
         return $client;
     }
 
-    private function invokePrivateMethod(Client $client, $name, array $arguments)
+    private function invokePrivateMethod(Client $client, string $name, array $arguments)
     {
         return (new ReflectionMethod($client, $name))->invokeArgs($client, $arguments);
     }

@@ -135,7 +135,7 @@ class TaskCreationControllerTest extends Base
         $this->assertSame([2 => 'Project B'], $params['task_creation/duplicate_projects']['projects_list']);
     }
 
-    private function buildRequest(array $values, $responseMethod): void
+    private function buildRequest(array $values, string $responseMethod): void
     {
         $values['csrf_token'] = $this->container['token']->getCSRFToken();
 

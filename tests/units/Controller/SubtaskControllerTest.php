@@ -67,7 +67,7 @@ class SubtaskControllerTest extends Base
         $this->assertEquals(0, $subtask['user_id']);
     }
 
-    private function buildRequest(array $values, array $params = ['task_id' => 1], $responseMethod = 'html'): void
+    private function buildRequest(array $values, array $params = ['task_id' => 1], string $responseMethod = 'html'): void
     {
         $values['csrf_token'] = $this->container['token']->getCSRFToken();
 

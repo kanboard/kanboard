@@ -52,7 +52,7 @@ class AverageLeadCycleTimeAnalytic extends Base
      * @param  string $field
      * @return float
      */
-    private function calculateAverage(array &$stats, $field)
+    private function calculateAverage(array &$stats, string $field)
     {
         if ($stats['count'] > 0) {
             return (int) ($stats[$field] / $stats['count']);

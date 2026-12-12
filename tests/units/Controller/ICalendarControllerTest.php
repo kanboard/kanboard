@@ -523,7 +523,7 @@ class ICalendarControllerTest extends Base
     /**
      * Get the unfolded lines of a component
      */
-    private function getComponent($uid)
+    private function getComponent(string $uid)
     {
         $pattern = '/BEGIN:(VEVENT|VTODO)\r\nUID:'.preg_quote($uid, '/').'@[^\r]+\r\n.*?END:\1\r\n/s';
         $this->assertSame(1, preg_match($pattern, $this->calendar, $matches), 'Component not found: '.$uid);
@@ -545,7 +545,7 @@ class ICalendarControllerTest extends Base
         $this->assertEquals(2, $this->createTask(2, 'Private task', 1));
     }
 
-    private function createTask($projectId, $title, $ownerId)
+    private function createTask($projectId, string $title, $ownerId)
     {
         return $this->container['taskCreationModel']->create([
             'project_id' => $projectId,
@@ -556,7 +556,7 @@ class ICalendarControllerTest extends Base
         ]);
     }
 
-    private function createTaskWithoutDates($projectId, $title, $ownerId)
+    private function createTaskWithoutDates($projectId, string $title, $ownerId)
     {
         return $this->container['taskCreationModel']->create([
             'project_id' => $projectId,

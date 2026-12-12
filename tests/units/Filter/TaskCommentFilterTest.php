@@ -97,7 +97,7 @@ class TaskCommentFilterTest extends Base
         $this->assertEquals(3, $commentModel->create(['task_id' => 3, 'user_id' => 1, 'comment' => 'admin needle', 'visibility' => Role::APP_ADMIN]));
     }
 
-    private function search($value, $role)
+    private function search(string $value, $role)
     {
         $taskFinder = new TaskFinderModel($this->container);
         $query = $taskFinder->getExtendedQuery();
@@ -116,7 +116,7 @@ class TaskCommentFilterTest extends Base
         return $this->getSortedTaskIds($query->findAll());
     }
 
-    private function searchWithLexer($search)
+    private function searchWithLexer(string $search)
     {
         return $this->getSortedTaskIds($this->container['taskLexer']->build($search)->toArray());
     }

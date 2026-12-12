@@ -21,7 +21,7 @@ class ExportController extends BaseController
      * @param  string $page_title
      * @throws \Kanboard\Core\Controller\PageNotFoundException
      */
-    private function common($model, $method, $filename, $action, $page_title): void
+    private function common(string $model, string $method, $filename, string $action, $page_title): void
     {
         $project = $this->getProject();
 

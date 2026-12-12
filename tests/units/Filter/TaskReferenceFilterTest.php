@@ -85,7 +85,7 @@ class TaskReferenceFilterTest extends Base
         $this->assertEquals(['INV_1'], $this->findReferences($taskFinder, 'INV_*'));
     }
 
-    private function findReferences(TaskFinderModel $taskFinder, $value)
+    private function findReferences(TaskFinderModel $taskFinder, string $value)
     {
         $query = $taskFinder->getExtendedQuery();
 

@@ -146,7 +146,7 @@ class TwoFactorControllerTest extends Base
         );
     }
 
-    private function expectRedirect($controller, $action, $times = 1): void
+    private function expectRedirect(string $controller, string $action, $times = 1): void
     {
         $this->container['response'] = $this->getMockBuilder(Response::class)
             ->setConstructorArgs([$this->container])
