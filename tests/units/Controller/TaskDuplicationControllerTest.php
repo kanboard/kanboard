@@ -243,7 +243,7 @@ class TaskDuplicationControllerTest extends Base
         }
     }
 
-    private function buildDuplicateRequest($expectRedirect): void
+    private function buildDuplicateRequest(bool $expectRedirect): void
     {
         $this->container['request'] = new Request(
             $this->container,
@@ -294,7 +294,7 @@ class TaskDuplicationControllerTest extends Base
         ];
     }
 
-    private function buildDestinationRequest($expectHtml = true): void
+    private function buildDestinationRequest(bool $expectHtml = true): void
     {
         $this->container['request'] = new Request(
             $this->container,
@@ -326,7 +326,7 @@ class TaskDuplicationControllerTest extends Base
         return $params;
     }
 
-    private function buildRequest(int $columnId, $expectRedirect): void
+    private function buildRequest(int $columnId, bool $expectRedirect): void
     {
         $this->container['request'] = new Request(
             $this->container,

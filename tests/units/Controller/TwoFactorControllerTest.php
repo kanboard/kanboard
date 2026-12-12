@@ -159,7 +159,7 @@ class TwoFactorControllerTest extends Base
             ->with($this->container['helper']->url->to($controller, $action));
     }
 
-    private function submit(array $values, $withCsrfToken = true): void
+    private function submit(array $values, bool $withCsrfToken = true): void
     {
         if ($withCsrfToken) {
             $values['csrf_token'] = $this->container['token']->getCSRFToken();

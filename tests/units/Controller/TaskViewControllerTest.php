@@ -153,7 +153,7 @@ class TaskViewControllerTest extends Base
         $this->renderPublicTask(1, 'invalid', false);
     }
 
-    private function renderPublicTask(int $taskId, $token, $expectRender = true)
+    private function renderPublicTask(int $taskId, $token, bool $expectRender = true)
     {
         $this->container['request'] = new Request($this->container, ['REQUEST_METHOD' => 'GET'], [
             'task_id' => $taskId,

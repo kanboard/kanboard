@@ -59,7 +59,7 @@ class SubtaskConverterControllerTest extends Base
         $this->assertEquals('Subtask', $this->container['taskFinderModel']->getById(2)['title']);
     }
 
-    private function buildRequest(array $params, $expectRedirect): void
+    private function buildRequest(array $params, bool $expectRedirect): void
     {
         $this->container['request'] = new Request($this->container, ['REQUEST_METHOD' => 'GET'], $params);
 
