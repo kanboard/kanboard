@@ -98,7 +98,7 @@ class ActionValidator extends BaseValidator
      * @param  mixed   $value
      * @return boolean
      */
-    private function isValidParameter($project_id, $name, $value)
+    private function isValidParameter($project_id, $name, $value): bool
     {
         if (str_contains($name, 'project_id')) {
             return $this->isValidId($value);
