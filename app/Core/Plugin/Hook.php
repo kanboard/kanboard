@@ -14,9 +14,8 @@ class Hook
      * List of hooks
      *
      * @access private
-     * @var array
      */
-    private $hooks = [];
+    private array $hooks = [];
 
     /**
      * Bind something on a hook

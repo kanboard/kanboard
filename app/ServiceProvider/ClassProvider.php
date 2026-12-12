@@ -17,7 +17,7 @@ use Kanboard\Core\Http\Client as HttpClient;
  */
 class ClassProvider implements ServiceProviderInterface
 {
-    private $classes = [
+    private array $classes = [
         'Analytic' => [
             'TaskDistributionAnalytic',
             'UserDistributionAnalytic',

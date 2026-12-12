@@ -32,9 +32,8 @@ class Csv
      * CSV/SQL columns
      *
      * @access private
-     * @var array
      */
-    private $columns = [];
+    private array $columns = [];
 
     /**
      * Constructor

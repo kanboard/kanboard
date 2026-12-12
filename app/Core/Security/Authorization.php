@@ -14,9 +14,8 @@ class Authorization
      * Access Map
      *
      * @access private
-     * @var AccessMap
      */
-    private $accessMap;
+    private ?AccessMap $accessMap = null;
 
     /**
      * Constructor

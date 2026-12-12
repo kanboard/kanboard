@@ -29,7 +29,7 @@ class CssCommand extends BaseCommand
     const CSS_VENDOR_PATH = 'assets/vendor/';
     const CSS_DIST_PATH = 'assets/css/';
 
-    private $appFiles = [
+    private array $appFiles = [
         'base.css',
         'links.css',
         'titles.css',
@@ -82,11 +82,11 @@ class CssCommand extends BaseCommand
         'bulk_change.css',
     ];
 
-    private $printFiles = [
+    private array $printFiles = [
         'print.css',
     ];
 
-    private $vendorFiles = [
+    private array $vendorFiles = [
         self::CSS_VENDOR_PATH.'jquery-ui/jquery-ui.min.css',
         self::CSS_VENDOR_PATH.'jqueryui-timepicker-addon/jquery-ui-timepicker-addon.min.css',
         self::CSS_VENDOR_PATH.'select2/css/select2.min.css',

@@ -18,9 +18,8 @@ class TaskColorFilter extends BaseFilter implements FilterInterface
      * Color object
      *
      * @access private
-     * @var    ColorModel
      */
-    private $colorModel;
+    private ?ColorModel $colorModel = null;
 
     /**
      * Set color model object

@@ -18,9 +18,8 @@ class Client extends Base
      * Mail transport instances
      *
      * @access private
-     * @var \Pimple\Container
      */
-    private $transports;
+    private ?Container $transports = null;
 
     /**
      * Constructor

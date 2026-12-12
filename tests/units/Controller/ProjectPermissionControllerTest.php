@@ -223,7 +223,7 @@ class ProjectPermissionControllerTest extends Base
 
         $this->container['userManager'] = new UserManager();
         $this->container['userManager']->register(new class($backendUsers) implements UserBackendProviderInterface {
-            private $users;
+            private array $users;
 
             public function __construct(array $users)
             {

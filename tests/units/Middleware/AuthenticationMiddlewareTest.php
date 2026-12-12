@@ -8,10 +8,7 @@ use Kanboard\Middleware\AuthenticationMiddleware;
 #[\PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations]
 class AuthenticationMiddlewareTest extends Base
 {
-    /**
-     * @var AuthenticationMiddleware
-     */
-    private $middleware;
+    private ?AuthenticationMiddleware $middleware = null;
     private $nextMiddleware;
 
     protected function setUp(): void

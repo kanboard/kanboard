@@ -18,23 +18,21 @@ class Route extends Base
      * @access private
      * @var boolean
      */
-    private $activated = false;
+    private bool $activated = false;
 
     /**
      * Store routes for path lookup
      *
      * @access private
-     * @var array
      */
-    private $paths = [];
+    private array $paths = [];
 
     /**
      * Store routes for url lookup
      *
      * @access private
-     * @var array
      */
-    private $urls = [];
+    private array $urls = [];
 
     /**
      * Enable routing table

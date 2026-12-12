@@ -27,9 +27,8 @@ class AuthenticationManager extends Base
      * List of authentication providers
      *
      * @access private
-     * @var array
      */
-    private $providers = [];
+    private array $providers = [];
 
     public function reset()
     {

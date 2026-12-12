@@ -17,25 +17,22 @@ abstract class NotificationTypeModel extends Base
      * Container
      *
      * @access private
-     * @var \Pimple\Container
      */
-    private $classes;
+    private ?Container $classes = null;
 
     /**
      * Notification type labels
      *
      * @access private
-     * @var array
      */
-    private $labels = [];
+    private array $labels = [];
 
     /**
      * Hidden notification types
      *
      * @access private
-     * @var array
      */
-    private $hiddens = [];
+    private array $hiddens = [];
 
     /**
      * Constructor

@@ -7,7 +7,7 @@ use Kanboard\Core\Ldap\Entry;
 
 class EntryTest extends Base
 {
-    private $entry = [
+    private array $entry = [
         'count' => 2,
         'dn' => 'uid=my_user,ou=People,dc=kanboard,dc=local',
         'displayname' => [

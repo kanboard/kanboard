@@ -56,10 +56,8 @@ class Client extends Base
 
     /**
      * Refuse connections to non-public IP addresses
-     *
-     * @var bool
      */
-    private $blockPrivateNetworks = false;
+    private bool $blockPrivateNetworks = false;
 
     /**
      * Get a client that only connects to publicly routable IP addresses

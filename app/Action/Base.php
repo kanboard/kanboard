@@ -16,17 +16,15 @@ abstract class Base extends \Kanboard\Core\Base
      * Extended events
      *
      * @access private
-     * @var array
      */
-    private $compatibleEvents = [];
+    private array $compatibleEvents = [];
 
     /**
      * Keep history of executed events
      *
      * @access private
-     * @var array
      */
-    private $callStack = [];
+    private array $callStack = [];
 
     /**
      * Project id
@@ -40,9 +38,8 @@ abstract class Base extends \Kanboard\Core\Base
      * User parameters
      *
      * @access private
-     * @var array
      */
-    private $params = [];
+    private array $params = [];
 
     /**
      * Get automatic action name

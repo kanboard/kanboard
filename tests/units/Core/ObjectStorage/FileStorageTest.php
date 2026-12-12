@@ -8,8 +8,8 @@ use Kanboard\Core\ObjectStorage\ObjectStorageException;
 
 class FileStorageTest extends Base
 {
-    private $tempDir;
-    private $storage;
+    private ?string $tempDir = null;
+    private ?FileStorage $storage = null;
 
     protected function setUp(): void
     {

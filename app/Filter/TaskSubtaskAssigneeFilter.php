@@ -21,9 +21,8 @@ class TaskSubtaskAssigneeFilter extends BaseFilter implements FilterInterface
      * Database object
      *
      * @access private
-     * @var Database
      */
-    private $db;
+    private ?Database $db = null;
 
     /**
      * Current user id

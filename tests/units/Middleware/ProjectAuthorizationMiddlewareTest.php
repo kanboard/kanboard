@@ -11,10 +11,7 @@ use KanboardTests\units\Base;
 #[\PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations]
 class ProjectAuthorizationMiddlewareTest extends Base
 {
-    /**
-     * @var ProjectAuthorizationMiddleware
-     */
-    private $middleware;
+    private ?ProjectAuthorizationMiddleware $middleware = null;
     private $nextMiddleware;
 
     protected function setUp(): void
