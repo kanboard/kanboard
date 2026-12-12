@@ -80,6 +80,8 @@ class AuthenticationManagerTest extends Base
 
     public function testPreAuthenticationSuccessful()
     {
+        $this->assertTrue($this->container['userModel']->update(array('id' => 1, 'is_ldap_user' => 1)));
+
         $request = $this
             ->getMockBuilder(Request::class)
             ->setConstructorArgs(array($this->container, array(REVERSE_PROXY_USER_HEADER => 'admin')))
@@ -100,6 +102,30 @@ class AuthenticationManagerTest extends Base
         $called = $this->container['dispatcher']->getCalledListeners();
         $this->assertCount(1, $called);
         $this->assertEquals('auth.success', $called[0]['event']);
+    }
+
+    public function testPreAuthenticationRefusesLocalUserWithSameUsername()
+    {
+        $request = $this
+            ->getMockBuilder(Request::class)
+            ->setConstructorArgs(array($this->container, array(REVERSE_PROXY_USER_HEADER => 'admin')))
+            ->onlyMethods(array('isTrustedProxy'))
+            ->getMock();
+
+        $request->method('isTrustedProxy')->willReturn(true);
+
+        $this->container['request'] = $request;
+        $this->container['dispatcher']->addListener(AuthenticationManager::EVENT_SUCCESS, array($this, 'onSuccess'));
+
+        $authManager = new AuthenticationManager($this->container);
+        $authManager->register(new ReverseProxyAuth($this->container));
+
+        $this->assertFalse($authManager->preAuthentication());
+        $this->assertCount(0, $this->container['dispatcher']->getCalledListeners());
+        $this->assertFalse(isset($_SESSION['user']));
+
+        $user = $this->container['userModel']->getById(1);
+        $this->assertEquals(0, $user['is_ldap_user']);
     }
 
     public function testPreAuthenticationFailed()

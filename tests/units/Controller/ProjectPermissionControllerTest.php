@@ -85,6 +85,22 @@ class ProjectPermissionControllerTest extends Base
         $this->assertSame(2, $this->container['userModel']->count());
     }
 
+    public function testAddUserDoesNotGrantLocalUserWithSameUsername()
+    {
+        $this->createProject(array(new LdapUserProvider('cn=jdoe', 'jdoe', 'John Doe', '', null, array())));
+        $this->assertEquals(3, $this->container['userModel']->create(array('username' => 'jdoe')));
+
+        $this->addUser(array(
+            'username' => 'jdoe',
+            'name' => 'John Doe',
+            'external_id_column' => 'username',
+            'external_id' => 'jdoe',
+        ));
+
+        $this->assertSame('', $this->container['projectUserRoleModel']->getUserRole(1, 3));
+        $this->assertSame(3, $this->container['userModel']->count());
+    }
+
     public function testAddUserWithInternalUserId()
     {
         $this->createProject(array());

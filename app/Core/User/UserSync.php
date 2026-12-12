@@ -23,6 +23,12 @@ class UserSync extends Base
     public function synchronize(UserProviderInterface $user)
     {
         $profile = $this->userModel->getByExternalId($user->getExternalIdColumn(), $user->getExternalId());
+
+        if (! empty($profile) && $this->userModel->isLocalUserConflict($user->getExternalIdColumn(), $profile)) {
+            $this->logger->error('External login refused for "'.$user->getExternalId().'": a local account already uses this username, mark it as a remote user to link it');
+            return array();
+        }
+
         $properties = UserProperty::getProperties($user);
 
         if (! empty($profile)) {

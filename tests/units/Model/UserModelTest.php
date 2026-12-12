@@ -78,6 +78,32 @@ class UserModelTest extends Base
         $userModel->getOrCreateExternalUserId('user1', 'User 1', 'google_id;DROP TABLE users', '1234');
     }
 
+    public function testGetOrCreateExternalUserIdDoesNotReturnLocalUserWithSameUsername()
+    {
+        $userModel = new UserModel($this->container);
+        $this->assertEquals(2, $userModel->create(array('username' => 'jdoe')));
+
+        $this->assertSame(0, $userModel->getOrCreateExternalUserId('jdoe', 'John Doe', 'username', 'jdoe'));
+        $this->assertSame(2, $userModel->count());
+    }
+
+    public function testGetOrCreateExternalUserIdReturnsRemoteUserWithSameUsername()
+    {
+        $userModel = new UserModel($this->container);
+        $this->assertEquals(2, $userModel->create(array('username' => 'jdoe', 'is_ldap_user' => 1)));
+
+        $this->assertEquals(2, $userModel->getOrCreateExternalUserId('jdoe', 'John Doe', 'username', 'jdoe'));
+    }
+
+    public function testGetOrCreateExternalUserIdReturnsLocalUserLinkedWithOtherColumn()
+    {
+        $userModel = new UserModel($this->container);
+        $this->assertEquals(2, $userModel->create(array('username' => 'jdoe', 'google_id' => '1234')));
+
+        $this->assertEquals(2, $userModel->getOrCreateExternalUserId('someone', 'Someone', 'google_id', '1234'));
+        $this->assertSame(2, $userModel->count());
+    }
+
     public function testGetByToken()
     {
         $userModel = new UserModel($this->container);
