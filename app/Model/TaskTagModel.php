@@ -31,7 +31,7 @@ class TaskTagModel extends Base
     {
         return $this->db->table(TagModel::TABLE)
             ->eq(self::TABLE.'.task_id', $task_id)
-            ->notIn(TagModel::TABLE.'.project_id', array(0, $project_id))
+            ->notIn(TagModel::TABLE.'.project_id', [0, $project_id])
             ->join(self::TABLE, 'tag_id', 'id')
             ->findAll();
     }
@@ -62,7 +62,7 @@ class TaskTagModel extends Base
     public function getTagsByTaskIds($task_ids)
     {
         if (empty($task_ids)) {
-            return array();
+            return [];
         }
 
         $tags = $this->db->table(TagModel::TABLE)
@@ -124,10 +124,10 @@ class TaskTagModel extends Base
      */
     public function associateTag($task_id, $tag_id)
     {
-        return $this->db->table(self::TABLE)->insert(array(
+        return $this->db->table(self::TABLE)->insert([
             'task_id' => $task_id,
             'tag_id' => $tag_id,
-        ));
+        ]);
     }
 
     /**
@@ -158,7 +158,7 @@ class TaskTagModel extends Base
      */
     protected function associateTags($project_id, $task_id, $task_tags, $tags)
     {
-        $tag_ids = array();
+        $tag_ids = [];
 
         foreach ($tags as $tag) {
             $tag_id = $this->tagModel->findOrCreateTag($project_id, $tag);

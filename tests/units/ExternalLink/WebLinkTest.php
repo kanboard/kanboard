@@ -15,14 +15,14 @@ class WebLinkTest extends Base
 
         $this->container['httpClient'] = $this
             ->getMockBuilder('\Kanboard\Core\Http\Client')
-            ->setConstructorArgs(array($this->container))
-            ->onlyMethods(array('get', 'getJson', 'postJson', 'postJsonAsync', 'postForm', 'postFormAsync', 'withPrivateNetworksBlocked'))
+            ->setConstructorArgs([$this->container])
+            ->onlyMethods(['get', 'getJson', 'postJson', 'postJsonAsync', 'postForm', 'postFormAsync', 'withPrivateNetworksBlocked'])
             ->getMock();
 
         $this->container['blockedHttpClient'] = $this
             ->getMockBuilder('\Kanboard\Core\Http\Client')
-            ->setConstructorArgs(array($this->container))
-            ->onlyMethods(array('get'))
+            ->setConstructorArgs([$this->container])
+            ->onlyMethods(['get'])
             ->getMock();
 
         $this->container['httpClient']
@@ -47,7 +47,7 @@ class WebLinkTest extends Base
         $this->container['blockedHttpClient']
             ->expects($this->once())
             ->method('get')
-            ->with($url, array(), false, false)
+            ->with($url, [], false, false)
             ->willReturn($html);
 
         $this->assertEquals($title, $webLink->getTitle());
@@ -65,7 +65,7 @@ class WebLinkTest extends Base
         $this->container['blockedHttpClient']
             ->expects($this->once())
             ->method('get')
-            ->with($url, array(), false, false)
+            ->with($url, [], false, false)
             ->willReturn($html);
 
         $this->assertEquals('kanboard.org/something', $webLink->getTitle());
@@ -80,7 +80,7 @@ class WebLinkTest extends Base
         $this->container['logger'] = new NullLogger();
         $this->container['httpClient'] = new Client($this->container);
 
-        foreach (array('http://192.168.0.1/test', 'http://[::ffff:127.0.0.1]:9/test', 'http://0x7f000001:9/test') as $url) {
+        foreach (['http://192.168.0.1/test', 'http://[::ffff:127.0.0.1]:9/test', 'http://0x7f000001:9/test'] as $url) {
             $webLink = new WebLink($this->container);
             $webLink->setUrl($url);
 

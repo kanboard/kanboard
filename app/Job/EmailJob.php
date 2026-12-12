@@ -24,7 +24,7 @@ class EmailJob extends BaseJob
      */
     public function withParams($recipientEmail, $recipientName, $subject, $html, $authorName, $authorEmail)
     {
-        $this->jobParams = array($recipientEmail, $recipientName, $subject, $html, $authorName, $authorEmail);
+        $this->jobParams = [$recipientEmail, $recipientName, $subject, $html, $authorName, $authorEmail];
         return $this;
     }
 

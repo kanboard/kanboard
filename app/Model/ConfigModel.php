@@ -115,7 +115,7 @@ class ConfigModel extends SettingModel
      */
     public function regenerateToken($option)
     {
-        return $this->save(array($option => Token::getToken()));
+        return $this->save([$option => Token::getToken()]);
     }
 
     /**
@@ -127,7 +127,7 @@ class ConfigModel extends SettingModel
     {
         $generated = false;
 
-        foreach (array('api_token', 'webhook_token') as $option) {
+        foreach (['api_token', 'webhook_token'] as $option) {
             if ($this->get($option) === '') {
                 $this->regenerateToken($option);
                 $generated = true;

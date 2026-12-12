@@ -29,7 +29,7 @@ abstract class BaseCache implements CacheInterface
         $result = $this->get($key);
 
         if ($result === null) {
-            $result = call_user_func_array(array($class, $method), array_splice($args, 1));
+            $result = call_user_func_array([$class, $method], array_splice($args, 1));
             $this->set($key, $result);
         }
 

@@ -41,7 +41,7 @@ class ICalendarController extends BaseController
         $queryDueDateOnly = QueryBuilder::create()
             ->withQuery($this->taskFinderModel->getUserICalQuery($user['id']))
             ->withFilter(new TaskStatusFilter(TaskModel::STATUS_OPEN))
-            ->withFilter(new TaskDueDateRangeFilter(array($startRange, $endRange), $startColumn))
+            ->withFilter(new TaskDueDateRangeFilter([$startRange, $endRange], $startColumn))
             ->withFilter(new TaskAssigneeFilter($user['id']))
             ->getQuery();
 
@@ -91,7 +91,7 @@ class ICalendarController extends BaseController
             ->withQuery($this->taskFinderModel->getICalQuery())
             ->withFilter(new TaskStatusFilter(TaskModel::STATUS_OPEN))
             ->withFilter(new TaskProjectFilter($project['id']))
-            ->withFilter(new TaskDueDateRangeFilter(array($startRange, $endRange), $startColumn))
+            ->withFilter(new TaskDueDateRangeFilter([$startRange, $endRange], $startColumn))
             ->getQuery();
 
         $queryStartAndDueDate = QueryBuilder::create()
@@ -135,7 +135,7 @@ class ICalendarController extends BaseController
      */
     protected function filterTasksWithoutDates(Table $query, $startColumn)
     {
-        foreach (array('date_due', $startColumn) as $column) {
+        foreach (['date_due', $startColumn] as $column) {
             $query
                 ->beginOr()
                 ->isNull(TaskModel::TABLE.'.'.$column)
@@ -155,7 +155,7 @@ class ICalendarController extends BaseController
     {
         $timezones = DateTimeZone::listIdentifiers(DateTimeZone::ALL_WITH_BC);
 
-        foreach (array($userTimezone, $this->configModel->get('application_timezone', 'UTC')) as $timezone) {
+        foreach ([$userTimezone, $this->configModel->get('application_timezone', 'UTC')] as $timezone) {
             if (in_array($timezone, $timezones, true)) {
                 return new DateTimeZone($timezone);
             }
@@ -167,7 +167,7 @@ class ICalendarController extends BaseController
     protected function getStartColumn($option)
     {
         $column = $this->configModel->get($option, 'date_started');
-        return in_array($column, array('date_creation', 'date_started'), true) ? $column : 'date_started';
+        return in_array($column, ['date_creation', 'date_started'], true) ? $column : 'date_started';
     }
 
     /**
@@ -184,10 +184,10 @@ class ICalendarController extends BaseController
         $start_column = $this->db->escapeIdentifier($start_column);
         $end_column = $this->db->escapeIdentifier($end_column);
 
-        $conditions = array(
+        $conditions = [
             "($start_column >= '$start_time' AND $start_column <= '$end_time')",
             "($start_column <= '$start_time' AND $end_column >= '$start_time')",
-        );
+        ];
 
         return $start_column.' IS NOT NULL AND '.$start_column.' > 0 AND ('.implode(' OR ', $conditions).')';
     }

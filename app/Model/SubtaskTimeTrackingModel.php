@@ -166,7 +166,7 @@ class SubtaskTimeTrackingModel extends Base
             ! $this->hasTimer($subtask_id, $user_id) &&
             $this->db
                 ->table(self::TABLE)
-                ->insert(array('subtask_id' => $subtask_id, 'user_id' => $user_id, 'start' => time(), 'end' => 0));
+                ->insert(['subtask_id' => $subtask_id, 'user_id' => $user_id, 'start' => time(), 'end' => 0]);
     }
 
     /**
@@ -190,10 +190,10 @@ class SubtaskTimeTrackingModel extends Base
                     ->eq('subtask_id', $subtask_id)
                     ->eq('user_id', $user_id)
                     ->eq('end', 0)
-                    ->update(array(
+                    ->update([
                         'end' => time(),
                         'time_spent' => $time_spent,
-                    ));
+                    ]);
     }
 
     /**
@@ -223,11 +223,11 @@ class SubtaskTimeTrackingModel extends Base
         $start->setTimestamp($start_time);
 
         if ($this->hook->exists($hook)) {
-            return $this->hook->first($hook, array(
+            return $this->hook->first($hook, [
                 'user_id' => $user_id,
                 'start' => $start,
                 'end' => $end,
-            ));
+            ]);
         }
 
         return $this->dateParser->getHours($start, $end);
@@ -245,11 +245,11 @@ class SubtaskTimeTrackingModel extends Base
     {
         $subtask = $this->subtaskModel->getById($subtask_id);
 
-        return $this->subtaskModel->update(array(
+        return $this->subtaskModel->update([
             'id' => $subtask['id'],
             'time_spent' => $subtask['time_spent'] + $time_spent,
             'task_id' => $subtask['task_id'],
-        ), false);
+        ], false);
     }
 
     /**

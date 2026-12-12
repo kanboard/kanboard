@@ -40,12 +40,12 @@ abstract class BaseDateFilter extends BaseFilter
      */
     protected function parseOperator()
     {
-        $operators = array(
+        $operators = [
             '<=' => 'lte',
             '>=' => 'gte',
             '<' => 'lt',
             '>' => 'gt',
-        );
+        ];
 
         foreach ($operators as $operator => $method) {
             if (str_starts_with($this->value, $operator)) {

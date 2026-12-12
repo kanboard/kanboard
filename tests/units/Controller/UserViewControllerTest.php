@@ -38,7 +38,7 @@ class UserViewControllerTest extends Base
         $projectModel = new ProjectModel($this->container);
         $projectUserRoleModel = new ProjectUserRoleModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'Shared project')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'Shared project']));
         $this->assertTrue($projectUserRoleModel->addUser(1, 2, Role::PROJECT_MEMBER));
         $this->assertTrue($projectUserRoleModel->addUser(1, 3, Role::PROJECT_VIEWER));
 
@@ -55,7 +55,7 @@ class UserViewControllerTest extends Base
         $groupModel = new GroupModel($this->container);
         $groupMemberModel = new GroupMemberModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'Shared project')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'Shared project']));
         $this->assertTrue($projectUserRoleModel->addUser(1, 2, Role::PROJECT_MEMBER));
         $this->assertEquals(1, $groupModel->create('Team'));
         $this->assertTrue($groupMemberModel->addUser(1, 3));
@@ -71,8 +71,8 @@ class UserViewControllerTest extends Base
         $projectModel = new ProjectModel($this->container);
         $projectUserRoleModel = new ProjectUserRoleModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'Alice project')));
-        $this->assertEquals(2, $projectModel->create(array('name' => 'Bob project')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'Alice project']));
+        $this->assertEquals(2, $projectModel->create(['name' => 'Bob project']));
         $this->assertTrue($projectUserRoleModel->addUser(1, 2, Role::PROJECT_MANAGER));
         $this->assertTrue($projectUserRoleModel->addUser(2, 3, Role::PROJECT_MANAGER));
 
@@ -94,14 +94,14 @@ class UserViewControllerTest extends Base
 
         $this->container['request'] = new Request(
             $this->container,
-            array('REQUEST_METHOD' => 'GET'),
-            array('user_id' => $user_id)
+            ['REQUEST_METHOD' => 'GET'],
+            ['user_id' => $user_id]
         );
 
         $html = null;
         $this->container['response'] = $this->getMockBuilder(Response::class)
-            ->setConstructorArgs(array($this->container))
-            ->onlyMethods(array('html'))
+            ->setConstructorArgs([$this->container])
+            ->onlyMethods(['html'])
             ->getMock();
         $this->container['response']
             ->expects($visible ? $this->once() : $this->never())
@@ -119,7 +119,7 @@ class UserViewControllerTest extends Base
     {
         $userModel = new UserModel($this->container);
 
-        $this->assertEquals(2, $userModel->create(array('username' => 'alice', 'email' => 'alice@example.org')));
-        $this->assertEquals(3, $userModel->create(array('username' => 'bob', 'email' => 'bob@example.org')));
+        $this->assertEquals(2, $userModel->create(['username' => 'alice', 'email' => 'alice@example.org']));
+        $this->assertEquals(3, $userModel->create(['username' => 'bob', 'email' => 'bob@example.org']));
     }
 }

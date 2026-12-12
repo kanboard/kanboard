@@ -11,33 +11,33 @@ class UserNameFilterTest extends Base
     public function testFilterByUsernameOrName()
     {
         $userModel = new UserModel($this->container);
-        $this->assertEquals(2, $userModel->create(array('username' => 'jdoe', 'name' => 'John Doe')));
-        $this->assertEquals(3, $userModel->create(array('username' => 'msmith', 'name' => 'Mary Smith')));
+        $this->assertEquals(2, $userModel->create(['username' => 'jdoe', 'name' => 'John Doe']));
+        $this->assertEquals(3, $userModel->create(['username' => 'msmith', 'name' => 'Mary Smith']));
 
-        $this->assertSame(array('jdoe'), $this->findUsernames('jd'));
-        $this->assertSame(array('msmith'), $this->findUsernames('smith'));
-        $this->assertSame(array(), $this->findUsernames('nobody'));
+        $this->assertSame(['jdoe'], $this->findUsernames('jd'));
+        $this->assertSame(['msmith'], $this->findUsernames('smith'));
+        $this->assertSame([], $this->findUsernames('nobody'));
     }
 
     public function testFilterByExactEmail()
     {
         $userModel = new UserModel($this->container);
-        $this->assertEquals(2, $userModel->create(array('username' => 'jdoe', 'email' => 'John.Doe@example.com')));
-        $this->assertEquals(3, $userModel->create(array('username' => 'msmith', 'email' => 'mary@example.com')));
+        $this->assertEquals(2, $userModel->create(['username' => 'jdoe', 'email' => 'John.Doe@example.com']));
+        $this->assertEquals(3, $userModel->create(['username' => 'msmith', 'email' => 'mary@example.com']));
 
-        $this->assertSame(array('jdoe'), $this->findUsernames('john.doe@example.com'));
-        $this->assertSame(array('msmith'), $this->findUsernames('MARY@example.com'));
+        $this->assertSame(['jdoe'], $this->findUsernames('john.doe@example.com'));
+        $this->assertSame(['msmith'], $this->findUsernames('MARY@example.com'));
     }
 
     public function testFilterDoesNotMatchPartialEmail()
     {
         $userModel = new UserModel($this->container);
-        $this->assertEquals(2, $userModel->create(array('username' => 'jdoe', 'email' => 'john@example.com')));
+        $this->assertEquals(2, $userModel->create(['username' => 'jdoe', 'email' => 'john@example.com']));
 
-        $this->assertSame(array(), $this->findUsernames('@example.com'));
-        $this->assertSame(array(), $this->findUsernames('john@'));
-        $this->assertSame(array(), $this->findUsernames('example.com'));
-        $this->assertSame(array(), $this->findUsernames('%@example.com'));
+        $this->assertSame([], $this->findUsernames('@example.com'));
+        $this->assertSame([], $this->findUsernames('john@'));
+        $this->assertSame([], $this->findUsernames('example.com'));
+        $this->assertSame([], $this->findUsernames('%@example.com'));
     }
 
     private function findUsernames($search)

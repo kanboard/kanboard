@@ -22,9 +22,9 @@ class TaskLinkModelTest extends Base
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'test')));
-        $this->assertEquals(1, $taskCreationModel->create(array('project_id' => 1, 'title' => 'A')));
-        $this->assertEquals(2, $taskCreationModel->create(array('project_id' => 1, 'title' => 'B')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'test']));
+        $this->assertEquals(1, $taskCreationModel->create(['project_id' => 1, 'title' => 'A']));
+        $this->assertEquals(2, $taskCreationModel->create(['project_id' => 1, 'title' => 'B']));
         $this->assertEquals(1, $taskLinkModel->create(1, 2, 6));
 
         $taskLink = $taskLinkModel->getById(1);
@@ -52,10 +52,10 @@ class TaskLinkModelTest extends Base
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'test')));
-        $this->assertEquals(1, $taskCreationModel->create(array('project_id' => 1, 'title' => 'A')));
-        $this->assertEquals(2, $taskCreationModel->create(array('project_id' => 1, 'title' => 'B')));
-        $this->assertEquals(3, $taskCreationModel->create(array('project_id' => 1, 'title' => 'C')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'test']));
+        $this->assertEquals(1, $taskCreationModel->create(['project_id' => 1, 'title' => 'A']));
+        $this->assertEquals(2, $taskCreationModel->create(['project_id' => 1, 'title' => 'B']));
+        $this->assertEquals(3, $taskCreationModel->create(['project_id' => 1, 'title' => 'C']));
 
         $this->assertNotFalse($taskLinkModel->create(1, 2, 9));
         $this->assertNotFalse($taskLinkModel->create(1, 3, 9));
@@ -70,9 +70,9 @@ class TaskLinkModelTest extends Base
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'test')));
-        $this->assertEquals(1, $taskCreationModel->create(array('project_id' => 1, 'title' => 'A')));
-        $this->assertEquals(2, $taskCreationModel->create(array('project_id' => 1, 'title' => 'B')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'test']));
+        $this->assertEquals(1, $taskCreationModel->create(['project_id' => 1, 'title' => 'A']));
+        $this->assertEquals(2, $taskCreationModel->create(['project_id' => 1, 'title' => 'B']));
         $this->assertEquals(1, $taskLinkModel->create(1, 2, 1));
 
         $links = $taskLinkModel->getAll(1);
@@ -112,9 +112,9 @@ class TaskLinkModelTest extends Base
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'test')));
-        $this->assertEquals(1, $taskCreationModel->create(array('project_id' => 1, 'title' => 'A')));
-        $this->assertEquals(2, $taskCreationModel->create(array('project_id' => 1, 'title' => 'B')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'test']));
+        $this->assertEquals(1, $taskCreationModel->create(['project_id' => 1, 'title' => 'A']));
+        $this->assertEquals(2, $taskCreationModel->create(['project_id' => 1, 'title' => 'B']));
         $this->assertEquals(1, $taskLinkModel->create(1, 2, 2));
 
         $links = $taskLinkModel->getAll(1);
@@ -154,11 +154,11 @@ class TaskLinkModelTest extends Base
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'test')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'test']));
 
-        $this->assertEquals(1, $taskCreationModel->create(array('project_id' => 1, 'title' => 'A')));
-        $this->assertEquals(2, $taskCreationModel->create(array('project_id' => 1, 'title' => 'B')));
-        $this->assertEquals(3, $taskCreationModel->create(array('project_id' => 1, 'title' => 'C')));
+        $this->assertEquals(1, $taskCreationModel->create(['project_id' => 1, 'title' => 'A']));
+        $this->assertEquals(2, $taskCreationModel->create(['project_id' => 1, 'title' => 'B']));
+        $this->assertEquals(3, $taskCreationModel->create(['project_id' => 1, 'title' => 'C']));
 
         $this->assertNotFalse($taskLinkModel->create(1, 2, 2));
         $this->assertNotFalse($taskLinkModel->create(1, 3, 2));
@@ -183,12 +183,12 @@ class TaskLinkModelTest extends Base
         $groupMemberModel = new GroupMemberModel($this->container);
         $projectGroupRoleModel = new ProjectGroupRoleModel($this->container);
 
-        $this->assertEquals(2, $userModel->create(array('username' => 'member')));
-        $this->assertEquals(3, $userModel->create(array('username' => 'group member')));
-        $this->assertEquals(4, $userModel->create(array('username' => 'outsider')));
+        $this->assertEquals(2, $userModel->create(['username' => 'member']));
+        $this->assertEquals(3, $userModel->create(['username' => 'group member']));
+        $this->assertEquals(4, $userModel->create(['username' => 'outsider']));
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'Project A')));
-        $this->assertEquals(2, $projectModel->create(array('name' => 'Project B')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'Project A']));
+        $this->assertEquals(2, $projectModel->create(['name' => 'Project B']));
         $this->assertTrue($projectUserRoleModel->addUser(1, 2, Role::PROJECT_VIEWER));
         $this->assertTrue($projectUserRoleModel->addUser(1, 3, Role::PROJECT_MEMBER));
 
@@ -196,16 +196,16 @@ class TaskLinkModelTest extends Base
         $this->assertTrue($groupMemberModel->addUser(1, 3));
         $this->assertTrue($projectGroupRoleModel->addGroup(2, 1, Role::PROJECT_VIEWER));
 
-        $this->assertEquals(1, $taskCreationModel->create(array('project_id' => 1, 'title' => 'A1')));
-        $this->assertEquals(2, $taskCreationModel->create(array('project_id' => 1, 'title' => 'A2')));
-        $this->assertEquals(3, $taskCreationModel->create(array('project_id' => 2, 'title' => 'B1')));
+        $this->assertEquals(1, $taskCreationModel->create(['project_id' => 1, 'title' => 'A1']));
+        $this->assertEquals(2, $taskCreationModel->create(['project_id' => 1, 'title' => 'A2']));
+        $this->assertEquals(3, $taskCreationModel->create(['project_id' => 2, 'title' => 'B1']));
         $this->assertNotFalse($taskLinkModel->create(1, 2, 1));
         $this->assertNotFalse($taskLinkModel->create(1, 3, 1));
 
         $this->assertCount(2, $taskLinkModel->getAll(1));
         $this->assertCount(2, $taskLinkModel->getAll(1, 1));
         $this->assertCount(2, $taskLinkModel->getAll(1, 3));
-        $this->assertSame(array(), $taskLinkModel->getAll(1, 4));
+        $this->assertSame([], $taskLinkModel->getAll(1, 4));
 
         $links = $taskLinkModel->getAll(1, 2);
         $this->assertCount(1, $links);
@@ -223,11 +223,11 @@ class TaskLinkModelTest extends Base
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'test1')));
-        $this->assertEquals(2, $projectModel->create(array('name' => 'test2')));
-        $this->assertEquals(1, $taskCreationModel->create(array('project_id' => 1, 'title' => 'A')));
-        $this->assertEquals(2, $taskCreationModel->create(array('project_id' => 2, 'title' => 'B')));
-        $this->assertEquals(3, $taskCreationModel->create(array('project_id' => 1, 'title' => 'C')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'test1']));
+        $this->assertEquals(2, $projectModel->create(['name' => 'test2']));
+        $this->assertEquals(1, $taskCreationModel->create(['project_id' => 1, 'title' => 'A']));
+        $this->assertEquals(2, $taskCreationModel->create(['project_id' => 2, 'title' => 'B']));
+        $this->assertEquals(3, $taskCreationModel->create(['project_id' => 1, 'title' => 'C']));
 
         $this->assertEquals(1, $taskLinkModel->create(1, 2, 5));
         $this->assertTrue($taskLinkModel->update(1, 1, 3, 11));
@@ -256,9 +256,9 @@ class TaskLinkModelTest extends Base
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'test')));
-        $this->assertEquals(1, $taskCreationModel->create(array('project_id' => 1, 'title' => 'A')));
-        $this->assertEquals(2, $taskCreationModel->create(array('project_id' => 1, 'title' => 'B')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'test']));
+        $this->assertEquals(1, $taskCreationModel->create(['project_id' => 1, 'title' => 'A']));
+        $this->assertEquals(2, $taskCreationModel->create(['project_id' => 1, 'title' => 'B']));
         $this->assertEquals(1, $taskLinkModel->create(1, 2, 2));
 
         $links = $taskLinkModel->getAll(1);
@@ -280,9 +280,9 @@ class TaskLinkModelTest extends Base
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'test')));
-        $this->assertEquals(1, $taskCreationModel->create(array('project_id' => 1, 'title' => 'A')));
-        $this->assertEquals(2, $taskCreationModel->create(array('project_id' => 1, 'title' => 'B')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'test']));
+        $this->assertEquals(1, $taskCreationModel->create(['project_id' => 1, 'title' => 'A']));
+        $this->assertEquals(2, $taskCreationModel->create(['project_id' => 1, 'title' => 'B']));
         $this->assertEquals(1, $taskLinkModel->create(1, 2, 2));
 
         $this->assertEquals(1, $taskLinkModel->getProjectId(1));

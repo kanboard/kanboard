@@ -22,14 +22,14 @@ class ApplicationAuthorizationMiddlewareTest extends Base
 
         $this->container['helper']->user = $this
             ->getMockBuilder('Kanboard\Helper\UserHelper')
-            ->setConstructorArgs(array($this->container))
-            ->onlyMethods(array('hasAccess'))
+            ->setConstructorArgs([$this->container])
+            ->onlyMethods(['hasAccess'])
             ->getMock();
 
         $this->nextMiddleware = $this
             ->getMockBuilder('Kanboard\Middleware\ApplicationAuthorizationMiddleware')
-            ->setConstructorArgs(array($this->container))
-            ->onlyMethods(array('execute'))
+            ->setConstructorArgs([$this->container])
+            ->onlyMethods(['execute'])
             ->getMock();
 
         $this->middleware = new ApplicationAuthorizationMiddleware($this->container);

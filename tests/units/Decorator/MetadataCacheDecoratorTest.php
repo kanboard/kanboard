@@ -32,19 +32,19 @@ class MetadataCacheDecoratorTest extends Base
 
         $this->cacheMock = $this
             ->getMockBuilder('\Kanboard\Core\Cache\MemoryCache')
-            ->onlyMethods(array(
+            ->onlyMethods([
                 'set',
                 'get',
-            ))
+            ])
             ->getMock();
 
         $this->metadataModelMock = $this
             ->getMockBuilder('\Kanboard\Model\UserMetadataModel')
-            ->setConstructorArgs(array($this->container))
-            ->onlyMethods(array(
+            ->setConstructorArgs([$this->container])
+            ->onlyMethods([
                 'getAll',
                 'save',
-            ))
+            ])
             ->getMock()
         ;
 
@@ -81,7 +81,7 @@ class MetadataCacheDecoratorTest extends Base
             ->expects($this->once())
             ->method('get')
             ->with($this->cachePrefix.$this->entityId)
-            ->willReturn(array('key' => 'foobar'))
+            ->willReturn(['key' => 'foobar'])
         ;
 
         $this->assertEquals('foobar', $this->metadataCacheDecorator->get('key', 'default'));
@@ -93,7 +93,7 @@ class MetadataCacheDecoratorTest extends Base
             ->expects($this->once())
             ->method('get')
             ->with($this->cachePrefix.$this->entityId)
-            ->willReturn(array('key1' => 'foobar'))
+            ->willReturn(['key1' => 'foobar'])
         ;
 
         $this->assertEquals('default', $this->metadataCacheDecorator->get('key', 'default'));
@@ -113,7 +113,7 @@ class MetadataCacheDecoratorTest extends Base
             ->method('set')
             ->with(
                 $this->cachePrefix.$this->entityId,
-                array('key' => 'something')
+                ['key' => 'something']
             )
         ;
 
@@ -121,7 +121,7 @@ class MetadataCacheDecoratorTest extends Base
             ->expects($this->once())
             ->method('getAll')
             ->with($this->entityId)
-            ->willReturn(array('key' => 'something'))
+            ->willReturn(['key' => 'something'])
         ;
 
         $this->assertEquals('something', $this->metadataCacheDecorator->get('key', 'default'));

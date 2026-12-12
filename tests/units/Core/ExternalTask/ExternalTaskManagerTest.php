@@ -40,13 +40,13 @@ class ExternalTaskManagerTest extends Base
         $manager->register($provider2);
         $providers = $manager->getProvidersList();
 
-        $expected = array('MyProvider1' => 'MyProvider1', 'MyProvider2' => 'MyProvider2');
+        $expected = ['MyProvider1' => 'MyProvider1', 'MyProvider2' => 'MyProvider2'];
         $this->assertEquals($expected, $providers);
     }
 
     public function testGetProviderListWithNoProviders()
     {
         $manager = new ExternalTaskManager();
-        $this->assertSame(array(), $manager->getProvidersList());
+        $this->assertSame([], $manager->getProvidersList());
     }
 }

@@ -15,9 +15,9 @@ class TaskCreationTest extends Base
         $projectModel = new ProjectModel($this->container);
         $taskFinderModel = new TaskFinderModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'test1')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'test1']));
 
-        $event = new GenericEvent(array('project_id' => 1, 'task_id' => 1, 'title' => 'test123', 'reference' => 'ref123', 'description' => 'test'));
+        $event = new GenericEvent(['project_id' => 1, 'task_id' => 1, 'title' => 'test123', 'reference' => 'ref123', 'description' => 'test']);
 
         $action = new TaskCreationAction($this->container);
         $action->setProjectId(1);
@@ -36,9 +36,9 @@ class TaskCreationTest extends Base
     {
         $projectModel = new ProjectModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'test1')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'test1']));
 
-        $event = new GenericEvent(array('project_id' => 1, 'task_id' => 1, 'reference' => 'ref123', 'description' => 'test'));
+        $event = new GenericEvent(['project_id' => 1, 'task_id' => 1, 'reference' => 'ref123', 'description' => 'test']);
 
         $action = new TaskCreationAction($this->container);
         $action->setProjectId(1);

@@ -18,7 +18,7 @@ class UserMentionJobTest extends Base
         $userModel = new UserModel($this->container);
         $userMentionJob = new UserMentionJob($this->container);
 
-        $this->assertNotFalse($userModel->create(array('username' => 'user1')));
+        $this->assertNotFalse($userModel->create(['username' => 'user1']));
         $this->assertEmpty($userMentionJob->getMentionedUsers('test'));
     }
 
@@ -27,7 +27,7 @@ class UserMentionJobTest extends Base
         $userModel = new UserModel($this->container);
         $userMentionJob = new UserMentionJob($this->container);
 
-        $this->assertNotFalse($userModel->create(array('username' => 'user1')));
+        $this->assertNotFalse($userModel->create(['username' => 'user1']));
         $this->assertEmpty($userMentionJob->getMentionedUsers('test @user1'));
     }
 
@@ -36,8 +36,8 @@ class UserMentionJobTest extends Base
         $userModel = new UserModel($this->container);
         $userMentionJob = new UserMentionJob($this->container);
 
-        $this->assertNotFalse($userModel->create(array('username' => 'user1')));
-        $this->assertNotFalse($userModel->create(array('username' => 'user2', 'name' => 'Foobar', 'notifications_enabled' => 1)));
+        $this->assertNotFalse($userModel->create(['username' => 'user1']));
+        $this->assertNotFalse($userModel->create(['username' => 'user2', 'name' => 'Foobar', 'notifications_enabled' => 1]));
 
         $users = $userMentionJob->getMentionedUsers('test @user2');
         $this->assertCount(1, $users);
@@ -52,9 +52,9 @@ class UserMentionJobTest extends Base
         $userModel = new UserModel($this->container);
         $userMentionJob = new UserMentionJob($this->container);
 
-        $this->assertNotFalse($userModel->create(array('username' => 'user1')));
-        $this->assertNotFalse($userModel->create(array('username' => 'user2', 'name' => 'Foobar', 'notifications_enabled' => 1)));
-        $this->assertNotFalse($userModel->create(array('username' => 'user3.with.dot', 'notifications_enabled' => 1)));
+        $this->assertNotFalse($userModel->create(['username' => 'user1']));
+        $this->assertNotFalse($userModel->create(['username' => 'user2', 'name' => 'Foobar', 'notifications_enabled' => 1]));
+        $this->assertNotFalse($userModel->create(['username' => 'user3.with.dot', 'notifications_enabled' => 1]));
 
         $users = $userMentionJob->getMentionedUsers('test @user2, test, @user3.with.dot.');
         $this->assertCount(2, $users);
@@ -71,12 +71,12 @@ class UserMentionJobTest extends Base
 
     public function testGetMentionedUsersWithNotficationEnabledAndUserLoggedIn()
     {
-        $_SESSION['user'] = array('id' => 3);
+        $_SESSION['user'] = ['id' => 3];
         $userModel = new UserModel($this->container);
         $userMentionJob = new UserMentionJob($this->container);
 
-        $this->assertNotFalse($userModel->create(array('username' => 'user1')));
-        $this->assertNotFalse($userModel->create(array('username' => 'user2', 'name' => 'Foobar', 'notifications_enabled' => 1)));
+        $this->assertNotFalse($userModel->create(['username' => 'user1']));
+        $this->assertNotFalse($userModel->create(['username' => 'user2', 'name' => 'Foobar', 'notifications_enabled' => 1]));
 
         $this->assertEmpty($userMentionJob->getMentionedUsers('test @user2'));
     }
@@ -87,15 +87,15 @@ class UserMentionJobTest extends Base
         $projectModel = new ProjectModel($this->container);
         $userModel = new UserModel($this->container);
         $userMentionJob = new UserMentionJob($this->container);
-        $event = new TaskEvent(array('task' => array('project_id' => 1)));
+        $event = new TaskEvent(['task' => ['project_id' => 1]]);
 
-        $this->assertEquals(2, $userModel->create(array('username' => 'user1', 'name' => 'User 1', 'notifications_enabled' => 1)));
-        $this->assertEquals(3, $userModel->create(array('username' => 'user2', 'name' => 'User 2', 'notifications_enabled' => 1)));
+        $this->assertEquals(2, $userModel->create(['username' => 'user1', 'name' => 'User 1', 'notifications_enabled' => 1]));
+        $this->assertEquals(3, $userModel->create(['username' => 'user2', 'name' => 'User 2', 'notifications_enabled' => 1]));
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'P1')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'P1']));
         $this->assertTrue($projectUserRoleModel->addUser(1, 3, Role::PROJECT_MEMBER));
 
-        $this->container['dispatcher']->addListener(TaskModel::EVENT_USER_MENTION, array($this, 'onUserMention'));
+        $this->container['dispatcher']->addListener(TaskModel::EVENT_USER_MENTION, [$this, 'onUserMention']);
 
         $userMentionJob->execute('test @user1 @user2', TaskModel::EVENT_USER_MENTION, $event->getAll());
 
@@ -106,6 +106,6 @@ class UserMentionJobTest extends Base
     public function onUserMention($event)
     {
         $this->assertInstanceOf('Kanboard\Event\GenericEvent', $event);
-        $this->assertEquals(array('id' => '3', 'username' => 'user2', 'name' => 'User 2', 'email' => null, 'language' => null, 'role' => Role::APP_USER), $event['mention']);
+        $this->assertEquals(['id' => '3', 'username' => 'user2', 'name' => 'User 2', 'email' => null, 'language' => null, 'role' => Role::APP_USER], $event['mention']);
     }
 }

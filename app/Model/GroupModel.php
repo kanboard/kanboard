@@ -117,10 +117,10 @@ class GroupModel extends Base
      */
     public function create($name, $external_id = '')
     {
-        return $this->db->table(self::TABLE)->persist(array(
+        return $this->db->table(self::TABLE)->persist([
             'name' => $name,
             'external_id' => $external_id,
-        ));
+        ]);
     }
 
     /**

@@ -23,7 +23,7 @@ class HttpAsyncJob extends BaseJob
      */
     public function withParams($method, $url, $content, array $headers, $raiseForErrors = false, $blockPrivateNetworks = false)
     {
-        $this->jobParams = array($method, $url, $content, $headers, $raiseForErrors, $blockPrivateNetworks);
+        $this->jobParams = [$method, $url, $content, $headers, $raiseForErrors, $blockPrivateNetworks];
         return $this;
     }
 

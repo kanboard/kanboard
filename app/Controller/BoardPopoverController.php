@@ -25,13 +25,13 @@ class BoardPopoverController extends BaseController
         $swimlane = $this->getSwimlane($project);
         $this->checkStatusChangeAllowed($project['id'], $column['id']);
 
-        $this->response->html($this->template->render('board_popover/close_all_tasks_column', array(
+        $this->response->html($this->template->render('board_popover/close_all_tasks_column', [
             'project' => $project,
             'nb_tasks' => $this->taskFinderModel->countByColumnAndSwimlaneId($project['id'], $column['id'], $swimlane['id']),
             'column' => $column['title'],
             'swimlane' => $swimlane['name'],
-            'values' => array('column_id' => $column['id'], 'swimlane_id' => $swimlane['id']),
-        )));
+            'values' => ['column_id' => $column['id'], 'swimlane_id' => $swimlane['id']],
+        ]));
     }
 
     /**
@@ -45,7 +45,7 @@ class BoardPopoverController extends BaseController
         $values = $this->request->getValues();
 
         if (empty($values['column_id']) || empty($values['swimlane_id'])) {
-            $this->response->redirect($this->helper->url->to('BoardViewController', 'show', array('project_id' => $project['id'])));
+            $this->response->redirect($this->helper->url->to('BoardViewController', 'show', ['project_id' => $project['id']]));
             return;
         }
 
@@ -72,7 +72,7 @@ class BoardPopoverController extends BaseController
 
         $this->taskStatusModel->closeTasksBySwimlaneAndColumn($swimlane_id, $column_id);
         $this->flash->success(t('All tasks of the column "%s" and the swimlane "%s" have been closed successfully.', $this->columnModel->getColumnTitleById($column_id), $this->swimlaneModel->getNameById($swimlane_id)));
-        $this->response->redirect($this->helper->url->to('BoardViewController', 'show', array('project_id' => $project['id'])));
+        $this->response->redirect($this->helper->url->to('BoardViewController', 'show', ['project_id' => $project['id']]));
     }
 
     /**

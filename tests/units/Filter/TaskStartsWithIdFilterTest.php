@@ -17,10 +17,10 @@ class TaskStartsWithIdFilterTest extends Base
         $taskCreationModel = new TaskCreationModel($this->container);
         $query = $taskFinderModel->getExtendedQuery();
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'Test')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'Test']));
 
         for ($i = 1; $i <= 20; $i++) {
-            $this->assertNotFalse($taskCreationModel->create(array('project_id' => 1, 'title' => 'Task #'.$i)));
+            $this->assertNotFalse($taskCreationModel->create(['project_id' => 1, 'title' => 'Task #'.$i]));
         }
 
         $filter = new TaskStartsWithIdFilter();
@@ -41,10 +41,10 @@ class TaskStartsWithIdFilterTest extends Base
         $taskCreationModel = new TaskCreationModel($this->container);
         $query = $taskFinderModel->getExtendedQuery();
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'Test')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'Test']));
 
         for ($i = 1; $i <= 20; $i++) {
-            $this->assertNotFalse($taskCreationModel->create(array('project_id' => 1, 'title' => 'Task #'.$i)));
+            $this->assertNotFalse($taskCreationModel->create(['project_id' => 1, 'title' => 'Task #'.$i]));
         }
 
         $filter = new TaskStartsWithIdFilter();
@@ -64,10 +64,10 @@ class TaskStartsWithIdFilterTest extends Base
         $taskCreationModel = new TaskCreationModel($this->container);
         $query = $taskFinderModel->getExtendedQuery();
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'Test')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'Test']));
 
         for ($i = 1; $i <= 20; $i++) {
-            $this->assertNotFalse($taskCreationModel->create(array('project_id' => 1, 'title' => 'Task #'.$i)));
+            $this->assertNotFalse($taskCreationModel->create(['project_id' => 1, 'title' => 'Task #'.$i]));
         }
 
         $filter = new TaskStartsWithIdFilter();
@@ -86,10 +86,10 @@ class TaskStartsWithIdFilterTest extends Base
         $taskCreationModel = new TaskCreationModel($this->container);
         $query = $taskFinderModel->getExtendedQuery();
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'Test')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'Test']));
 
         for ($i = 1; $i <= 20; $i++) {
-            $this->assertNotFalse($taskCreationModel->create(array('project_id' => 1, 'title' => 'Task #'.$i)));
+            $this->assertNotFalse($taskCreationModel->create(['project_id' => 1, 'title' => 'Task #'.$i]));
         }
 
         $filter = new TaskStartsWithIdFilter();

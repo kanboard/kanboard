@@ -43,7 +43,7 @@ class AppHelper extends Base
      * @param  string $name
      * @return string
      */
-    public function component($name, array $params = array())
+    public function component($name, array $params = [])
     {
         return '<div class="js-'.$name.'" data-params=\''.json_encode($params, JSON_HEX_APOS).'\'></div>';
     }

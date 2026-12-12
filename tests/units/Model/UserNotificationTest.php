@@ -28,8 +28,8 @@ class UserNotificationTest extends Base
 
         $this->container['userNotificationTypeModel'] = $this
             ->getMockBuilder('\Kanboard\Model\UserNotificationTypeModel')
-            ->setConstructorArgs(array($this->container))
-            ->onlyMethods(array('getType', 'getSelectedTypes'))
+            ->setConstructorArgs([$this->container])
+            ->onlyMethods(['getType', 'getSelectedTypes'])
             ->getMock();
     }
 
@@ -40,8 +40,8 @@ class UserNotificationTest extends Base
         $n = new UserNotificationModel($this->container);
         $pp = new ProjectUserRoleModel($this->container);
 
-        $this->assertEquals(1, $p->create(array('name' => 'UnitTest1')));
-        $this->assertEquals(2, $u->create(array('username' => 'user1')));
+        $this->assertEquals(1, $p->create(['name' => 'UnitTest1']));
+        $this->assertEquals(2, $u->create(['username' => 'user1']));
         $this->assertTrue($pp->addUser(1, 2, Role::PROJECT_MEMBER));
 
         $this->assertEmpty($n->getUsersWithNotificationEnabled(1));
@@ -56,52 +56,52 @@ class UserNotificationTest extends Base
         $n = new UserNotificationModel($this->container);
         $p = new ProjectModel($this->container);
 
-        $this->assertEquals(1, $p->create(array('name' => 'UnitTest1')));
+        $this->assertEquals(1, $p->create(['name' => 'UnitTest1']));
 
-        $n->saveSettings(1, array(
+        $n->saveSettings(1, [
             'notifications_enabled' => 1,
             'notifications_filter' => UserNotificationFilterModel::FILTER_CREATOR,
-            'notification_types' => array('email' => 1),
-            'notification_projects' => array(),
-        ));
+            'notification_types' => ['email' => 1],
+            'notification_projects' => [],
+        ]);
 
         $this->container['userNotificationTypeModel']
             ->expects($this->exactly(3))
             ->method('getSelectedTypes')
             ->willReturnOnConsecutiveCalls(
-                array('email'),
-                array('email'),
-                array('email','web'),
+                ['email'],
+                ['email'],
+                ['email','web'],
             );
 
         $settings = $n->readSettings(1);
         $this->assertNotEmpty($settings);
         $this->assertEquals(1, $settings['notifications_enabled']);
         $this->assertEquals(UserNotificationFilterModel::FILTER_CREATOR, $settings['notifications_filter']);
-        $this->assertEquals(array('email'), $settings['notification_types']);
+        $this->assertEquals(['email'], $settings['notification_types']);
         $this->assertEmpty($settings['notification_projects']);
 
-        $n->saveSettings(1, array(
+        $n->saveSettings(1, [
             'notifications_enabled' => 0,
-        ));
+        ]);
 
         $settings = $n->readSettings(1);
         $this->assertNotEmpty($settings);
         $this->assertEquals(0, $settings['notifications_enabled']);
 
-        $n->saveSettings(1, array(
+        $n->saveSettings(1, [
             'notifications_enabled' => 1,
             'notifications_filter' => UserNotificationFilterModel::FILTER_ASSIGNEE,
-            'notification_types' => array('web' => 1, 'email' => 1),
-            'notification_projects' => array(1 => 1),
-        ));
+            'notification_types' => ['web' => 1, 'email' => 1],
+            'notification_projects' => [1 => 1],
+        ]);
 
         $settings = $n->readSettings(1);
         $this->assertNotEmpty($settings);
         $this->assertEquals(1, $settings['notifications_enabled']);
         $this->assertEquals(UserNotificationFilterModel::FILTER_ASSIGNEE, $settings['notifications_filter']);
-        $this->assertEquals(array('email', 'web'), $settings['notification_types']);
-        $this->assertEquals(array(1), $settings['notification_projects']);
+        $this->assertEquals(['email', 'web'], $settings['notification_types']);
+        $this->assertEquals([1], $settings['notification_projects']);
     }
 
     public function testGetGroupMembersWithNotificationEnabled()
@@ -114,10 +114,10 @@ class UserNotificationTest extends Base
         $projectGroupRole = new ProjectGroupRoleModel($this->container);
         $projectUserRole = new ProjectUserRoleModel($this->container);
 
-        $this->assertEquals(2, $userModel->create(array('username' => 'user1', 'email' => 'user1@here', 'notifications_enabled' => 1)));
-        $this->assertEquals(3, $userModel->create(array('username' => 'user2', 'email' => '', 'notifications_enabled' => 1)));
-        $this->assertEquals(4, $userModel->create(array('username' => 'user3', 'email' => '', 'notifications_enabled' => 1, 'is_active' => 0)));
-        $this->assertEquals(5, $userModel->create(array('username' => 'user4')));
+        $this->assertEquals(2, $userModel->create(['username' => 'user1', 'email' => 'user1@here', 'notifications_enabled' => 1]));
+        $this->assertEquals(3, $userModel->create(['username' => 'user2', 'email' => '', 'notifications_enabled' => 1]));
+        $this->assertEquals(4, $userModel->create(['username' => 'user3', 'email' => '', 'notifications_enabled' => 1, 'is_active' => 0]));
+        $this->assertEquals(5, $userModel->create(['username' => 'user4']));
 
         $this->assertEquals(1, $groupModel->create('G1'));
         $this->assertEquals(2, $groupModel->create('G2'));
@@ -129,7 +129,7 @@ class UserNotificationTest extends Base
         $this->assertTrue($groupMemberModel->addUser(2, 2));
         $this->assertTrue($groupMemberModel->addUser(2, 3));
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'P1')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'P1']));
 
         $this->assertTrue($projectGroupRole->addGroup(1, 1, Role::PROJECT_MEMBER));
         $this->assertTrue($projectGroupRole->addGroup(1, 2, Role::PROJECT_VIEWER));
@@ -149,22 +149,22 @@ class UserNotificationTest extends Base
         $n = new UserNotificationModel($this->container);
         $pp = new ProjectUserRoleModel($this->container);
 
-        $this->assertEquals(1, $p->create(array('name' => 'UnitTest1')));
+        $this->assertEquals(1, $p->create(['name' => 'UnitTest1']));
 
         // Email + Notifications enabled
-        $this->assertEquals(2, $u->create(array('username' => 'user1', 'email' => 'user1@here', 'notifications_enabled' => 1)));
+        $this->assertEquals(2, $u->create(['username' => 'user1', 'email' => 'user1@here', 'notifications_enabled' => 1]));
 
         // No email + Notifications enabled
-        $this->assertEquals(3, $u->create(array('username' => 'user2', 'email' => '', 'notifications_enabled' => 1)));
+        $this->assertEquals(3, $u->create(['username' => 'user2', 'email' => '', 'notifications_enabled' => 1]));
 
         // Email + Notifications enabled
-        $this->assertEquals(4, $u->create(array('username' => 'user3', 'email' => 'user3@here', 'notifications_enabled' => 1)));
+        $this->assertEquals(4, $u->create(['username' => 'user3', 'email' => 'user3@here', 'notifications_enabled' => 1]));
 
         // User disabled
-        $this->assertEquals(5, $u->create(array('username' => 'user4', 'email' => 'user3@here', 'notifications_enabled' => 1, 'is_active' => 0)));
+        $this->assertEquals(5, $u->create(['username' => 'user4', 'email' => 'user3@here', 'notifications_enabled' => 1, 'is_active' => 0]));
 
         // No email + notifications disabled
-        $this->assertEquals(6, $u->create(array('username' => 'user5')));
+        $this->assertEquals(6, $u->create(['username' => 'user5']));
 
         // Nobody is member of any projects
         $this->assertEmpty($pp->getUsers(1));
@@ -196,16 +196,16 @@ class UserNotificationTest extends Base
         $taskFinderModel = new TaskFinderModel($this->container);
         $projectUserRoleModel = new ProjectUserRoleModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'UnitTest1')));
-        $this->assertEquals(1, $taskCreationModel->create(array('title' => 'test', 'project_id' => 1)));
-        $this->assertTrue($userModel->update(array('id' => 1, 'email' => 'test@localhost')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'UnitTest1']));
+        $this->assertEquals(1, $taskCreationModel->create(['title' => 'test', 'project_id' => 1]));
+        $this->assertTrue($userModel->update(['id' => 1, 'email' => 'test@localhost']));
         $this->assertTrue($projectUserRoleModel->addUser(1, 1, Role::PROJECT_MANAGER));
 
-        $userNotificationModel->saveSettings(1, array(
+        $userNotificationModel->saveSettings(1, [
             'notifications_enabled' => 1,
             'notifications_filter' => UserNotificationFilterModel::FILTER_NONE,
-            'notification_types' => array('web' => 1, 'email' => 1),
-        ));
+            'notification_types' => ['web' => 1, 'email' => 1],
+        ]);
 
         $notifier = new class {
             public $calls = 0;
@@ -219,7 +219,7 @@ class UserNotificationTest extends Base
         $this->container['userNotificationTypeModel']
             ->expects($this->once())
             ->method('getSelectedTypes')
-            ->willReturn(array('email', 'web'));
+            ->willReturn(['email', 'web']);
 
         $this->container['userNotificationTypeModel']
             ->expects($this->exactly(2))
@@ -232,7 +232,7 @@ class UserNotificationTest extends Base
                 return $notifier;
             });
 
-        $userNotificationModel->sendNotifications(TaskModel::EVENT_CREATE, array('task' => $taskFinderModel->getDetails(1)));
+        $userNotificationModel->sendNotifications(TaskModel::EVENT_CREATE, ['task' => $taskFinderModel->getDetails(1)]);
         $this->assertEquals(2, $notifier->calls);
     }
 
@@ -248,10 +248,10 @@ class UserNotificationTest extends Base
         $taskFinderModel = new TaskFinderModel($this->container);
         $userNotificationModel = new UserNotificationModel($this->container);
 
-        $this->assertEquals(2, $userModel->create(array('username' => 'manager', 'role' => Role::APP_MANAGER)));
-        $this->assertEquals(3, $userModel->create(array('username' => 'user', 'role' => Role::APP_USER)));
-        $this->assertEquals(1, $projectModel->create(array('name' => 'P1')));
-        $this->assertEquals(1, $taskCreationModel->create(array('title' => 'Task', 'project_id' => 1)));
+        $this->assertEquals(2, $userModel->create(['username' => 'manager', 'role' => Role::APP_MANAGER]));
+        $this->assertEquals(3, $userModel->create(['username' => 'user', 'role' => Role::APP_USER]));
+        $this->assertEquals(1, $projectModel->create(['name' => 'P1']));
+        $this->assertEquals(1, $taskCreationModel->create(['title' => 'Task', 'project_id' => 1]));
 
         // The manager is a project member through a group, the others are direct members
         $this->assertTrue($projectUserRoleModel->addUser(1, 1, Role::PROJECT_MANAGER));
@@ -260,29 +260,29 @@ class UserNotificationTest extends Base
         $this->assertTrue($groupMemberModel->addUser(1, 2));
         $this->assertTrue($projectGroupRoleModel->addGroup(1, 1, Role::PROJECT_MEMBER));
 
-        foreach (array(1, 2, 3) as $userId) {
-            $userNotificationModel->saveSettings($userId, array(
+        foreach ([1, 2, 3] as $userId) {
+            $userNotificationModel->saveSettings($userId, [
                 'notifications_enabled' => 1,
                 'notifications_filter' => UserNotificationFilterModel::FILTER_NONE,
-                'notification_types' => array('email' => 1),
-            ));
+                'notification_types' => ['email' => 1],
+            ]);
         }
 
         $notifier = $this->mockNotifier();
         $task = $taskFinderModel->getDetails(1);
 
-        $expected = array(
-            Role::APP_USER => array(1, 2, 3),
-            Role::APP_MANAGER => array(1, 2),
-            Role::APP_ADMIN => array(1),
-        );
+        $expected = [
+            Role::APP_USER => [1, 2, 3],
+            Role::APP_MANAGER => [1, 2],
+            Role::APP_ADMIN => [1],
+        ];
 
         foreach ($expected as $visibility => $userIds) {
-            $notifier->userIds = array();
-            $userNotificationModel->sendNotifications(CommentModel::EVENT_CREATE, array(
+            $notifier->userIds = [];
+            $userNotificationModel->sendNotifications(CommentModel::EVENT_CREATE, [
                 'task' => $task,
-                'comment' => array('id' => 1, 'comment' => 'Restricted', 'visibility' => $visibility),
-            ));
+                'comment' => ['id' => 1, 'comment' => 'Restricted', 'visibility' => $visibility],
+            ]);
 
             sort($notifier->userIds);
             $this->assertSame($userIds, $notifier->userIds, $visibility);
@@ -295,29 +295,29 @@ class UserNotificationTest extends Base
         $userNotificationModel = new UserNotificationModel($this->container);
         $userMentionJob = new UserMentionJob($this->container);
 
-        $this->assertEquals(2, $userModel->create(array('username' => 'manager', 'role' => Role::APP_MANAGER, 'notifications_enabled' => 1)));
-        $this->assertEquals(3, $userModel->create(array('username' => 'user', 'role' => Role::APP_USER, 'notifications_enabled' => 1)));
+        $this->assertEquals(2, $userModel->create(['username' => 'manager', 'role' => Role::APP_MANAGER, 'notifications_enabled' => 1]));
+        $this->assertEquals(3, $userModel->create(['username' => 'user', 'role' => Role::APP_USER, 'notifications_enabled' => 1]));
 
         $notifier = $this->mockNotifier();
-        $eventData = array(
-            'task' => array('id' => 1, 'project_id' => 1),
-            'comment' => array('id' => 1, 'comment' => '@manager @user', 'visibility' => Role::APP_MANAGER),
-        );
+        $eventData = [
+            'task' => ['id' => 1, 'project_id' => 1],
+            'comment' => ['id' => 1, 'comment' => '@manager @user', 'visibility' => Role::APP_MANAGER],
+        ];
 
         foreach ($userMentionJob->getMentionedUsers('@manager @user') as $user) {
             $userNotificationModel->sendUserNotification($user, CommentModel::EVENT_USER_MENTION, $eventData);
         }
 
-        $userWithoutRole = array('id' => 4, 'username' => 'unknown');
+        $userWithoutRole = ['id' => 4, 'username' => 'unknown'];
         $userNotificationModel->sendUserNotification($userWithoutRole, CommentModel::EVENT_USER_MENTION, $eventData);
 
-        $this->assertSame(array(2), $notifier->userIds);
+        $this->assertSame([2], $notifier->userIds);
     }
 
     private function mockNotifier()
     {
         $notifier = new class {
-            public $userIds = array();
+            public $userIds = [];
 
             public function notifyUser(array $user, $eventName, array $eventData)
             {
@@ -327,7 +327,7 @@ class UserNotificationTest extends Base
 
         $this->container['userNotificationTypeModel']
             ->method('getSelectedTypes')
-            ->willReturn(array('email'));
+            ->willReturn(['email']);
 
         $this->container['userNotificationTypeModel']
             ->method('getType')

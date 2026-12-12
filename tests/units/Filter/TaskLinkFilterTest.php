@@ -21,9 +21,9 @@ class TaskLinkFilterTest extends Base
         $projectModel = new ProjectModel($this->container);
         $query = $taskFinder->getExtendedQuery();
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'Test')));
-        $this->assertEquals(1, $taskCreation->create(array('title' => 'Test 1', 'project_id' => 1)));
-        $this->assertEquals(2, $taskCreation->create(array('title' => 'Test 2', 'project_id' => 1)));
+        $this->assertEquals(1, $projectModel->create(['name' => 'Test']));
+        $this->assertEquals(1, $taskCreation->create(['title' => 'Test 1', 'project_id' => 1]));
+        $this->assertEquals(2, $taskCreation->create(['title' => 'Test 2', 'project_id' => 1]));
 
         $links = $linkModel->getMergedList();
 
@@ -49,9 +49,9 @@ class TaskLinkFilterTest extends Base
         $projectModel = new ProjectModel($this->container);
         $query = $taskFinder->getExtendedQuery();
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'Test')));
-        $this->assertEquals(1, $taskCreation->create(array('title' => 'Test 1', 'project_id' => 1)));
-        $this->assertEquals(2, $taskCreation->create(array('title' => 'Test 2', 'project_id' => 1)));
+        $this->assertEquals(1, $projectModel->create(['name' => 'Test']));
+        $this->assertEquals(1, $taskCreation->create(['title' => 'Test 1', 'project_id' => 1]));
+        $this->assertEquals(2, $taskCreation->create(['title' => 'Test 2', 'project_id' => 1]));
 
         $links = $linkModel->getMergedList();
 

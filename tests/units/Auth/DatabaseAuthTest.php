@@ -48,26 +48,26 @@ class DatabaseAuthTest extends Base
 
         $this->assertFalse($provider->isValidSession());
 
-        $this->assertEquals(2, $userModel->create(array('username' => 'user1')));
-        $this->assertEquals(3, $userModel->create(array('username' => 'user2')));
+        $this->assertEquals(2, $userModel->create(['username' => 'user1']));
+        $this->assertEquals(3, $userModel->create(['username' => 'user2']));
 
         $fingerprint = hash('sha256', '');
 
-        $_SESSION['user'] = array('id' => 2, 'role' => 'app-user', 'credentials_fingerprint' => $fingerprint);
+        $_SESSION['user'] = ['id' => 2, 'role' => 'app-user', 'credentials_fingerprint' => $fingerprint];
         $this->assertTrue($provider->isValidSession());
 
-        $_SESSION['user'] = array('id' => 4, 'role' => 'app-user', 'credentials_fingerprint' => $fingerprint);
+        $_SESSION['user'] = ['id' => 4, 'role' => 'app-user', 'credentials_fingerprint' => $fingerprint];
         $this->assertFalse($provider->isValidSession());
 
         $this->assertTrue($userModel->disable(2));
 
-        $_SESSION['user'] = array('id' => 2, 'role' => 'app-user', 'credentials_fingerprint' => $fingerprint);
+        $_SESSION['user'] = ['id' => 2, 'role' => 'app-user', 'credentials_fingerprint' => $fingerprint];
         $this->assertFalse($provider->isValidSession());
 
-        $_SESSION['user'] = array('id' => 3, 'role' => 'app-user', 'credentials_fingerprint' => $fingerprint);
+        $_SESSION['user'] = ['id' => 3, 'role' => 'app-user', 'credentials_fingerprint' => $fingerprint];
         $this->assertTrue($provider->isValidSession());
 
-        $_SESSION['user'] = array('id' => 3, 'role' => 'app-admin', 'credentials_fingerprint' => $fingerprint);
+        $_SESSION['user'] = ['id' => 3, 'role' => 'app-admin', 'credentials_fingerprint' => $fingerprint];
         $this->assertFalse($provider->isValidSession());
     }
 
@@ -77,12 +77,12 @@ class DatabaseAuthTest extends Base
         $userSession = new UserSession($this->container);
         $provider = new DatabaseAuth($this->container);
 
-        $this->assertEquals(2, $userModel->create(array('username' => 'user1', 'password' => 'first_password')));
+        $this->assertEquals(2, $userModel->create(['username' => 'user1', 'password' => 'first_password']));
 
         $userSession->initialize($userModel->getById(2));
         $this->assertTrue($provider->isValidSession());
 
-        $this->assertTrue($userModel->update(array('id' => 2, 'password' => 'second_password')));
+        $this->assertTrue($userModel->update(['id' => 2, 'password' => 'second_password']));
 
         // The session of the user who made the change is refreshed and stays valid
         $this->assertTrue($provider->isValidSession());
@@ -98,16 +98,16 @@ class DatabaseAuthTest extends Base
         $userSession = new UserSession($this->container);
         $provider = new DatabaseAuth($this->container);
 
-        $this->assertEquals(2, $userModel->create(array('username' => 'user1', 'password' => 'password')));
+        $this->assertEquals(2, $userModel->create(['username' => 'user1', 'password' => 'password']));
 
         $userSession->initialize($userModel->getById(2));
         $fingerprintWithoutTwoFactor = $userSession->getCredentialsFingerprint();
 
-        $this->assertTrue($userModel->update(array(
+        $this->assertTrue($userModel->update([
             'id' => 2,
             'twofactor_activated' => 1,
             'twofactor_secret' => 'JBSWY3DPEHPK3PXP',
-        )));
+        ]));
 
         $this->assertTrue($provider->isValidSession());
         $fingerprintWithTwoFactor = $userSession->getCredentialsFingerprint();
@@ -116,11 +116,11 @@ class DatabaseAuthTest extends Base
         $this->assertFalse($provider->isValidSession());
 
         $_SESSION['user']['credentials_fingerprint'] = $fingerprintWithTwoFactor;
-        $this->assertTrue($userModel->update(array(
+        $this->assertTrue($userModel->update([
             'id' => 2,
             'twofactor_activated' => 0,
             'twofactor_secret' => '',
-        )));
+        ]));
 
         $this->assertTrue($provider->isValidSession());
 
@@ -134,19 +134,19 @@ class DatabaseAuthTest extends Base
         $userSession = new UserSession($this->container);
         $provider = new DatabaseAuth($this->container);
 
-        $this->assertEquals(2, $userModel->create(array('username' => 'user1', 'password' => 'first_password')));
+        $this->assertEquals(2, $userModel->create(['username' => 'user1', 'password' => 'first_password']));
 
         $userSession->initialize($userModel->getById(2));
         $staleFingerprint = $userSession->getCredentialsFingerprint();
 
-        $this->assertTrue($userModel->update(array('id' => 2, 'password' => 'second_password')));
+        $this->assertTrue($userModel->update(['id' => 2, 'password' => 'second_password']));
 
         // Simulate a session opened before the password was changed somewhere else
         $_SESSION['user']['credentials_fingerprint'] = $staleFingerprint;
         $this->assertFalse($provider->isValidSession());
 
         // An update that does not change the password must not revalidate that session
-        $this->assertTrue($userModel->update(array('id' => 2, 'name' => 'User #1')));
+        $this->assertTrue($userModel->update(['id' => 2, 'name' => 'User #1']));
         $this->assertFalse($provider->isValidSession());
     }
 
@@ -155,10 +155,10 @@ class DatabaseAuthTest extends Base
         $userModel = new UserModel($this->container);
         $provider = new DatabaseAuth($this->container);
 
-        $this->assertEquals(2, $userModel->create(array('username' => 'user1', 'password' => 'first_password')));
+        $this->assertEquals(2, $userModel->create(['username' => 'user1', 'password' => 'first_password']));
 
         // Sessions created before the fingerprint existed cannot be validated
-        $_SESSION['user'] = array('id' => 2, 'role' => 'app-user');
+        $_SESSION['user'] = ['id' => 2, 'role' => 'app-user'];
         $this->assertFalse($provider->isValidSession());
     }
 }

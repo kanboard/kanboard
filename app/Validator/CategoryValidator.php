@@ -22,17 +22,17 @@ class CategoryValidator extends BaseValidator
      */
     public function validateCreation(array $values)
     {
-        $rules = array(
+        $rules = [
             new Validators\Required('project_id', t('The project id is required')),
             new Validators\Required('name', t('The name is required')),
-        );
+        ];
 
         $v = new Validator($values, array_merge($rules, $this->commonValidationRules()));
 
-        return array(
+        return [
             $v->execute(),
             $v->getErrors()
-        );
+        ];
     }
 
     /**
@@ -44,17 +44,17 @@ class CategoryValidator extends BaseValidator
      */
     public function validateModification(array $values)
     {
-        $rules = array(
+        $rules = [
             new Validators\Required('id', t('The id is required')),
             new Validators\Required('name', t('The name is required')),
-        );
+        ];
 
         $v = new Validator($values, array_merge($rules, $this->commonValidationRules()));
 
-        return array(
+        return [
             $v->execute(),
             $v->getErrors()
-        );
+        ];
     }
 
     /**
@@ -65,11 +65,11 @@ class CategoryValidator extends BaseValidator
      */
     private function commonValidationRules()
     {
-        return array(
+        return [
             new Validators\Integer('id', t('The id must be an integer')),
             new Validators\Integer('project_id', t('The project id must be an integer')),
             new Validators\MaxLength('name', t('The maximum length is %d characters', 191), 191),
-            new Validators\InArray('color_id', array_merge(array(''), array_keys($this->colorModel->getList())), t('Color invalid')),
-        );
+            new Validators\InArray('color_id', array_merge([''], array_keys($this->colorModel->getList())), t('Color invalid')),
+        ];
     }
 }

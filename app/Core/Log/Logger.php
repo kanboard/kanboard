@@ -20,7 +20,7 @@ class Logger extends AbstractLogger implements LoggerAwareInterface
      *
      * @access private
      */
-    private $loggers = array();
+    private $loggers = [];
 
     /**
      * Get level priority
@@ -63,7 +63,7 @@ class Logger extends AbstractLogger implements LoggerAwareInterface
      *
      * @param  mixed   $level
      */
-    public function log($level, string|\Stringable $message, array $context = array()): void
+    public function log($level, string|\Stringable $message, array $context = []): void
     {
         foreach ($this->loggers as $logger) {
             if ($this->getLevelPriority($level) >= $this->getLevelPriority($logger->getLevel())) {

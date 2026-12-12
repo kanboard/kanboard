@@ -31,9 +31,9 @@ class TaskAssignColorCategory extends Base
      */
     public function getCompatibleEvents()
     {
-        return array(
+        return [
             TaskModel::EVENT_CREATE_UPDATE,
-        );
+        ];
     }
 
     /**
@@ -44,10 +44,10 @@ class TaskAssignColorCategory extends Base
      */
     public function getActionRequiredParameters()
     {
-        return array(
+        return [
             'color_id' => t('Color'),
             'category_id' => t('Category'),
-        );
+        ];
     }
 
     /**
@@ -58,13 +58,13 @@ class TaskAssignColorCategory extends Base
      */
     public function getEventRequiredParameters()
     {
-        return array(
+        return [
             'task_id',
-            'task' => array(
+            'task' => [
                 'project_id',
                 'category_id',
-            ),
-        );
+            ],
+        ];
     }
 
     /**
@@ -76,10 +76,10 @@ class TaskAssignColorCategory extends Base
      */
     public function doAction(array $data)
     {
-        $values = array(
+        $values = [
             'id' => $data['task_id'],
             'color_id' => $this->getParam('color_id'),
-        );
+        ];
 
         return $this->taskModificationModel->update($values, false);
     }

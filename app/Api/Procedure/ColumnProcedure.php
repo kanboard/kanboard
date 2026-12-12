@@ -43,7 +43,7 @@ class ColumnProcedure extends BaseProcedure
         ColumnAuthorization::getInstance($this->container)->check($this->getClassName(), 'removeColumn', $column_id);
 
         $projectId = $this->columnModel->getProjectId($column_id);
-        $nbTasks = $this->taskFinderModel->countByColumnId($projectId, $column_id, array(TaskModel::STATUS_OPEN, TaskModel::STATUS_CLOSED));
+        $nbTasks = $this->taskFinderModel->countByColumnId($projectId, $column_id, [TaskModel::STATUS_OPEN, TaskModel::STATUS_CLOSED]);
 
         if ($nbTasks > 0) {
             $this->logger->error(__METHOD__.': This column cannot be removed because it contains '.$nbTasks.' tasks');

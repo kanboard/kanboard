@@ -41,7 +41,7 @@ class UrlHelper extends Base
      * @param  string  $class      CSS class attribute
      * @return string
      */
-    public function button($icon, $label, $controller, $action, array $params = array(), $class = '')
+    public function button($icon, $label, $controller, $action, array $params = [], $class = '')
     {
         $html = '<i class="fa fa-'.$icon.' fa-fw"></i> '.$label;
         $class = 'btn '.$class;
@@ -65,7 +65,7 @@ class UrlHelper extends Base
      * @param  bool    $absolute
      * @return string
      */
-    public function icon($icon, $label, $controller, $action, array $params = array(), $csrf = false, $class = '', $title = '', $newTab = false, $anchor = '', $absolute = false)
+    public function icon($icon, $label, $controller, $action, array $params = [], $csrf = false, $class = '', $title = '', $newTab = false, $anchor = '', $absolute = false)
     {
         $html = '<i class="fa fa-fw fa-'.$icon.'" aria-hidden="true"></i>'.$label;
         return $this->helper->url->link($html, $controller, $action, $params, $csrf, $class, $title, $newTab, $anchor, $absolute);
@@ -87,7 +87,7 @@ class UrlHelper extends Base
      * @param  bool    $absolute
      * @return string
      */
-    public function link($label, $controller, $action, array $params = array(), $csrf = false, $class = '', $title = '', $newTab = false, $anchor = '', $absolute = false)
+    public function link($label, $controller, $action, array $params = [], $csrf = false, $class = '', $title = '', $newTab = false, $anchor = '', $absolute = false)
     {
         return '<a href="'.$this->href($controller, $action, $params, $csrf, $anchor, $absolute).'" class="'.$class.'" title=\''.$title.'\' '.($newTab ? 'target="_blank"' : '').'>'.$label.'</a>';
     }
@@ -100,7 +100,7 @@ class UrlHelper extends Base
      * @param  string $action
      * @return string
      */
-    public function absoluteLink($label, $controller, $action, array $params = array())
+    public function absoluteLink($label, $controller, $action, array $params = [])
     {
         return $this->link($label, $controller, $action, $params, false, '', '', true, '', true);
     }
@@ -117,7 +117,7 @@ class UrlHelper extends Base
      * @param  boolean  $absolute    Absolute or relative link
      * @return string
      */
-    public function href($controller, $action, array $params = array(), $csrf = false, $anchor = '', $absolute = false)
+    public function href($controller, $action, array $params = [], $csrf = false, $anchor = '', $absolute = false)
     {
         return $this->build('&amp;', $controller, $action, $params, $csrf, $anchor, $absolute);
     }
@@ -133,7 +133,7 @@ class UrlHelper extends Base
      * @param  boolean  $absolute    Absolute or relative link
      * @return string
      */
-    public function to($controller, $action, array $params = array(), $anchor = '', $absolute = false)
+    public function to($controller, $action, array $params = [], $anchor = '', $absolute = false)
     {
         return $this->build('&', $controller, $action, $params, false, $anchor, $absolute);
     }
@@ -187,10 +187,10 @@ class UrlHelper extends Base
      * @param  boolean  $absolute    Absolute or relative link
      * @return string
      */
-    protected function build($separator, $controller, $action, array $params = array(), $csrf = false, $anchor = '', $absolute = false)
+    protected function build($separator, $controller, $action, array $params = [], $csrf = false, $anchor = '', $absolute = false)
     {
         $path = $this->route->findUrl($controller, $action, $params);
-        $qs = array();
+        $qs = [];
 
         if (empty($path)) {
             $qs['controller'] = $controller;

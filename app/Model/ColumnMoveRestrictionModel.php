@@ -104,13 +104,13 @@ class ColumnMoveRestrictionModel extends Base
     {
         return $this->db
             ->table(self::TABLE)
-            ->persist(array(
+            ->persist([
                 'project_id' => $project_id,
                 'role_id' => $role_id,
                 'src_column_id' => $src_column_id,
                 'dst_column_id' => $dst_column_id,
                 'only_assigned' => (int) $only_assigned,
-            ));
+            ]);
     }
 
     /**
@@ -160,13 +160,13 @@ class ColumnMoveRestrictionModel extends Base
                 return false;
             }
 
-            $result = $this->db->table(self::TABLE)->persist(array(
+            $result = $this->db->table(self::TABLE)->persist([
                 'project_id' => $project_dst_id,
                 'role_id' => $role_dst_id,
                 'src_column_id' => $src_column_id,
                 'dst_column_id' => $dst_column_id,
                 'only_assigned' => (int) $row['only_assigned'],
-            ));
+            ]);
             
             if (! $result) {
                 return false;

@@ -14,7 +14,7 @@ class SwimlaneModelTest extends Base
         $projectModel = new ProjectModel($this->container);
         $swimlaneModel = new SwimlaneModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'UnitTest')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'UnitTest']));
         $this->assertEquals(2, $swimlaneModel->create(1, 'Swimlane #1', '', 1));
 
         $swimlanes = $swimlaneModel->getAll(1);
@@ -38,7 +38,7 @@ class SwimlaneModelTest extends Base
         $projectModel = new ProjectModel($this->container);
         $swimlaneModel = new SwimlaneModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'UnitTest')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'UnitTest']));
         $this->assertEquals(2, $swimlaneModel->create(1, 'Swimlane #1'));
         $this->assertEquals(3, $swimlaneModel->create(1, 'Swimlane #2'));
 
@@ -66,16 +66,16 @@ class SwimlaneModelTest extends Base
         $projectModel = new ProjectModel($this->container);
         $swimlaneModel = new SwimlaneModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'UnitTest')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'UnitTest']));
         $this->assertEquals(2, $swimlaneModel->create(1, 'Swimlane #1'));
         $this->assertEquals(3, $swimlaneModel->create(1, 'Swimlane #2'));
 
         $swimlanes = $swimlaneModel->getList(1);
-        $expected = array(
+        $expected = [
             1 => 'Default swimlane',
             2 => 'Swimlane #1',
             3 => 'Swimlane #2',
-        );
+        ];
 
         $this->assertEquals($expected, $swimlanes);
     }
@@ -85,10 +85,10 @@ class SwimlaneModelTest extends Base
         $projectModel = new ProjectModel($this->container);
         $swimlaneModel = new SwimlaneModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'UnitTest')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'UnitTest']));
         $this->assertEquals(2, $swimlaneModel->create(1, 'Swimlane #1'));
 
-        $this->assertTrue($swimlaneModel->update(2, array('name' => 'foobar', 'task_limit' => 1)));
+        $this->assertTrue($swimlaneModel->update(2, ['name' => 'foobar', 'task_limit' => 1]));
 
         $swimlane = $swimlaneModel->getById(2);
         $this->assertEquals('foobar', $swimlane['name']);
@@ -100,7 +100,7 @@ class SwimlaneModelTest extends Base
         $projectModel = new ProjectModel($this->container);
         $swimlaneModel = new SwimlaneModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'UnitTest')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'UnitTest']));
         $this->assertEquals(2, $swimlaneModel->create(1, 'Swimlane #1'));
 
         $swimlane = $swimlaneModel->getById(1);
@@ -141,9 +141,9 @@ class SwimlaneModelTest extends Base
         $swimlaneModel = new SwimlaneModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'UnitTest')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'UnitTest']));
         $this->assertEquals(2, $swimlaneModel->create(1, 'Swimlane #1'));
-        $this->assertEquals(1, $taskCreationModel->create(array('title' => 'test', 'project_id' => 1, 'swimlane_id' => 2)));
+        $this->assertEquals(1, $taskCreationModel->create(['title' => 'test', 'project_id' => 1, 'swimlane_id' => 2]));
 
         $this->assertFalse($swimlaneModel->remove(1, 2));
         $this->assertTrue($swimlaneModel->remove(1, 1));
@@ -156,7 +156,7 @@ class SwimlaneModelTest extends Base
         $projectModel = new ProjectModel($this->container);
         $swimlaneModel = new SwimlaneModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'UnitTest')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'UnitTest']));
         $this->assertEquals(2, $swimlaneModel->create(1, 'Swimlane #1'));
         $this->assertEquals(3, $swimlaneModel->create(1, 'Swimlane #2'));
         $this->assertEquals(4, $swimlaneModel->create(1, 'Swimlane #3'));
@@ -216,8 +216,8 @@ class SwimlaneModelTest extends Base
         $projectModel = new ProjectModel($this->container);
         $swimlaneModel = new SwimlaneModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'P1')));
-        $this->assertEquals(2, $projectModel->create(array('name' => 'P2')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'P1']));
+        $this->assertEquals(2, $projectModel->create(['name' => 'P2']));
         $this->assertEquals(3, $swimlaneModel->create(1, 'S1'));
         $this->assertEquals(4, $swimlaneModel->create(1, 'S2'));
         $this->assertEquals(5, $swimlaneModel->create(1, 'S3'));
@@ -242,7 +242,7 @@ class SwimlaneModelTest extends Base
         $projectModel = new ProjectModel($this->container);
         $swimlaneModel = new SwimlaneModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'test1')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'test1']));
         $this->assertEquals(2, $swimlaneModel->create(1, 'Swimlane #1'));
         $this->assertEquals(3, $swimlaneModel->create(1, 'Swimlane #2'));
         $this->assertEquals(4, $swimlaneModel->create(1, 'Swimlane #3'));
@@ -305,7 +305,7 @@ class SwimlaneModelTest extends Base
         $projectModel = new ProjectModel($this->container);
         $swimlaneModel = new SwimlaneModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'test1')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'test1']));
         $this->assertEquals(2, $swimlaneModel->create(1, 'Swimlane #1'));
         $this->assertEquals(3, $swimlaneModel->create(1, 'Swimlane #2'));
         $this->assertEquals(4, $swimlaneModel->create(1, 'Swimlane #3'));
@@ -335,14 +335,14 @@ class SwimlaneModelTest extends Base
         $swimlaneModel = new SwimlaneModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'Project #1')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'Project #1']));
         $this->assertEquals(2, $swimlaneModel->create(1, 'Swimlane #1'));
         $this->assertEquals(3, $swimlaneModel->create(1, 'Swimlane #2'));
         $this->assertEquals(4, $swimlaneModel->create(1, 'Swimlane #3'));
         $this->assertEquals(5, $swimlaneModel->create(1, 'Swimlane #4'));
 
-        $this->assertEquals(1, $taskCreationModel->create(array('title' => 'Task #1', 'project_id' => 1, 'swimlane_id' => 2)));
-        $this->assertEquals(2, $taskCreationModel->create(array('title' => 'Task #1', 'project_id' => 1, 'swimlane_id' => 3, 'is_active' => 0)));
+        $this->assertEquals(1, $taskCreationModel->create(['title' => 'Task #1', 'project_id' => 1, 'swimlane_id' => 2]));
+        $this->assertEquals(2, $taskCreationModel->create(['title' => 'Task #1', 'project_id' => 1, 'swimlane_id' => 3, 'is_active' => 0]));
 
         $this->assertTrue($swimlaneModel->disable(1, 2));
         $this->assertTrue($swimlaneModel->disable(1, 4));
@@ -370,8 +370,8 @@ class SwimlaneModelTest extends Base
         $projectModel = new ProjectModel($this->container);
         $swimlaneModel = new SwimlaneModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'Project #1')));
-        $this->assertEquals(2, $projectModel->create(array('name' => 'Project #2')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'Project #1']));
+        $this->assertEquals(2, $projectModel->create(['name' => 'Project #2']));
 
         $this->assertSame(1, $swimlaneModel->getProjectId(1));
         $this->assertSame(2, $swimlaneModel->getProjectId(2));

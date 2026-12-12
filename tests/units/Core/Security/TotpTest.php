@@ -12,7 +12,7 @@ class TotpTest extends Base
     public function testHotpWithRfc4226Vectors()
     {
         $totp = new Totp;
-        $expected = array('755224', '287082', '359152', '969429', '338314', '254676', '287922', '162583', '399871', '520489');
+        $expected = ['755224', '287082', '359152', '969429', '338314', '254676', '287922', '162583', '399871', '520489'];
 
         foreach ($expected as $counter => $code) {
             $this->assertSame($code, $totp->hotp('12345678901234567890', $counter));
@@ -22,14 +22,14 @@ class TotpTest extends Base
     public function testVerifyWithRfc6238Vectors()
     {
         $totp = new Totp;
-        $vectors = array(
+        $vectors = [
             59 => '287082',
             1111111109 => '081804',
             1111111111 => '050471',
             1234567890 => '005924',
             2000000000 => '279037',
             20000000000 => '353130',
-        );
+        ];
 
         foreach ($vectors as $timestamp => $code) {
             $this->assertTrue($totp->verify(self::RFC_SECRET, $code, $timestamp, 0));

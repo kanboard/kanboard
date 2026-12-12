@@ -21,7 +21,7 @@ class TaskMovedDateRangeFilter extends BaseDateRangeFilter implements FilterInte
      */
     public function getAttributes()
     {
-        return array('movedRange');
+        return ['movedRange'];
     }
 
     /**

@@ -18,9 +18,9 @@ class UserModificationControllerTest extends Base
 
         $this->container['request'] = new Request(
             $this->container,
-            array('REQUEST_METHOD' => 'POST'),
-            array('user_id' => 1),
-            array(
+            ['REQUEST_METHOD' => 'POST'],
+            ['user_id' => 1],
+            [
                 'csrf_token' => $this->container['token']->getCSRFToken(),
                 'id' => 1,
                 'username' => 'admin',
@@ -31,14 +31,14 @@ class UserModificationControllerTest extends Base
                 'language' => 'en_US',
                 'filter' => 'status:open',
                 'task_search_all_fields' => '1',
-            ),
-            array(),
-            array()
+            ],
+            [],
+            []
         );
 
         $this->container['response'] = $this->getMockBuilder(Response::class)
-            ->setConstructorArgs(array($this->container))
-            ->onlyMethods(array('redirect'))
+            ->setConstructorArgs([$this->container])
+            ->onlyMethods(['redirect'])
             ->getMock();
 
         $this->container['response']
@@ -46,8 +46,8 @@ class UserModificationControllerTest extends Base
             ->method('redirect');
 
         $this->container['flash'] = $this->getMockBuilder(FlashMessage::class)
-            ->setConstructorArgs(array($this->container))
-            ->onlyMethods(array('success'))
+            ->setConstructorArgs([$this->container])
+            ->onlyMethods(['success'])
             ->getMock();
 
         $this->container['flash']

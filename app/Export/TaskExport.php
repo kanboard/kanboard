@@ -33,7 +33,7 @@ class TaskExport extends Base
         $taskIds = array_column($tasks, 'id');
         $tags = $this->taskTagModel->getTagsByTaskIds($taskIds);
         $colors = $this->colorModel->getList();
-        $results = array($this->getColumns());
+        $results = [$this->getColumns()];
 
         foreach ($tasks as &$task) {
             $task = $this->format($task, $colors, $tags);
@@ -116,7 +116,7 @@ class TaskExport extends Base
 
         $task = $this->dateParser->format(
             $task,
-            array('date_due', 'date_modification', 'date_creation', 'date_started', 'date_completed'),
+            ['date_due', 'date_modification', 'date_creation', 'date_started', 'date_completed'],
             $this->dateParser->getUserDateTimeFormat()
         );
 
@@ -136,7 +136,7 @@ class TaskExport extends Base
      */
     protected function getColumns()
     {
-        return array(
+        return [
             e('Task Id'),
             e('Reference'),
             e('Project'),
@@ -161,6 +161,6 @@ class TaskExport extends Base
             e('Time spent'),
             e('Priority'),
             e('Tags'),
-        );
+        ];
     }
 }

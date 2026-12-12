@@ -9,55 +9,55 @@ class RequestTest extends Base
 {
     public function testGetStringParam()
     {
-        $request = new Request($this->container, array(), array(), array(), array(), array());
+        $request = new Request($this->container, [], [], [], [], []);
         $this->assertEquals('', $request->getStringParam('myvar'));
 
-        $request = new Request($this->container, array(), array(), array(), array(), array());
+        $request = new Request($this->container, [], [], [], [], []);
         $this->assertEquals('default', $request->getStringParam('myvar', 'default'));
 
-        $request = new Request($this->container, array(), array('myvar' => 'myvalue'), array(), array(), array());
+        $request = new Request($this->container, [], ['myvar' => 'myvalue'], [], [], []);
         $this->assertEquals('myvalue', $request->getStringParam('myvar'));
     }
 
     public function testGetIntegerParam()
     {
-        $request = new Request($this->container, array(), array(), array(), array(), array());
+        $request = new Request($this->container, [], [], [], [], []);
         $this->assertEquals(0, $request->getIntegerParam('myvar'));
 
-        $request = new Request($this->container, array(), array(), array(), array(), array());
+        $request = new Request($this->container, [], [], [], [], []);
         $this->assertEquals(5, $request->getIntegerParam('myvar', 5));
 
-        $request = new Request($this->container, array(), array('myvar' => 'myvalue'), array(), array(), array());
+        $request = new Request($this->container, [], ['myvar' => 'myvalue'], [], [], []);
         $this->assertEquals(0, $request->getIntegerParam('myvar'));
 
-        $request = new Request($this->container, array(), array('myvar' => '123'), array(), array(), array());
+        $request = new Request($this->container, [], ['myvar' => '123'], [], [], []);
         $this->assertEquals(123, $request->getIntegerParam('myvar'));
     }
 
     public function testGetValues()
     {
-        $request = new Request($this->container, array(), array(), array('myvar' => 'myvalue'), array(), array());
+        $request = new Request($this->container, [], [], ['myvar' => 'myvalue'], [], []);
         $this->assertEmpty($request->getValue('myvar'));
 
-        $request = new Request($this->container, array(), array(), array('myvar' => 'myvalue', 'csrf_token' => $this->container['token']->getCSRFToken()), array(), array());
+        $request = new Request($this->container, [], [], ['myvar' => 'myvalue', 'csrf_token' => $this->container['token']->getCSRFToken()], [], []);
         $this->assertEquals('myvalue', $request->getValue('myvar'));
 
-        $request = new Request($this->container, array(), array(), array('myvar' => 'myvalue', 'csrf_token' => $this->container['token']->getCSRFToken()), array(), array());
-        $this->assertEquals(array('myvar' => 'myvalue'), $request->getValues());
+        $request = new Request($this->container, [], [], ['myvar' => 'myvalue', 'csrf_token' => $this->container['token']->getCSRFToken()], [], []);
+        $this->assertEquals(['myvar' => 'myvalue'], $request->getValues());
 
-        $request = new Request($this->container, array(), array(), array('myvar' => 'myvalue', '-----------------------------7e1c32510025c--' => '', 'csrf_token' => $this->container['token']->getCSRFToken()), array(), array());
-        $this->assertEquals(array('myvar' => 'myvalue'), $request->getValues());
+        $request = new Request($this->container, [], [], ['myvar' => 'myvalue', '-----------------------------7e1c32510025c--' => '', 'csrf_token' => $this->container['token']->getCSRFToken()], [], []);
+        $this->assertEquals(['myvar' => 'myvalue'], $request->getValues());
     }
 
     public function testGetFileContent()
     {
-        $request = new Request($this->container, array(), array(), array(), array(), array());
+        $request = new Request($this->container, [], [], [], [], []);
         $this->assertEmpty($request->getFileContent('myfile'));
 
         $filename = tempnam(sys_get_temp_dir(), 'UnitTest');
         file_put_contents($filename, 'something');
 
-        $request = new Request($this->container, array(), array(), array(), array('myfile' => array('tmp_name' => $filename)), array());
+        $request = new Request($this->container, [], [], [], ['myfile' => ['tmp_name' => $filename]], []);
         $this->assertEquals('something', $request->getFileContent('myfile'));
 
         unlink($filename);
@@ -65,70 +65,70 @@ class RequestTest extends Base
 
     public function testGetFilePath()
     {
-        $request = new Request($this->container, array(), array(), array(), array(), array());
+        $request = new Request($this->container, [], [], [], [], []);
         $this->assertEmpty($request->getFilePath('myfile'));
 
-        $request = new Request($this->container, array(), array(), array(), array('myfile' => array('tmp_name' => 'somewhere')), array());
+        $request = new Request($this->container, [], [], [], ['myfile' => ['tmp_name' => 'somewhere']], []);
         $this->assertEquals('somewhere', $request->getFilePath('myfile'));
     }
 
     public function testIsPost()
     {
-        $request = new Request($this->container, array(), array(), array(), array(), array());
+        $request = new Request($this->container, [], [], [], [], []);
         $this->assertFalse($request->isPost());
 
-        $request = new Request($this->container, array('REQUEST_METHOD' => 'POST'), array(), array(), array(), array());
+        $request = new Request($this->container, ['REQUEST_METHOD' => 'POST'], [], [], [], []);
         $this->assertTrue($request->isPost());
     }
 
     public function testIsAjax()
     {
-        $request = new Request($this->container, array(), array(), array(), array(), array());
+        $request = new Request($this->container, [], [], [], [], []);
         $this->assertFalse($request->isAjax());
 
-        $request = new Request($this->container, array('HTTP_X_REQUESTED_WITH' => 'XMLHttpRequest'), array(), array(), array(), array());
+        $request = new Request($this->container, ['HTTP_X_REQUESTED_WITH' => 'XMLHttpRequest'], [], [], [], []);
         $this->assertTrue($request->isAjax());
     }
 
     public function testIsHTTPS()
     {
-        $request = new Request($this->container, array(), array(), array(), array());
+        $request = new Request($this->container, [], [], [], []);
         $this->assertFalse($request->isHTTPS());
 
-        $request = new Request($this->container, array('HTTPS' => ''), array(), array(), array(), array());
+        $request = new Request($this->container, ['HTTPS' => ''], [], [], [], []);
         $this->assertFalse($request->isHTTPS());
 
-        $request = new Request($this->container, array('HTTPS' => 'off'), array(), array(), array(), array());
+        $request = new Request($this->container, ['HTTPS' => 'off'], [], [], [], []);
         $this->assertFalse($request->isHTTPS());
 
-        $request = new Request($this->container, array('HTTPS' => 'on'), array(), array(), array(), array());
+        $request = new Request($this->container, ['HTTPS' => 'on'], [], [], [], []);
         $this->assertTrue($request->isHTTPS());
 
-        $request = new Request($this->container, array('HTTPS' => '1'), array(), array(), array(), array());
+        $request = new Request($this->container, ['HTTPS' => '1'], [], [], [], []);
         $this->assertTrue($request->isHTTPS());
 
-        $request = new Request($this->container, array('HTTP_X_FORWARDED_PROTO' => 'https'), array(), array(), array(), array());
+        $request = new Request($this->container, ['HTTP_X_FORWARDED_PROTO' => 'https'], [], [], [], []);
         $this->assertTrue($request->isHTTPS());
 
-        $request = new Request($this->container, array('HTTP_X_FORWARDED_PROTO' => 'http'), array(), array(), array(), array());
+        $request = new Request($this->container, ['HTTP_X_FORWARDED_PROTO' => 'http'], [], [], [], []);
         $this->assertFalse($request->isHTTPS());
     }
 
     public function testGetCookie()
     {
-        $request = new Request($this->container, array(), array(), array(), array(), array());
+        $request = new Request($this->container, [], [], [], [], []);
         $this->assertEmpty($request->getCookie('mycookie'));
 
-        $request = new Request($this->container, array(), array(), array(), array(), array('mycookie' => 'miam'));
+        $request = new Request($this->container, [], [], [], [], ['mycookie' => 'miam']);
         $this->assertEquals('miam', $request->getCookie('mycookie'));
     }
 
     public function testGetHeader()
     {
-        $request = new Request($this->container, array(), array(), array(), array(), array());
+        $request = new Request($this->container, [], [], [], [], []);
         $this->assertEmpty($request->getHeader('X-Forwarded-For'));
 
-        $request = new Request($this->container, array('HTTP_X_FORWARDED_FOR' => 'test'), array(), array(), array(), array());
+        $request = new Request($this->container, ['HTTP_X_FORWARDED_FOR' => 'test'], [], [], [], []);
         $this->assertEquals('test', $request->getHeader('X-Forwarded-For'));
     }
 
@@ -215,28 +215,28 @@ class RequestTest extends Base
 
     public function testGetQueryString()
     {
-        $request = new Request($this->container, array(), array(), array(), array(), array());
+        $request = new Request($this->container, [], [], [], [], []);
         $this->assertEmpty($request->getQueryString());
 
-        $request = new Request($this->container, array('QUERY_STRING' => 'k=v'), array(), array(), array(), array());
+        $request = new Request($this->container, ['QUERY_STRING' => 'k=v'], [], [], [], []);
         $this->assertEquals('k=v', $request->getQueryString());
     }
 
     public function testGetUri()
     {
-        $request = new Request($this->container, array(), array(), array(), array(), array());
+        $request = new Request($this->container, [], [], [], [], []);
         $this->assertEmpty($request->getUri());
 
-        $request = new Request($this->container, array('REQUEST_URI' => '/blah'), array(), array(), array(), array());
+        $request = new Request($this->container, ['REQUEST_URI' => '/blah'], [], [], [], []);
         $this->assertEquals('/blah', $request->getUri());
     }
 
     public function testGetUserAgent()
     {
-        $request = new Request($this->container, array(), array(), array(), array(), array());
+        $request = new Request($this->container, [], [], [], [], []);
         $this->assertEquals('Unknown', $request->getUserAgent());
 
-        $request = new Request($this->container, array('HTTP_USER_AGENT' => 'My browser'), array(), array(), array(), array());
+        $request = new Request($this->container, ['HTTP_USER_AGENT' => 'My browser'], [], [], [], []);
         $this->assertEquals('My browser', $request->getUserAgent());
     }
 

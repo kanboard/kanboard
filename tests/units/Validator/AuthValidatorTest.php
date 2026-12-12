@@ -15,11 +15,11 @@ class AuthValidatorTest extends Base
         $_SESSION['captcha'] = 'test';
 
         $authValidator = new AuthValidator($this->container);
-        list($valid, ) = $authValidator->validateForm(array(
+        list($valid, ) = $authValidator->validateForm([
             'username' => 'admin',
             'password' => 'admin',
             'captcha' => 'test',
-        ));
+        ]);
 
         $this->assertTrue($valid);
         $this->assertArrayNotHasKey('captcha', $_SESSION);
@@ -33,11 +33,11 @@ class AuthValidatorTest extends Base
         $_SESSION['captcha'] = 'test';
 
         $authValidator = new AuthValidator($this->container);
-        list($valid, ) = $authValidator->validateForm(array(
+        list($valid, ) = $authValidator->validateForm([
             'username' => 'admin',
             'password' => 'admin',
             'captcha' => 'wrong',
-        ));
+        ]);
 
         $this->assertFalse($valid);
         $this->assertArrayNotHasKey('captcha', $_SESSION);

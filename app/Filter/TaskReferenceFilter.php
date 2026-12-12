@@ -28,7 +28,7 @@ class TaskReferenceFilter extends BaseFilter implements FilterInterface
      */
     public function getAttributes()
     {
-        return array('reference', 'ref');
+        return ['reference', 'ref'];
     }
 
     /**
@@ -63,12 +63,12 @@ class TaskReferenceFilter extends BaseFilter implements FilterInterface
     {
         $escape = self::LIKE_ESCAPE_CHAR;
 
-        return strtr((string) $this->value, array(
+        return strtr((string) $this->value, [
             $escape => $escape.$escape,
             '%' => $escape.'%',
             '_' => $escape.'_',
             '[' => $escape.'[',
             '*' => '%',
-        ));
+        ]);
     }
 }

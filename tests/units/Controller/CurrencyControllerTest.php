@@ -13,20 +13,20 @@ class CurrencyControllerTest extends Base
     {
         $this->container['request'] = new Request(
             $this->container,
-            array('REQUEST_METHOD' => 'POST'),
-            array(),
-            array(
+            ['REQUEST_METHOD' => 'POST'],
+            [],
+            [
                 'csrf_token' => $this->container['token']->getCSRFToken(),
                 'application_currency' => 'EUR',
                 'calendar_project_tasks' => '1 OR 1=1 OR 1',
-            ),
-            array(),
-            array()
+            ],
+            [],
+            []
         );
 
         $this->container['response'] = $this->getMockBuilder(Response::class)
-            ->setConstructorArgs(array($this->container))
-            ->onlyMethods(array('redirect'))
+            ->setConstructorArgs([$this->container])
+            ->onlyMethods(['redirect'])
             ->getMock();
 
         $this->container['response']

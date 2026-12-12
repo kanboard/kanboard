@@ -17,7 +17,7 @@ class TaskMovePositionController extends BaseController
     {
         $task = $this->getTask();
 
-        $this->response->html($this->template->render('task_move_position/show', array(
+        $this->response->html($this->template->render('task_move_position/show', [
             'task' => $task,
             'board' => $this->boardFormatter
                 ->withProjectId($task['project_id'])
@@ -27,7 +27,7 @@ class TaskMovePositionController extends BaseController
                     ->neq(TaskModel::TABLE.'.id', $task['id'])
                 )
                 ->format()
-        )));
+        ]));
     }
 
     public function save()
@@ -48,6 +48,6 @@ class TaskMovePositionController extends BaseController
             $values['swimlane_id']
         );
 
-        $this->response->redirect($this->helper->url->to('TaskViewController', 'show', array('task_id' => $task['id'])));
+        $this->response->redirect($this->helper->url->to('TaskViewController', 'show', ['task_id' => $task['id']]));
     }
 }

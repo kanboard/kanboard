@@ -383,7 +383,7 @@ function version_79(PDO $pdo)
 {
     $rq = $pdo->prepare('SELECT * FROM actions');
     $rq->execute();
-    $rows = $rq->fetchAll(PDO::FETCH_ASSOC) ?: array();
+    $rows = $rq->fetchAll(PDO::FETCH_ASSOC) ?: [];
 
     $rq = $pdo->prepare('UPDATE actions SET action_name=? WHERE id=?');
 
@@ -398,7 +398,7 @@ function version_79(PDO $pdo)
             $row['action_name'] = '\Kanboard\Action\\'.$row['action_name'];
         }
 
-        $rq->execute(array($row['action_name'], $row['id']));
+        $rq->execute([$row['action_name'], $row['id']]);
     }
 }
 
@@ -413,7 +413,7 @@ function version_77(PDO $pdo)
 
     $rq = $pdo->prepare('SELECT * FROM "users"');
     $rq->execute();
-    $rows = $rq->fetchAll(PDO::FETCH_ASSOC) ?: array();
+    $rows = $rq->fetchAll(PDO::FETCH_ASSOC) ?: [];
 
     $rq = $pdo->prepare('UPDATE "users" SET "role"=? WHERE "id"=?');
 
@@ -426,7 +426,7 @@ function version_77(PDO $pdo)
             $role = Role::APP_MANAGER;
         }
 
-        $rq->execute(array($role, $row['id']));
+        $rq->execute([$role, $row['id']]);
     }
 
     $pdo->exec('ALTER TABLE users DROP COLUMN "is_admin"');
@@ -450,15 +450,15 @@ function version_76(PDO $pdo)
 
     $rq = $pdo->prepare('SELECT * FROM project_has_users');
     $rq->execute();
-    $rows = $rq->fetchAll(PDO::FETCH_ASSOC) ?: array();
+    $rows = $rq->fetchAll(PDO::FETCH_ASSOC) ?: [];
 
     $rq = $pdo->prepare('UPDATE project_has_users SET "role"=? WHERE "id"=?');
 
     foreach ($rows as $row) {
-        $rq->execute(array(
+        $rq->execute([
             $row['is_owner'] == 1 ? Role::PROJECT_MANAGER : Role::PROJECT_MEMBER,
             $row['id'],
-        ));
+        ]);
     }
 
     $pdo->exec('ALTER TABLE project_has_users DROP COLUMN "is_owner"');
@@ -609,7 +609,7 @@ function version_69(PDO $pdo)
 
     foreach ($user_ids as $user_id) {
         $rq = $pdo->prepare('INSERT INTO user_has_notification_types (user_id, notification_type) VALUES (?, ?)');
-        $rq->execute(array($user_id, 'email'));
+        $rq->execute([$user_id, 'email']);
     }
 }
 
@@ -762,7 +762,7 @@ function version_53(PDO $pdo)
 function version_52(PDO $pdo)
 {
     $rq = $pdo->prepare('INSERT INTO settings VALUES (?, ?)');
-    $rq->execute(array('webhook_url', ''));
+    $rq->execute(['webhook_url', '']);
 
     $pdo->exec("DELETE FROM settings WHERE option='webhook_url_task_creation'");
     $pdo->exec("DELETE FROM settings WHERE option='webhook_url_task_modification'");
@@ -776,9 +776,9 @@ function version_51(PDO $pdo)
 function version_50(PDO $pdo)
 {
     $rq = $pdo->prepare('INSERT INTO settings VALUES (?, ?)');
-    $rq->execute(array('calendar_user_subtasks_time_tracking', 0));
-    $rq->execute(array('calendar_user_tasks', 'date_started'));
-    $rq->execute(array('calendar_project_tasks', 'date_started'));
+    $rq->execute(['calendar_user_subtasks_time_tracking', 0]);
+    $rq->execute(['calendar_user_tasks', 'date_started']);
+    $rq->execute(['calendar_project_tasks', 'date_started']);
 
     $pdo->exec("DELETE FROM settings WHERE option='subtask_forecast'");
 }
@@ -786,13 +786,13 @@ function version_50(PDO $pdo)
 function version_49(PDO $pdo)
 {
     $rq = $pdo->prepare('INSERT INTO settings VALUES (?, ?)');
-    $rq->execute(array('integration_jabber', '0'));
-    $rq->execute(array('integration_jabber_server', ''));
-    $rq->execute(array('integration_jabber_domain', ''));
-    $rq->execute(array('integration_jabber_username', ''));
-    $rq->execute(array('integration_jabber_password', ''));
-    $rq->execute(array('integration_jabber_nickname', 'kanboard'));
-    $rq->execute(array('integration_jabber_room', ''));
+    $rq->execute(['integration_jabber', '0']);
+    $rq->execute(['integration_jabber_server', '']);
+    $rq->execute(['integration_jabber_domain', '']);
+    $rq->execute(['integration_jabber_username', '']);
+    $rq->execute(['integration_jabber_password', '']);
+    $rq->execute(['integration_jabber_nickname', 'kanboard']);
+    $rq->execute(['integration_jabber_room', '']);
 
     $pdo->exec("ALTER TABLE project_integrations ADD COLUMN jabber INTEGER DEFAULT '0'");
     $pdo->exec("ALTER TABLE project_integrations ADD COLUMN jabber_server VARCHAR(255) DEFAULT ''");
@@ -862,23 +862,23 @@ function version_42(PDO $pdo)
 function version_41(PDO $pdo)
 {
     $rq = $pdo->prepare('INSERT INTO settings VALUES (?, ?)');
-    $rq->execute(array('integration_gravatar', '0'));
+    $rq->execute(['integration_gravatar', '0']);
 }
 
 function version_40(PDO $pdo)
 {
     $rq = $pdo->prepare('INSERT INTO settings VALUES (?, ?)');
-    $rq->execute(array('integration_hipchat', '0'));
-    $rq->execute(array('integration_hipchat_api_url', 'https://api.hipchat.com'));
-    $rq->execute(array('integration_hipchat_room_id', ''));
-    $rq->execute(array('integration_hipchat_room_token', ''));
+    $rq->execute(['integration_hipchat', '0']);
+    $rq->execute(['integration_hipchat_api_url', 'https://api.hipchat.com']);
+    $rq->execute(['integration_hipchat_room_id', '']);
+    $rq->execute(['integration_hipchat_room_token', '']);
 }
 
 function version_39(PDO $pdo)
 {
     $rq = $pdo->prepare('INSERT INTO settings VALUES (?, ?)');
-    $rq->execute(array('integration_slack_webhook', '0'));
-    $rq->execute(array('integration_slack_webhook_url', ''));
+    $rq->execute(['integration_slack_webhook', '0']);
+    $rq->execute(['integration_slack_webhook_url', '']);
 }
 
 function version_38(PDO $pdo)
@@ -886,7 +886,7 @@ function version_38(PDO $pdo)
     $pdo->exec('CREATE TABLE currencies ("currency" CHAR(3) NOT NULL UNIQUE, "rate" REAL DEFAULT 0)');
 
     $rq = $pdo->prepare('INSERT INTO settings VALUES (?, ?)');
-    $rq->execute(array('application_currency', 'USD'));
+    $rq->execute(['application_currency', 'USD']);
 }
 
 function version_37(PDO $pdo)
@@ -915,13 +915,13 @@ function version_37(PDO $pdo)
 function version_36(PDO $pdo)
 {
     $rq = $pdo->prepare('INSERT INTO settings VALUES (?, ?)');
-    $rq->execute(array('subtask_forecast', '0'));
+    $rq->execute(['subtask_forecast', '0']);
 }
 
 function version_35(PDO $pdo)
 {
     $rq = $pdo->prepare('INSERT INTO settings VALUES (?, ?)');
-    $rq->execute(array('application_stylesheet', ''));
+    $rq->execute(['application_stylesheet', '']);
 }
 
 function version_34(PDO $pdo)
@@ -946,7 +946,7 @@ function version_30(PDO $pdo)
             $task_id = $subtask['task_id'];
         }
 
-        $urq->execute(array($position, $subtask['id']));
+        $urq->execute([$position, $subtask['id']]);
         $position++;
     }
 }
@@ -985,17 +985,17 @@ function version_27(PDO $pdo)
     $pdo->exec("CREATE UNIQUE INDEX task_has_links_unique ON task_has_links(link_id, task_id, opposite_task_id)");
 
     $rq = $pdo->prepare('INSERT INTO links (label, opposite_id) VALUES (?, ?)');
-    $rq->execute(array('relates to', 0));
-    $rq->execute(array('blocks', 3));
-    $rq->execute(array('is blocked by', 2));
-    $rq->execute(array('duplicates', 5));
-    $rq->execute(array('is duplicated by', 4));
-    $rq->execute(array('is a child of', 7));
-    $rq->execute(array('is a parent of', 6));
-    $rq->execute(array('targets milestone', 9));
-    $rq->execute(array('is a milestone of', 8));
-    $rq->execute(array('fixes', 11));
-    $rq->execute(array('is fixed by', 10));
+    $rq->execute(['relates to', 0]);
+    $rq->execute(['blocks', 3]);
+    $rq->execute(['is blocked by', 2]);
+    $rq->execute(['duplicates', 5]);
+    $rq->execute(['is duplicated by', 4]);
+    $rq->execute(['is a child of', 7]);
+    $rq->execute(['is a parent of', 6]);
+    $rq->execute(['targets milestone', 9]);
+    $rq->execute(['is a milestone of', 8]);
+    $rq->execute(['fixes', 11]);
+    $rq->execute(['is fixed by', 10]);
 }
 
 function version_26(PDO $pdo)
@@ -1039,8 +1039,8 @@ function version_25(PDO $pdo)
 function version_24(PDO $pdo)
 {
     $rq = $pdo->prepare('INSERT INTO settings VALUES (?, ?)');
-    $rq->execute(array('subtask_restriction', '0'));
-    $rq->execute(array('subtask_time_tracking', '0'));
+    $rq->execute(['subtask_restriction', '0']);
+    $rq->execute(['subtask_time_tracking', '0']);
 
     $pdo->exec('
         CREATE TABLE subtask_time_tracking (
@@ -1086,14 +1086,14 @@ function version_21(PDO $pdo)
     $rq = $pdo->prepare("UPDATE project_has_users SET is_owner='1' WHERE project_id=?");
 
     foreach ($project_ids as $project_id) {
-        $rq->execute(array($project_id));
+        $rq->execute([$project_id]);
     }
 }
 
 function version_20(PDO $pdo)
 {
     $rq = $pdo->prepare('INSERT INTO settings VALUES (?, ?)');
-    $rq->execute(array('project_categories', ''));
+    $rq->execute(['project_categories', '']);
 }
 
 function version_19(PDO $pdo)
@@ -1187,7 +1187,7 @@ function version_12(PDO $pdo)
 function version_11(PDO $pdo)
 {
     $rq = $pdo->prepare('INSERT INTO settings VALUES (?, ?)');
-    $rq->execute(array('application_date_format', 'm/d/Y'));
+    $rq->execute(['application_date_format', 'm/d/Y']);
 }
 
 function version_10(PDO $pdo)
@@ -1205,17 +1205,17 @@ function version_10(PDO $pdo)
     $parameters = $rq->fetch(PDO::FETCH_ASSOC);
 
     $rq = $pdo->prepare('INSERT INTO settings VALUES (?, ?)');
-    $rq->execute(array('board_highlight_period', defined('RECENT_TASK_PERIOD') ? RECENT_TASK_PERIOD : 48*60*60));
-    $rq->execute(array('board_public_refresh_interval', defined('BOARD_PUBLIC_CHECK_INTERVAL') ? BOARD_PUBLIC_CHECK_INTERVAL : 60));
-    $rq->execute(array('board_private_refresh_interval', defined('BOARD_CHECK_INTERVAL') ? BOARD_CHECK_INTERVAL : 10));
-    $rq->execute(array('board_columns', $parameters['default_columns']));
-    $rq->execute(array('webhook_url_task_creation', $parameters['webhooks_url_task_creation']));
-    $rq->execute(array('webhook_url_task_modification', $parameters['webhooks_url_task_modification']));
-    $rq->execute(array('webhook_token', $parameters['webhooks_token']));
-    $rq->execute(array('api_token', $parameters['api_token']));
-    $rq->execute(array('application_language', $parameters['language']));
-    $rq->execute(array('application_timezone', $parameters['timezone']));
-    $rq->execute(array('application_url', defined('KANBOARD_URL') ? KANBOARD_URL : ''));
+    $rq->execute(['board_highlight_period', defined('RECENT_TASK_PERIOD') ? RECENT_TASK_PERIOD : 48*60*60]);
+    $rq->execute(['board_public_refresh_interval', defined('BOARD_PUBLIC_CHECK_INTERVAL') ? BOARD_PUBLIC_CHECK_INTERVAL : 60]);
+    $rq->execute(['board_private_refresh_interval', defined('BOARD_CHECK_INTERVAL') ? BOARD_CHECK_INTERVAL : 10]);
+    $rq->execute(['board_columns', $parameters['default_columns']]);
+    $rq->execute(['webhook_url_task_creation', $parameters['webhooks_url_task_creation']]);
+    $rq->execute(['webhook_url_task_modification', $parameters['webhooks_url_task_modification']]);
+    $rq->execute(['webhook_token', $parameters['webhooks_token']]);
+    $rq->execute(['api_token', $parameters['api_token']]);
+    $rq->execute(['application_language', $parameters['language']]);
+    $rq->execute(['application_timezone', $parameters['timezone']]);
+    $rq->execute(['application_url', defined('KANBOARD_URL') ? KANBOARD_URL : '']);
 
     $pdo->exec('DROP TABLE config');
 }

@@ -13,14 +13,14 @@ class HttpAsyncJobTest extends Base
 
         $this->container['httpClient'] = $this
             ->getMockBuilder('\Kanboard\Core\Http\Client')
-            ->setConstructorArgs(array($this->container))
-            ->onlyMethods(array('doRequest', 'withPrivateNetworksBlocked'))
+            ->setConstructorArgs([$this->container])
+            ->onlyMethods(['doRequest', 'withPrivateNetworksBlocked'])
             ->getMock();
 
         $this->container['blockedHttpClient'] = $this
             ->getMockBuilder('\Kanboard\Core\Http\Client')
-            ->setConstructorArgs(array($this->container))
-            ->onlyMethods(array('doRequest'))
+            ->setConstructorArgs([$this->container])
+            ->onlyMethods(['doRequest'])
             ->getMock();
 
         $this->container['httpClient']
@@ -39,9 +39,9 @@ class HttpAsyncJobTest extends Base
             ->method('doRequest');
 
         $job = new HttpAsyncJob($this->container);
-        $job->withParams('POST', 'https://example.org/', '{}', array('X-Test: 1'), true, true);
+        $job->withParams('POST', 'https://example.org/', '{}', ['X-Test: 1'], true, true);
 
-        $this->assertSame(array('POST', 'https://example.org/', '{}', array('X-Test: 1'), true, true), $job->getJobParams());
+        $this->assertSame(['POST', 'https://example.org/', '{}', ['X-Test: 1'], true, true], $job->getJobParams());
     }
 
     public function testExecuteWithPrivateNetworksBlocked()
@@ -53,10 +53,10 @@ class HttpAsyncJobTest extends Base
         $this->container['blockedHttpClient']
             ->expects($this->once())
             ->method('doRequest')
-            ->with('POST', 'https://example.org/', '{}', array('X-Test: 1'), false);
+            ->with('POST', 'https://example.org/', '{}', ['X-Test: 1'], false);
 
         $job = new HttpAsyncJob($this->container);
-        $job->execute('POST', 'https://example.org/', '{}', array('X-Test: 1'), false, true);
+        $job->execute('POST', 'https://example.org/', '{}', ['X-Test: 1'], false, true);
     }
 
     public function testExecuteWithoutBlockingFlag()
@@ -64,13 +64,13 @@ class HttpAsyncJobTest extends Base
         $this->container['httpClient']
             ->expects($this->once())
             ->method('doRequest')
-            ->with('POST', 'https://example.org/', '{}', array('X-Test: 1'), false);
+            ->with('POST', 'https://example.org/', '{}', ['X-Test: 1'], false);
 
         $this->container['blockedHttpClient']
             ->expects($this->never())
             ->method('doRequest');
 
         $job = new HttpAsyncJob($this->container);
-        $job->execute('POST', 'https://example.org/', '{}', array('X-Test: 1'));
+        $job->execute('POST', 'https://example.org/', '{}', ['X-Test: 1']);
     }
 }

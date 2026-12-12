@@ -32,7 +32,7 @@ class TaskTagFilter extends BaseFilter implements FilterInterface
      */
     public function getAttributes()
     {
-        return array('tag');
+        return ['tag'];
     }
 
     /**

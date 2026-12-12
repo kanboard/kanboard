@@ -30,7 +30,7 @@ class TaskAjaxController extends BaseController
         $exclude_task_ids = array_filter(array_map('trim', explode(',', $exclude_task_ids)));
 
         if (empty($project_ids)) {
-            $this->response->json(array());
+            $this->response->json([]);
         } else {
 
             $filter = $this->taskQuery->withFilter(new TaskProjectsFilter($project_ids));
@@ -58,7 +58,7 @@ class TaskAjaxController extends BaseController
         $projectIds = $this->projectPermissionModel->getActiveProjectIds($this->userSession->getId());
 
         if (empty($projectIds)) {
-            $this->response->json(array());
+            $this->response->json([]);
         } else {
             $filter = $this->taskQuery
                 ->withFilter(new TaskProjectsFilter($projectIds))
@@ -77,10 +77,10 @@ class TaskAjaxController extends BaseController
         $text = $this->request->getRawValue('text');
 
         if (empty($text)) {
-            $this->response->json(array());
+            $this->response->json([]);
         } else {
             $preview = $this->helper->text->markdown($text);
-            $this->response->json(array($preview));
+            $this->response->json([$preview]);
         }
     }
 

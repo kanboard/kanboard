@@ -19,22 +19,22 @@
             <td>
                 <div class="task-links-table-td">
                         <?php $link_mode = 'show' ?>
-                        <?php $link_array = array() ?>
+                        <?php $link_array = [] ?>
 
                         <?php if ($is_public): ?>
                             <?php $link_mode = 'readonly' ?>
-                            <?php $link_array = array('task_id' => $link['task_id'], 'token' => $project['token']) ?>
+                            <?php $link_array = ['task_id' => $link['task_id'], 'token' => $project['token']] ?>
                         <?php else: ?>
-                            <?php $link_array = array('task_id' => $link['task_id']) ?>
+                            <?php $link_array = ['task_id' => $link['task_id']] ?>
                             <?php if ($editable && $this->user->hasProjectAccess('Tasklink', 'edit', $task['project_id'])): ?>
                                 <div class="dropdown">
                                     <a href="#" class="dropdown-menu dropdown-menu-link-icon"><i class="fa fa-cog"></i><i class="fa fa-caret-down"></i></a>
                                     <ul>
                                         <li>
-                                            <?= $this->modal->medium('edit', t('Edit'), 'TaskInternalLinkController', 'edit', array('link_id' => $link['id'], 'task_id' => $task['id'])) ?>
+                                            <?= $this->modal->medium('edit', t('Edit'), 'TaskInternalLinkController', 'edit', ['link_id' => $link['id'], 'task_id' => $task['id']]) ?>
                                         </li>
                                         <li>
-                                            <?= $this->modal->confirm('trash-o', t('Remove'), 'TaskInternalLinkController', 'confirm', array('link_id' => $link['id'], 'task_id' => $task['id'])) ?>
+                                            <?= $this->modal->confirm('trash-o', t('Remove'), 'TaskInternalLinkController', 'confirm', ['link_id' => $link['id'], 'task_id' => $task['id']]) ?>
                                         </li>
                                     </ul>
                                 </div>
@@ -58,7 +58,7 @@
             <td>
                 <?php if (! empty($link['task_assignee_username'])): ?>
                     <?php if ($editable): ?>
-                        <?= $this->url->link($this->text->e($link['task_assignee_name'] ?: $link['task_assignee_username']), 'UserViewController', 'show', array('user_id' => $link['task_assignee_id'])) ?>
+                        <?= $this->url->link($this->text->e($link['task_assignee_name'] ?: $link['task_assignee_username']), 'UserViewController', 'show', ['user_id' => $link['task_assignee_id']]) ?>
                     <?php else: ?>
                         <?= $this->text->e($link['task_assignee_name'] ?: $link['task_assignee_username']) ?>
                     <?php endif ?>

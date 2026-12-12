@@ -15,7 +15,7 @@ class Stdout extends Base
      *
      * @param mixed  $level
      */
-    public function log($level, string|\Stringable $message, array $context = array()): void
+    public function log($level, string|\Stringable $message, array $context = []): void
     {
         file_put_contents('php://stdout', $this->formatMessage($level, $message, $context), FILE_APPEND);
     }

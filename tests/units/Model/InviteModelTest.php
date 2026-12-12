@@ -14,8 +14,8 @@ class InviteModelTest extends Base
 
         $this->container['emailClient'] = $this
             ->getMockBuilder('\Kanboard\Core\Mail\Client')
-            ->setConstructorArgs(array($this->container))
-            ->onlyMethods(array('send'))
+            ->setConstructorArgs([$this->container])
+            ->onlyMethods(['send'])
             ->getMock();
     }
 
@@ -27,13 +27,13 @@ class InviteModelTest extends Base
             ->expects($this->exactly(2))
             ->method('send');
 
-        $inviteModel->createInvites(array('user@domain1.tld', '', 'user@domain2.tld'), 1);
+        $inviteModel->createInvites(['user@domain1.tld', '', 'user@domain2.tld'], 1);
     }
 
     public function testGetByToken()
     {
         $inviteModel = new InviteModel($this->container);
-        $inviteModel->createInvites(array('user@domain1.tld'), 1);
+        $inviteModel->createInvites(['user@domain1.tld'], 1);
 
         $token = $this->container['db']->table(InviteModel::TABLE)->eq('email', 'user@domain1.tld')->findOneColumn('token');
         $invite = $inviteModel->getByToken($token);
@@ -47,10 +47,10 @@ class InviteModelTest extends Base
     public function testGetByTokenWhenExpired()
     {
         $inviteModel = new InviteModel($this->container);
-        $inviteModel->createInvites(array('user@domain1.tld'), 1);
+        $inviteModel->createInvites(['user@domain1.tld'], 1);
 
         $token = $this->container['db']->table(InviteModel::TABLE)->eq('email', 'user@domain1.tld')->findOneColumn('token');
-        $this->assertTrue($this->container['db']->table(InviteModel::TABLE)->eq('token', $token)->update(array('date_expiration' => strtotime('-1 day'))));
+        $this->assertTrue($this->container['db']->table(InviteModel::TABLE)->eq('token', $token)->update(['date_expiration' => strtotime('-1 day')]));
 
         $this->assertEmpty($inviteModel->getByToken($token));
     }
@@ -58,7 +58,7 @@ class InviteModelTest extends Base
     public function testGetByTokenWithUnknownToken()
     {
         $inviteModel = new InviteModel($this->container);
-        $inviteModel->createInvites(array('user@domain1.tld'), 1);
+        $inviteModel->createInvites(['user@domain1.tld'], 1);
 
         $this->assertEmpty($inviteModel->getByToken('foobar'));
     }
@@ -66,7 +66,7 @@ class InviteModelTest extends Base
     public function testRemove()
     {
         $inviteModel = new InviteModel($this->container);
-        $inviteModel->createInvites(array('user@domain1.tld', 'user@domain2.tld'), 0);
+        $inviteModel->createInvites(['user@domain1.tld', 'user@domain2.tld'], 0);
         $this->assertTrue($inviteModel->remove('user@domain1.tld'));
         $this->assertFalse($inviteModel->remove('foobar'));
     }

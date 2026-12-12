@@ -31,9 +31,9 @@ class TaskAssignToUserOnCreationInColumn extends Base
      */
     public function getCompatibleEvents()
     {
-        return array(
+        return [
             TaskModel::EVENT_CREATE,
-        );
+        ];
     }
 
     /**
@@ -44,9 +44,9 @@ class TaskAssignToUserOnCreationInColumn extends Base
      */
     public function getActionRequiredParameters()
     {
-        return array(
+        return [
             'column_id' => t('Column'),
-        );
+        ];
     }
 
     /**
@@ -57,14 +57,14 @@ class TaskAssignToUserOnCreationInColumn extends Base
      */
     public function getEventRequiredParameters()
     {
-        return array(
+        return [
             'task_id',
-            'task' => array(
+            'task' => [
                 'project_id',
                 'column_id',
                 'creator_id',
-            ),
-        );
+            ],
+        ];
     }
 
     /**
@@ -80,17 +80,17 @@ class TaskAssignToUserOnCreationInColumn extends Base
         $assignee_id = $this->userModel->getIdByUsername($data['task']['assignee_username']);
 
         if ($data['task']['assignee_username']) {
-            $values = array(
+            $values = [
                 'id' => $data['task_id'],
                 'owner_id' => $assignee_id,
-            );
+            ];
             return $this->taskModificationModel->update($values);
         }
 
-        $values = array(
+        $values = [
             'id' => $data['task_id'],
             'owner_id' => $data['task']['creator_id'],
-        );
+        ];
 
         return $this->taskModificationModel->update($values);
     }

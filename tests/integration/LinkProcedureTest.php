@@ -41,11 +41,11 @@ class LinkProcedureTest extends BaseProcedureTest
 
     public function testCreateLink()
     {
-        $link_id = $this->app->createLink(array('label' => 'test'));
+        $link_id = $this->app->createLink(['label' => 'test']);
         $this->assertNotFalse($link_id);
         $this->assertIsInt($link_id);
 
-        $link_id = $this->app->createLink(array('label' => 'foo', 'opposite_label' => 'bar'));
+        $link_id = $this->app->createLink(['label' => 'foo', 'opposite_label' => 'bar']);
         $this->assertNotFalse($link_id);
         $this->assertIsInt($link_id);
     }

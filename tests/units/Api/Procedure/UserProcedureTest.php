@@ -21,8 +21,8 @@ class UserProcedureTest extends Base
 
         $procedure = $this
             ->getMockBuilder(UserProcedure::class)
-            ->setConstructorArgs(array($this->container))
-            ->onlyMethods(array('getLdapUser'))
+            ->setConstructorArgs([$this->container])
+            ->onlyMethods(['getLdapUser'])
             ->getMock();
 
         $procedure
@@ -35,7 +35,7 @@ class UserProcedureTest extends Base
                 'Bob',
                 'bob@example.org',
                 Role::APP_USER,
-                array('cn=group1,dc=example,dc=org')
+                ['cn=group1,dc=example,dc=org']
             ));
 
         $userId = $procedure->createLdapUser('bob');

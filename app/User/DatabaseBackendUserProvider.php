@@ -24,7 +24,7 @@ class DatabaseBackendUserProvider extends Base implements UserBackendProviderInt
      */
     public function find($input)
     {
-        $result = array();
+        $result = [];
 
         $users = $this->userQuery->withFilter(new UserNameFilter($input))
             ->getQuery()

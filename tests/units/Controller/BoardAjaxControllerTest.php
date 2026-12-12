@@ -20,7 +20,7 @@ class BoardAjaxControllerTest extends Base
     public function testSaveMovesTask()
     {
         $this->createProjects(Role::PROJECT_MEMBER, 1);
-        $this->buildRequest(array('task_id' => 1, 'src_column_id' => 1, 'dst_column_id' => 2, 'swimlane_id' => 1, 'position' => 1), 'html');
+        $this->buildRequest(['task_id' => 1, 'src_column_id' => 1, 'dst_column_id' => 2, 'swimlane_id' => 1, 'position' => 1], 'html');
 
         $controller = new BoardAjaxController($this->container);
         $controller->save();
@@ -32,7 +32,7 @@ class BoardAjaxControllerTest extends Base
     public function testSaveWithColumnFromAnotherProject()
     {
         $this->createProjects(Role::PROJECT_MEMBER, 1);
-        $this->buildRequest(array('task_id' => 1, 'src_column_id' => 1, 'dst_column_id' => 6, 'swimlane_id' => 2, 'position' => 1), 'status');
+        $this->buildRequest(['task_id' => 1, 'src_column_id' => 1, 'dst_column_id' => 6, 'swimlane_id' => 2, 'position' => 1], 'status');
 
         $controller = new BoardAjaxController($this->container);
         $controller->save();
@@ -51,7 +51,7 @@ class BoardAjaxControllerTest extends Base
         $this->assertEquals(1, $projectRoleModel->create(1, 'Restricted'));
         $this->assertEquals(1, $columnMoveRestrictionModel->create(1, 1, 1, 2));
 
-        $this->buildRequest(array('task_id' => 1, 'src_column_id' => 1, 'dst_column_id' => 2, 'swimlane_id' => 1, 'position' => 1));
+        $this->buildRequest(['task_id' => 1, 'src_column_id' => 1, 'dst_column_id' => 2, 'swimlane_id' => 1, 'position' => 1]);
 
         $controller = new BoardAjaxController($this->container);
 
@@ -68,19 +68,19 @@ class BoardAjaxControllerTest extends Base
     private function buildRequest(array $values, $responseMethod = null)
     {
         $this->container['request'] = $this->getMockBuilder(Request::class)
-            ->setConstructorArgs(array(
+            ->setConstructorArgs([
                 $this->container,
-                array(
+                [
                     'REQUEST_METHOD'        => 'POST',
                     'HTTP_X_REQUESTED_WITH' => 'XMLHttpRequest',
                     'CONTENT_TYPE'          => 'application/json',
-                ),
-                array(
+                ],
+                [
                     'project_id' => 1,
                     'csrf_token' => $this->container['token']->getReusableCSRFToken(),
-                ),
-            ))
-            ->onlyMethods(array('getBody'))
+                ],
+            ])
+            ->onlyMethods(['getBody'])
             ->getMock();
 
         $this->container['request']
@@ -89,8 +89,8 @@ class BoardAjaxControllerTest extends Base
             ->willReturn(json_encode($values));
 
         $this->container['response'] = $this->getMockBuilder(Response::class)
-            ->setConstructorArgs(array($this->container))
-            ->onlyMethods(array('html', 'status'))
+            ->setConstructorArgs([$this->container])
+            ->onlyMethods(['html', 'status'])
             ->getMock();
 
         $this->container['response']
@@ -110,19 +110,19 @@ class BoardAjaxControllerTest extends Base
         $taskCreationModel = new TaskCreationModel($this->container);
         $userModel = new UserModel($this->container);
 
-        $this->assertEquals(2, $userModel->create(array('username' => 'member')));
+        $this->assertEquals(2, $userModel->create(['username' => 'member']));
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'Project A')));
-        $this->assertEquals(2, $projectModel->create(array('name' => 'Project B')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'Project A']));
+        $this->assertEquals(2, $projectModel->create(['name' => 'Project B']));
         $this->assertTrue($projectUserRoleModel->addUser(1, 2, $role));
 
-        $this->assertEquals(1, $taskCreationModel->create(array('project_id' => 1, 'title' => 'Task A1', 'column_id' => $columnId)));
+        $this->assertEquals(1, $taskCreationModel->create(['project_id' => 1, 'title' => 'Task A1', 'column_id' => $columnId]));
 
-        $_SESSION['user'] = array(
+        $_SESSION['user'] = [
             'id' => 2,
             'role' => Role::APP_USER,
             'username' => 'member',
             'filter' => '',
-        );
+        ];
     }
 }

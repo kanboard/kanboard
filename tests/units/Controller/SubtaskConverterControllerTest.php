@@ -19,7 +19,7 @@ class SubtaskConverterControllerTest extends Base
     public function testSaveWithoutCSRFToken()
     {
         $this->createProject();
-        $this->buildRequest(array('task_id' => 1, 'subtask_id' => 1), false);
+        $this->buildRequest(['task_id' => 1, 'subtask_id' => 1], false);
 
         try {
             (new SubtaskConverterController($this->container))->save();
@@ -33,7 +33,7 @@ class SubtaskConverterControllerTest extends Base
     public function testSaveWithInvalidCSRFToken()
     {
         $this->createProject();
-        $this->buildRequest(array('task_id' => 1, 'subtask_id' => 1, 'csrf_token' => 'invalid'), false);
+        $this->buildRequest(['task_id' => 1, 'subtask_id' => 1, 'csrf_token' => 'invalid'], false);
 
         try {
             (new SubtaskConverterController($this->container))->save();
@@ -47,11 +47,11 @@ class SubtaskConverterControllerTest extends Base
     public function testSaveWithCSRFToken()
     {
         $this->createProject();
-        $this->buildRequest(array(
+        $this->buildRequest([
             'task_id'    => 1,
             'subtask_id' => 1,
             'csrf_token' => $this->container['token']->getCSRFToken(),
-        ), true);
+        ], true);
 
         (new SubtaskConverterController($this->container))->save();
 
@@ -61,11 +61,11 @@ class SubtaskConverterControllerTest extends Base
 
     private function buildRequest(array $params, $expectRedirect)
     {
-        $this->container['request'] = new Request($this->container, array('REQUEST_METHOD' => 'GET'), $params);
+        $this->container['request'] = new Request($this->container, ['REQUEST_METHOD' => 'GET'], $params);
 
         $this->container['response'] = $this->getMockBuilder(Response::class)
-            ->setConstructorArgs(array($this->container))
-            ->onlyMethods(array('redirect', 'html'))
+            ->setConstructorArgs([$this->container])
+            ->onlyMethods(['redirect', 'html'])
             ->getMock();
 
         $this->container['response']
@@ -85,16 +85,16 @@ class SubtaskConverterControllerTest extends Base
         $taskCreationModel = new TaskCreationModel($this->container);
         $userModel = new UserModel($this->container);
 
-        $this->assertEquals(2, $userModel->create(array('username' => 'member')));
-        $this->assertEquals(1, $projectModel->create(array('name' => 'Project')));
+        $this->assertEquals(2, $userModel->create(['username' => 'member']));
+        $this->assertEquals(1, $projectModel->create(['name' => 'Project']));
         $this->assertTrue($projectUserRoleModel->addUser(1, 2, Role::PROJECT_MEMBER));
-        $this->assertEquals(1, $taskCreationModel->create(array('project_id' => 1, 'column_id' => 1, 'title' => 'Task')));
-        $this->assertEquals(1, $subtaskModel->create(array('task_id' => 1, 'title' => 'Subtask')));
+        $this->assertEquals(1, $taskCreationModel->create(['project_id' => 1, 'column_id' => 1, 'title' => 'Task']));
+        $this->assertEquals(1, $subtaskModel->create(['task_id' => 1, 'title' => 'Subtask']));
 
-        $_SESSION['user'] = array(
+        $_SESSION['user'] = [
             'id' => 2,
             'role' => Role::APP_USER,
             'username' => 'member',
-        );
+        ];
     }
 }

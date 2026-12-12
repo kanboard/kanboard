@@ -32,7 +32,7 @@ class FileStorageTest extends Base
             return;
         }
 
-        $files = array_diff(scandir($dir), array('.', '..'));
+        $files = array_diff(scandir($dir), ['.', '..']);
         foreach ($files as $file) {
             $path = $dir . DIRECTORY_SEPARATOR . $file;
             is_dir($path) ? $this->removeDirectory($path) : unlink($path);

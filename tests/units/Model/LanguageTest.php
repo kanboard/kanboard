@@ -28,10 +28,10 @@ class LanguageTest extends Base
         $languageModel = new LanguageModel($this->container);
         $this->assertEquals('en', $languageModel->getJsLanguageCode());
 
-        $_SESSION['user'] = array('language' => 'fr_FR');
+        $_SESSION['user'] = ['language' => 'fr_FR'];
         $this->assertEquals('fr', $languageModel->getJsLanguageCode());
 
-        $_SESSION['user'] = array('language' => 'xx_XX');
+        $_SESSION['user'] = ['language' => 'xx_XX'];
         $this->assertEquals('en', $languageModel->getJsLanguageCode());
     }
 
@@ -40,10 +40,10 @@ class LanguageTest extends Base
         $languageModel = new LanguageModel($this->container);
         $this->assertFalse($languageModel->isRtlLanguage());
 
-        $_SESSION['user'] = array('language' => 'ar_SY');
+        $_SESSION['user'] = ['language' => 'ar_SY'];
         $this->assertTrue($languageModel->isRtlLanguage());
 
-        $_SESSION['user'] = array('language' => 'en_GB');
+        $_SESSION['user'] = ['language' => 'en_GB'];
         $this->assertFalse($languageModel->isRtlLanguage());
     }
 
@@ -52,13 +52,13 @@ class LanguageTest extends Base
         $languageModel = new LanguageModel($this->container);
         $this->assertEquals('en_US', $languageModel->getCurrentLanguage());
 
-        $_SESSION['user'] = array('language' => 'en_GB');
+        $_SESSION['user'] = ['language' => 'en_GB'];
         $this->assertEquals('en_GB', $languageModel->getCurrentLanguage());
 
-        $_SESSION['user'] = array('language' => 'fr_FR');
+        $_SESSION['user'] = ['language' => 'fr_FR'];
         $this->assertEquals('fr_FR', $languageModel->getCurrentLanguage());
 
-        $_SESSION['user'] = array('language' => 'xx_XX');
+        $_SESSION['user'] = ['language' => 'xx_XX'];
         $this->assertEquals('xx_XX', $languageModel->getCurrentLanguage());
     }
 

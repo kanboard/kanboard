@@ -38,10 +38,10 @@ class ApiAccessTokenAuthTest extends Base
         $provider = new ApiAccessTokenAuth($this->container);
         $userModel = new UserModel($this->container);
 
-        $userModel->update(array(
+        $userModel->update([
             'id' => 1,
             'api_access_token' => 'test',
-        ));
+        ]);
 
         $provider->setUsername('admin');
         $provider->setPassword('test');
@@ -55,10 +55,10 @@ class ApiAccessTokenAuthTest extends Base
         $provider = new ApiAccessTokenAuth($this->container);
         $userModel = new UserModel($this->container);
 
-        $userModel->update(array(
+        $userModel->update([
             'id' => 1,
             'api_access_token' => 'test',
-        ));
+        ]);
 
         $provider->setUsername('admin');
         $provider->setPassword('test');

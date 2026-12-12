@@ -96,15 +96,15 @@ class SwimlaneProcedureTest extends BaseProcedureTest
 
     public function testUpdateSwimlaneCannotModifySwimlaneFromAnotherProjectWithForgedProjectId()
     {
-        $projectIdA = $this->manager->createProject(array(
+        $projectIdA = $this->manager->createProject([
             'name' => 'Project A',
             'owner_id' => $this->managerUserId,
-        ));
+        ]);
 
-        $projectIdB = $this->manager->createProject(array(
+        $projectIdB = $this->manager->createProject([
             'name' => 'Project B',
             'owner_id' => $this->managerUserId,
-        ));
+        ]);
 
         $this->assertNotFalse($projectIdA);
         $this->assertNotFalse($projectIdB);
@@ -121,15 +121,15 @@ class SwimlaneProcedureTest extends BaseProcedureTest
 
     public function testRemoveSwimlaneCannotRemoveSwimlaneFromAnotherProjectWithForgedProjectId()
     {
-        $projectIdA = $this->manager->createProject(array(
+        $projectIdA = $this->manager->createProject([
             'name' => 'Project A',
             'owner_id' => $this->managerUserId,
-        ));
+        ]);
 
-        $projectIdB = $this->manager->createProject(array(
+        $projectIdB = $this->manager->createProject([
             'name' => 'Project B',
             'owner_id' => $this->managerUserId,
-        ));
+        ]);
 
         $this->assertNotFalse($projectIdA);
         $this->assertNotFalse($projectIdB);
@@ -144,15 +144,15 @@ class SwimlaneProcedureTest extends BaseProcedureTest
 
     public function testChangeSwimlanePositionCannotModifySwimlaneFromAnotherProjectWithForgedProjectId()
     {
-        $projectIdA = $this->manager->createProject(array(
+        $projectIdA = $this->manager->createProject([
             'name' => 'Project A',
             'owner_id' => $this->managerUserId,
-        ));
+        ]);
 
-        $projectIdB = $this->manager->createProject(array(
+        $projectIdB = $this->manager->createProject([
             'name' => 'Project B',
             'owner_id' => $this->managerUserId,
-        ));
+        ]);
 
         $this->assertNotFalse($projectIdA);
         $this->assertNotFalse($projectIdB);

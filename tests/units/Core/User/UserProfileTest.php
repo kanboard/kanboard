@@ -13,7 +13,7 @@ class UserProfileTest extends Base
     public function testInitializeLocalUser()
     {
         $userProfile = new UserProfile($this->container);
-        $user = new DatabaseUserProvider(array('id' => 1));
+        $user = new DatabaseUserProvider(['id' => 1]);
 
         $this->assertTrue($userProfile->initialize($user));
         $this->assertNotEmpty($_SESSION['user']);
@@ -23,7 +23,7 @@ class UserProfileTest extends Base
     public function testInitializeLocalUserNotFound()
     {
         $userProfile = new UserProfile($this->container);
-        $user = new DatabaseUserProvider(array('id' => 2));
+        $user = new DatabaseUserProvider(['id' => 2]);
 
         $this->assertFalse($userProfile->initialize($user));
         $this->assertFalse(isset($_SESSION['user']));
@@ -32,7 +32,7 @@ class UserProfileTest extends Base
     public function testInitializeRemoteUser()
     {
         $userProfile = new UserProfile($this->container);
-        $user = new LdapUserProvider('ldapId', 'bob', 'Bob', '', Role::APP_MANAGER, array());
+        $user = new LdapUserProvider('ldapId', 'bob', 'Bob', '', Role::APP_MANAGER, []);
 
         $this->assertTrue($userProfile->initialize($user));
         $this->assertNotEmpty($_SESSION['user']);
@@ -40,7 +40,7 @@ class UserProfileTest extends Base
         $this->assertEquals('bob', $_SESSION['user']['username']);
         $this->assertEquals(Role::APP_MANAGER, $_SESSION['user']['role']);
 
-        $user = new LdapUserProvider('ldapId', 'bob', 'Bob', '', Role::APP_MANAGER, array());
+        $user = new LdapUserProvider('ldapId', 'bob', 'Bob', '', Role::APP_MANAGER, []);
 
         $this->assertTrue($userProfile->initialize($user));
         $this->assertNotEmpty($_SESSION['user']);
@@ -62,7 +62,7 @@ class UserProfileTest extends Base
     public function testAssignRemoteUser()
     {
         $userProfile = new UserProfile($this->container);
-        $user = new LdapUserProvider('ldapId', 'bob', 'Bob', '', Role::APP_MANAGER, array());
+        $user = new LdapUserProvider('ldapId', 'bob', 'Bob', '', Role::APP_MANAGER, []);
 
         $this->assertTrue($userProfile->assign(1, $user));
         $this->assertNotEmpty($_SESSION['user']);

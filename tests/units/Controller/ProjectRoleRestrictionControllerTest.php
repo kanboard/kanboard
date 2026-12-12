@@ -16,7 +16,7 @@ class ProjectRoleRestrictionControllerTest extends Base
     public function testSave()
     {
         $this->createProjects();
-        $this->buildRequest(array('role_id' => 1), $this->once());
+        $this->buildRequest(['role_id' => 1], $this->once());
 
         (new ProjectRoleRestrictionController($this->container))->save();
 
@@ -28,7 +28,7 @@ class ProjectRoleRestrictionControllerTest extends Base
     public function testSaveWithRoleOfAnotherProjectIsForbidden()
     {
         $this->createProjects();
-        $this->buildRequest(array('role_id' => 2), $this->never());
+        $this->buildRequest(['role_id' => 2], $this->never());
 
         $this->expectException(AccessForbiddenException::class);
         (new ProjectRoleRestrictionController($this->container))->save();
@@ -37,7 +37,7 @@ class ProjectRoleRestrictionControllerTest extends Base
     public function testSaveWithoutRoleIsForbidden()
     {
         $this->createProjects();
-        $this->buildRequest(array(), $this->never());
+        $this->buildRequest([], $this->never());
 
         $this->expectException(AccessForbiddenException::class);
         (new ProjectRoleRestrictionController($this->container))->save();
@@ -47,18 +47,18 @@ class ProjectRoleRestrictionControllerTest extends Base
     {
         $this->container['request'] = new Request(
             $this->container,
-            array('REQUEST_METHOD' => 'POST'),
-            array('project_id' => 1),
-            $values + array(
+            ['REQUEST_METHOD' => 'POST'],
+            ['project_id' => 1],
+            $values + [
                 'csrf_token' => $this->container['token']->getCSRFToken(),
                 'project_id' => 1,
                 'rule' => ProjectRoleRestrictionModel::RULE_TASK_CREATION,
-            )
+            ]
         );
 
         $this->container['response'] = $this->getMockBuilder(Response::class)
-            ->setConstructorArgs(array($this->container))
-            ->onlyMethods(array('redirect'))
+            ->setConstructorArgs([$this->container])
+            ->onlyMethods(['redirect'])
             ->getMock();
 
         $this->container['response']
@@ -71,8 +71,8 @@ class ProjectRoleRestrictionControllerTest extends Base
         $projectModel = new ProjectModel($this->container);
         $projectRoleModel = new ProjectRoleModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'Project A')));
-        $this->assertEquals(2, $projectModel->create(array('name' => 'Project B')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'Project A']));
+        $this->assertEquals(2, $projectModel->create(['name' => 'Project B']));
         $this->assertEquals(1, $projectRoleModel->create(1, 'Role A'));
         $this->assertEquals(2, $projectRoleModel->create(2, 'Role B'));
     }

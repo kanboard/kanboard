@@ -31,7 +31,7 @@ class TaskMoveColumnOnStartDate extends Base
      */
     public function getCompatibleEvents()
     {
-        return array(TaskModel::EVENT_DAILY_CRONJOB);
+        return [TaskModel::EVENT_DAILY_CRONJOB];
     }
 
     /**
@@ -42,10 +42,10 @@ class TaskMoveColumnOnStartDate extends Base
      */
     public function getActionRequiredParameters()
     {
-        return array(
+        return [
             'src_column_id' => t('Source column'),
             'dest_column_id' => t('Destination column'),
-        );
+        ];
     }
 
     /**
@@ -56,7 +56,7 @@ class TaskMoveColumnOnStartDate extends Base
      */
     public function getEventRequiredParameters()
     {
-        return array('tasks');
+        return ['tasks'];
     }
 
     /**
@@ -68,7 +68,7 @@ class TaskMoveColumnOnStartDate extends Base
      */
     public function doAction(array $data)
     {
-        $results = array();
+        $results = [];
 
         foreach ($data['tasks'] as $task) {
 

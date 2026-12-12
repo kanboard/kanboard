@@ -19,7 +19,7 @@ class UserModificationController extends BaseController
      * @throws \Kanboard\Core\Controller\AccessForbiddenException
      * @throws \Kanboard\Core\Controller\PageNotFoundException
      */
-    public function show(array $values = array(), array $errors = array())
+    public function show(array $values = [], array $errors = [])
     {
         $user = $this->getUser();
 
@@ -29,7 +29,7 @@ class UserModificationController extends BaseController
             $values[UserMetadataModel::KEY_TASK_SEARCH_ALL_FIELDS] = $this->userMetadataModel->get($user['id'], UserMetadataModel::KEY_TASK_SEARCH_ALL_FIELDS, 0);
         }
 
-        return $this->response->html($this->helper->layout->user('user_modification/show', array(
+        return $this->response->html($this->helper->layout->user('user_modification/show', [
             'values' => $values,
             'errors' => $errors,
             'user' => $user,
@@ -37,7 +37,7 @@ class UserModificationController extends BaseController
             'timezones' => $this->timezoneModel->getTimezones(true),
             'languages' => $this->languageModel->getLanguages(true),
             'roles' => $this->role->getApplicationRoles(),
-        )));
+        ]));
     }
 
     /**
@@ -53,7 +53,7 @@ class UserModificationController extends BaseController
         unset($values[$taskSearchAllFieldsFormKey]);
 
         if (! $this->userSession->isAdmin()) {
-            $values = array(
+            $values = [
                 'id' => $this->userSession->getId(),
                 'username' => $values['username'] ?? '',
                 'name' => $values['name'] ?? '',
@@ -62,17 +62,17 @@ class UserModificationController extends BaseController
                 'timezone' => $values['timezone'] ?? '',
                 'language' => $values['language'] ?? '',
                 'filter' => $values['filter'] ?? '',
-            );
+            ];
         }
 
         list($valid, $errors) = $this->userValidator->validateModification($values);
 
         if ($valid) {
-            if ($this->userModel->update($values) && $this->userMetadataModel->save($user['id'], array(
+            if ($this->userModel->update($values) && $this->userMetadataModel->save($user['id'], [
                 UserMetadataModel::KEY_TASK_SEARCH_ALL_FIELDS => $taskSearchAllFields,
-            ))) {
+            ])) {
                 $this->flash->success(t('User updated successfully.'));
-                $this->response->redirect($this->helper->url->to('UserViewController', 'show', array('user_id' => $user['id'])), true);
+                $this->response->redirect($this->helper->url->to('UserViewController', 'show', ['user_id' => $user['id']]), true);
                 return;
             } else {
                 $this->flash->failure(t('Unable to update this user.'));

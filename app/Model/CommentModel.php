@@ -43,14 +43,14 @@ class CommentModel extends Base
     public static function getVisibilitiesByRole($role)
     {
         if ($role === Role::APP_ADMIN) {
-            return array(Role::APP_USER, Role::APP_MANAGER, Role::APP_ADMIN);
+            return [Role::APP_USER, Role::APP_MANAGER, Role::APP_ADMIN];
         }
 
         if ($role === Role::APP_MANAGER) {
-            return array(Role::APP_USER, Role::APP_MANAGER);
+            return [Role::APP_USER, Role::APP_MANAGER];
         }
 
-        return array(Role::APP_USER);
+        return [Role::APP_USER];
     }
 
     /**
@@ -194,7 +194,7 @@ class CommentModel extends Base
         $result = $this->db
                     ->table(self::TABLE)
                     ->eq('id', $values['id'])
-                    ->update(array('comment' => $values['comment'], 'date_modification' => time()));
+                    ->update(['comment' => $values['comment'], 'date_modification' => time()]);
 
         if ($result) {
             $this->queueManager->push($this->commentEventJob->withParams($values['id'], self::EVENT_UPDATE));

@@ -18,7 +18,7 @@ class SubtaskRestrictionControllerTest extends Base
     public function testSaveIgnoresForgedSubtaskId()
     {
         $this->createProjects();
-        $this->buildRequest(array('id' => 3, 'status' => SubtaskModel::STATUS_DONE));
+        $this->buildRequest(['id' => 3, 'status' => SubtaskModel::STATUS_DONE]);
 
         $controller = new SubtaskRestrictionController($this->container);
         $controller->save();
@@ -31,7 +31,7 @@ class SubtaskRestrictionControllerTest extends Base
     public function testSaveWithInvalidStatus()
     {
         $this->createProjects();
-        $this->buildRequest(array('id' => 1, 'status' => SubtaskModel::STATUS_INPROGRESS));
+        $this->buildRequest(['id' => 1, 'status' => SubtaskModel::STATUS_INPROGRESS]);
 
         $controller = new SubtaskRestrictionController($this->container);
         $controller->save();
@@ -52,14 +52,14 @@ class SubtaskRestrictionControllerTest extends Base
 
         $this->container['request'] = new Request(
             $this->container,
-            array('REQUEST_METHOD' => 'POST'),
-            array('task_id' => 1, 'subtask_id' => 2),
+            ['REQUEST_METHOD' => 'POST'],
+            ['task_id' => 1, 'subtask_id' => 2],
             $values
         );
 
         $this->container['response'] = $this->getMockBuilder(Response::class)
-            ->setConstructorArgs(array($this->container))
-            ->onlyMethods(array('redirect'))
+            ->setConstructorArgs([$this->container])
+            ->onlyMethods(['redirect'])
             ->getMock();
 
         $this->container['response']
@@ -75,25 +75,25 @@ class SubtaskRestrictionControllerTest extends Base
         $subtaskModel = new SubtaskModel($this->container);
         $userModel = new UserModel($this->container);
 
-        $this->assertEquals(2, $userModel->create(array('username' => 'member')));
-        $this->assertEquals(3, $userModel->create(array('username' => 'victim')));
+        $this->assertEquals(2, $userModel->create(['username' => 'member']));
+        $this->assertEquals(3, $userModel->create(['username' => 'victim']));
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'Project A')));
-        $this->assertEquals(2, $projectModel->create(array('name' => 'Project B')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'Project A']));
+        $this->assertEquals(2, $projectModel->create(['name' => 'Project B']));
         $this->assertTrue($projectUserRoleModel->addUser(1, 2, Role::PROJECT_MEMBER));
         $this->assertTrue($projectUserRoleModel->addUser(2, 3, Role::PROJECT_MEMBER));
 
-        $this->assertEquals(1, $taskCreationModel->create(array('project_id' => 1, 'title' => 'Task A')));
-        $this->assertEquals(2, $taskCreationModel->create(array('project_id' => 2, 'title' => 'Task B')));
+        $this->assertEquals(1, $taskCreationModel->create(['project_id' => 1, 'title' => 'Task A']));
+        $this->assertEquals(2, $taskCreationModel->create(['project_id' => 2, 'title' => 'Task B']));
 
-        $this->assertEquals(1, $subtaskModel->create(array('task_id' => 1, 'title' => 'In progress', 'user_id' => 2, 'status' => SubtaskModel::STATUS_INPROGRESS)));
-        $this->assertEquals(2, $subtaskModel->create(array('task_id' => 1, 'title' => 'Todo', 'user_id' => 2)));
-        $this->assertEquals(3, $subtaskModel->create(array('task_id' => 2, 'title' => 'Victim', 'user_id' => 3)));
+        $this->assertEquals(1, $subtaskModel->create(['task_id' => 1, 'title' => 'In progress', 'user_id' => 2, 'status' => SubtaskModel::STATUS_INPROGRESS]));
+        $this->assertEquals(2, $subtaskModel->create(['task_id' => 1, 'title' => 'Todo', 'user_id' => 2]));
+        $this->assertEquals(3, $subtaskModel->create(['task_id' => 2, 'title' => 'Victim', 'user_id' => 3]));
 
-        $_SESSION['user'] = array(
+        $_SESSION['user'] = [
             'id' => 2,
             'role' => Role::APP_USER,
             'username' => 'member',
-        );
+        ];
     }
 }

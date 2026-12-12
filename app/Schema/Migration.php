@@ -15,7 +15,7 @@ function migrate_default_swimlane(PDO $pdo)
         }
 
         $rq = $pdo->prepare('SELECT 1 FROM swimlanes WHERE name=? AND project_id=?');
-        $rq->execute(array($project['default_swimlane'], $project['id']));
+        $rq->execute([$project['default_swimlane'], $project['id']]);
 
         if ($rq->fetchColumn()) {
             $project['default_swimlane'] = $project['default_swimlane'].' (Default swimlane)';
@@ -23,40 +23,40 @@ function migrate_default_swimlane(PDO $pdo)
 
         // Create new default swimlane
         $rq = $pdo->prepare('INSERT INTO swimlanes (project_id, name, is_active, position) VALUES (?, ?, ?, ?)');
-        $rq->execute(array(
+        $rq->execute([
             $project['id'],
             $project['default_swimlane'],
             (int) $project['show_default_swimlane'],
             $project['show_default_swimlane'] == 1 ? 1 : 0,
-        ));
+        ]);
 
         $swimlaneId = get_last_insert_id($pdo);
 
         // Reorder swimlanes if the default one was active
         if ($project['show_default_swimlane']) {
             $rq = $pdo->prepare("UPDATE swimlanes SET position=position+1 WHERE project_id=? AND is_active='1' AND id!=?");
-            $rq->execute(array(
+            $rq->execute([
                 $project['id'],
                 $swimlaneId,
-            ));
+            ]);
         }
 
         // Move all tasks to new swimlane
         $rq = $pdo->prepare("UPDATE tasks SET swimlane_id=? WHERE swimlane_id='0' AND project_id=?");
-        $rq->execute(array(
+        $rq->execute([
             $swimlaneId,
             $project['id'],
-        ));
+        ]);
 
         // Migrate automatic actions
         $rq = $pdo->prepare("SELECT action_has_params.id FROM action_has_params LEFT JOIN actions ON actions.id=action_has_params.action_id WHERE project_id=? AND name='swimlane_id' AND value='0'");
-        $rq->execute(array($project['id']));
+        $rq->execute([$project['id']]);
         $ids = $rq->fetchAll(PDO::FETCH_COLUMN, 0);
 
         $rq = $pdo->prepare("UPDATE action_has_params SET value=? WHERE id=?");
 
         foreach ($ids as $id) {
-            $rq->execute(array($swimlaneId, $id));
+            $rq->execute([$swimlaneId, $id]);
         }
     }
 }
@@ -81,7 +81,7 @@ function get_last_insert_id(PDO $pdo)
 
 function rotate_leaked_tokens(PDO $pdo)
 {
-    $tokens = array(
+    $tokens = [
         '083531659240f36021edc73a4ed3920646ef8798b798c5894e2277f048a2',
         '0f9e776201c7e58f8b3c3867af69e91548e4eb887563c053e76162b9464e',
         '0fde96ab43568a586f9e4ab95e6a38e7a955dcc6124a073f023e951a4197',
@@ -168,11 +168,11 @@ function rotate_leaked_tokens(PDO $pdo)
         'f149956cb60c88d01123a28964fc035b1ce4513be454f2a85fe6b4ca3758',
         'f63bd25c2e952d78b70f178fd96b4207ef29315ca73d308af37c02d8d51f',
         'f9ae1d30899c88091642f4e996ff97b1e5db516b5edd256793246b18b637',
-    );
+    ];
 
     $rq = $pdo->prepare('UPDATE settings SET value=? WHERE value=?');
 
     foreach ($tokens as $token) {
-        $rq->execute(array(Token::getToken(), $token));
+        $rq->execute([Token::getToken(), $token]);
     }
 }

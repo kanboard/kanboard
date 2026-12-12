@@ -29,7 +29,7 @@ class AuthenticationMiddlewareTest extends Base
     public function testAppAuthenticationIsRefusedWhenTokenIsEmpty()
     {
         $configModel = new ConfigModel($this->container);
-        $this->assertTrue($configModel->save(array('api_token' => '')));
+        $this->assertTrue($configModel->save(['api_token' => '']));
         $middleware = new AuthenticationMiddleware($this->container);
 
         $this->expectException(AuthenticationFailureException::class);

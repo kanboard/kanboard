@@ -18,18 +18,18 @@ class SubtaskTimerMoveTaskColumnTest extends Base
         $taskFinderModel = new TaskFinderModel($this->container);
         $subtaskModel = new SubtaskModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'test')));
-        $this->assertEquals(1, $taskCreationModel->create(array(
+        $this->assertEquals(1, $projectModel->create(['name' => 'test']));
+        $this->assertEquals(1, $taskCreationModel->create([
             'project_id' => 1,
             'title' => 'task',
             'time_estimated' => 5,
-        )));
+        ]));
 
         $task = $taskFinderModel->getById(1);
         $action = new SubtaskTimerMoveTaskColumn($this->container);
         $action->setParam('subtask', 'automatic subtask');
 
-        $action->doAction(array('task' => $task));
+        $action->doAction(['task' => $task]);
 
         $task = $taskFinderModel->getById(1);
         $subtask = $subtaskModel->getById(1);

@@ -42,17 +42,17 @@ class UserAutoCompleteFormatter extends BaseFormatter implements FormatterInterf
      */
     public function format()
     {
-        $result = array();
+        $result = [];
 
         foreach ($this->users as $user) {
-            $result[] = array(
+            $result[] = [
                 'id' => $user->getInternalId(),
                 'username' => $user->getUsername(),
                 'external_id' => $user->getExternalId(),
                 'external_id_column' => $user->getExternalIdColumn(),
                 'value' => $user->getName() === '' ? $user->getUsername() : $user->getName(),
                 'label' => $user->getName() === '' ? $user->getUsername() : $user->getName().' ('.$user->getUsername().')',
-            );
+            ];
         }
 
         return $result;

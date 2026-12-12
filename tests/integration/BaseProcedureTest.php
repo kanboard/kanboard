@@ -40,7 +40,7 @@ abstract class BaseProcedureTest extends TestCase
 
     public function assertNoPrivateColumns(array $user)
     {
-        foreach (array('password', 'twofactor_secret', 'api_access_token', 'token') as $column) {
+        foreach (['password', 'twofactor_secret', 'api_access_token', 'token'] as $column) {
             $this->assertArrayNotHasKey($column, $user);
         }
     }
@@ -127,16 +127,16 @@ abstract class BaseProcedureTest extends TestCase
 
     public function assertCreateTask()
     {
-        $this->taskId = $this->app->createTask(array('title' => $this->taskTitle, 'project_id' => $this->projectId));
+        $this->taskId = $this->app->createTask(['title' => $this->taskTitle, 'project_id' => $this->projectId]);
         $this->assertNotFalse($this->taskId);
     }
 
     public function assertCreateSubtask()
     {
-        $this->subtaskId = $this->app->createSubtask(array(
+        $this->subtaskId = $this->app->createSubtask([
             'task_id' => $this->taskId,
             'title' => 'subtask #1',
-        ));
+        ]);
 
         $this->assertNotFalse($this->subtaskId);
     }

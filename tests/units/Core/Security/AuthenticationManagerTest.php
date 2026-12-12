@@ -71,7 +71,7 @@ class AuthenticationManagerTest extends Base
         $authManager = new AuthenticationManager($this->container);
         $authManager->register(new DatabaseAuth($this->container));
 
-        $_SESSION['user'] = array('id' => 42, 'username' => 'test', 'role' => 'app-admin');
+        $_SESSION['user'] = ['id' => 42, 'username' => 'test', 'role' => 'app-admin'];
 
         $this->assertTrue($this->container['userSession']->isLogged());
         $this->assertFalse($authManager->checkCurrentSession());
@@ -84,15 +84,15 @@ class AuthenticationManagerTest extends Base
 
         $request = $this
             ->getMockBuilder(Request::class)
-            ->setConstructorArgs(array($this->container, array(REVERSE_PROXY_USER_HEADER => 'admin')))
-            ->onlyMethods(array('isTrustedProxy'))
+            ->setConstructorArgs([$this->container, [REVERSE_PROXY_USER_HEADER => 'admin']])
+            ->onlyMethods(['isTrustedProxy'])
             ->getMock();
 
         $request->method('isTrustedProxy')->willReturn(true);
 
         $this->container['request'] = $request;
-        $this->container['dispatcher']->addListener(AuthenticationManager::EVENT_SUCCESS, array($this, 'onSuccess'));
-        $this->container['dispatcher']->addListener(AuthenticationManager::EVENT_FAILURE, array($this, 'onFailure'));
+        $this->container['dispatcher']->addListener(AuthenticationManager::EVENT_SUCCESS, [$this, 'onSuccess']);
+        $this->container['dispatcher']->addListener(AuthenticationManager::EVENT_FAILURE, [$this, 'onFailure']);
 
         $authManager = new AuthenticationManager($this->container);
         $authManager->register(new ReverseProxyAuth($this->container));
@@ -132,15 +132,15 @@ class AuthenticationManagerTest extends Base
     {
         $request = $this
             ->getMockBuilder(Request::class)
-            ->setConstructorArgs(array($this->container, array(REVERSE_PROXY_USER_HEADER => '')))
-            ->onlyMethods(array('isTrustedProxy'))
+            ->setConstructorArgs([$this->container, [REVERSE_PROXY_USER_HEADER => '']])
+            ->onlyMethods(['isTrustedProxy'])
             ->getMock();
 
         $request->method('isTrustedProxy')->willReturn(true);
 
         $this->container['request'] = $request;
-        $this->container['dispatcher']->addListener(AuthenticationManager::EVENT_SUCCESS, array($this, 'onSuccess'));
-        $this->container['dispatcher']->addListener(AuthenticationManager::EVENT_FAILURE, array($this, 'onFailure'));
+        $this->container['dispatcher']->addListener(AuthenticationManager::EVENT_SUCCESS, [$this, 'onSuccess']);
+        $this->container['dispatcher']->addListener(AuthenticationManager::EVENT_FAILURE, [$this, 'onFailure']);
 
         $authManager = new AuthenticationManager($this->container);
         $authManager->register(new ReverseProxyAuth($this->container));
@@ -153,8 +153,8 @@ class AuthenticationManagerTest extends Base
 
     public function testPasswordAuthenticationSuccessful()
     {
-        $this->container['dispatcher']->addListener(AuthenticationManager::EVENT_SUCCESS, array($this, 'onSuccess'));
-        $this->container['dispatcher']->addListener(AuthenticationManager::EVENT_FAILURE, array($this, 'onFailure'));
+        $this->container['dispatcher']->addListener(AuthenticationManager::EVENT_SUCCESS, [$this, 'onSuccess']);
+        $this->container['dispatcher']->addListener(AuthenticationManager::EVENT_FAILURE, [$this, 'onFailure']);
 
         $authManager = new AuthenticationManager($this->container);
         $authManager->register(new DatabaseAuth($this->container));
@@ -168,8 +168,8 @@ class AuthenticationManagerTest extends Base
 
     public function testPasswordAuthenticationFailed()
     {
-        $this->container['dispatcher']->addListener(AuthenticationManager::EVENT_SUCCESS, array($this, 'onSuccess'));
-        $this->container['dispatcher']->addListener(AuthenticationManager::EVENT_FAILURE, array($this, 'onFailure'));
+        $this->container['dispatcher']->addListener(AuthenticationManager::EVENT_SUCCESS, [$this, 'onSuccess']);
+        $this->container['dispatcher']->addListener(AuthenticationManager::EVENT_FAILURE, [$this, 'onFailure']);
 
         $authManager = new AuthenticationManager($this->container);
         $authManager->register(new DatabaseAuth($this->container));
@@ -184,7 +184,7 @@ class AuthenticationManagerTest extends Base
     public function onSuccess($event)
     {
         $this->assertInstanceOf('Kanboard\Event\AuthSuccessEvent', $event);
-        $this->assertTrue(in_array($event->getAuthType(), array('Database', 'ReverseProxy')));
+        $this->assertTrue(in_array($event->getAuthType(), ['Database', 'ReverseProxy']));
     }
 
     public function onFailure($event)

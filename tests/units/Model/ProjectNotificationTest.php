@@ -16,30 +16,30 @@ class ProjectNotificationTest extends Base
     {
         $projectModel = new ProjectModel($this->container);
         $projectNotificationModel = new ProjectNotificationModel($this->container);
-        $this->assertEquals(1, $projectModel->create(array('name' => 'P1')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'P1']));
 
         $notified = $this->mockNotificationTypes();
-        $allTypes = array('webhook', 'activity_stream', 'slack');
-        $systemTypes = array('webhook', 'activity_stream');
+        $allTypes = ['webhook', 'activity_stream', 'slack'];
+        $systemTypes = ['webhook', 'activity_stream'];
 
-        $expected = array(
+        $expected = [
             Role::APP_USER => $allTypes,
             Role::APP_MANAGER => $systemTypes,
             Role::APP_ADMIN => $systemTypes,
-        );
+        ];
 
         foreach ($expected as $visibility => $types) {
-            $notified->exchangeArray(array());
-            $projectNotificationModel->sendNotifications(1, CommentModel::EVENT_CREATE, array(
-                'task' => array('id' => 1, 'project_id' => 1),
-                'comment' => array('id' => 1, 'comment' => 'Comment', 'visibility' => $visibility),
-            ));
+            $notified->exchangeArray([]);
+            $projectNotificationModel->sendNotifications(1, CommentModel::EVENT_CREATE, [
+                'task' => ['id' => 1, 'project_id' => 1],
+                'comment' => ['id' => 1, 'comment' => 'Comment', 'visibility' => $visibility],
+            ]);
 
             $this->assertSame($types, $notified->getArrayCopy(), $visibility);
         }
 
-        $notified->exchangeArray(array());
-        $projectNotificationModel->sendNotifications(1, TaskModel::EVENT_CREATE, array('task' => array('id' => 1, 'project_id' => 1)));
+        $notified->exchangeArray([]);
+        $projectNotificationModel->sendNotifications(1, TaskModel::EVENT_CREATE, ['task' => ['id' => 1, 'project_id' => 1]]);
         $this->assertSame($allTypes, $notified->getArrayCopy());
     }
 
@@ -49,18 +49,18 @@ class ProjectNotificationTest extends Base
 
         $this->container['projectNotificationTypeModel'] = $this
             ->getMockBuilder(ProjectNotificationTypeModel::class)
-            ->setConstructorArgs(array($this->container))
-            ->onlyMethods(array('getHiddenTypes', 'getSelectedTypes', 'getType'))
+            ->setConstructorArgs([$this->container])
+            ->onlyMethods(['getHiddenTypes', 'getSelectedTypes', 'getType'])
             ->getMock();
 
         $this->container['projectNotificationTypeModel']
             ->expects($this->atLeastOnce())
             ->method('getHiddenTypes')
-            ->willReturn(array('webhook', 'activity_stream'));
+            ->willReturn(['webhook', 'activity_stream']);
 
         $this->container['projectNotificationTypeModel']
             ->method('getSelectedTypes')
-            ->willReturn(array('slack'));
+            ->willReturn(['slack']);
 
         $this->container['projectNotificationTypeModel']
             ->method('getType')

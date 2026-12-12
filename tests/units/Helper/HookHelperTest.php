@@ -12,8 +12,8 @@ class HookHelperTest extends Base
     {
         $this->container['template'] = $this
             ->getMockBuilder('\Kanboard\Core\Template')
-            ->setConstructorArgs(array($this->container['helper']))
-            ->onlyMethods(array('render'))
+            ->setConstructorArgs([$this->container['helper']])
+            ->onlyMethods(['render'])
             ->getMock();
 
         $this->container['template']
@@ -21,26 +21,26 @@ class HookHelperTest extends Base
             ->method('render')
             ->with(
                 $this->equalTo('tpl1'),
-                $this->equalTo(array('k0' => 'v0', 'k1' => 'v1'))
+                $this->equalTo(['k0' => 'v0', 'k1' => 'v1'])
             )
             ->willReturn('tpl1_content');
 
         $hookHelper = new HookHelper($this->container);
         $hookHelper->attachCallable('test', 'tpl1', function () {
-            return array(
+            return [
                 'k1' => 'v1',
-            );
+            ];
         });
 
-        $this->assertEquals('tpl1_content', $hookHelper->render('test', array('k0' => 'v0')));
+        $this->assertEquals('tpl1_content', $hookHelper->render('test', ['k0' => 'v0']));
     }
 
     public function testAttachCallableWithNoResult()
     {
         $this->container['template'] = $this
             ->getMockBuilder('\Kanboard\Core\Template')
-            ->setConstructorArgs(array($this->container['helper']))
-            ->onlyMethods(array('render'))
+            ->setConstructorArgs([$this->container['helper']])
+            ->onlyMethods(['render'])
             ->getMock();
 
         $this->container['template']
@@ -48,7 +48,7 @@ class HookHelperTest extends Base
             ->method('render')
             ->with(
                 $this->equalTo('tpl1'),
-                $this->equalTo(array('k0' => 'v0'))
+                $this->equalTo(['k0' => 'v0'])
             )
             ->willReturn('tpl1_content');
 
@@ -56,15 +56,15 @@ class HookHelperTest extends Base
         $hookHelper->attachCallable('test', 'tpl1', function () {
         });
 
-        $this->assertEquals('tpl1_content', $hookHelper->render('test', array('k0' => 'v0')));
+        $this->assertEquals('tpl1_content', $hookHelper->render('test', ['k0' => 'v0']));
     }
 
     public function testAttachLocalVariables()
     {
         $this->container['template'] = $this
             ->getMockBuilder('\Kanboard\Core\Template')
-            ->setConstructorArgs(array($this->container['helper']))
-            ->onlyMethods(array('render'))
+            ->setConstructorArgs([$this->container['helper']])
+            ->onlyMethods(['render'])
             ->getMock();
 
         $this->container['template']
@@ -72,28 +72,28 @@ class HookHelperTest extends Base
             ->method('render')
             ->with(
                 $this->equalTo('tpl1'),
-                $this->equalTo(array('k0' => 'v0', 'k1' => 'v1'))
+                $this->equalTo(['k0' => 'v0', 'k1' => 'v1'])
             )
             ->willReturn('tpl1_content');
 
         $hookHelper = new HookHelper($this->container);
-        $hookHelper->attach('test', 'tpl1', array('k1' => 'v1'));
-        $this->assertEquals('tpl1_content', $hookHelper->render('test', array('k0' => 'v0')));
+        $hookHelper->attach('test', 'tpl1', ['k1' => 'v1']);
+        $this->assertEquals('tpl1_content', $hookHelper->render('test', ['k0' => 'v0']));
     }
 
     public function testMultipleHooks()
     {
         $this->container['template'] = $this
             ->getMockBuilder('\Kanboard\Core\Template')
-            ->setConstructorArgs(array($this->container['helper']))
-            ->onlyMethods(array('render'))
+            ->setConstructorArgs([$this->container['helper']])
+            ->onlyMethods(['render'])
             ->getMock();
 
         $this->container['template']
             ->method('render')
             ->willReturnMap([
-                ['tpl1', array(), 'tpl1_content'],
-                ['tpl2', array(), 'tpl2_content'],
+                ['tpl1', [], 'tpl1_content'],
+                ['tpl2', [], 'tpl2_content'],
             ]);
 
         $hookHelper = new HookHelper($this->container);
@@ -106,8 +106,8 @@ class HookHelperTest extends Base
     {
         $this->container['helper']->asset = $this
             ->getMockBuilder('\Kanboard\Helper\AssetHelper')
-            ->setConstructorArgs(array($this->container))
-            ->onlyMethods(array('css', 'js'))
+            ->setConstructorArgs([$this->container])
+            ->onlyMethods(['css', 'js'])
             ->getMock();
 
         $this->container['helper']

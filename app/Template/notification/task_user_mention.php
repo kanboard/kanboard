@@ -6,6 +6,6 @@
 <h2><?= t('Description') ?></h2>
 <?= $this->text->markdown($task['description'], true, $task['project_id']) ?>
 
-<?= $this->render('notification/footer', array('task' => $task)) ?>
+<?= $this->render('notification/footer', ['task' => $task]) ?>
 </body>
 </html>

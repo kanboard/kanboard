@@ -13,7 +13,7 @@ class ProjectMetricJobTest extends Base
         $projectMetricJob->withParams(123);
 
         $this->assertSame(
-            array(123),
+            [123],
             $projectMetricJob->getJobParams()
         );
     }
@@ -22,14 +22,14 @@ class ProjectMetricJobTest extends Base
     {
         $this->container['projectDailyColumnStatsModel'] = $this
             ->getMockBuilder('\Kanboard\Model\ProjectDailyColumnStatsModel')
-            ->setConstructorArgs(array($this->container))
-            ->onlyMethods(array('updateTotals'))
+            ->setConstructorArgs([$this->container])
+            ->onlyMethods(['updateTotals'])
             ->getMock();
 
         $this->container['projectDailyStatsModel'] = $this
             ->getMockBuilder('\Kanboard\Model\ProjectDailyStatsModel')
-            ->setConstructorArgs(array($this->container))
-            ->onlyMethods(array('updateTotals'))
+            ->setConstructorArgs([$this->container])
+            ->onlyMethods(['updateTotals'])
             ->getMock();
 
         $this->container['projectDailyColumnStatsModel']

@@ -27,7 +27,7 @@ class SubtaskPagination extends Base
         $this->hook->reference('pagination:dashboard:subtask:query', $query);
 
         return $this->paginator
-            ->setUrl('DashboardController', 'subtasks', array('user_id' => $userId))
+            ->setUrl('DashboardController', 'subtasks', ['user_id' => $userId])
             ->setMax(50)
             ->setOrder(TaskModel::TABLE.'.priority')
             ->setDirection('DESC')

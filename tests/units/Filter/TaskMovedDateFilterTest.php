@@ -18,13 +18,13 @@ class TaskMovedDateFilterTest extends Base
         $taskModification = new TaskModificationModel($this->container);
         $projectModel = new ProjectModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'Test')));
-        $this->assertEquals(1, $taskCreation->create(array('title' => 'Test1', 'project_id' => 1)));
-        $this->assertTrue($taskModification->update(array('id' => 1, 'date_moved' => time())));
-        $this->assertEquals(2, $taskCreation->create(array('title' => 'Test2', 'project_id' => 1)));
-        $this->assertTrue($taskModification->update(array('id' => 2, 'date_moved' => strtotime('-1days'))));
-        $this->assertEquals(3, $taskCreation->create(array('title' => 'Test3', 'project_id' => 1)));
-        $this->assertTrue($taskModification->update(array('id' => 3, 'date_moved' => strtotime('-3days'))));
+        $this->assertEquals(1, $projectModel->create(['name' => 'Test']));
+        $this->assertEquals(1, $taskCreation->create(['title' => 'Test1', 'project_id' => 1]));
+        $this->assertTrue($taskModification->update(['id' => 1, 'date_moved' => time()]));
+        $this->assertEquals(2, $taskCreation->create(['title' => 'Test2', 'project_id' => 1]));
+        $this->assertTrue($taskModification->update(['id' => 2, 'date_moved' => strtotime('-1days')]));
+        $this->assertEquals(3, $taskCreation->create(['title' => 'Test3', 'project_id' => 1]));
+        $this->assertTrue($taskModification->update(['id' => 3, 'date_moved' => strtotime('-3days')]));
 
         $query = $taskFinder->getExtendedQuery();
         $filter = new TaskMovedDateFilter('>='.date('Y-m-d', strtotime('-1days')));

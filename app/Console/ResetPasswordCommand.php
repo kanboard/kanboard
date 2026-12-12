@@ -43,10 +43,10 @@ class ResetPasswordCommand extends BaseCommand
 
     private function validatePassword(OutputInterface $output, $password, $confirmation)
     {
-        list($valid, $errors) = $this->passwordResetValidator->validateModification(array(
+        list($valid, $errors) = $this->passwordResetValidator->validateModification([
             'password' => $password,
             'confirmation' => $confirmation,
-        ));
+        ]);
 
         if (!$valid) {
             foreach ($errors as $error_list) {
@@ -68,7 +68,7 @@ class ResetPasswordCommand extends BaseCommand
             return false;
         }
 
-        if (!$this->userModel->update(array('id' => $userId, 'password' => $password))) {
+        if (!$this->userModel->update(['id' => $userId, 'password' => $password])) {
             $output->writeln('<error>Unable to update password</error>');
             return false;
         }

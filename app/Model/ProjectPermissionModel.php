@@ -27,7 +27,7 @@ class ProjectPermissionModel extends Base
     public function getQueryByRole(array $project_ids, $role)
     {
         if (empty($project_ids)) {
-            $project_ids = array(-1);
+            $project_ids = [-1];
         }
 
         return $this

@@ -17,7 +17,7 @@ class UserAjaxControllerTest extends Base
     {
         $this->createProject();
 
-        $this->assertSame(array('alice'), $this->getMentionedUsernames('1'));
+        $this->assertSame(['alice'], $this->getMentionedUsernames('1'));
     }
 
     public function testMentionWithNonCanonicalProjectId()
@@ -25,8 +25,8 @@ class UserAjaxControllerTest extends Base
         $this->createProject();
 
         // These values skip the project access check, the project must not be resolved from them
-        foreach (array('1.0', ' 1', '1e0', '1abc') as $project_id) {
-            $this->assertSame(array(), $this->getMentionedUsernames($project_id), $project_id);
+        foreach (['1.0', ' 1', '1e0', '1abc'] as $project_id) {
+            $this->assertSame([], $this->getMentionedUsernames($project_id), $project_id);
         }
     }
 
@@ -34,15 +34,15 @@ class UserAjaxControllerTest extends Base
     {
         $this->container['request'] = new Request(
             $this->container,
-            array('REQUEST_METHOD' => 'GET'),
-            array('project_id' => $project_id, 'search' => 'a')
+            ['REQUEST_METHOD' => 'GET'],
+            ['project_id' => $project_id, 'search' => 'a']
         );
 
         $result = new \ArrayObject();
 
         $this->container['response'] = $this->getMockBuilder(Response::class)
-            ->setConstructorArgs(array($this->container))
-            ->onlyMethods(array('json'))
+            ->setConstructorArgs([$this->container])
+            ->onlyMethods(['json'])
             ->getMock();
 
         $this->container['response']
@@ -64,8 +64,8 @@ class UserAjaxControllerTest extends Base
         $projectUserRoleModel = new ProjectUserRoleModel($this->container);
         $userModel = new UserModel($this->container);
 
-        $this->assertEquals(2, $userModel->create(array('username' => 'alice')));
-        $this->assertEquals(1, $projectModel->create(array('name' => 'Private team project')));
+        $this->assertEquals(2, $userModel->create(['username' => 'alice']));
+        $this->assertEquals(1, $projectModel->create(['name' => 'Private team project']));
         $this->assertTrue($projectUserRoleModel->addUser(1, 2, Role::PROJECT_MEMBER));
     }
 }

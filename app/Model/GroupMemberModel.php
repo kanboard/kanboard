@@ -74,10 +74,10 @@ class GroupMemberModel extends Base
      */
     public function addUser($group_id, $user_id)
     {
-        return $this->db->table(self::TABLE)->insert(array(
+        return $this->db->table(self::TABLE)->insert([
             'group_id' => $group_id,
             'user_id' => $user_id,
-        ));
+        ]);
     }
 
     /**

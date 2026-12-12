@@ -19,7 +19,7 @@ class TaskRecurrenceController extends BaseController
      * @throws \Kanboard\Core\Controller\AccessForbiddenException
      * @throws \Kanboard\Core\Controller\PageNotFoundException
      */
-    public function edit(array $values = array(), array $errors = array())
+    public function edit(array $values = [], array $errors = [])
     {
         $task = $this->getTask();
 
@@ -31,7 +31,7 @@ class TaskRecurrenceController extends BaseController
             $values = $task;
         }
 
-        $this->response->html($this->template->render('task_recurrence/edit', array(
+        $this->response->html($this->template->render('task_recurrence/edit', [
             'values' => $values,
             'errors' => $errors,
             'task' => $task,
@@ -39,7 +39,7 @@ class TaskRecurrenceController extends BaseController
             'recurrence_trigger_list' => $this->taskRecurrenceModel->getRecurrenceTriggerList(),
             'recurrence_timeframe_list' => $this->taskRecurrenceModel->getRecurrenceTimeframeList(),
             'recurrence_basedate_list' => $this->taskRecurrenceModel->getRecurrenceBasedateList(),
-        )));
+        ]));
     }
 
     /**
@@ -55,13 +55,13 @@ class TaskRecurrenceController extends BaseController
             throw new AccessForbiddenException(t('You are not allowed to update tasks assigned to someone else.'));
         }
 
-        $values = array_intersect_key($this->request->getValues(), array_flip(array(
+        $values = array_intersect_key($this->request->getValues(), array_flip([
             'recurrence_status',
             'recurrence_trigger',
             'recurrence_factor',
             'recurrence_timeframe',
             'recurrence_basedate',
-        )));
+        ]));
         $values['id'] = $task['id'];
 
         list($valid, $errors) = $this->taskValidator->validateEditRecurrence($values);
@@ -73,7 +73,7 @@ class TaskRecurrenceController extends BaseController
                 $this->flash->failure(t('Unable to update your task.'));
             }
 
-            return $this->response->redirect($this->helper->url->to('TaskViewController', 'show', array('task_id' => $task['id'])), true);
+            return $this->response->redirect($this->helper->url->to('TaskViewController', 'show', ['task_id' => $task['id']]), true);
         }
 
         return $this->edit($values, $errors);

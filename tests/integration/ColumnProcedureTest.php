@@ -5,7 +5,7 @@ namespace KanboardTests\integration;
 class ColumnProcedureTest extends BaseProcedureTest
 {
     protected $projectName = 'My project to test columns';
-    private $columns = array();
+    private $columns = [];
 
     public function testAll()
     {
@@ -69,15 +69,15 @@ class ColumnProcedureTest extends BaseProcedureTest
 
     public function testChangeColumnPositionCannotModifyColumnFromAnotherProjectWithForgedProjectId()
     {
-        $projectIdA = $this->manager->createProject(array(
+        $projectIdA = $this->manager->createProject([
             'name' => 'Project A',
             'owner_id' => $this->managerUserId,
-        ));
+        ]);
 
-        $projectIdB = $this->manager->createProject(array(
+        $projectIdB = $this->manager->createProject([
             'name' => 'Project B',
             'owner_id' => $this->managerUserId,
-        ));
+        ]);
 
         $this->assertNotFalse($projectIdA);
         $this->assertNotFalse($projectIdB);

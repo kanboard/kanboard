@@ -13,8 +13,8 @@ class TaskLinkProcedureTest extends BaseProcedureTest
     {
         $this->assertCreateTeamProject();
 
-        $this->taskId1 = $this->app->createTask(array('project_id' => $this->projectId, 'title' => 'Task 1'));
-        $this->taskId2 = $this->app->createTask(array('project_id' => $this->projectId, 'title' => 'Task 2'));
+        $this->taskId1 = $this->app->createTask(['project_id' => $this->projectId, 'title' => 'Task 1']);
+        $this->taskId2 = $this->app->createTask(['project_id' => $this->projectId, 'title' => 'Task 2']);
 
         $this->assertNotFalse($this->taskId1);
         $this->assertNotFalse($this->taskId2);
@@ -68,15 +68,15 @@ class TaskLinkProcedureTest extends BaseProcedureTest
 
     public function testUpdateTaskLinkCannotModifyLinkFromAnotherProjectWithForgedTaskId()
     {
-        $projectIdA = $this->manager->createProject(array(
+        $projectIdA = $this->manager->createProject([
             'name' => 'Project A',
             'owner_id' => $this->managerUserId,
-        ));
+        ]);
 
-        $projectIdB = $this->manager->createProject(array(
+        $projectIdB = $this->manager->createProject([
             'name' => 'Project B',
             'owner_id' => $this->managerUserId,
-        ));
+        ]);
 
         $this->assertNotFalse($projectIdA);
         $this->assertNotFalse($projectIdB);

@@ -71,7 +71,7 @@ class UserSync extends Base
 
         if ($userId === false) {
             $this->logger->error('Unable to create user profile: '.$user->getExternalId());
-            return array();
+            return [];
         }
 
         if ($this->configModel->get('notifications_enabled', 0) == 1) {

@@ -35,7 +35,7 @@ class File extends Base
      *
      * @param mixed  $level
      */
-    public function log($level, string|\Stringable $message, array $context = array()): void
+    public function log($level, string|\Stringable $message, array $context = []): void
     {
         $line = $this->formatMessage($level, $message, $context);
 

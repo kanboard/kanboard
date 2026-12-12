@@ -35,7 +35,7 @@ class UserModel extends Base
      *
      * @var string[]
      */
-    const PRIVATE_COLUMNS = array('password', 'twofactor_secret', 'api_access_token', 'token');
+    const PRIVATE_COLUMNS = ['password', 'twofactor_secret', 'api_access_token', 'token'];
 
     /**
      * Remove sensitive columns from a user row
@@ -281,7 +281,7 @@ class UserModel extends Base
         $listing = $this->prepareList($users);
 
         if ($prepend) {
-            return array(UserModel::EVERYBODY_ID => t('Everybody')) + $listing;
+            return [UserModel::EVERYBODY_ID => t('Everybody')] + $listing;
         }
 
         return $listing;
@@ -296,7 +296,7 @@ class UserModel extends Base
      */
     public function prepareList(array $users)
     {
-        $result = array();
+        $result = [];
 
         foreach ($users as $user) {
             $result[$user['id']] = $this->helper->user->getFullname($user);
@@ -327,10 +327,10 @@ class UserModel extends Base
             $values['username'] = trim($values['username']);
         }
 
-        $this->helper->model->removeFields($values, array('confirmation', 'current_password'));
-        $this->helper->model->resetFields($values, array('is_ldap_user', 'disable_login_form'));
-        $this->helper->model->convertNullFields($values, array('gitlab_id'));
-        $this->helper->model->convertIntegerFields($values, array('gitlab_id'));
+        $this->helper->model->removeFields($values, ['confirmation', 'current_password']);
+        $this->helper->model->resetFields($values, ['is_ldap_user', 'disable_login_form']);
+        $this->helper->model->convertNullFields($values, ['gitlab_id']);
+        $this->helper->model->convertIntegerFields($values, ['gitlab_id']);
     }
 
     /**
@@ -381,11 +381,11 @@ class UserModel extends Base
     public function disable($user_id)
     {
         $this->db->startTransaction();
-        $result1 = $this->db->table(self::TABLE)->eq('id', $user_id)->update(array(
+        $result1 = $this->db->table(self::TABLE)->eq('id', $user_id)->update([
             'is_active' => 0,
             'token' => '',
-        ));
-        $result2 = $this->db->table(ProjectModel::TABLE)->eq('is_private', 1)->eq('owner_id', $user_id)->update(array('is_active' => 0));
+        ]);
+        $result2 = $this->db->table(ProjectModel::TABLE)->eq('is_private', 1)->eq('owner_id', $user_id)->update(['is_active' => 0]);
         $this->db->closeTransaction();
         return $result1 && $result2;
     }
@@ -399,7 +399,7 @@ class UserModel extends Base
      */
     public function enable($user_id)
     {
-        return $this->db->table(self::TABLE)->eq('id', $user_id)->update(array('is_active' => 1));
+        return $this->db->table(self::TABLE)->eq('id', $user_id)->update(['is_active' => 1]);
     }
 
     /**
@@ -416,17 +416,17 @@ class UserModel extends Base
         return $this->db->transaction(function (Database $db) use ($user_id) {
 
             // All assigned tasks are now unassigned (no foreign key)
-            if (! $db->table(TaskModel::TABLE)->eq('owner_id', $user_id)->update(array('owner_id' => 0))) {
+            if (! $db->table(TaskModel::TABLE)->eq('owner_id', $user_id)->update(['owner_id' => 0])) {
                 return false;
             }
 
             // All assigned subtasks are now unassigned (no foreign key)
-            if (! $db->table(SubtaskModel::TABLE)->eq('user_id', $user_id)->update(array('user_id' => 0))) {
+            if (! $db->table(SubtaskModel::TABLE)->eq('user_id', $user_id)->update(['user_id' => 0])) {
                 return false;
             }
 
             // All comments are not assigned anymore (no foreign key)
-            if (! $db->table(CommentModel::TABLE)->eq('user_id', $user_id)->update(array('user_id' => 0))) {
+            if (! $db->table(CommentModel::TABLE)->eq('user_id', $user_id)->update(['user_id' => 0])) {
                 return false;
             }
 
@@ -460,7 +460,7 @@ class UserModel extends Base
         return $this->db
                     ->table(self::TABLE)
                     ->eq('id', $user_id)
-                    ->save(array('token' => Token::getToken()));
+                    ->save(['token' => Token::getToken()]);
     }
 
     /**
@@ -475,7 +475,7 @@ class UserModel extends Base
         return $this->db
                     ->table(self::TABLE)
                     ->eq('id', $user_id)
-                    ->save(array('token' => ''));
+                    ->save(['token' => '']);
     }
 
     /**
@@ -504,12 +504,12 @@ class UserModel extends Base
             return $user['id'];
         }
 
-        return $this->create(array(
+        return $this->create([
             'username' => $username,
             'name' => $name,
             'is_ldap_user' => 1,
             $externalIdColumn => $externalId,
-        ));
+        ]);
     }
 
     /**

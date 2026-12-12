@@ -21,14 +21,14 @@ class ProjectPermissionControllerTest extends Base
 {
     public function testAddUserIgnoresPostedApiTokenColumn()
     {
-        $this->createProject(array());
+        $this->createProject([]);
 
-        $this->addUser(array(
+        $this->addUser([
             'username' => 'pwned',
             'name' => 'pwned',
             'external_id_column' => 'api_access_token',
             'external_id' => '0123456789abcdef',
-        ));
+        ]);
 
         $this->assertEmpty($this->container['userModel']->getByUsername('pwned'));
         $this->assertFalse($this->container['db']->table(UserModel::TABLE)->eq('api_access_token', '0123456789abcdef')->exists());
@@ -37,14 +37,14 @@ class ProjectPermissionControllerTest extends Base
 
     public function testAddUserIgnoresPostedRoleColumn()
     {
-        $this->createProject(array());
+        $this->createProject([]);
 
-        $this->addUser(array(
+        $this->addUser([
             'username' => 'pwned',
             'name' => 'pwned',
             'external_id_column' => 'role',
             'external_id' => Role::APP_MANAGER,
-        ));
+        ]);
 
         $this->assertFalse($this->container['db']->table(UserModel::TABLE)->eq('role', Role::APP_MANAGER)->exists());
         $this->assertSame(2, $this->container['userModel']->count());
@@ -52,14 +52,14 @@ class ProjectPermissionControllerTest extends Base
 
     public function testAddUserCreatesUserReturnedByBackend()
     {
-        $this->createProject(array(new LdapUserProvider('cn=jdoe', 'jdoe', 'John Doe', '', null, array())));
+        $this->createProject([new LdapUserProvider('cn=jdoe', 'jdoe', 'John Doe', '', null, [])]);
 
-        $this->addUser(array(
+        $this->addUser([
             'username' => 'jdoe',
             'name' => 'Forged',
             'external_id_column' => 'api_access_token',
             'external_id' => 'jdoe',
-        ));
+        ]);
 
         $user = $this->container['userModel']->getByUsername('jdoe');
         $this->assertNotEmpty($user);
@@ -72,14 +72,14 @@ class ProjectPermissionControllerTest extends Base
 
     public function testAddUserRejectsExternalIdNotReturnedByBackend()
     {
-        $this->createProject(array(new LdapUserProvider('cn=jdoe', 'jdoe', 'John Doe', '', null, array())));
+        $this->createProject([new LdapUserProvider('cn=jdoe', 'jdoe', 'John Doe', '', null, [])]);
 
-        $this->addUser(array(
+        $this->addUser([
             'username' => 'mallory',
             'name' => 'mallory',
             'external_id_column' => 'username',
             'external_id' => 'mallory',
-        ));
+        ]);
 
         $this->assertEmpty($this->container['userModel']->getByUsername('mallory'));
         $this->assertSame(2, $this->container['userModel']->count());
@@ -87,15 +87,15 @@ class ProjectPermissionControllerTest extends Base
 
     public function testAddUserDoesNotGrantLocalUserWithSameUsername()
     {
-        $this->createProject(array(new LdapUserProvider('cn=jdoe', 'jdoe', 'John Doe', '', null, array())));
-        $this->assertEquals(3, $this->container['userModel']->create(array('username' => 'jdoe')));
+        $this->createProject([new LdapUserProvider('cn=jdoe', 'jdoe', 'John Doe', '', null, [])]);
+        $this->assertEquals(3, $this->container['userModel']->create(['username' => 'jdoe']));
 
-        $this->addUser(array(
+        $this->addUser([
             'username' => 'jdoe',
             'name' => 'John Doe',
             'external_id_column' => 'username',
             'external_id' => 'jdoe',
-        ));
+        ]);
 
         $this->assertSame('', $this->container['projectUserRoleModel']->getUserRole(1, 3));
         $this->assertSame(3, $this->container['userModel']->count());
@@ -103,22 +103,22 @@ class ProjectPermissionControllerTest extends Base
 
     public function testAddUserWithInternalUserId()
     {
-        $this->createProject(array());
-        $this->assertEquals(3, $this->container['userModel']->create(array('username' => 'alice')));
+        $this->createProject([]);
+        $this->assertEquals(3, $this->container['userModel']->create(['username' => 'alice']));
 
-        $this->addUser(array('user_id' => 3));
+        $this->addUser(['user_id' => 3]);
 
         $this->assertSame(Role::PROJECT_MEMBER, $this->container['projectUserRoleModel']->getUserRole(1, 3));
     }
 
     public function testAddGroupIgnoresExternalIdWithoutBackend()
     {
-        $this->createProject(array());
+        $this->createProject([]);
 
-        $this->addGroup(array(
+        $this->addGroup([
             'name' => 'Administrators',
             'external_id' => 'cn=admins,ou=groups,dc=example,dc=org',
-        ));
+        ]);
 
         $this->assertEmpty($this->container['groupModel']->getAll());
         $this->assertEmpty($this->container['projectGroupRoleModel']->getGroups(1));
@@ -126,12 +126,12 @@ class ProjectPermissionControllerTest extends Base
 
     public function testAddGroupCreatesGroupReturnedByBackend()
     {
-        $this->createProject(array(), array(new LdapGroupProvider('cn=dev,ou=groups,dc=example,dc=org', 'Developers')));
+        $this->createProject([], [new LdapGroupProvider('cn=dev,ou=groups,dc=example,dc=org', 'Developers')]);
 
-        $this->addGroup(array(
+        $this->addGroup([
             'name' => 'Developers',
             'external_id' => 'cn=dev,ou=groups,dc=example,dc=org',
-        ));
+        ]);
 
         $group = $this->container['groupModel']->getByExternalId('cn=dev,ou=groups,dc=example,dc=org');
         $this->assertNotEmpty($group);
@@ -142,12 +142,12 @@ class ProjectPermissionControllerTest extends Base
 
     public function testAddGroupRejectsNameNotReturnedByBackend()
     {
-        $this->createProject(array(), array(new LdapGroupProvider('cn=dev,ou=groups,dc=example,dc=org', 'Developers')));
+        $this->createProject([], [new LdapGroupProvider('cn=dev,ou=groups,dc=example,dc=org', 'Developers')]);
 
-        $this->addGroup(array(
+        $this->addGroup([
             'name' => 'Administrators',
             'external_id' => 'cn=dev,ou=groups,dc=example,dc=org',
-        ));
+        ]);
 
         $this->assertEmpty($this->container['groupModel']->getAll());
         $this->assertEmpty($this->container['projectGroupRoleModel']->getGroups(1));
@@ -155,12 +155,12 @@ class ProjectPermissionControllerTest extends Base
 
     public function testAddGroupRejectsExternalIdNotReturnedByBackend()
     {
-        $this->createProject(array(), array(new LdapGroupProvider('cn=dev,ou=groups,dc=example,dc=org', 'Developers')));
+        $this->createProject([], [new LdapGroupProvider('cn=dev,ou=groups,dc=example,dc=org', 'Developers')]);
 
-        $this->addGroup(array(
+        $this->addGroup([
             'name' => 'Developers',
             'external_id' => 'cn=admins,ou=groups,dc=example,dc=org',
-        ));
+        ]);
 
         $this->assertEmpty($this->container['groupModel']->getAll());
         $this->assertEmpty($this->container['projectGroupRoleModel']->getGroups(1));
@@ -168,10 +168,10 @@ class ProjectPermissionControllerTest extends Base
 
     public function testAddGroupWithInternalGroupId()
     {
-        $this->createProject(array());
+        $this->createProject([]);
         $this->assertEquals(1, $this->container['groupModel']->create('Local'));
 
-        $this->addGroup(array('group_id' => 1));
+        $this->addGroup(['group_id' => 1]);
 
         $this->assertSame(Role::PROJECT_MEMBER, $this->container['projectGroupRoleModel']->getGroups(1)[0]['role']);
     }
@@ -193,14 +193,14 @@ class ProjectPermissionControllerTest extends Base
 
         $this->container['request'] = new Request(
             $this->container,
-            array('REQUEST_METHOD' => 'POST'),
-            array('project_id' => 1),
+            ['REQUEST_METHOD' => 'POST'],
+            ['project_id' => 1],
             $values
         );
 
         $this->container['response'] = $this->getMockBuilder(Response::class)
-            ->setConstructorArgs(array($this->container))
-            ->onlyMethods(array('redirect'))
+            ->setConstructorArgs([$this->container])
+            ->onlyMethods(['redirect'])
             ->getMock();
 
         $this->container['response']
@@ -211,14 +211,14 @@ class ProjectPermissionControllerTest extends Base
         $controller->$action();
     }
 
-    private function createProject(array $backendUsers, array $backendGroups = array())
+    private function createProject(array $backendUsers, array $backendGroups = [])
     {
         $projectModel = new ProjectModel($this->container);
         $projectUserRoleModel = new ProjectUserRoleModel($this->container);
         $userModel = new UserModel($this->container);
 
-        $this->assertEquals(2, $userModel->create(array('username' => 'manager')));
-        $this->assertEquals(1, $projectModel->create(array('name' => 'Shared')));
+        $this->assertEquals(2, $userModel->create(['username' => 'manager']));
+        $this->assertEquals(1, $projectModel->create(['name' => 'Shared']));
         $this->assertTrue($projectUserRoleModel->addUser(1, 2, Role::PROJECT_MANAGER));
 
         $this->container['userManager'] = new UserManager();
@@ -251,10 +251,10 @@ class ProjectPermissionControllerTest extends Base
             }
         });
 
-        $_SESSION['user'] = array(
+        $_SESSION['user'] = [
             'id' => 2,
             'role' => Role::APP_USER,
             'username' => 'manager',
-        );
+        ];
     }
 }

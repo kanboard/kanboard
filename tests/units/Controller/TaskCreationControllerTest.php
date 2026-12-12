@@ -19,7 +19,7 @@ class TaskCreationControllerTest extends Base
     public function testSaveIgnoresFieldsOutsideTheForm()
     {
         $this->createProjects();
-        $this->buildRequest(array(
+        $this->buildRequest([
             'title'          => 'New task',
             'column_id'      => 1,
             'swimlane_id'    => 1,
@@ -27,7 +27,7 @@ class TaskCreationControllerTest extends Base
             'creator_id'     => 3,
             'is_active'      => 0,
             'date_completed' => 123,
-        ), 'redirect');
+        ], 'redirect');
 
         $controller = new TaskCreationController($this->container);
         $controller->save();
@@ -43,7 +43,7 @@ class TaskCreationControllerTest extends Base
     public function testSaveWithColumnFromAnotherProject()
     {
         $this->createProjects();
-        $this->buildRequest(array('title' => 'New task', 'column_id' => 6, 'swimlane_id' => 2), 'redirect');
+        $this->buildRequest(['title' => 'New task', 'column_id' => 6, 'swimlane_id' => 2], 'redirect');
 
         $controller = new TaskCreationController($this->container);
         $controller->save();
@@ -55,7 +55,7 @@ class TaskCreationControllerTest extends Base
     public function testSaveWithUnassignableOwner()
     {
         $this->createProjects();
-        $this->buildRequest(array('title' => 'New task', 'column_id' => 1, 'swimlane_id' => 1, 'owner_id' => 3), 'html');
+        $this->buildRequest(['title' => 'New task', 'column_id' => 1, 'swimlane_id' => 1, 'owner_id' => 3], 'html');
 
         $controller = new TaskCreationController($this->container);
         $controller->save();
@@ -66,7 +66,7 @@ class TaskCreationControllerTest extends Base
     public function testSaveWithAssignableOwner()
     {
         $this->createProjects();
-        $this->buildRequest(array('title' => 'New task', 'column_id' => 1, 'swimlane_id' => 1, 'owner_id' => 2), 'redirect');
+        $this->buildRequest(['title' => 'New task', 'column_id' => 1, 'swimlane_id' => 1, 'owner_id' => 2], 'redirect');
 
         $controller = new TaskCreationController($this->container);
         $controller->save();
@@ -79,7 +79,7 @@ class TaskCreationControllerTest extends Base
     {
         $this->createProjects();
         $this->assertTrue($this->container['projectUserRoleModel']->addUser(2, 2, Role::PROJECT_MEMBER));
-        $this->buildRequest(array('task_id' => 1, 'project_ids' => array(2)), 'redirect');
+        $this->buildRequest(['task_id' => 1, 'project_ids' => [2]], 'redirect');
 
         $controller = new TaskCreationController($this->container);
         $controller->duplicateProjects();
@@ -90,10 +90,10 @@ class TaskCreationControllerTest extends Base
     public function testDuplicateProjectsWithProjectWhereUserIsViewer()
     {
         $this->createProjects();
-        $this->assertEquals(3, $this->container['projectModel']->create(array('name' => 'Project C')));
+        $this->assertEquals(3, $this->container['projectModel']->create(['name' => 'Project C']));
         $this->assertTrue($this->container['projectUserRoleModel']->addUser(2, 2, Role::PROJECT_MEMBER));
         $this->assertTrue($this->container['projectUserRoleModel']->addUser(3, 2, Role::PROJECT_VIEWER));
-        $this->buildRequest(array('task_id' => 1, 'project_ids' => array(2, 3)), 'none');
+        $this->buildRequest(['task_id' => 1, 'project_ids' => [2, 3]], 'none');
 
         $controller = new TaskCreationController($this->container);
 
@@ -110,21 +110,21 @@ class TaskCreationControllerTest extends Base
     public function testDuplicateProjectsListExcludesProjectsWhereUserIsViewer()
     {
         $this->createProjects();
-        $this->assertEquals(3, $this->container['projectModel']->create(array('name' => 'Project C')));
+        $this->assertEquals(3, $this->container['projectModel']->create(['name' => 'Project C']));
         $this->assertTrue($this->container['projectUserRoleModel']->addUser(2, 2, Role::PROJECT_MEMBER));
         $this->assertTrue($this->container['projectUserRoleModel']->addUser(3, 2, Role::PROJECT_VIEWER));
-        $this->buildRequest(array(
+        $this->buildRequest([
             'title' => 'New task',
             'column_id' => 1,
             'swimlane_id' => 1,
             'duplicate_multiple_projects' => 1,
-        ), 'html');
+        ], 'html');
 
         $params = new \ArrayObject();
         $this->container['template'] = $this->createStub(Template::class);
         $this->container['template']
             ->method('render')
-            ->willReturnCallback(function ($template, array $templateParams = array()) use ($params) {
+            ->willReturnCallback(function ($template, array $templateParams = []) use ($params) {
                 $params[$template] = $templateParams;
                 return '';
             });
@@ -132,7 +132,7 @@ class TaskCreationControllerTest extends Base
         $controller = new TaskCreationController($this->container);
         $controller->save();
 
-        $this->assertSame(array(2 => 'Project B'), $params['task_creation/duplicate_projects']['projects_list']);
+        $this->assertSame([2 => 'Project B'], $params['task_creation/duplicate_projects']['projects_list']);
     }
 
     private function buildRequest(array $values, $responseMethod)
@@ -141,14 +141,14 @@ class TaskCreationControllerTest extends Base
 
         $this->container['request'] = new Request(
             $this->container,
-            array('REQUEST_METHOD' => 'POST'),
-            array('project_id' => 1),
+            ['REQUEST_METHOD' => 'POST'],
+            ['project_id' => 1],
             $values
         );
 
         $this->container['response'] = $this->getMockBuilder(Response::class)
-            ->setConstructorArgs(array($this->container))
-            ->onlyMethods(array('redirect', 'html'))
+            ->setConstructorArgs([$this->container])
+            ->onlyMethods(['redirect', 'html'])
             ->getMock();
 
         $this->container['response']
@@ -167,19 +167,19 @@ class TaskCreationControllerTest extends Base
         $taskCreationModel = new TaskCreationModel($this->container);
         $userModel = new UserModel($this->container);
 
-        $this->assertEquals(2, $userModel->create(array('username' => 'member')));
-        $this->assertEquals(3, $userModel->create(array('username' => 'outsider')));
+        $this->assertEquals(2, $userModel->create(['username' => 'member']));
+        $this->assertEquals(3, $userModel->create(['username' => 'outsider']));
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'Project A')));
-        $this->assertEquals(2, $projectModel->create(array('name' => 'Project B')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'Project A']));
+        $this->assertEquals(2, $projectModel->create(['name' => 'Project B']));
         $this->assertTrue($projectUserRoleModel->addUser(1, 2, Role::PROJECT_MEMBER));
 
-        $this->assertEquals(1, $taskCreationModel->create(array('project_id' => 1, 'title' => 'Task A1')));
+        $this->assertEquals(1, $taskCreationModel->create(['project_id' => 1, 'title' => 'Task A1']));
 
-        $_SESSION['user'] = array(
+        $_SESSION['user'] = [
             'id' => 2,
             'role' => Role::APP_USER,
             'username' => 'member',
-        );
+        ];
     }
 }

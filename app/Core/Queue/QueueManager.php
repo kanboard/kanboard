@@ -47,7 +47,7 @@ class QueueManager extends Base
             $this->queue->push(JobHandler::getInstance($this->container)->serializeJob($job));
         } else {
             $this->logger->debug(__METHOD__.': Job executed synchronously: '.$jobClassName);
-            call_user_func_array(array($job, 'execute'), $job->getJobParams());
+            call_user_func_array([$job, 'execute'], $job->getJobParams());
         }
 
         return $this;

@@ -14,4 +14,4 @@
     </ul>
 </div>
 
-<?= $this->url->link(t('Reset token'), 'ConfigController', 'token', array('type' => 'api'), true, 'btn btn-red') ?>
+<?= $this->url->link(t('Reset token'), 'ConfigController', 'token', ['type' => 'api'], true, 'btn btn-red') ?>

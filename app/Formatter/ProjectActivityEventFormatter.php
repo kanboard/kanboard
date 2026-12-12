@@ -37,7 +37,7 @@ class ProjectActivityEventFormatter extends BaseFormatter implements FormatterIn
     public function format()
     {
         $events = $this->query->findAll();
-        $res = array();
+        $res = [];
 
         foreach ($events as &$event) {
             $eventData = $this->unserializeEvent($event['data']);

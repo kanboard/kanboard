@@ -43,11 +43,11 @@ class WebhookNotification extends Base implements NotificationInterface
                 $url .= '?token='.$token;
             }
 
-            $payload = array(
+            $payload = [
                 'event_name' => $event_name,
                 'event_data' => $event_data,
                 'event_author' => ($this->userSession->isLogged() ? $this->userSession->getUsername() : null),
-            );
+            ];
 
             $httpClient->postJson($url, $payload, [], false, false);
         }

@@ -29,7 +29,7 @@ class AuthenticationManager extends Base
      * @access private
      * @var array
      */
-    private $providers = array();
+    private $providers = [];
 
     public function reset()
     {

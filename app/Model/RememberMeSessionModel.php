@@ -80,7 +80,7 @@ class RememberMeSessionModel extends Base
         $this
             ->db
             ->table(self::TABLE)
-            ->insert(array(
+            ->insert([
                 'user_id' => $user_id,
                 'ip' => $ip,
                 'user_agent' => substr($user_agent, 0, 255),
@@ -88,13 +88,13 @@ class RememberMeSessionModel extends Base
                 'sequence' => $sequence,
                 'expiration' => $expiration,
                 'date_creation' => time(),
-            ));
+            ]);
 
-        return array(
+        return [
             'token' => $token,
             'sequence' => $sequence,
             'expiration' => $expiration,
-        );
+        ];
     }
 
     /**
@@ -160,7 +160,7 @@ class RememberMeSessionModel extends Base
             ->db
             ->table(self::TABLE)
             ->eq('token', $token)
-            ->update(array('sequence' => $sequence));
+            ->update(['sequence' => $sequence]);
 
         return $sequence;
     }

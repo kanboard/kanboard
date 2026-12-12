@@ -14,7 +14,7 @@ class NotificationSubscriber extends BaseSubscriber implements EventSubscriberIn
 {
     public static function getSubscribedEvents()
     {
-        return array(
+        return [
             TaskModel::EVENT_USER_MENTION      => 'handleEvent',
             TaskModel::EVENT_CREATE            => 'handleEvent',
             TaskModel::EVENT_UPDATE            => 'handleEvent',
@@ -36,7 +36,7 @@ class NotificationSubscriber extends BaseSubscriber implements EventSubscriberIn
             TaskFileModel::EVENT_DESTROY       => 'handleEvent',
             TaskLinkModel::EVENT_CREATE_UPDATE => 'handleEvent',
             TaskLinkModel::EVENT_DELETE        => 'handleEvent',
-        );
+        ];
     }
 
     public function handleEvent(GenericEvent $event, $eventName)

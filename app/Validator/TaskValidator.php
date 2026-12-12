@@ -21,7 +21,7 @@ class TaskValidator extends BaseValidator
      */
     private function commonValidationRules()
     {
-        return array(
+        return [
             new Validators\Integer('id', t('This value must be an integer')),
             new Validators\Integer('project_id', t('This value must be an integer')),
             new Validators\Integer('column_id', t('This value must be an integer')),
@@ -40,14 +40,14 @@ class TaskValidator extends BaseValidator
             new Validators\Integer('recurrence_trigger', t('This value must be an integer')),
             new Validators\Integer('recurrence_status', t('This value must be an integer')),
             new Validators\Integer('priority', t('This value must be an integer')),
-            new Validators\InArray('color_id', array_merge(array(''), array_keys($this->colorModel->getList())), t('Color invalid')),
+            new Validators\InArray('color_id', array_merge([''], array_keys($this->colorModel->getList())), t('Color invalid')),
             new Validators\MaxLength('title', t('The maximum length is %d characters', 65535), 65535),
             new Validators\MaxLength('reference', t('The maximum length is %d characters', 191), 191),
             new Validators\Date('date_due', t('Invalid date'), $this->dateParser->getParserFormats()),
             new Validators\Date('date_started', t('Invalid date'), $this->dateParser->getParserFormats()),
             new Validators\Numeric('time_spent', t('This value must be numeric')),
             new Validators\Numeric('time_estimated', t('This value must be numeric')),
-        );
+        ];
     }
 
     public function validateStartAndDueDate(array $values)
@@ -57,11 +57,11 @@ class TaskValidator extends BaseValidator
             $endDate = $this->dateParser->getTimestamp($values['date_due']);
 
             if ($startDate > $endDate) {
-                return array(false, array('date_started' => array(t('The start date is greater than the end date'))));
+                return [false, ['date_started' => [t('The start date is greater than the end date')]]];
             }
         }
 
-        return array(true, array());
+        return [true, []];
     }
 
     /**
@@ -74,10 +74,10 @@ class TaskValidator extends BaseValidator
     public function validateAssignee(array $values)
     {
         if (! empty($values['owner_id']) && (empty($values['project_id']) || ! $this->projectPermissionModel->isAssignable($values['project_id'], $values['owner_id']))) {
-            return array(false, array('owner_id' => array(t('This user cannot be assigned to tasks of this project'))));
+            return [false, ['owner_id' => [t('This user cannot be assigned to tasks of this project')]]];
         }
 
-        return array(true, array());
+        return [true, []];
     }
 
     /**
@@ -89,10 +89,10 @@ class TaskValidator extends BaseValidator
      */
     public function validateCreation(array $values)
     {
-        $rules = array(
+        $rules = [
             new Validators\Required('project_id', t('The project is required')),
             new Validators\Required('title', t('The title is required')),
-        );
+        ];
 
         $v = new Validator($values, array_merge($rules, $this->commonValidationRules()));
         $result = $v->execute();
@@ -106,7 +106,7 @@ class TaskValidator extends BaseValidator
             list($result, $errors) = $this->validateAssignee($values);
         }
 
-        return array($result, $errors);
+        return [$result, $errors];
     }
 
     /**
@@ -118,13 +118,13 @@ class TaskValidator extends BaseValidator
      */
     public function validateBulkCreation(array $values)
     {
-        $rules = array(
+        $rules = [
             new Validators\Required('tasks', t('Field required')),
             new Validators\Required('column_id', t('Field required')),
             new Validators\Required('swimlane_id', t('Field required')),
             new Validators\Integer('category_id', t('This value must be an integer')),
             new Validators\Integer('swimlane_id', t('This value must be an integer')),
-        );
+        ];
 
         $v = new Validator($values, array_merge($rules, $this->commonValidationRules()));
         $result = $v->execute();
@@ -134,7 +134,7 @@ class TaskValidator extends BaseValidator
             list($result, $errors) = $this->validateAssignee($values);
         }
 
-        return array($result, $errors);
+        return [$result, $errors];
     }
 
     /**
@@ -146,16 +146,16 @@ class TaskValidator extends BaseValidator
      */
     public function validateEditRecurrence(array $values)
     {
-        $rules = array(
+        $rules = [
             new Validators\Required('id', t('The id is required')),
-        );
+        ];
 
         $v = new Validator($values, array_merge($rules, $this->commonValidationRules()));
 
-        return array(
+        return [
             $v->execute(),
             $v->getErrors()
-        );
+        ];
     }
 
 
@@ -168,10 +168,10 @@ class TaskValidator extends BaseValidator
      */
     public function validateModification(array $values)
     {
-        $rules = array(
+        $rules = [
             new Validators\Required('id', t('The id is required')),
             new Validators\Required('title', t('The title is required')),
-        );
+        ];
 
         $v = new Validator($values, array_merge($rules, $this->commonValidationRules()));
         $result = $v->execute();
@@ -181,7 +181,7 @@ class TaskValidator extends BaseValidator
             list($result, $errors) = $this->validateStartAndDueDate($values);
         }
 
-        return array($result, $errors);
+        return [$result, $errors];
     }
 
     /**
@@ -193,9 +193,9 @@ class TaskValidator extends BaseValidator
      */
     public function validateApiModification(array $values)
     {
-        $rules = array(
+        $rules = [
             new Validators\Required('id', t('The id is required')),
-        );
+        ];
 
         $v = new Validator($values, array_merge($rules, $this->commonValidationRules()));
         $result = $v->execute();
@@ -205,7 +205,7 @@ class TaskValidator extends BaseValidator
             list($result, $errors) = $this->validateStartAndDueDate($values);
         }
 
-        return array($result, $errors);
+        return [$result, $errors];
     }
 
     /**
@@ -217,17 +217,17 @@ class TaskValidator extends BaseValidator
      */
     public function validateProjectModification(array $values)
     {
-        $rules = array(
+        $rules = [
             new Validators\Required('id', t('The id is required')),
             new Validators\Required('project_id', t('The project is required')),
-        );
+        ];
 
         $v = new Validator($values, array_merge($rules, $this->commonValidationRules()));
 
-        return array(
+        return [
             $v->execute(),
             $v->getErrors()
-        );
+        ];
     }
 
     /**
@@ -239,16 +239,16 @@ class TaskValidator extends BaseValidator
      */
     public function validateEmailCreation(array $values)
     {
-        $rules = array(
+        $rules = [
             new Validators\Required('subject', t('This field is required')),
             new Validators\Required('emails', t('This field is required')),
-        );
+        ];
 
         $v = new Validator($values, $rules);
 
-        return array(
+        return [
             $v->execute(),
             $v->getErrors()
-        );
+        ];
     }
 }

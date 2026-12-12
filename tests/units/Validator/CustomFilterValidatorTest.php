@@ -12,13 +12,13 @@ class CustomFilterValidatorTest extends Base
         $customFilterValidator = new CustomFilterValidator($this->container);
 
         // Validate creation
-        $r = $customFilterValidator->validateCreation(array('filter' => 'test', 'name' => 'test', 'user_id' => 1, 'project_id' => 1, 'is_shared' => 0));
+        $r = $customFilterValidator->validateCreation(['filter' => 'test', 'name' => 'test', 'user_id' => 1, 'project_id' => 1, 'is_shared' => 0]);
         $this->assertTrue($r[0]);
 
-        $r = $customFilterValidator->validateCreation(array('filter' => str_repeat('a', 65536), 'name' => 'test', 'user_id' => 1, 'project_id' => 1, 'is_shared' => 0));
+        $r = $customFilterValidator->validateCreation(['filter' => str_repeat('a', 65536), 'name' => 'test', 'user_id' => 1, 'project_id' => 1, 'is_shared' => 0]);
         $this->assertFalse($r[0]);
 
-        $r = $customFilterValidator->validateCreation(array('name' => 'test', 'user_id' => 1, 'project_id' => 1, 'is_shared' => 0));
+        $r = $customFilterValidator->validateCreation(['name' => 'test', 'user_id' => 1, 'project_id' => 1, 'is_shared' => 0]);
         $this->assertFalse($r[0]);
     }
 
@@ -26,16 +26,16 @@ class CustomFilterValidatorTest extends Base
     {
         $validator = new CustomFilterValidator($this->container);
 
-        $r = $validator->validateModification(array('id' => 1, 'filter' => 'test', 'name' => 'test', 'user_id' => 1, 'project_id' => 1, 'is_shared' => 0));
+        $r = $validator->validateModification(['id' => 1, 'filter' => 'test', 'name' => 'test', 'user_id' => 1, 'project_id' => 1, 'is_shared' => 0]);
         $this->assertTrue($r[0]);
 
-        $r = $validator->validateModification(array('filter' => 'test', 'name' => 'test', 'user_id' => 1, 'project_id' => 1, 'is_shared' => 0));
+        $r = $validator->validateModification(['filter' => 'test', 'name' => 'test', 'user_id' => 1, 'project_id' => 1, 'is_shared' => 0]);
         $this->assertFalse($r[0]);
 
-        $r = $validator->validateModification(array('id' => 1, 'filter' => str_repeat('a', 65536), 'name' => 'test', 'user_id' => 1, 'project_id' => 1, 'is_shared' => 0));
+        $r = $validator->validateModification(['id' => 1, 'filter' => str_repeat('a', 65536), 'name' => 'test', 'user_id' => 1, 'project_id' => 1, 'is_shared' => 0]);
         $this->assertFalse($r[0]);
 
-        $r = $validator->validateModification(array('id' => 1, 'name' => 'test', 'user_id' => 1, 'project_id' => 1, 'is_shared' => 0));
+        $r = $validator->validateModification(['id' => 1, 'name' => 'test', 'user_id' => 1, 'project_id' => 1, 'is_shared' => 0]);
         $this->assertFalse($r[0]);
     }
 }
