@@ -114,7 +114,7 @@ class CssCommand extends BaseCommand
         return 0;
     }
 
-    private function minifyFiles($folder, array $files, $destination)
+    private function minifyFiles($folder, array $files, $destination): void
     {
         $minifier = new Minify\CSS();
 

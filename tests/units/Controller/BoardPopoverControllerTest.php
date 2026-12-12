@@ -95,7 +95,7 @@ class BoardPopoverControllerTest extends Base
         (new BoardPopoverController($this->container))->confirmCloseColumnTasks();
     }
 
-    private function buildRequest(array $params)
+    private function buildRequest(array $params): void
     {
         $this->container['request'] = new Request($this->container, ['REQUEST_METHOD' => 'GET'], $params);
         $this->container['response'] = $this->getMockBuilder(Response::class)
@@ -108,7 +108,7 @@ class BoardPopoverControllerTest extends Base
             ->method('html');
     }
 
-    private function buildCloseRequest($responseMethod = null)
+    private function buildCloseRequest($responseMethod = null): void
     {
         $this->container['request'] = new Request(
             $this->container,
@@ -131,7 +131,7 @@ class BoardPopoverControllerTest extends Base
             ->method('redirect');
     }
 
-    private function createProjectWithRole($role)
+    private function createProjectWithRole($role): void
     {
         $this->assertEquals(2, (new UserModel($this->container))->create(['username' => 'user']));
         $this->assertEquals(1, (new ProjectModel($this->container))->create(['name' => 'Project A']));
@@ -153,7 +153,7 @@ class BoardPopoverControllerTest extends Base
         ];
     }
 
-    private function createProjects()
+    private function createProjects(): void
     {
         $projectModel = new ProjectModel($this->container);
 

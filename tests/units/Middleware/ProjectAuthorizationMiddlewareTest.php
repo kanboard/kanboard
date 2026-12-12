@@ -120,7 +120,7 @@ class ProjectAuthorizationMiddlewareTest extends Base
         $this->middleware->execute();
     }
 
-    private function createFixtures()
+    private function createFixtures(): void
     {
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);

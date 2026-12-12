@@ -64,7 +64,7 @@ class SubtaskValidatorTest extends Base
         $this->assertFalse($subtaskValidator->validateApiModification(['id' => 1, 'task_id' => 1, 'user_id' => 3])[0]);
     }
 
-    private function createProject()
+    private function createProject(): void
     {
         $projectModel = new ProjectModel($this->container);
         $projectUserRoleModel = new ProjectUserRoleModel($this->container);

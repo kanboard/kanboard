@@ -26,7 +26,7 @@ class FileStorageTest extends Base
         $this->removeDirectory($this->tempDir . '_sibling');
     }
 
-    private function removeDirectory($dir)
+    private function removeDirectory($dir): void
     {
         if (!file_exists($dir)) {
             return;

@@ -82,7 +82,7 @@ class TaskCommentFilterTest extends Base
         $this->assertSame([3], $this->searchWithLexer('comment:"admin needle"'));
     }
 
-    private function createCommentsWithEachVisibility()
+    private function createCommentsWithEachVisibility(): void
     {
         $taskCreation = new TaskCreationModel($this->container);
         $commentModel = new CommentModel($this->container);

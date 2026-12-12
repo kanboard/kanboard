@@ -40,13 +40,13 @@ class SubtaskRestrictionControllerTest extends Base
         $this->assertSubtaskStatus(2, SubtaskModel::STATUS_TODO);
     }
 
-    private function assertSubtaskStatus($subtask_id, $status)
+    private function assertSubtaskStatus($subtask_id, $status): void
     {
         $subtask = $this->container['subtaskModel']->getById($subtask_id);
         $this->assertEquals($status, $subtask['status']);
     }
 
-    private function buildRequest(array $values)
+    private function buildRequest(array $values): void
     {
         $values['csrf_token'] = $this->container['token']->getCSRFToken();
 
@@ -67,7 +67,7 @@ class SubtaskRestrictionControllerTest extends Base
             ->method('redirect');
     }
 
-    private function createProjects()
+    private function createProjects(): void
     {
         $projectModel = new ProjectModel($this->container);
         $projectUserRoleModel = new ProjectUserRoleModel($this->container);

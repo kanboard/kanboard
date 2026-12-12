@@ -109,7 +109,7 @@ class ProjectCreationController extends BaseController
      * @param  integer $projectId
      * @throws AccessForbiddenException
      */
-    private function checkSourceProjectAccessAllowed($projectId)
+    private function checkSourceProjectAccessAllowed($projectId): void
     {
         if (! $this->projectPermissionModel->isUserAllowed($projectId, $this->userSession->getId())) {
             throw new AccessForbiddenException();
@@ -122,7 +122,7 @@ class ProjectCreationController extends BaseController
      * @access private
      * @throws AccessForbiddenException
      */
-    private function checkTeamProjectCreationAllowed()
+    private function checkTeamProjectCreationAllowed(): void
     {
         if (! $this->helper->user->hasAccess('ProjectCreationController', 'create')) {
             throw new AccessForbiddenException();
@@ -135,7 +135,7 @@ class ProjectCreationController extends BaseController
      * @access private
      * @throws AccessForbiddenException
      */
-    private function checkPrivateProjectCreationAllowed()
+    private function checkPrivateProjectCreationAllowed(): void
     {
         if ($this->configModel->get('disable_private_project', 0) == 1) {
             throw new AccessForbiddenException();

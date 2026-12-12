@@ -80,7 +80,7 @@ class FeedControllerTest extends Base
         return $xml;
     }
 
-    private function createCommentEvents()
+    private function createCommentEvents(): void
     {
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);

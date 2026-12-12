@@ -297,7 +297,7 @@ class TaskPositionModel extends Base
      * @param  integer   $new_position
      * @param  integer   $new_swimlane_id
      */
-    private function fireEvents(array $task, $new_column_id, $new_position, $new_swimlane_id)
+    private function fireEvents(array $task, $new_column_id, $new_position, $new_swimlane_id): void
     {
         $changes = [
             'project_id' => $task['project_id'],

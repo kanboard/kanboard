@@ -67,7 +67,7 @@ class BoardTooltipControllerTest extends Base
         (new BoardTooltipController($this->container))->swimlane();
     }
 
-    private function buildRequest(array $params)
+    private function buildRequest(array $params): void
     {
         $this->container['request'] = new Request($this->container, ['REQUEST_METHOD' => 'GET'], $params);
         $this->container['response'] = $this->getMockBuilder(Response::class)
@@ -80,7 +80,7 @@ class BoardTooltipControllerTest extends Base
             ->method('html');
     }
 
-    private function createProjects()
+    private function createProjects(): void
     {
         $projectModel = new ProjectModel($this->container);
 

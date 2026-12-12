@@ -34,7 +34,7 @@ class TaskLinkProcedureTest extends Base
         $this->assertCount(2, $links);
     }
 
-    private function createLinkedTasks()
+    private function createLinkedTasks(): void
     {
         $projectModel = new ProjectModel($this->container);
         $projectUserRoleModel = new ProjectUserRoleModel($this->container);

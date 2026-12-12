@@ -69,7 +69,7 @@ class UserDistributionAnalyticTest extends Base
         $this->assertEquals($expected, $userDistributionModel->build(1));
     }
 
-    private function createTasks($user_id, $nb_active, $nb_inactive)
+    private function createTasks($user_id, $nb_active, $nb_inactive): void
     {
         $taskCreationModel = new TaskCreationModel($this->container);
 

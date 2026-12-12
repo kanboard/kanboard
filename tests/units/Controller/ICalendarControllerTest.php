@@ -531,7 +531,7 @@ class ICalendarControllerTest extends Base
         return str_replace("\r\n ", '', $matches[0]);
     }
 
-    private function createFixtures()
+    private function createFixtures(): void
     {
         $this->assertEquals(2, $this->container['userModel']->create(['username' => 'user1']));
         $this->assertTrue($this->container['userModel']->enablePublicAccess(2));

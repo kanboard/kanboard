@@ -111,7 +111,7 @@ class TaskLayoutProjectControllerTest extends Base
         return $html;
     }
 
-    private function createProject()
+    private function createProject(): void
     {
         $projectModel = new ProjectModel($this->container);
         $projectUserRoleModel = new ProjectUserRoleModel($this->container);

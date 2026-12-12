@@ -53,7 +53,7 @@ class WebNotificationControllerTest extends Base
         $this->assertEmpty($this->container['userUnreadNotificationModel']->getAll(2));
     }
 
-    private function createFixture()
+    private function createFixture(): void
     {
         $this->assertEquals(2, $this->container['userModel']->create(['username' => 'victim']));
         $this->assertEquals(3, $this->container['userModel']->create(['username' => 'attacker']));
@@ -67,7 +67,7 @@ class WebNotificationControllerTest extends Base
         );
     }
 
-    private function buildRequest($sessionUserId, $requestedUserId)
+    private function buildRequest($sessionUserId, $requestedUserId): void
     {
         $this->container['userSession']->initialize($this->container['userModel']->getById($sessionUserId));
         $this->container['request'] = new Request(
@@ -80,7 +80,7 @@ class WebNotificationControllerTest extends Base
         );
     }
 
-    private function expectTaskRedirect()
+    private function expectTaskRedirect(): void
     {
         $this->container['response'] = $this->getMockBuilder(Response::class)
             ->setConstructorArgs([$this->container])

@@ -63,7 +63,7 @@ class UserImportController extends BaseController
     /**
      * Process file
      */
-    private function importFile(array $values, $filename)
+    private function importFile(array $values, $filename): void
     {
         $csv = new Csv($values['delimiter'], $values['enclosure']);
         $csv->setColumnMapping($this->userImport->getColumnMapping());

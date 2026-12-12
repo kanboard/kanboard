@@ -43,7 +43,7 @@ class ColumnRestrictionControllerTest extends Base
         (new ColumnRestrictionController($this->container))->save();
     }
 
-    private function buildRequest($roleId, $columnId, $redirectExpectation)
+    private function buildRequest($roleId, $columnId, $redirectExpectation): void
     {
         $this->container['request'] = new Request(
             $this->container,
@@ -68,7 +68,7 @@ class ColumnRestrictionControllerTest extends Base
             ->method('redirect');
     }
 
-    private function createProjects()
+    private function createProjects(): void
     {
         $projectModel = new ProjectModel($this->container);
         $projectRoleModel = new ProjectRoleModel($this->container);

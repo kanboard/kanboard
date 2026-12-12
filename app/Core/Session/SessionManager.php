@@ -96,7 +96,7 @@ class SessionManager extends Base
      *
      * @access private
      */
-    private function configure()
+    private function configure(): void
     {
         // Session cookie: HttpOnly and secure flags
         session_set_cookie_params(

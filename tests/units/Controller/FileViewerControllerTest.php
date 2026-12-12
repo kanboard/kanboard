@@ -114,7 +114,7 @@ class FileViewerControllerTest extends Base
         $controller->browser();
     }
 
-    private function expectDownload()
+    private function expectDownload(): void
     {
         $this->container['response']
             ->expects($this->once())
@@ -127,7 +127,7 @@ class FileViewerControllerTest extends Base
             ->with('tasks/1/secret.txt');
     }
 
-    private function expectNoDownload()
+    private function expectNoDownload(): void
     {
         $this->container['response']
             ->expects($this->never())
@@ -138,7 +138,7 @@ class FileViewerControllerTest extends Base
             ->method('output');
     }
 
-    private function buildRequest(array $params)
+    private function buildRequest(array $params): void
     {
         $this->container['request'] = new Request($this->container, ['REQUEST_METHOD' => 'GET'], $params);
 
@@ -155,7 +155,7 @@ class FileViewerControllerTest extends Base
             ->getMock();
     }
 
-    private function createFixtures()
+    private function createFixtures(): void
     {
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);

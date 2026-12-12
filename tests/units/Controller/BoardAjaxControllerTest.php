@@ -65,7 +65,7 @@ class BoardAjaxControllerTest extends Base
         $this->assertEquals(3, $task['column_id']);
     }
 
-    private function buildRequest(array $values, $responseMethod = null)
+    private function buildRequest(array $values, $responseMethod = null): void
     {
         $this->container['request'] = $this->getMockBuilder(Request::class)
             ->setConstructorArgs([
@@ -103,7 +103,7 @@ class BoardAjaxControllerTest extends Base
             ->with(400);
     }
 
-    private function createProjects($role, $columnId)
+    private function createProjects($role, $columnId): void
     {
         $projectModel = new ProjectModel($this->container);
         $projectUserRoleModel = new ProjectUserRoleModel($this->container);

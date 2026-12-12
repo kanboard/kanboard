@@ -29,7 +29,7 @@ class CronjobControllerTest extends Base
         (new CronjobController($this->container))->run();
     }
 
-    private function buildRequest(array $params)
+    private function buildRequest(array $params): void
     {
         $this->container['request'] = new Request($this->container, ['REQUEST_METHOD' => 'GET'], $params);
         $this->container['response'] = $this->getMockBuilder(Response::class)

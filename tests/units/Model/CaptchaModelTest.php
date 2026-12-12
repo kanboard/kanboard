@@ -123,7 +123,7 @@ class CaptchaModelTest extends Base
         return json_decode($this->container['configModel']->getOption('captcha_data', '{}'), true);
     }
 
-    private function setCaptchaData(array $data)
+    private function setCaptchaData(array $data): void
     {
         $this->container['configModel']->save(['captcha_data' => json_encode($data)]);
     }

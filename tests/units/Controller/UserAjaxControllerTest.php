@@ -58,7 +58,7 @@ class UserAjaxControllerTest extends Base
         return array_column($result->getArrayCopy(), 'value');
     }
 
-    private function createProject()
+    private function createProject(): void
     {
         $projectModel = new ProjectModel($this->container);
         $projectUserRoleModel = new ProjectUserRoleModel($this->container);

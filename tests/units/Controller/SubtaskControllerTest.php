@@ -67,7 +67,7 @@ class SubtaskControllerTest extends Base
         $this->assertEquals(0, $subtask['user_id']);
     }
 
-    private function buildRequest(array $values, array $params = ['task_id' => 1], $responseMethod = 'html')
+    private function buildRequest(array $values, array $params = ['task_id' => 1], $responseMethod = 'html'): void
     {
         $values['csrf_token'] = $this->container['token']->getCSRFToken();
 
@@ -89,7 +89,7 @@ class SubtaskControllerTest extends Base
             ->method($responseMethod);
     }
 
-    private function createProject()
+    private function createProject(): void
     {
         $projectModel = new ProjectModel($this->container);
         $projectUserRoleModel = new ProjectUserRoleModel($this->container);

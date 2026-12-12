@@ -190,7 +190,7 @@ class CustomFilterController extends BaseController
         return $this->helper->user->hasProjectAccess('ProjectEditController', 'show', $project['id']);
     }
 
-    private function checkPermission(array $project, array $filter)
+    private function checkPermission(array $project, array $filter): void
     {
         $userID = $this->userSession->getId();
 

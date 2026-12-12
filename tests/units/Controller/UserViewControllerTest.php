@@ -115,7 +115,7 @@ class UserViewControllerTest extends Base
         return $html;
     }
 
-    private function createUsers()
+    private function createUsers(): void
     {
         $userModel = new UserModel($this->container);
 

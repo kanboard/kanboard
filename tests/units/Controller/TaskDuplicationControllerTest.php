@@ -243,7 +243,7 @@ class TaskDuplicationControllerTest extends Base
         }
     }
 
-    private function buildDuplicateRequest($expectRedirect)
+    private function buildDuplicateRequest($expectRedirect): void
     {
         $this->container['request'] = new Request(
             $this->container,
@@ -269,7 +269,7 @@ class TaskDuplicationControllerTest extends Base
             ->method('html');
     }
 
-    private function createProject($role)
+    private function createProject($role): void
     {
         $projectModel = new ProjectModel($this->container);
         $projectRoleModel = new ProjectRoleModel($this->container);
@@ -294,7 +294,7 @@ class TaskDuplicationControllerTest extends Base
         ];
     }
 
-    private function buildDestinationRequest($expectHtml = true)
+    private function buildDestinationRequest($expectHtml = true): void
     {
         $this->container['request'] = new Request(
             $this->container,
@@ -326,7 +326,7 @@ class TaskDuplicationControllerTest extends Base
         return $params;
     }
 
-    private function buildRequest($columnId, $expectRedirect)
+    private function buildRequest($columnId, $expectRedirect): void
     {
         $this->container['request'] = new Request(
             $this->container,
@@ -357,7 +357,7 @@ class TaskDuplicationControllerTest extends Base
             ->method('html');
     }
 
-    private function createProjects($destinationRole, $sourceRole = Role::PROJECT_MEMBER)
+    private function createProjects($destinationRole, $sourceRole = Role::PROJECT_MEMBER): void
     {
         $projectModel = new ProjectModel($this->container);
         $projectRoleModel = new ProjectRoleModel($this->container);

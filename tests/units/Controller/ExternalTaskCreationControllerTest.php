@@ -55,7 +55,7 @@ class ExternalTaskCreationControllerTest extends Base
         $this->assertEmpty($this->container['taskFinderModel']->getById(2));
     }
 
-    private function buildRequest(array $values, $responseMethod)
+    private function buildRequest(array $values, $responseMethod): void
     {
         $values['csrf_token'] = $this->container['token']->getCSRFToken();
 
@@ -80,7 +80,7 @@ class ExternalTaskCreationControllerTest extends Base
             ->method('html');
     }
 
-    private function createProjects()
+    private function createProjects(): void
     {
         $projectModel = new ProjectModel($this->container);
         $projectUserRoleModel = new ProjectUserRoleModel($this->container);

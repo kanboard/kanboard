@@ -134,7 +134,7 @@ class TwoFactorControllerTest extends Base
         return $totp->hotp($totp->base32Decode(self::SECRET), intdiv(time(), Totp::PERIOD));
     }
 
-    private function setRequest(array $post)
+    private function setRequest(array $post): void
     {
         $this->container['request'] = new Request(
             $this->container,
@@ -146,7 +146,7 @@ class TwoFactorControllerTest extends Base
         );
     }
 
-    private function expectRedirect($controller, $action, $times = 1)
+    private function expectRedirect($controller, $action, $times = 1): void
     {
         $this->container['response'] = $this->getMockBuilder(Response::class)
             ->setConstructorArgs([$this->container])
@@ -159,7 +159,7 @@ class TwoFactorControllerTest extends Base
             ->with($this->container['helper']->url->to($controller, $action));
     }
 
-    private function submit(array $values, $withCsrfToken = true)
+    private function submit(array $values, $withCsrfToken = true): void
     {
         if ($withCsrfToken) {
             $values['csrf_token'] = $this->container['token']->getCSRFToken();

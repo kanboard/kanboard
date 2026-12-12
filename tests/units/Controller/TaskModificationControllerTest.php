@@ -93,7 +93,7 @@ class TaskModificationControllerTest extends Base
         $this->assertEquals(2, $task['owner_id']);
     }
 
-    private function buildRequest(array $values, $responseMethod)
+    private function buildRequest(array $values, $responseMethod): void
     {
         $values['csrf_token'] = $this->container['token']->getCSRFToken();
 
@@ -118,7 +118,7 @@ class TaskModificationControllerTest extends Base
             ->method('html');
     }
 
-    private function createProjects()
+    private function createProjects(): void
     {
         $projectModel = new ProjectModel($this->container);
         $projectUserRoleModel = new ProjectUserRoleModel($this->container);

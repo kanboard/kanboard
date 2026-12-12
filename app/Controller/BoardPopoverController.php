@@ -83,7 +83,7 @@ class BoardPopoverController extends BaseController
      * @param  integer $columnId
      * @throws AccessForbiddenException
      */
-    private function checkStatusChangeAllowed($projectId, $columnId)
+    private function checkStatusChangeAllowed($projectId, $columnId): void
     {
         if (! $this->helper->projectRole->canChangeTaskStatusInColumn($projectId, $columnId)) {
             throw new AccessForbiddenException();
