@@ -490,7 +490,7 @@ class Client extends Base
      * @param  bool   $curlAvailable      Whether the cURL extension is loaded
      * @return string
      */
-    private static function selectBackend($configuredBackend, $curlAvailable)
+    private static function selectBackend($configuredBackend, $curlAvailable): string
     {
         if (strtolower(trim((string) $configuredBackend)) === 'socket') {
             return 'socket';
@@ -745,7 +745,7 @@ class Client extends Base
      * @param  string     $ipAddress
      * @return string
      */
-    private function getCurlConnectTo($ipAddress)
+    private function getCurlConnectTo($ipAddress): string
     {
         return '::'.(str_contains($ipAddress, ':') ? '['.$ipAddress.']' : $ipAddress).':';
     }
