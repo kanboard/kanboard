@@ -20,7 +20,7 @@ class TaskFileEventJobTest extends Base
 
     public function testWithMissingFile()
     {
-        $this->container['dispatcher']->addListener(TaskFileModel::EVENT_CREATE, function () {
+        $this->container['dispatcher']->addListener(TaskFileModel::EVENT_CREATE, function (): void {
         });
 
         $taskFileEventJob = new TaskFileEventJob($this->container);
@@ -32,7 +32,7 @@ class TaskFileEventJobTest extends Base
 
     public function testTriggerEvents()
     {
-        $this->container['dispatcher']->addListener(TaskFileModel::EVENT_CREATE, function () {
+        $this->container['dispatcher']->addListener(TaskFileModel::EVENT_CREATE, function (): void {
         });
 
         $taskFileModel = new TaskFileModel($this->container);

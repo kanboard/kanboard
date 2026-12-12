@@ -20,7 +20,7 @@ class SubtaskEventJobTest extends Base
 
     public function testWithMissingSubtask()
     {
-        $this->container['dispatcher']->addListener(SubtaskModel::EVENT_CREATE, function () {
+        $this->container['dispatcher']->addListener(SubtaskModel::EVENT_CREATE, function (): void {
         });
 
         $subtaskEventJob = new SubtaskEventJob($this->container);
@@ -32,13 +32,13 @@ class SubtaskEventJobTest extends Base
 
     public function testTriggerEvents()
     {
-        $this->container['dispatcher']->addListener(SubtaskModel::EVENT_CREATE, function () {
+        $this->container['dispatcher']->addListener(SubtaskModel::EVENT_CREATE, function (): void {
         });
-        $this->container['dispatcher']->addListener(SubtaskModel::EVENT_UPDATE, function () {
+        $this->container['dispatcher']->addListener(SubtaskModel::EVENT_UPDATE, function (): void {
         });
-        $this->container['dispatcher']->addListener(SubtaskModel::EVENT_DELETE, function () {
+        $this->container['dispatcher']->addListener(SubtaskModel::EVENT_DELETE, function (): void {
         });
-        $this->container['dispatcher']->addListener(SubtaskModel::EVENT_CREATE_UPDATE, function () {
+        $this->container['dispatcher']->addListener(SubtaskModel::EVENT_CREATE_UPDATE, function (): void {
         });
 
         $subtaskModel = new SubtaskModel($this->container);

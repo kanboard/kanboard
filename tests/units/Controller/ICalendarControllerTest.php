@@ -577,7 +577,7 @@ class ICalendarControllerTest extends Base
         $this->container['response']
             ->expects($this->once())
             ->method('ical')
-            ->willReturnCallback(function ($calendar) {
+            ->willReturnCallback(function ($calendar): void {
                 $this->calendar = $calendar;
             });
 

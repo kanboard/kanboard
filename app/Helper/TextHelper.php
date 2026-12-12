@@ -31,7 +31,7 @@ class TextHelper extends Base
      */
     public function implode($glue, array $list)
     {
-        array_walk($list, function (&$value) {
+        array_walk($list, function (&$value): void {
             $value = htmlspecialchars($value, ENT_QUOTES, 'UTF-8', false);
         });
         return implode($glue, $list);

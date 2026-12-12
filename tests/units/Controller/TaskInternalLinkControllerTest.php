@@ -25,7 +25,7 @@ class TaskInternalLinkControllerTest extends Base
         $this->container['response']
             ->expects($this->once())
             ->method('html')
-            ->willReturnCallback(function ($data) use (&$html) {
+            ->willReturnCallback(function ($data) use (&$html): void {
                 $html = $data;
             });
 

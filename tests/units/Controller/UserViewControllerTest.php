@@ -106,7 +106,7 @@ class UserViewControllerTest extends Base
         $this->container['response']
             ->expects($visible ? $this->once() : $this->never())
             ->method('html')
-            ->willReturnCallback(function ($data) use (&$html) {
+            ->willReturnCallback(function ($data) use (&$html): void {
                 $html = $data;
             });
 

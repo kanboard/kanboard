@@ -68,7 +68,7 @@ function session_flush()
 function explode_csv_field($str)
 {
     $fields = explode(',', $str);
-    array_walk($fields, function (&$value) {
+    array_walk($fields, function (&$value): void {
         $value = trim($value);
     });
     return array_filter($fields);

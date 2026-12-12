@@ -71,7 +71,7 @@ class FeedControllerTest extends Base
         $this->container['response']
             ->expects($this->once())
             ->method('xml')
-            ->willReturnCallback(function ($data) use (&$xml) {
+            ->willReturnCallback(function ($data) use (&$xml): void {
                 $xml = $data;
             });
 

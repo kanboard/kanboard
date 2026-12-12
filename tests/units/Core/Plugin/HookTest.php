@@ -99,7 +99,7 @@ class HookTest extends Base
     {
         $hook = new Hook();
 
-        $hook->on('myhook', function (&$p) {
+        $hook->on('myhook', function (&$p): void {
             $p = 2;
         });
 

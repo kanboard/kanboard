@@ -48,7 +48,7 @@ class UserAjaxControllerTest extends Base
         $this->container['response']
             ->expects($this->once())
             ->method('json')
-            ->willReturnCallback(function (array $data) use ($result) {
+            ->willReturnCallback(function (array $data) use ($result): void {
                 $result->exchangeArray($data);
             });
 

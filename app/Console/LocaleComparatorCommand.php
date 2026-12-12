@@ -72,7 +72,7 @@ class LocaleComparatorCommand extends BaseCommand
             $strings = array_merge($strings, $matches[1]);
         }
 
-        array_walk($strings, function (&$value) {
+        array_walk($strings, function (&$value): void {
             $value = trim($value, "'");
             $value = str_replace("\'", "'", $value);
         });

@@ -74,9 +74,9 @@ class TaskDuplicationModelTest extends Base
         $this->assertEquals(2, $task['category_id']);
         $this->assertEquals(4.4, $task['time_spent']);
 
-        $this->container['dispatcher']->addListener(TaskModel::EVENT_CREATE_UPDATE, function () {
+        $this->container['dispatcher']->addListener(TaskModel::EVENT_CREATE_UPDATE, function (): void {
         });
-        $this->container['dispatcher']->addListener(TaskModel::EVENT_CREATE, function () {
+        $this->container['dispatcher']->addListener(TaskModel::EVENT_CREATE, function (): void {
         });
 
         // We duplicate our task

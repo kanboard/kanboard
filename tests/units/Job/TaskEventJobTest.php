@@ -29,7 +29,7 @@ class TaskEventJobTest extends Base
 
     public function testWithMissingTask()
     {
-        $this->container['dispatcher']->addListener(TaskModel::EVENT_CREATE, function () {
+        $this->container['dispatcher']->addListener(TaskModel::EVENT_CREATE, function (): void {
         });
 
         $taskEventJob = new TaskEventJob($this->container);
@@ -41,9 +41,9 @@ class TaskEventJobTest extends Base
 
     public function testTriggerCreateEvent()
     {
-        $this->container['dispatcher']->addListener(TaskModel::EVENT_CREATE, function () {
+        $this->container['dispatcher']->addListener(TaskModel::EVENT_CREATE, function (): void {
         });
-        $this->container['dispatcher']->addListener(TaskModel::EVENT_CREATE_UPDATE, function () {
+        $this->container['dispatcher']->addListener(TaskModel::EVENT_CREATE_UPDATE, function (): void {
         });
 
         $taskCreationModel = new TaskCreationModel($this->container);
@@ -58,9 +58,9 @@ class TaskEventJobTest extends Base
 
     public function testTriggerUpdateEvent()
     {
-        $this->container['dispatcher']->addListener(TaskModel::EVENT_UPDATE, function () {
+        $this->container['dispatcher']->addListener(TaskModel::EVENT_UPDATE, function (): void {
         });
-        $this->container['dispatcher']->addListener(TaskModel::EVENT_CREATE_UPDATE, function () {
+        $this->container['dispatcher']->addListener(TaskModel::EVENT_CREATE_UPDATE, function (): void {
         });
 
         $taskCreationModel = new TaskCreationModel($this->container);
@@ -77,7 +77,7 @@ class TaskEventJobTest extends Base
 
     public function testTriggerAssigneeChangeEvent()
     {
-        $this->container['dispatcher']->addListener(TaskModel::EVENT_ASSIGNEE_CHANGE, function () {
+        $this->container['dispatcher']->addListener(TaskModel::EVENT_ASSIGNEE_CHANGE, function (): void {
         });
 
         $taskCreationModel = new TaskCreationModel($this->container);
@@ -94,7 +94,7 @@ class TaskEventJobTest extends Base
 
     public function testTriggerCloseEvent()
     {
-        $this->container['dispatcher']->addListener(TaskModel::EVENT_CLOSE, function () {
+        $this->container['dispatcher']->addListener(TaskModel::EVENT_CLOSE, function (): void {
         });
 
         $taskCreationModel = new TaskCreationModel($this->container);
@@ -111,7 +111,7 @@ class TaskEventJobTest extends Base
 
     public function testTriggerOpenEvent()
     {
-        $this->container['dispatcher']->addListener(TaskModel::EVENT_OPEN, function () {
+        $this->container['dispatcher']->addListener(TaskModel::EVENT_OPEN, function (): void {
         });
 
         $taskCreationModel = new TaskCreationModel($this->container);
@@ -129,7 +129,7 @@ class TaskEventJobTest extends Base
 
     public function testTriggerMovePositionEvent()
     {
-        $this->container['dispatcher']->addListener(TaskModel::EVENT_MOVE_POSITION, function () {
+        $this->container['dispatcher']->addListener(TaskModel::EVENT_MOVE_POSITION, function (): void {
         });
 
         $taskCreationModel = new TaskCreationModel($this->container);
@@ -147,7 +147,7 @@ class TaskEventJobTest extends Base
 
     public function testTriggerMoveColumnEvent()
     {
-        $this->container['dispatcher']->addListener(TaskModel::EVENT_MOVE_COLUMN, function () {
+        $this->container['dispatcher']->addListener(TaskModel::EVENT_MOVE_COLUMN, function (): void {
         });
 
         $taskCreationModel = new TaskCreationModel($this->container);
@@ -164,7 +164,7 @@ class TaskEventJobTest extends Base
 
     public function testTriggerMoveSwimlaneEvent()
     {
-        $this->container['dispatcher']->addListener(TaskModel::EVENT_MOVE_SWIMLANE, function () {
+        $this->container['dispatcher']->addListener(TaskModel::EVENT_MOVE_SWIMLANE, function (): void {
         });
 
         $taskCreationModel = new TaskCreationModel($this->container);
@@ -183,7 +183,7 @@ class TaskEventJobTest extends Base
 
     public function testTriggerMoveProjectEvent()
     {
-        $this->container['dispatcher']->addListener(TaskModel::EVENT_MOVE_PROJECT, function () {
+        $this->container['dispatcher']->addListener(TaskModel::EVENT_MOVE_PROJECT, function (): void {
         });
 
         $taskCreationModel = new TaskCreationModel($this->container);

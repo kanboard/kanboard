@@ -245,7 +245,7 @@ class CustomFilterControllerTest extends Base
         $this->container['response']
             ->expects($expectation)
             ->method('html')
-            ->willReturnCallback(function ($data) use ($html) {
+            ->willReturnCallback(function ($data) use ($html): void {
                 $html->value = $data;
             });
 
