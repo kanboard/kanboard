@@ -202,7 +202,7 @@ class Csv
      * @access private
      * @return array
      */
-    private function associateColumns(array $row)
+    private function associateColumns(array $row): array
     {
         $line = [];
         $index = 0;

@@ -412,7 +412,7 @@ class Client extends Base
      * @param  bool       $followRedirects
      * @return array
      */
-    private function getContext($method, $content, array $headers, $raiseForErrors = false, $followRedirects = true)
+    private function getContext($method, $content, array $headers, $raiseForErrors = false, $followRedirects = true): array
     {
         $default_headers = [
             'User-Agent: '.self::HTTP_USER_AGENT,

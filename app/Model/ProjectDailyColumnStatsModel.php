@@ -117,7 +117,7 @@ class ProjectDailyColumnStatsModel extends Base
      * @param  string  $field
      * @return array
      */
-    private function buildAggregate(array &$metrics, array &$columns, $field)
+    private function buildAggregate(array &$metrics, array &$columns, $field): array
     {
         $column_ids = array_keys($columns);
         $days = array_unique(array_column($metrics, 'day'));
@@ -138,7 +138,7 @@ class ProjectDailyColumnStatsModel extends Base
      * @param  string  $field
      * @return array
      */
-    private function buildRowAggregate(array &$metrics, array &$column_ids, $day, $field)
+    private function buildRowAggregate(array &$metrics, array &$column_ids, $day, $field): array
     {
         $row = [$day];
 
@@ -176,7 +176,7 @@ class ProjectDailyColumnStatsModel extends Base
      * @param  integer $project_id
      * @return array
      */
-    private function getStatsByColumns($project_id)
+    private function getStatsByColumns($project_id): array
     {
         $totals = $this->getTotalByColumns($project_id);
         $scores = $this->getScoreByColumns($project_id);

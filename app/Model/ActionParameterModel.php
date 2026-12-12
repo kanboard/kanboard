@@ -49,7 +49,7 @@ class ActionParameterModel extends Base
      * @access private
      * @return array
      */
-    private function toDictionary(array $params)
+    private function toDictionary(array $params): array
     {
         $result = [];
 

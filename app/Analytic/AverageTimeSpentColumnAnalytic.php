@@ -37,7 +37,7 @@ class AverageTimeSpentColumnAnalytic extends Base
      * @param  integer $project_id
      * @return array
      */
-    private function initialize($project_id)
+    private function initialize($project_id): array
     {
         $stats = [];
         $columns = $this->columnModel->getList($project_id);
