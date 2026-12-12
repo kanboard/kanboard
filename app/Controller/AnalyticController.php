@@ -175,7 +175,7 @@ class AnalyticController extends BaseController
         ]));
     }
 
-    private function getDates()
+    private function getDates(): array
     {
         $values = $this->request->getValues();
 

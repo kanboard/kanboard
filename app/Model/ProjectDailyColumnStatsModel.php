@@ -238,7 +238,7 @@ class ProjectDailyColumnStatsModel extends Base
      * @access private
      * @return array
      */
-    private function getTaskStatusConfig()
+    private function getTaskStatusConfig(): array
     {
         if ($this->configModel->get('cfd_include_closed_tasks') == 1) {
             return [TaskModel::STATUS_OPEN, TaskModel::STATUS_CLOSED];

@@ -51,7 +51,7 @@ class FeedControllerTest extends Base
         }
     }
 
-    private function getSessions()
+    private function getSessions(): array
     {
         return [
             'anonymous' => [],

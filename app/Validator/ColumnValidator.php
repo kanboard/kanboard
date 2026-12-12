@@ -63,7 +63,7 @@ class ColumnValidator extends BaseValidator
      * @access private
      * @return array
      */
-    private function commonValidationRules()
+    private function commonValidationRules(): array
     {
         return [
             new Validators\Integer('task_limit', t('This value must be an integer')),

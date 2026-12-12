@@ -14,7 +14,7 @@ use Kanboard\Core\Security\Role;
  */
 class ProjectUserOverviewController extends BaseController
 {
-    private function common()
+    private function common(): array
     {
         $user_id = $this->request->getIntegerParam('user_id', UserModel::EVERYBODY_ID);
 

@@ -57,7 +57,7 @@ class ProjectRoleValidator extends BaseValidator
      * @access private
      * @return array
      */
-    private function commonValidationRules()
+    private function commonValidationRules(): array
     {
         return [
             new Validators\Required('role', t('This field is required')),

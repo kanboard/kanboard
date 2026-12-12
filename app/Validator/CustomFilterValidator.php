@@ -19,7 +19,7 @@ class CustomFilterValidator extends BaseValidator
      * @access private
      * @return array
      */
-    private function commonValidationRules()
+    private function commonValidationRules(): array
     {
         return [
             new Validators\Required('project_id', t('Field required')),
