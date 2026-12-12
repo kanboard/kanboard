@@ -166,7 +166,7 @@ class ActionValidator extends BaseValidator
      * @param  array   $params      Action parameters
      * @return boolean
      */
-    private function canCreateTaskInDestination($project_id, $user_id, array $params)
+    private function canCreateTaskInDestination($project_id, $user_id, array $params): bool
     {
         // There is no user session when the API is used with the application credentials
         if (! $this->userSession->isLogged()) {

@@ -59,7 +59,7 @@ class ResetPasswordCommand extends BaseCommand
         return $valid;
     }
 
-    private function resetPassword(OutputInterface $output, $username, $password)
+    private function resetPassword(OutputInterface $output, $username, $password): bool
     {
         $userId = $this->userModel->getIdByUsername($username);
 

@@ -190,7 +190,7 @@ class TaskDuplicationController extends BaseController
      * @param  integer $project_id
      * @return bool
      */
-    private function hasColumnForTaskCreation($project_id)
+    private function hasColumnForTaskCreation($project_id): bool
     {
         foreach (array_keys($this->columnModel->getList($project_id)) as $column_id) {
             if ($this->canCreateTaskInDestination($project_id, $column_id)) {

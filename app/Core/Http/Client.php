@@ -707,7 +707,7 @@ class Client extends Base
      * @param  string[]   $networks
      * @return bool
      */
-    private function isPackedAddressInNetworks($packedAddress, array $networks)
+    private function isPackedAddressInNetworks($packedAddress, array $networks): bool
     {
         foreach ($networks as $network) {
             list($subnet, $prefixLength) = explode('/', $network);
