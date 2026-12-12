@@ -12,17 +12,17 @@ class DummyAction extends \Kanboard\Action\Base
         return 'Dummy Action';
     }
 
-    public function getCompatibleEvents()
+    public function getCompatibleEvents(): array
     {
         return ['my.event'];
     }
 
-    public function getActionRequiredParameters()
+    public function getActionRequiredParameters(): array
     {
         return ['p1' => 'Param 1'];
     }
 
-    public function getEventRequiredParameters()
+    public function getEventRequiredParameters(): array
     {
         return ['p1', 'p2', 'p3' => ['p4']];
     }
