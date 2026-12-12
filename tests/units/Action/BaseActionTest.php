@@ -27,7 +27,7 @@ class DummyAction extends \Kanboard\Action\Base
         return ['p1', 'p2', 'p3' => ['p4']];
     }
 
-    public function doAction(array $data)
+    public function doAction(array $data): bool
     {
         return true;
     }
