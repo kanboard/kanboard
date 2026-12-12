@@ -17,7 +17,7 @@ class RecordingEventDispatcher extends EventDispatcher
         return $this->calledListeners;
     }
 
-    protected function callListeners(iterable $listeners, string $eventName, object $event)
+    protected function callListeners(iterable $listeners, string $eventName, object $event): void
     {
         $stoppable = $event instanceof StoppableEventInterface;
 
