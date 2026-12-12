@@ -127,7 +127,7 @@ class DatabaseProvider implements ServiceProviderInterface
     {
         require_once __DIR__.'/../Schema/Mysql.php';
 
-        return new Database(array(
+        return new Database([
             'driver'   => 'mysql',
             'hostname' => DB_HOSTNAME,
             'username' => DB_USERNAME,
@@ -140,7 +140,7 @@ class DatabaseProvider implements ServiceProviderInterface
             'ssl_cert' => DB_SSL_CERT,
             'verify_server_cert' => DB_VERIFY_SERVER_CERT,
             'timeout'  => DB_TIMEOUT,
-        ));
+        ]);
     }
 
     /**
@@ -153,7 +153,7 @@ class DatabaseProvider implements ServiceProviderInterface
     {
         require_once __DIR__.'/../Schema/Postgres.php';
 
-        return new Database(array(
+        return new Database([
             'driver'   => 'postgres',
             'hostname' => DB_HOSTNAME,
             'username' => DB_USERNAME,
@@ -161,7 +161,7 @@ class DatabaseProvider implements ServiceProviderInterface
             'database' => DB_NAME,
             'port'     => DB_PORT,
             'timeout'  => DB_TIMEOUT,
-        ));
+        ]);
     }
 
     /**
@@ -174,7 +174,7 @@ class DatabaseProvider implements ServiceProviderInterface
     {
         require_once __DIR__.'/../Schema/Mssql.php';
 
-        return new Database(array(
+        return new Database([
             'driver'   => DB_DRIVER,
             'hostname' => DB_HOSTNAME,
             'username' => DB_USERNAME,
@@ -184,6 +184,6 @@ class DatabaseProvider implements ServiceProviderInterface
             'odbc-dsn' => DB_ODBC_DSN,
             'timeout'  => DB_TIMEOUT,
             'appname'  => 'Kanboard',
-        ));
+        ]);
     }
 }

@@ -17,21 +17,21 @@ class TaskImportTest extends Base
         $projectUserRoleModel = new ProjectUserRoleModel($this->container);
         $userModel = new UserModel($this->container);
 
-        $this->assertEquals(2, $userModel->create(array('username' => 'manager')));
-        $this->assertEquals(3, $userModel->create(array('username' => 'member')));
-        $this->assertEquals(4, $userModel->create(array('username' => 'viewer')));
-        $this->assertEquals(5, $userModel->create(array('username' => 'outsider')));
+        $this->assertEquals(2, $userModel->create(['username' => 'manager']));
+        $this->assertEquals(3, $userModel->create(['username' => 'member']));
+        $this->assertEquals(4, $userModel->create(['username' => 'viewer']));
+        $this->assertEquals(5, $userModel->create(['username' => 'outsider']));
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'Project A')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'Project A']));
         $this->assertTrue($projectUserRoleModel->addUser(1, 2, Role::PROJECT_MANAGER));
         $this->assertTrue($projectUserRoleModel->addUser(1, 3, Role::PROJECT_MEMBER));
         $this->assertTrue($projectUserRoleModel->addUser(1, 4, Role::PROJECT_VIEWER));
 
-        $_SESSION['user'] = array(
+        $_SESSION['user'] = [
             'id' => 2,
             'role' => Role::APP_USER,
             'username' => 'manager',
-        );
+        ];
 
         $taskImport = new TaskImport($this->container);
         $taskImport->setProjectId(1);
@@ -43,12 +43,12 @@ class TaskImportTest extends Base
 
         $this->assertEquals(4, $taskImport->getNumberOfImportedTasks());
 
-        $expected = array(
-            1 => array('owner_id' => 3, 'creator_id' => 3),
-            2 => array('owner_id' => 0, 'creator_id' => 2),
-            3 => array('owner_id' => 0, 'creator_id' => 2),
-            4 => array('owner_id' => 0, 'creator_id' => 2),
-        );
+        $expected = [
+            1 => ['owner_id' => 3, 'creator_id' => 3],
+            2 => ['owner_id' => 0, 'creator_id' => 2],
+            3 => ['owner_id' => 0, 'creator_id' => 2],
+            4 => ['owner_id' => 0, 'creator_id' => 2],
+        ];
 
         foreach ($expected as $taskId => $values) {
             $task = $this->container['taskFinderModel']->getById($taskId);

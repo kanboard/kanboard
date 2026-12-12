@@ -17,13 +17,13 @@ class ConfigController extends BaseController
      */
     public function index()
     {
-        $this->response->html($this->helper->layout->config('config/about', array(
+        $this->response->html($this->helper->layout->config('config/about', [
             'db_size' => $this->configModel->getDatabaseSize(),
             'db_version' => $this->db->getDriver()->getDatabaseVersion(),
             'db_options' => $this->configModel->getDatabaseOptions(),
             'user_agent' => $this->request->getServerVariable('HTTP_USER_AGENT'),
             'title' => t('Settings').' &gt; '.t('About'),
-        )));
+        ]));
     }
 
     /**
@@ -37,15 +37,15 @@ class ConfigController extends BaseController
 
         switch ($redirect) {
             case 'application':
-                $values += array('password_reset' => 0, 'notifications_enabled' => 0);
+                $values += ['password_reset' => 0, 'notifications_enabled' => 0];
                 break;
             case 'project':
-                $values += array(
+                $values += [
                     'subtask_restriction' => 0,
                     'subtask_time_tracking' => 0,
                     'cfd_include_closed_tasks' => 0,
                     'disable_private_project' => 0,
-                );
+                ];
                 break;
         }
 
@@ -81,7 +81,7 @@ class ConfigController extends BaseController
      */
     public function application(array $values = [], array $errors = [])
     {
-        $this->response->html($this->helper->layout->config('config/application', array(
+        $this->response->html($this->helper->layout->config('config/application', [
             'mail_transports' => $this->emailClient->getAvailableTransports(),
             'languages' => $this->languageModel->getLanguages(),
             'timezones' => $this->timezoneModel->getTimezones(),
@@ -90,7 +90,7 @@ class ConfigController extends BaseController
             'title' => t('Settings').' &gt; '.t('Application settings'),
             'errors' => $errors,
             'values' => $values,
-        )));
+        ]));
     }
 
     /**
@@ -108,12 +108,12 @@ class ConfigController extends BaseController
             $values['mail_transport'] = MAIL_TRANSPORT;
         }
 
-        $this->response->html($this->helper->layout->config('config/email', array(
+        $this->response->html($this->helper->layout->config('config/email', [
             'values' => $values,
             'mail_transports' => $this->emailClient->getAvailableTransports(),
             'title' => t('Settings').' &gt; '.t('Email settings'),
             'errors' => $errors,
-        )));
+        ]));
     }
 
     /**
@@ -123,13 +123,13 @@ class ConfigController extends BaseController
      */
     public function project(array $values = [], array $errors = [])
     {
-        $this->response->html($this->helper->layout->config('config/project', array(
+        $this->response->html($this->helper->layout->config('config/project', [
             'colors' => $this->colorModel->getList(),
             'default_columns' => implode(', ', $this->boardModel->getDefaultColumns()),
             'title' => t('Settings').' &gt; '.t('Project settings'),
             'errors' => $errors,
             'values' => $values,
-        )));
+        ]));
     }
 
     /**
@@ -139,11 +139,11 @@ class ConfigController extends BaseController
      */
     public function board(array $values = [], array $errors = [])
     {
-        $this->response->html($this->helper->layout->config('config/board', array(
+        $this->response->html($this->helper->layout->config('config/board', [
             'title' => t('Settings').' &gt; '.t('Board settings'),
             'errors' => $errors,
             'values' => $values,
-        )));
+        ]));
     }
 
     /**
@@ -153,9 +153,9 @@ class ConfigController extends BaseController
      */
     public function integrations()
     {
-        $this->response->html($this->helper->layout->config('config/integrations', array(
+        $this->response->html($this->helper->layout->config('config/integrations', [
             'title' => t('Settings').' &gt; '.t('Integrations'),
-        )));
+        ]));
     }
 
     /**
@@ -165,9 +165,9 @@ class ConfigController extends BaseController
      */
     public function webhook()
     {
-        $this->response->html($this->helper->layout->config('config/webhook', array(
+        $this->response->html($this->helper->layout->config('config/webhook', [
             'title' => t('Settings').' &gt; '.t('Webhook settings'),
-        )));
+        ]));
     }
 
     /**
@@ -177,9 +177,9 @@ class ConfigController extends BaseController
      */
     public function api()
     {
-        $this->response->html($this->helper->layout->config('config/api', array(
+        $this->response->html($this->helper->layout->config('config/api', [
             'title' => t('Settings').' &gt; '.t('API'),
-        )));
+        ]));
     }
 
     /**

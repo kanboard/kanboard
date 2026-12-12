@@ -18,20 +18,20 @@ class TaskAssignPrioritySwimlaneTest extends Base
         $taskCreationModel = new TaskCreationModel($this->container);
         $taskFinderModel = new TaskFinderModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'test1')));
-        $this->assertEquals(1, $taskCreationModel->create(array('project_id' => 1, 'title' => 'test', 'priority' => 1)));
+        $this->assertEquals(1, $projectModel->create(['name' => 'test1']));
+        $this->assertEquals(1, $taskCreationModel->create(['project_id' => 1, 'title' => 'test', 'priority' => 1]));
 
         $task = $taskFinderModel->getById(1);
         $this->assertNotEmpty($task);
         $this->assertEquals(1, $task['priority']);
                 
-        $event = new TaskEvent(array(
+        $event = new TaskEvent([
             'task_id' => 1,
-            'task' => array(
+            'task' => [
                 'project_id' => 1,
                 'swimlane_id' => 2,
-            )
-        ));
+            ]
+        ]);
 
         $action = new TaskAssignPrioritySwimlane($this->container);
         $action->setProjectId(1);

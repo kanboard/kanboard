@@ -17,8 +17,8 @@ class LdapAuthTest extends Base
     {
         $provider = $this
             ->getMockBuilder(LdapAuth::class)
-            ->setConstructorArgs(array($this->container))
-            ->onlyMethods(array('getLdapUsername', 'getLdapPassword'))
+            ->setConstructorArgs([$this->container])
+            ->onlyMethods(['getLdapUsername', 'getLdapPassword'])
             ->getMock();
 
         // Credentials are only needed to open the LDAP connection, which must not happen.

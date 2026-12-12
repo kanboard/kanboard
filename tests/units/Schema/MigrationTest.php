@@ -11,7 +11,7 @@ class MigrationTest extends Base
     {
         $leakedToken = '0fde96ab43568a586f9e4ab95e6a38e7a955dcc6124a073f023e951a4197';
         $configModel = new ConfigModel($this->container);
-        $this->assertTrue($configModel->save(array('api_token' => $leakedToken)));
+        $this->assertTrue($configModel->save(['api_token' => $leakedToken]));
         $webhookToken = $configModel->getOption('webhook_token');
 
         \Schema\rotate_leaked_tokens($this->container['db']->getConnection());

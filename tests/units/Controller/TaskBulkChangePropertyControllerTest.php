@@ -22,11 +22,11 @@ class TaskBulkChangePropertyControllerTest extends Base
     public function testChangeAssigneeWithAssigneeRestriction()
     {
         $this->createProjectWithCustomRole(ProjectRoleRestrictionModel::RULE_TASK_CHANGE_ASSIGNEE);
-        $this->buildRequest(array(
+        $this->buildRequest([
             'task_ids'        => '2',
             'change_assignee' => 1,
             'owner_id'        => 3,
-        ));
+        ]);
 
         try {
             (new TaskBulkChangePropertyController($this->container))->save();
@@ -39,13 +39,13 @@ class TaskBulkChangePropertyControllerTest extends Base
     public function testKeepSameAssigneeWithAssigneeRestriction()
     {
         $this->createProjectWithCustomRole(ProjectRoleRestrictionModel::RULE_TASK_CHANGE_ASSIGNEE);
-        $this->buildRequest(array(
+        $this->buildRequest([
             'task_ids'        => '2',
             'change_assignee' => 1,
             'owner_id'        => 2,
             'change_color'    => 1,
             'color_id'        => 'red',
-        ), 'redirect');
+        ], 'redirect');
 
         (new TaskBulkChangePropertyController($this->container))->save();
 
@@ -57,11 +57,11 @@ class TaskBulkChangePropertyControllerTest extends Base
     public function testUpdateTaskAssignedToSomeoneElseWithUpdateRestriction()
     {
         $this->createProjectWithCustomRole(ProjectRoleRestrictionModel::RULE_TASK_UPDATE_ASSIGNED);
-        $this->buildRequest(array(
+        $this->buildRequest([
             'task_ids'        => '1',
             'change_priority' => 1,
             'priority'        => 3,
-        ));
+        ]);
 
         try {
             (new TaskBulkChangePropertyController($this->container))->save();
@@ -74,11 +74,11 @@ class TaskBulkChangePropertyControllerTest extends Base
     public function testUpdateOwnTaskWithUpdateRestriction()
     {
         $this->createProjectWithCustomRole(ProjectRoleRestrictionModel::RULE_TASK_UPDATE_ASSIGNED);
-        $this->buildRequest(array(
+        $this->buildRequest([
             'task_ids'        => '2',
             'change_priority' => 1,
             'priority'        => 3,
-        ), 'redirect');
+        ], 'redirect');
 
         (new TaskBulkChangePropertyController($this->container))->save();
 
@@ -88,11 +88,11 @@ class TaskBulkChangePropertyControllerTest extends Base
     public function testNoPartialUpdateWhenOneTaskIsForbidden()
     {
         $this->createProjectWithCustomRole(ProjectRoleRestrictionModel::RULE_TASK_UPDATE_ASSIGNED);
-        $this->buildRequest(array(
+        $this->buildRequest([
             'task_ids'     => '2,1',
             'change_color' => 1,
             'color_id'     => 'red',
-        ));
+        ]);
 
         try {
             (new TaskBulkChangePropertyController($this->container))->save();
@@ -106,11 +106,11 @@ class TaskBulkChangePropertyControllerTest extends Base
     public function testNoPartialUpdateWhenOneTaskBelongsToAnotherProject()
     {
         $this->createProjects();
-        $this->buildRequest(array(
+        $this->buildRequest([
             'task_ids'     => '1,3',
             'change_color' => 1,
             'color_id'     => 'red',
-        ));
+        ]);
 
         try {
             (new TaskBulkChangePropertyController($this->container))->save();
@@ -124,12 +124,12 @@ class TaskBulkChangePropertyControllerTest extends Base
     public function testAddInternalLinkToTaskInSameProject()
     {
         $this->createProjects();
-        $this->buildRequest(array(
+        $this->buildRequest([
             'task_ids'            => '1',
             'change_internallink' => 1,
             'opposite_task_id'    => 2,
             'link_id'             => 1,
-        ), 'redirect');
+        ], 'redirect');
 
         $controller = new TaskBulkChangePropertyController($this->container);
         $controller->save();
@@ -143,14 +143,14 @@ class TaskBulkChangePropertyControllerTest extends Base
     public function testAddInternalLinkToTaskInInaccessibleProject()
     {
         $this->createProjects();
-        $this->buildRequest(array(
+        $this->buildRequest([
             'task_ids'            => '1',
             'change_internallink' => 1,
             'opposite_task_id'    => 3,
             'link_id'             => 1,
             'change_color'        => 1,
             'color_id'            => 'red',
-        ));
+        ]);
 
         $controller = new TaskBulkChangePropertyController($this->container);
 
@@ -171,12 +171,12 @@ class TaskBulkChangePropertyControllerTest extends Base
     public function testAddInternalLinkToNonExistentTask()
     {
         $this->createProjects();
-        $this->buildRequest(array(
+        $this->buildRequest([
             'task_ids'            => '1',
             'change_internallink' => 1,
             'opposite_task_id'    => 999,
             'link_id'             => 1,
-        ));
+        ]);
 
         $controller = new TaskBulkChangePropertyController($this->container);
 
@@ -188,15 +188,15 @@ class TaskBulkChangePropertyControllerTest extends Base
     {
         $this->createProjects();
         $userModel = new UserModel($this->container);
-        $this->assertEquals(3, $userModel->create(array('username' => 'outsider')));
+        $this->assertEquals(3, $userModel->create(['username' => 'outsider']));
 
-        $this->buildRequest(array(
+        $this->buildRequest([
             'task_ids'        => '1',
             'change_assignee' => 1,
             'owner_id'        => 3,
             'change_color'    => 1,
             'color_id'        => 'red',
-        ));
+        ]);
 
         $controller = new TaskBulkChangePropertyController($this->container);
 
@@ -215,13 +215,13 @@ class TaskBulkChangePropertyControllerTest extends Base
     {
         $this->createProjects();
         $categoryModel = new CategoryModel($this->container);
-        $this->assertEquals(1, $categoryModel->create(array('project_id' => 2, 'name' => 'Category B')));
+        $this->assertEquals(1, $categoryModel->create(['project_id' => 2, 'name' => 'Category B']));
 
-        $this->buildRequest(array(
+        $this->buildRequest([
             'task_ids'        => '1',
             'change_category' => 1,
             'category_id'     => 1,
-        ));
+        ]);
 
         $controller = new TaskBulkChangePropertyController($this->container);
 
@@ -239,20 +239,20 @@ class TaskBulkChangePropertyControllerTest extends Base
     {
         $this->createProjects();
         $categoryModel = new CategoryModel($this->container);
-        $this->assertEquals(1, $categoryModel->create(array('project_id' => 1, 'name' => 'Category A')));
+        $this->assertEquals(1, $categoryModel->create(['project_id' => 1, 'name' => 'Category A']));
 
-        $this->buildRequest(array(
+        $this->buildRequest([
             'task_ids'        => '1,2',
             'change_assignee' => 1,
             'owner_id'        => 2,
             'change_category' => 1,
             'category_id'     => 1,
-        ), 'redirect');
+        ], 'redirect');
 
         $controller = new TaskBulkChangePropertyController($this->container);
         $controller->save();
 
-        foreach (array(1, 2) as $taskId) {
+        foreach ([1, 2] as $taskId) {
             $task = $this->container['taskFinderModel']->getById($taskId);
             $this->assertEquals(2, $task['owner_id']);
             $this->assertEquals(1, $task['category_id']);
@@ -265,14 +265,14 @@ class TaskBulkChangePropertyControllerTest extends Base
 
         $this->container['request'] = new Request(
             $this->container,
-            array('REQUEST_METHOD' => 'POST'),
-            array('project_id' => 1),
+            ['REQUEST_METHOD' => 'POST'],
+            ['project_id' => 1],
             $values
         );
 
         $this->container['response'] = $this->getMockBuilder(Response::class)
-            ->setConstructorArgs(array($this->container))
-            ->onlyMethods(array('redirect'))
+            ->setConstructorArgs([$this->container])
+            ->onlyMethods(['redirect'])
             ->getMock();
 
         $this->container['response']
@@ -283,10 +283,10 @@ class TaskBulkChangePropertyControllerTest extends Base
     private function createProjectWithCustomRole($rule)
     {
         $userModel = new UserModel($this->container);
-        $this->assertEquals(2, $userModel->create(array('username' => 'restricted')));
-        $this->assertEquals(3, $userModel->create(array('username' => 'other')));
+        $this->assertEquals(2, $userModel->create(['username' => 'restricted']));
+        $this->assertEquals(3, $userModel->create(['username' => 'other']));
 
-        $this->assertEquals(1, (new ProjectModel($this->container))->create(array('name' => 'Project A')));
+        $this->assertEquals(1, (new ProjectModel($this->container))->create(['name' => 'Project A']));
         $this->assertEquals(1, (new ProjectRoleModel($this->container))->create(1, 'Custom Role'));
         $this->assertEquals(1, (new ProjectRoleRestrictionModel($this->container))->create(1, 1, $rule));
 
@@ -295,14 +295,14 @@ class TaskBulkChangePropertyControllerTest extends Base
         $this->assertTrue($projectUserRoleModel->addUser(1, 3, Role::PROJECT_MEMBER));
 
         $taskCreationModel = new TaskCreationModel($this->container);
-        $this->assertEquals(1, $taskCreationModel->create(array('project_id' => 1, 'title' => 'Assigned to other', 'owner_id' => 3)));
-        $this->assertEquals(2, $taskCreationModel->create(array('project_id' => 1, 'title' => 'Assigned to me', 'owner_id' => 2)));
+        $this->assertEquals(1, $taskCreationModel->create(['project_id' => 1, 'title' => 'Assigned to other', 'owner_id' => 3]));
+        $this->assertEquals(2, $taskCreationModel->create(['project_id' => 1, 'title' => 'Assigned to me', 'owner_id' => 2]));
 
-        $_SESSION['user'] = array(
+        $_SESSION['user'] = [
             'id' => 2,
             'role' => Role::APP_USER,
             'username' => 'restricted',
-        );
+        ];
     }
 
     private function createProjects()
@@ -312,20 +312,20 @@ class TaskBulkChangePropertyControllerTest extends Base
         $taskCreationModel = new TaskCreationModel($this->container);
         $userModel = new UserModel($this->container);
 
-        $this->assertEquals(2, $userModel->create(array('username' => 'member')));
+        $this->assertEquals(2, $userModel->create(['username' => 'member']));
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'Project A')));
-        $this->assertEquals(2, $projectModel->create(array('name' => 'Project B')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'Project A']));
+        $this->assertEquals(2, $projectModel->create(['name' => 'Project B']));
         $this->assertTrue($projectUserRoleModel->addUser(1, 2, Role::PROJECT_MEMBER));
 
-        $this->assertEquals(1, $taskCreationModel->create(array('project_id' => 1, 'title' => 'Task A1')));
-        $this->assertEquals(2, $taskCreationModel->create(array('project_id' => 1, 'title' => 'Task A2')));
-        $this->assertEquals(3, $taskCreationModel->create(array('project_id' => 2, 'title' => 'Task B1')));
+        $this->assertEquals(1, $taskCreationModel->create(['project_id' => 1, 'title' => 'Task A1']));
+        $this->assertEquals(2, $taskCreationModel->create(['project_id' => 1, 'title' => 'Task A2']));
+        $this->assertEquals(3, $taskCreationModel->create(['project_id' => 2, 'title' => 'Task B1']));
 
-        $_SESSION['user'] = array(
+        $_SESSION['user'] = [
             'id' => 2,
             'role' => Role::APP_USER,
             'username' => 'member',
-        );
+        ];
     }
 }

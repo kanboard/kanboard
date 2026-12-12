@@ -15,13 +15,13 @@ use Kanboard\Notification\WebNotification;
  */
 class UserInviteController extends BaseController
 {
-    public function show(array $values = array(), array $errors = array())
+    public function show(array $values = [], array $errors = [])
     {
-        $this->response->html($this->template->render('user_invite/show', array(
+        $this->response->html($this->template->render('user_invite/show', [
             'projects' => $this->projectModel->getList(),
             'errors'   => $errors,
             'values'   => $values,
-        )));
+        ]));
     }
 
     public function save()
@@ -37,20 +37,20 @@ class UserInviteController extends BaseController
         $this->response->redirect($this->helper->url->to('UserListController', 'show'));
     }
 
-    public function signup(array $values = array(), array $errors = array())
+    public function signup(array $values = [], array $errors = [])
     {
         $invite = $this->getInvite();
 
-        $this->response->html($this->helper->layout->app('user_invite/signup', array(
+        $this->response->html($this->helper->layout->app('user_invite/signup', [
             'no_layout'    => true,
             'not_editable' => true,
             'token'        => $invite['token'],
             'errors'       => $errors,
-            'values'       => $values + array('email' => $invite['email']),
+            'values'       => $values + ['email' => $invite['email']],
             'themes'       => $this->themeModel->getThemes(),
             'timezones'    => $this->timezoneModel->getTimezones(true),
             'languages'    => $this->languageModel->getLanguages(true),
-        )));
+        ]));
     }
 
     public function register()
@@ -58,7 +58,7 @@ class UserInviteController extends BaseController
         $invite = $this->getInvite();
 
         $input = $this->request->getValues();
-        $values = array();
+        $values = [];
 
         foreach (['username', 'name', 'email', 'password', 'confirmation', 'timezone', 'language', 'notifications_enabled'] as $field) {
             if (array_key_exists($field, $input)) {

@@ -34,15 +34,15 @@ class CsvTest extends Base
     public function testReadWrite()
     {
         $filename = tempnam(sys_get_temp_dir(), 'UT');
-        $rows = array(
-            array('Column A', 'Column B'),
-            array('value a', 'value b'),
-        );
+        $rows = [
+            ['Column A', 'Column B'],
+            ['value a', 'value b'],
+        ];
 
         $csv = new Csv;
         $csv->write($filename, $rows);
-        $csv->setColumnMapping(array('A', 'B', 'C'));
-        $csv->read($filename, array($this, 'readRow'));
+        $csv->setColumnMapping(['A', 'B', 'C']);
+        $csv->read($filename, [$this, 'readRow']);
 
         unlink($filename);
 
@@ -52,7 +52,7 @@ class CsvTest extends Base
     public function testWriteNeutralizesFormulaInjection()
     {
         $filename = tempnam(sys_get_temp_dir(), 'UT');
-        $rows = array(array(
+        $rows = [[
             '=1+1',
             '+1+1',
             '-1+1',
@@ -60,7 +60,7 @@ class CsvTest extends Base
             "\t=1+1",
             "\r=1+1",
             "\n=1+1",
-        ));
+        ]];
 
         $csv = new Csv;
         $csv->write($filename, $rows);
@@ -70,7 +70,7 @@ class CsvTest extends Base
         fclose($fp);
         unlink($filename);
 
-        $this->assertSame(array(
+        $this->assertSame([
             "'=1+1",
             "'+1+1",
             "'-1+1",
@@ -78,13 +78,13 @@ class CsvTest extends Base
             "'\t=1+1",
             "'\r=1+1",
             "'\n=1+1",
-        ), $row);
+        ], $row);
     }
 
     public function testWritePreservesSafeValues()
     {
         $filename = tempnam(sys_get_temp_dir(), 'UT');
-        $rows = array(array(
+        $rows = [[
             'Text',
             '1=1',
             '',
@@ -96,7 +96,7 @@ class CsvTest extends Base
             '+2',
             '-1.5',
             '-2e3',
-        ));
+        ]];
 
         $csv = new Csv;
         $csv->write($filename, $rows);
@@ -107,14 +107,14 @@ class CsvTest extends Base
         unlink($filename);
 
         $this->assertSame(
-            array('Text', '1=1', '', '123', '-123', '1.5', '', '-2', '+2', '-1.5', '-2e3'),
+            ['Text', '1=1', '', '123', '-123', '1.5', '', '-2', '+2', '-1.5', '-2e3'],
             $row
         );
     }
 
     public function readRow(array $row, $line)
     {
-        $this->assertEquals(array('value a', 'value b', ''), $row);
+        $this->assertEquals(['value a', 'value b', ''], $row);
         $this->assertEquals(1, $line);
     }
 }

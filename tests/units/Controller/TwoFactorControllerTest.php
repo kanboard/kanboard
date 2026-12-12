@@ -18,14 +18,14 @@ class TwoFactorControllerTest extends Base
     {
         parent::setUp();
 
-        $this->setRequest(array());
+        $this->setRequest([]);
         $this->container['dispatcher']->addSubscriber(new AuthSubscriber($this->container));
 
-        $this->container['userModel']->update(array(
+        $this->container['userModel']->update([
             'id' => 1,
             'twofactor_activated' => 1,
             'twofactor_secret' => self::SECRET,
-        ));
+        ]);
 
         $this->container['userSession']->initialize($this->container['userModel']->getById(1));
     }
@@ -36,7 +36,7 @@ class TwoFactorControllerTest extends Base
         $this->container['userLockingModel']->incrementFailedLogin('admin');
 
         $this->expectRedirect('DashboardController', 'show');
-        $this->submit(array('code' => $this->getValidCode()));
+        $this->submit(['code' => $this->getValidCode()]);
 
         $this->assertTrue($this->container['userSession']->isPostAuthenticationValidated());
         $this->assertSame(0, $this->container['userLockingModel']->getFailedLogin('admin'));
@@ -45,7 +45,7 @@ class TwoFactorControllerTest extends Base
     public function testCheckWithInvalidCode()
     {
         $this->expectRedirect('TwoFactorController', 'code');
-        $this->submit(array('code' => self::INVALID_CODE));
+        $this->submit(['code' => self::INVALID_CODE]);
 
         $this->assertFalse($this->container['userSession']->isPostAuthenticationValidated());
         $this->assertSame(1, $this->container['userLockingModel']->getFailedLogin('admin'));
@@ -57,12 +57,12 @@ class TwoFactorControllerTest extends Base
         $this->expectRedirect('TwoFactorController', 'code', BRUTEFORCE_LOCKDOWN + 1);
 
         for ($i = 0; $i < BRUTEFORCE_LOCKDOWN; $i++) {
-            $this->submit(array('code' => self::INVALID_CODE));
+            $this->submit(['code' => self::INVALID_CODE]);
         }
 
         $this->assertFalse($this->container['userLockingModel']->isLocked('admin'));
 
-        $this->submit(array('code' => self::INVALID_CODE));
+        $this->submit(['code' => self::INVALID_CODE]);
 
         $this->assertTrue($this->container['userLockingModel']->isLocked('admin'));
         $this->assertFalse($this->container['userSession']->isPostAuthenticationValidated());
@@ -73,7 +73,7 @@ class TwoFactorControllerTest extends Base
         $this->container['userLockingModel']->lock('admin');
 
         $this->expectRedirect('TwoFactorController', 'code');
-        $this->submit(array('code' => $this->getValidCode()));
+        $this->submit(['code' => $this->getValidCode()]);
 
         $this->assertFalse($this->container['userSession']->isPostAuthenticationValidated());
         $this->assertTrue($this->container['userLockingModel']->isLocked('admin'));
@@ -88,10 +88,10 @@ class TwoFactorControllerTest extends Base
     {
         $this->expectRedirect('TwoFactorController', 'code', 2);
 
-        $this->submit(array('code' => self::INVALID_CODE), false);
+        $this->submit(['code' => self::INVALID_CODE], false);
         $this->assertSame(0, $this->container['userLockingModel']->getFailedLogin('admin'));
 
-        $this->submit(array('code' => $this->getValidCode()), false);
+        $this->submit(['code' => $this->getValidCode()], false);
         $this->assertFalse($this->container['userSession']->isPostAuthenticationValidated());
         $this->assertSame(0, $this->container['userLockingModel']->getFailedLogin('admin'));
     }
@@ -99,7 +99,7 @@ class TwoFactorControllerTest extends Base
     public function testCheckWithEmptyCodeIsNotCounted()
     {
         $this->expectRedirect('TwoFactorController', 'code');
-        $this->submit(array('code' => ''));
+        $this->submit(['code' => '']);
 
         $this->assertFalse($this->container['userSession']->isPostAuthenticationValidated());
         $this->assertSame(0, $this->container['userLockingModel']->getFailedLogin('admin'));
@@ -110,7 +110,7 @@ class TwoFactorControllerTest extends Base
         $this->expectRedirect('TwoFactorController', 'code', 3);
 
         for ($i = 0; $i < 3; $i++) {
-            $this->submit(array('code' => self::INVALID_CODE));
+            $this->submit(['code' => self::INVALID_CODE]);
         }
 
         $this->assertSame(3, $this->container['userLockingModel']->getFailedLogin('admin'));
@@ -121,7 +121,7 @@ class TwoFactorControllerTest extends Base
         $this->assertSame(3, $this->container['userLockingModel']->getFailedLogin('admin'));
 
         $this->expectRedirect('DashboardController', 'show');
-        $this->submit(array('code' => $this->getValidCode()));
+        $this->submit(['code' => $this->getValidCode()]);
 
         $this->assertTrue($this->container['userSession']->isPostAuthenticationValidated());
         $this->assertSame(0, $this->container['userLockingModel']->getFailedLogin('admin'));
@@ -138,19 +138,19 @@ class TwoFactorControllerTest extends Base
     {
         $this->container['request'] = new Request(
             $this->container,
-            array('REQUEST_METHOD' => 'POST', 'REMOTE_ADDR' => '192.0.2.1'),
-            array('user_id' => 1),
+            ['REQUEST_METHOD' => 'POST', 'REMOTE_ADDR' => '192.0.2.1'],
+            ['user_id' => 1],
             $post,
-            array(),
-            array()
+            [],
+            []
         );
     }
 
     private function expectRedirect($controller, $action, $times = 1)
     {
         $this->container['response'] = $this->getMockBuilder(Response::class)
-            ->setConstructorArgs(array($this->container))
-            ->onlyMethods(array('redirect'))
+            ->setConstructorArgs([$this->container])
+            ->onlyMethods(['redirect'])
             ->getMock();
 
         $this->container['response']

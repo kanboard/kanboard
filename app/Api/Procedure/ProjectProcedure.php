@@ -95,7 +95,7 @@ class ProjectProcedure extends BaseProcedure
             $owner_id = $this->userSession->getId();
         }
 
-        $values = $this->filterValues(array(
+        $values = $this->filterValues([
             'name' => $name,
             'description' => $description,
             'identifier' => $identifier,
@@ -105,7 +105,7 @@ class ProjectProcedure extends BaseProcedure
             'priority_start' => $priority_start,
             'priority_end' => $priority_end,
             'email' => $email,
-        ));
+        ]);
 
         list($valid, ) = $this->projectValidator->validateCreation($values);
         return $valid ? $this->projectModel->create($values, $owner_id, $this->userSession->isLogged()) : false;
@@ -115,7 +115,7 @@ class ProjectProcedure extends BaseProcedure
     {
         ProjectAuthorization::getInstance($this->container)->check($this->getClassName(), 'updateProject', $project_id);
 
-        $values = $this->filterValues(array(
+        $values = $this->filterValues([
             'id' => $project_id,
             'name' => $name,
             'description' => $description,
@@ -127,7 +127,7 @@ class ProjectProcedure extends BaseProcedure
             'priority_start' => $priority_start,
             'priority_end' => $priority_end,
             'email' => $email,
-        ));
+        ]);
 
         list($valid, ) = $this->projectValidator->validateModification($values);
         return $valid && $this->projectModel->update($values);

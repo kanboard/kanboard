@@ -21,7 +21,7 @@ class TaskModificationController extends BaseController
      *
      * @var string[]
      */
-    const PROTECTED_FIELDS = array(
+    const PROTECTED_FIELDS = [
         'column_id',
         'swimlane_id',
         'position',
@@ -35,7 +35,7 @@ class TaskModificationController extends BaseController
         'recurrence_child',
         'external_provider',
         'external_uri',
-    );
+    ];
 
     public function assignToMe()
     {
@@ -101,7 +101,7 @@ class TaskModificationController extends BaseController
      * @throws \Kanboard\Core\Controller\AccessForbiddenException
      * @throws \Kanboard\Core\Controller\PageNotFoundException
      */
-    public function edit(array $values = array(), array $errors = array())
+    public function edit(array $values = [], array $errors = [])
     {
         $task = $this->getTask();
 
@@ -115,10 +115,10 @@ class TaskModificationController extends BaseController
             $values = $task;
         }
 
-        $values = $this->hook->merge('controller:task:form:default', $values, array('default_values' => $values));
-        $values = $this->hook->merge('controller:task-modification:form:default', $values, array('default_values' => $values));
+        $values = $this->hook->merge('controller:task:form:default', $values, ['default_values' => $values]);
+        $values = $this->hook->merge('controller:task-modification:form:default', $values, ['default_values' => $values]);
 
-        $params = array(
+        $params = [
             'project' => $project,
             'values' => $values,
             'errors' => $errors,
@@ -126,7 +126,7 @@ class TaskModificationController extends BaseController
             'tags' => $this->taskTagModel->getList($task['id']),
             'users_list' => $this->projectUserRoleModel->getAssignableUsersList($task['project_id']),
             'categories_list' => $this->categoryModel->getList($task['project_id']),
-        );
+        ];
 
         $this->renderTemplate($task, $params);
     }
@@ -172,7 +172,7 @@ class TaskModificationController extends BaseController
 
         if ($valid && $this->updateTask($task, $values, $errors)) {
             $this->flash->success(t('Task updated successfully.'));
-            $this->response->redirect($this->helper->url->to('TaskViewController', 'show', array('task_id' => $task['id'])), true);
+            $this->response->redirect($this->helper->url->to('TaskViewController', 'show', ['task_id' => $task['id']]), true);
         } else {
             $this->flash->failure(t('Unable to update your task.'));
             $this->edit($values, $errors);

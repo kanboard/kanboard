@@ -22,23 +22,23 @@ class TaskRecurrenceControllerTest extends Base
         $taskCreationModel = new TaskCreationModel($this->container);
         $userModel = new UserModel($this->container);
 
-        $this->assertEquals(2, $userModel->create(array('username' => 'member')));
-        $this->assertEquals(1, $projectModel->create(array('name' => 'Project A')));
-        $this->assertEquals(2, $projectModel->create(array('name' => 'Project B')));
+        $this->assertEquals(2, $userModel->create(['username' => 'member']));
+        $this->assertEquals(1, $projectModel->create(['name' => 'Project A']));
+        $this->assertEquals(2, $projectModel->create(['name' => 'Project B']));
         $this->assertTrue($projectUserRoleModel->addUser(1, 2, Role::PROJECT_MEMBER));
-        $this->assertEquals(1, $taskCreationModel->create(array('project_id' => 1, 'title' => 'Task A1')));
+        $this->assertEquals(1, $taskCreationModel->create(['project_id' => 1, 'title' => 'Task A1']));
 
-        $_SESSION['user'] = array(
+        $_SESSION['user'] = [
             'id' => 2,
             'role' => Role::APP_USER,
             'username' => 'member',
-        );
+        ];
 
         $this->container['request'] = new Request(
             $this->container,
-            array('REQUEST_METHOD' => 'POST'),
-            array('task_id' => 1),
-            array(
+            ['REQUEST_METHOD' => 'POST'],
+            ['task_id' => 1],
+            [
                 'csrf_token'        => $this->container['token']->getCSRFToken(),
                 'id'                => 1,
                 'project_id'        => 2,
@@ -47,12 +47,12 @@ class TaskRecurrenceControllerTest extends Base
                 'is_active'         => 0,
                 'recurrence_status' => TaskModel::RECURRING_STATUS_PENDING,
                 'recurrence_factor' => 2,
-            )
+            ]
         );
 
         $this->container['response'] = $this->getMockBuilder(Response::class)
-            ->setConstructorArgs(array($this->container))
-            ->onlyMethods(array('redirect'))
+            ->setConstructorArgs([$this->container])
+            ->onlyMethods(['redirect'])
             ->getMock();
 
         $this->container['response']

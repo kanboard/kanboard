@@ -106,7 +106,7 @@ class Totp
      */
     public function getKeyUri(string $label, string $secret, string $issuer): string
     {
-        return 'otpauth://totp/'.str_replace(array(':', ' '), array('%3A', '%20'), trim($label)).
+        return 'otpauth://totp/'.str_replace([':', ' '], ['%3A', '%20'], trim($label)).
             '?secret='.rawurlencode($secret).
             '&issuer='.rawurlencode($issuer);
     }

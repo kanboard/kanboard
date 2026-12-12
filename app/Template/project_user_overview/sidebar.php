@@ -1,15 +1,15 @@
 <div class="sidebar">
-    <?= $this->app->component('select-dropdown-autocomplete', array(
+    <?= $this->app->component('select-dropdown-autocomplete', [
         'name' => 'user_id',
         'items' => $users,
         'defaultValue' => $filter['user_id'],
         'sortByKeys' => true,
         'ariaLabel' => t('User filters'),
-        'redirect' => array(
+        'redirect' => [
             'regex' => 'USER_ID',
-            'url' => $this->url->to('ProjectUserOverviewController', $this->app->getRouterAction(), array('user_id' => 'USER_ID')),
-        ),
-    )) ?>
+            'url' => $this->url->to('ProjectUserOverviewController', $this->app->getRouterAction(), ['user_id' => 'USER_ID']),
+        ],
+    ]) ?>
 
     <br>
 

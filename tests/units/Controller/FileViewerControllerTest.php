@@ -19,7 +19,7 @@ class FileViewerControllerTest extends Base
     public function testDownloadTaskFileWithTheProjectIdOfAnotherProject()
     {
         $this->createFixtures();
-        $this->buildRequest(array('project_id' => 1, 'task_id' => 1, 'file_id' => 1));
+        $this->buildRequest(['project_id' => 1, 'task_id' => 1, 'file_id' => 1]);
         $this->expectNoDownload();
 
         $controller = new FileViewerController($this->container);
@@ -31,7 +31,7 @@ class FileViewerControllerTest extends Base
     public function testDownloadTaskFileWithTheProjectIdOfTheTask()
     {
         $this->createFixtures();
-        $this->buildRequest(array('project_id' => 2, 'task_id' => 1, 'file_id' => 1));
+        $this->buildRequest(['project_id' => 2, 'task_id' => 1, 'file_id' => 1]);
         $this->expectDownload();
 
         $controller = new FileViewerController($this->container);
@@ -41,7 +41,7 @@ class FileViewerControllerTest extends Base
     public function testDownloadTaskFileWithoutProjectId()
     {
         $this->createFixtures();
-        $this->buildRequest(array('task_id' => 1, 'file_id' => 1));
+        $this->buildRequest(['task_id' => 1, 'file_id' => 1]);
         $this->expectDownload();
 
         $controller = new FileViewerController($this->container);
@@ -55,7 +55,7 @@ class FileViewerControllerTest extends Base
         $projectFileModel = new ProjectFileModel($this->container);
         $this->assertEquals(1, $projectFileModel->create(2, 'contract.txt', 'projects/2/contract.txt', 42));
 
-        $this->buildRequest(array('file_id' => 1));
+        $this->buildRequest(['file_id' => 1]);
         $this->expectNoDownload();
 
         $controller = new FileViewerController($this->container);
@@ -71,17 +71,17 @@ class FileViewerControllerTest extends Base
         $taskFileModel = new TaskFileModel($this->container);
         $this->assertEquals(2, $taskFileModel->create(1, 'drawing.svg', 'tasks/1/drawing.svg', 42));
 
-        $this->buildRequest(array('task_id' => 1, 'file_id' => 2));
+        $this->buildRequest(['task_id' => 1, 'file_id' => 2]);
 
         $this->container['response']
             ->expects($this->once())
             ->method('withContentSecurityPolicy')
-            ->with(array(
+            ->with([
                 'default-src' => "'none'",
                 'style-src' => "'unsafe-inline'",
                 'img-src' => 'data:',
                 'sandbox' => '',
-            ));
+            ]);
 
         $this->container['objectStorage']
             ->expects($this->once())
@@ -99,7 +99,7 @@ class FileViewerControllerTest extends Base
         $taskFileModel = new TaskFileModel($this->container);
         $this->assertEquals(2, $taskFileModel->create(1, 'manual.pdf', 'tasks/1/manual.pdf', 42));
 
-        $this->buildRequest(array('task_id' => 1, 'file_id' => 2));
+        $this->buildRequest(['task_id' => 1, 'file_id' => 2]);
 
         $this->container['response']
             ->expects($this->never())
@@ -140,18 +140,18 @@ class FileViewerControllerTest extends Base
 
     private function buildRequest(array $params)
     {
-        $this->container['request'] = new Request($this->container, array('REQUEST_METHOD' => 'GET'), $params);
+        $this->container['request'] = new Request($this->container, ['REQUEST_METHOD' => 'GET'], $params);
 
         $this->container['response'] = $this
             ->getMockBuilder(Response::class)
-            ->setConstructorArgs(array($this->container))
-            ->onlyMethods(array('withFileDownload', 'withContentSecurityPolicy', 'send'))
+            ->setConstructorArgs([$this->container])
+            ->onlyMethods(['withFileDownload', 'withContentSecurityPolicy', 'send'])
             ->getMock();
 
         $this->container['objectStorage'] = $this
             ->getMockBuilder(FileStorage::class)
             ->disableOriginalConstructor()
-            ->onlyMethods(array('output'))
+            ->onlyMethods(['output'])
             ->getMock();
     }
 
@@ -162,18 +162,18 @@ class FileViewerControllerTest extends Base
         $taskFileModel = new TaskFileModel($this->container);
         $userModel = new UserModel($this->container);
 
-        $this->assertEquals(2, $userModel->create(array('username' => 'bob')));
+        $this->assertEquals(2, $userModel->create(['username' => 'bob']));
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'Project A')));
-        $this->assertEquals(2, $projectModel->create(array('name' => 'Project B')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'Project A']));
+        $this->assertEquals(2, $projectModel->create(['name' => 'Project B']));
 
-        $this->assertEquals(1, $taskCreationModel->create(array('project_id' => 2, 'title' => 'Task B')));
+        $this->assertEquals(1, $taskCreationModel->create(['project_id' => 2, 'title' => 'Task B']));
         $this->assertEquals(1, $taskFileModel->create(1, 'secret.txt', 'tasks/1/secret.txt', 42));
 
-        $_SESSION['user'] = array(
+        $_SESSION['user'] = [
             'id' => 2,
             'role' => Role::APP_USER,
             'username' => 'bob',
-        );
+        ];
     }
 }

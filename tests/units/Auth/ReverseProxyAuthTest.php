@@ -16,8 +16,8 @@ class ReverseProxyAuthTest extends Base
 
         $this->container['request'] = $this
             ->getMockBuilder('\Kanboard\Core\Http\Request')
-            ->setConstructorArgs(array($this->container))
-            ->onlyMethods(array('getRemoteUser'))
+            ->setConstructorArgs([$this->container])
+            ->onlyMethods(['getRemoteUser'])
             ->getMock();
     }
 
@@ -56,9 +56,9 @@ class ReverseProxyAuthTest extends Base
             ->method('getRemoteUser')
             ->willReturn('admin');
 
-        $_SESSION['user'] = array(
+        $_SESSION['user'] = [
             'username' => 'admin'
-        );
+        ];
 
         $provider = new ReverseProxyAuth($this->container);
         $this->assertTrue($provider->isValidSession());
@@ -71,9 +71,9 @@ class ReverseProxyAuthTest extends Base
             ->method('getRemoteUser')
             ->willReturn('foobar');
 
-        $_SESSION['user'] = array(
+        $_SESSION['user'] = [
             'username' => 'admin'
-        );
+        ];
 
         $provider = new ReverseProxyAuth($this->container);
         $this->assertFalse($provider->isValidSession());
@@ -103,7 +103,7 @@ class ReverseProxyAuthTest extends Base
         $provider = new ReverseProxyAuth($this->container);
         $userModel = new UserModel($this->container);
 
-        $this->assertEquals(2, $userModel->create(array('username' => 'someone', 'role' => Role::APP_MANAGER)));
+        $this->assertEquals(2, $userModel->create(['username' => 'someone', 'role' => Role::APP_MANAGER]));
 
         $this->assertTrue($provider->authenticate());
 

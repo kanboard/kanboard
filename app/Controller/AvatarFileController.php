@@ -20,9 +20,9 @@ class AvatarFileController extends BaseController
     {
         $user = $this->getUser();
 
-        $this->response->html($this->helper->layout->user('avatar_file/show', array(
+        $this->response->html($this->helper->layout->user('avatar_file/show', [
             'user' => $user,
-        )));
+        ]));
     }
 
     /**
@@ -116,7 +116,7 @@ class AvatarFileController extends BaseController
         if ($this->request->isAjax()) {
             $this->show();
         } else {
-            $this->response->redirect($this->helper->url->to('AvatarFileController', 'show', array('user_id' => $userId)));
+            $this->response->redirect($this->helper->url->to('AvatarFileController', 'show', ['user_id' => $userId]));
         }
     }
 }

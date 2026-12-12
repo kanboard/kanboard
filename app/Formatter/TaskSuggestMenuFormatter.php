@@ -35,7 +35,7 @@ class TaskSuggestMenuFormatter extends BaseFormatter implements FormatterInterfa
      */
     public function format()
     {
-        $result = array();
+        $result = [];
         $tasks = $this->query
             ->columns(
                 TaskModel::TABLE.'.id',
@@ -51,10 +51,10 @@ class TaskSuggestMenuFormatter extends BaseFormatter implements FormatterInterfa
             $html .= $this->helper->text->e($task['title']).' ';
             $html .= '<small>'.$this->helper->text->e($task['project_name']).'</small>';
 
-            $result[] = array(
+            $result[] = [
                 'value' => (string) $task['id'],
                 'html' => $html,
-            );
+            ];
         }
 
         return $result;

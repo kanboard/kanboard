@@ -20,32 +20,32 @@ class AuthenticationMiddlewareTest extends Base
 
         $this->container['authenticationManager'] = $this
             ->getMockBuilder('Kanboard\Core\Security\AuthenticationManager')
-            ->setConstructorArgs(array($this->container))
-            ->onlyMethods(array('checkCurrentSession'))
+            ->setConstructorArgs([$this->container])
+            ->onlyMethods(['checkCurrentSession'])
             ->getMock();
 
         $this->container['applicationAuthorization'] = $this
             ->getMockBuilder('Kanboard\Core\Security\Authorization')
-            ->setConstructorArgs(array(new \Kanboard\Core\Security\AccessMap()))
-            ->onlyMethods(array('isAllowed'))
+            ->setConstructorArgs([new \Kanboard\Core\Security\AccessMap()])
+            ->onlyMethods(['isAllowed'])
             ->getMock();
 
         $this->container['response'] = $this
             ->getMockBuilder('Kanboard\Core\Http\Response')
-            ->setConstructorArgs(array($this->container))
-            ->onlyMethods(array('redirect'))
+            ->setConstructorArgs([$this->container])
+            ->onlyMethods(['redirect'])
             ->getMock();
 
         $this->container['userSession'] = $this
             ->getMockBuilder('Kanboard\Core\User\UserSession')
-            ->setConstructorArgs(array($this->container))
-            ->onlyMethods(array('isLogged'))
+            ->setConstructorArgs([$this->container])
+            ->onlyMethods(['isLogged'])
             ->getMock();
 
         $this->nextMiddleware = $this
             ->getMockBuilder('Kanboard\Middleware\AuthenticationMiddleware')
-            ->setConstructorArgs(array($this->container))
-            ->onlyMethods(array('execute'))
+            ->setConstructorArgs([$this->container])
+            ->onlyMethods(['execute'])
             ->getMock();
 
         $this->middleware = new AuthenticationMiddleware($this->container);

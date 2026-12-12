@@ -31,7 +31,7 @@ class TaskCloseNoActivityColumn extends Base
      */
     public function getCompatibleEvents()
     {
-        return array(TaskModel::EVENT_DAILY_CRONJOB);
+        return [TaskModel::EVENT_DAILY_CRONJOB];
     }
 
     /**
@@ -42,10 +42,10 @@ class TaskCloseNoActivityColumn extends Base
      */
     public function getActionRequiredParameters()
     {
-        return array(
+        return [
             'duration' => t('Duration in days'),
             'column_id' => t('Column')
-        );
+        ];
     }
 
     /**
@@ -56,7 +56,7 @@ class TaskCloseNoActivityColumn extends Base
      */
     public function getEventRequiredParameters()
     {
-        return array('tasks');
+        return ['tasks'];
     }
 
     /**
@@ -68,7 +68,7 @@ class TaskCloseNoActivityColumn extends Base
      */
     public function doAction(array $data)
     {
-        $results = array();
+        $results = [];
         $max = (int)$this->getParam('duration') * 86400;
 
         foreach ($data['tasks'] as $task) {

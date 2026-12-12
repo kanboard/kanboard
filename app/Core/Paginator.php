@@ -76,7 +76,7 @@ class Paginator
      * @access private
      * @var array
      */
-    private $items = array();
+    private $items = [];
 
     /**
      * PicoDb Table instance
@@ -116,7 +116,7 @@ class Paginator
      * @access private
      * @var array
      */
-    private $params = array();
+    private $params = [];
 
     /**
      * @var FormatterInterface
@@ -184,7 +184,7 @@ class Paginator
             }
         }
 
-        return array();
+        return [];
     }
 
     /**
@@ -196,7 +196,7 @@ class Paginator
      * @param  string      $anchor
      * @return $this
      */
-    public function setUrl($controller, $action, array $params = array(), $anchor = '')
+    public function setUrl($controller, $action, array $params = [], $anchor = '')
     {
         $this->controller = $controller;
         $this->action = $action;
@@ -384,11 +384,11 @@ class Paginator
      */
     public function getUrlParams($page, $order, $direction)
     {
-        $params = array(
+        $params = [
             'page' => $page,
             'order' => $order,
             'direction' => $direction,
-        );
+        ];
 
         return array_merge($this->params, $params);
     }

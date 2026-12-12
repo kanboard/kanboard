@@ -10,7 +10,7 @@ namespace Kanboard\Core\ExternalTask;
  */
 class ExternalTaskManager
 {
-    protected $providers = array();
+    protected $providers = [];
 
     /**
      * Register a new task provider
@@ -52,7 +52,7 @@ class ExternalTaskManager
             return array_combine($providers, $providers);
         }
 
-        return array();
+        return [];
     }
 
     /**

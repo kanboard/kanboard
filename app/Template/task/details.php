@@ -1,7 +1,7 @@
 <section id="task-summary">
     <h2><?= $this->text->e($task['title']) ?></h2>
 
-    <?= $this->hook->render('template:task:details:top', array('task' => $task)) ?>
+    <?= $this->hook->render('template:task:details:top', ['task' => $task]) ?>
 
     <div class="task-summary-container color-<?= $this->text->e($task['color_id']) ?>">
         <div class="task-summary-columns">
@@ -33,19 +33,19 @@
                     <?php if ($project['is_public'] && $task['is_active'] == 1): ?>
                     <li>
                         <small>
-                            <?= $this->url->icon('external-link', t('Public link'), 'TaskViewController', 'readonly', array('task_id' => $task['id'], 'token' => $project['token']), false, '', '', true) ?>
+                            <?= $this->url->icon('external-link', t('Public link'), 'TaskViewController', 'readonly', ['task_id' => $task['id'], 'token' => $project['token']], false, '', '', true) ?>
                         </small>
                     </li>
                     <?php endif ?>
                     <?php if ($project['is_public'] && !$editable): ?>
                     <li>
                         <small>
-                            <?= $this->url->icon('th', t('Back to the board'), 'BoardViewController', 'readonly', array('token' => $project['token'])) ?>
+                            <?= $this->url->icon('th', t('Back to the board'), 'BoardViewController', 'readonly', ['token' => $project['token']]) ?>
                         </small>
                     </li>
                     <?php endif ?>
 
-                    <?= $this->hook->render('template:task:details:first-column', array('task' => $task)) ?>
+                    <?= $this->hook->render('template:task:details:first-column', ['task' => $task]) ?>
                 </ul>
             </div>
             <div class="task-summary-column">
@@ -71,7 +71,7 @@
                         <span><?= $task['position'] ?></span>
                     </li>
 
-                    <?= $this->hook->render('template:task:details:second-column', array('task' => $task)) ?>
+                    <?= $this->hook->render('template:task:details:second-column', ['task' => $task]) ?>
                 </ul>
             </div>
             <div class="task-summary-column">
@@ -108,7 +108,7 @@
                     </li>
                     <?php endif ?>
 
-                    <?= $this->hook->render('template:task:details:third-column', array('task' => $task)) ?>
+                    <?= $this->hook->render('template:task:details:third-column', ['task' => $task]) ?>
                 </ul>
             </div>
             <div class="task-summary-column">
@@ -148,7 +148,7 @@
                     </li>
                     <?php endif ?>
 
-                    <?= $this->hook->render('template:task:details:fourth-column', array('task' => $task)) ?>
+                    <?= $this->hook->render('template:task:details:fourth-column', ['task' => $task]) ?>
                 </ul>
             </div>
         </div>
@@ -164,10 +164,10 @@
     </div>
 
     <?php if (! empty($task['external_uri']) && ! empty($task['external_provider'])): ?>
-        <?= $this->app->component('external-task-view', array(
-            'url' => $this->url->href('ExternalTaskViewController', 'show', array('task_id' => $task['id'])),
-        )) ?>
+        <?= $this->app->component('external-task-view', [
+            'url' => $this->url->href('ExternalTaskViewController', 'show', ['task_id' => $task['id']]),
+        ]) ?>
     <?php endif ?>
 
-    <?= $this->hook->render('template:task:details:bottom', array('task' => $task)) ?>
+    <?= $this->hook->render('template:task:details:bottom', ['task' => $task]) ?>
 </section>

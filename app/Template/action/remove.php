@@ -10,6 +10,6 @@
     <?= $this->modal->confirmButtons(
         'ActionController',
         'remove',
-        array('project_id' => $project['id'], 'action_id' => $action['id'])
+        ['project_id' => $project['id'], 'action_id' => $action['id']]
     ) ?>
 </div>

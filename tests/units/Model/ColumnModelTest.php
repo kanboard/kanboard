@@ -14,7 +14,7 @@ class ColumnModelTest extends Base
         $projectModel = new ProjectModel($this->container);
         $columnModel = new ColumnModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'UnitTest')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'UnitTest']));
 
         $column = $columnModel->getById(3);
         $this->assertNotEmpty($column);
@@ -29,7 +29,7 @@ class ColumnModelTest extends Base
         $projectModel = new ProjectModel($this->container);
         $columnModel = new ColumnModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'UnitTest')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'UnitTest']));
         $this->assertEquals(1, $columnModel->getFirstColumnId(1));
     }
 
@@ -38,7 +38,7 @@ class ColumnModelTest extends Base
         $projectModel = new ProjectModel($this->container);
         $columnModel = new ColumnModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'UnitTest')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'UnitTest']));
         $this->assertEquals(4, $columnModel->getLastColumnId(1));
     }
 
@@ -47,7 +47,7 @@ class ColumnModelTest extends Base
         $projectModel = new ProjectModel($this->container);
         $columnModel = new ColumnModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'UnitTest')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'UnitTest']));
         $this->assertEquals(4, $columnModel->getLastColumnPosition(1));
     }
 
@@ -56,7 +56,7 @@ class ColumnModelTest extends Base
         $projectModel = new ProjectModel($this->container);
         $columnModel = new ColumnModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'UnitTest')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'UnitTest']));
         $this->assertEquals(2, $columnModel->getColumnIdByTitle(1, 'Ready'));
     }
 
@@ -65,7 +65,7 @@ class ColumnModelTest extends Base
         $projectModel = new ProjectModel($this->container);
         $columnModel = new ColumnModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'UnitTest')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'UnitTest']));
         $this->assertEquals('Work in progress', $columnModel->getColumnTitleById(3));
     }
 
@@ -74,7 +74,7 @@ class ColumnModelTest extends Base
         $projectModel = new ProjectModel($this->container);
         $columnModel = new ColumnModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'UnitTest')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'UnitTest']));
 
         $columns = $columnModel->getAll(1);
         $this->assertCount(4, $columns);
@@ -102,9 +102,9 @@ class ColumnModelTest extends Base
         $columnModel = new ColumnModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'UnitTest')));
-        $this->assertEquals(1, $taskCreationModel->create(array('title' => 'UnitTest', 'project_id' => 1, 'column_id' => 1)));
-        $this->assertEquals(2, $taskCreationModel->create(array('title' => 'UnitTest', 'project_id' => 1, 'column_id' => 2, 'is_active' => 0)));
+        $this->assertEquals(1, $projectModel->create(['name' => 'UnitTest']));
+        $this->assertEquals(1, $taskCreationModel->create(['title' => 'UnitTest', 'project_id' => 1, 'column_id' => 1]));
+        $this->assertEquals(2, $taskCreationModel->create(['title' => 'UnitTest', 'project_id' => 1, 'column_id' => 2, 'is_active' => 0]));
 
         $columns = $columnModel->getAllWithTaskCount(1);
         $this->assertCount(4, $columns);
@@ -131,7 +131,7 @@ class ColumnModelTest extends Base
         $projectModel = new ProjectModel($this->container);
         $columnModel = new ColumnModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'UnitTest')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'UnitTest']));
 
         $columns = $columnModel->getList(1);
         $this->assertCount(4, $columns);
@@ -154,7 +154,7 @@ class ColumnModelTest extends Base
         $projectModel = new ProjectModel($this->container);
         $columnModel = new ColumnModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'UnitTest')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'UnitTest']));
         $this->assertNotFalse($columnModel->create(1, 'another column'));
         $this->assertNotFalse($columnModel->create(1, 'one more', 3, 'one more description'));
 
@@ -177,7 +177,7 @@ class ColumnModelTest extends Base
         $projectModel = new ProjectModel($this->container);
         $columnModel = new ColumnModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'UnitTest')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'UnitTest']));
 
         $this->assertTrue($columnModel->update(3, 'blah', 5));
         $this->assertTrue($columnModel->update(2, 'boo'));
@@ -198,7 +198,7 @@ class ColumnModelTest extends Base
         $projectModel = new ProjectModel($this->container);
         $columnModel = new ColumnModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'UnitTest')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'UnitTest']));
         $this->assertTrue($columnModel->remove(3));
         $this->assertFalse($columnModel->remove(322));
 
@@ -212,7 +212,7 @@ class ColumnModelTest extends Base
         $projectModel = new ProjectModel($this->container);
         $columnModel = new ColumnModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'test1')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'test1']));
 
         $columns = $columnModel->getAll(1);
         $this->assertEquals(1, $columns[0]['position']);

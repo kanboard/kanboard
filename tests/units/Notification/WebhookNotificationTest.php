@@ -18,14 +18,14 @@ class WebhookNotificationTest extends Base
 
         $this->container['httpClient'] = $this
             ->getMockBuilder('\Kanboard\Core\Http\Client')
-            ->setConstructorArgs(array($this->container))
-            ->onlyMethods(array('get', 'getJson', 'postJson', 'postJsonAsync', 'postForm', 'postFormAsync', 'withPrivateNetworksBlocked'))
+            ->setConstructorArgs([$this->container])
+            ->onlyMethods(['get', 'getJson', 'postJson', 'postJsonAsync', 'postForm', 'postFormAsync', 'withPrivateNetworksBlocked'])
             ->getMock();
 
         $this->container['blockedHttpClient'] = $this
             ->getMockBuilder('\Kanboard\Core\Http\Client')
-            ->setConstructorArgs(array($this->container))
-            ->onlyMethods(array('postJson'))
+            ->setConstructorArgs([$this->container])
+            ->onlyMethods(['postJson'])
             ->getMock();
 
         $this->container['httpClient']
@@ -44,16 +44,16 @@ class WebhookNotificationTest extends Base
         $taskCreationModel = new TaskCreationModel($this->container);
         $this->container['dispatcher']->addSubscriber(new NotificationSubscriber($this->container));
 
-        $configModel->save(array('webhook_url' => 'http://localhost/?task-creation'));
+        $configModel->save(['webhook_url' => 'http://localhost/?task-creation']);
 
         $this->container['blockedHttpClient']
             ->expects($this->once())
             ->method('postJson')
             ->with($this->stringContains('http://localhost/?task-creation&token='), $this->anything());
 
-        $projectId = $projectModel->create(array('name' => 'test'));
+        $projectId = $projectModel->create(['name' => 'test']);
         $this->assertNotFalse($projectId);
-        $this->assertNotFalse($taskCreationModel->create(array('project_id' => $projectId, 'title' => 'test')));
+        $this->assertNotFalse($taskCreationModel->create(['project_id' => $projectId, 'title' => 'test']));
     }
 
     public function testWebhookBlockedForPrivateNetwork()
@@ -79,11 +79,11 @@ class WebhookNotificationTest extends Base
             ->expects($this->never())
             ->method('error');
 
-        $configModel->save(array('webhook_url' => 'http://[::ffff:169.254.169.254]/latest/meta-data/'));
+        $configModel->save(['webhook_url' => 'http://[::ffff:169.254.169.254]/latest/meta-data/']);
 
-        $projectId = $projectModel->create(array('name' => 'test'));
+        $projectId = $projectModel->create(['name' => 'test']);
         $this->assertNotFalse($projectId);
-        $this->assertNotFalse($taskCreationModel->create(array('project_id' => $projectId, 'title' => 'test')));
+        $this->assertNotFalse($taskCreationModel->create(['project_id' => $projectId, 'title' => 'test']));
     }
 
     public function testWebhookDisablesRedirects()
@@ -93,7 +93,7 @@ class WebhookNotificationTest extends Base
         $taskCreationModel = new TaskCreationModel($this->container);
         $this->container['dispatcher']->addSubscriber(new NotificationSubscriber($this->container));
 
-        $configModel->save(array('webhook_url' => 'https://example.com/webhook'));
+        $configModel->save(['webhook_url' => 'https://example.com/webhook']);
 
         $this->container['blockedHttpClient']
             ->expects($this->once())
@@ -106,8 +106,8 @@ class WebhookNotificationTest extends Base
                 $this->identicalTo(false)
             );
 
-        $projectId = $projectModel->create(array('name' => 'test'));
+        $projectId = $projectModel->create(['name' => 'test']);
         $this->assertNotFalse($projectId);
-        $this->assertNotFalse($taskCreationModel->create(array('project_id' => $projectId, 'title' => 'test')));
+        $this->assertNotFalse($taskCreationModel->create(['project_id' => $projectId, 'title' => 'test']));
     }
 }

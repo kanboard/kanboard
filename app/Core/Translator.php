@@ -17,7 +17,7 @@ class Translator
      * @access public
      * @var array
      */
-    public static $locales = array();
+    public static $locales = [];
 
     /**
      * Instance
@@ -198,7 +198,7 @@ class Translator
      */
     public static function unload()
     {
-        self::$locales = array();
+        self::$locales = [];
     }
 
     /**
@@ -209,6 +209,6 @@ class Translator
      */
     public static function getDefaultFolder()
     {
-        return implode(DIRECTORY_SEPARATOR, array(__DIR__, '..', 'Locale'));
+        return implode(DIRECTORY_SEPARATOR, [__DIR__, '..', 'Locale']);
     }
 }

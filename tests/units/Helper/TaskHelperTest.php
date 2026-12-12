@@ -10,8 +10,8 @@ class TaskHelperTest extends Base
     public function testSelectPriority()
     {
         $helper = new TaskHelper($this->container);
-        $this->assertNotEmpty($helper->renderPriorityField(array('priority_end' => '1', 'priority_start' => '5', 'priority_default' => '2'), array()));
-        $this->assertNotEmpty($helper->renderPriorityField(array('priority_end' => '3', 'priority_start' => '1', 'priority_default' => '2'), array()));
+        $this->assertNotEmpty($helper->renderPriorityField(['priority_end' => '1', 'priority_start' => '5', 'priority_default' => '2'], []));
+        $this->assertNotEmpty($helper->renderPriorityField(['priority_end' => '3', 'priority_start' => '1', 'priority_default' => '2'], []));
     }
 
     public function testFormatPriority()
@@ -33,9 +33,9 @@ class TaskHelperTest extends Base
     {
         $helper = new TaskHelper($this->container);
 
-        $this->assertSame('', $helper->renderReference(array('reference' => '')));
-        $this->assertSame('ABC-123', $helper->renderReference(array('reference' => 'ABC-123')));
-        $this->assertSame('javascript://x%0Aalert(document.cookie)', $helper->renderReference(array('reference' => 'javascript://x%0Aalert(document.cookie)')));
-        $this->assertStringStartsWith('<a href="https://example.org/"', $helper->renderReference(array('reference' => 'https://example.org/')));
+        $this->assertSame('', $helper->renderReference(['reference' => '']));
+        $this->assertSame('ABC-123', $helper->renderReference(['reference' => 'ABC-123']));
+        $this->assertSame('javascript://x%0Aalert(document.cookie)', $helper->renderReference(['reference' => 'javascript://x%0Aalert(document.cookie)']));
+        $this->assertStringStartsWith('<a href="https://example.org/"', $helper->renderReference(['reference' => 'https://example.org/']));
     }
 }

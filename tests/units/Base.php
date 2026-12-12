@@ -38,7 +38,7 @@ abstract class Base extends TestCase
     protected function setUp(): void
     {
         date_default_timezone_set('UTC');
-        $_SESSION = array();
+        $_SESSION = [];
         $testName = method_exists($this, 'name') ? $this->name() : $this->getName();
         $test = static::class."::".$testName;
 
@@ -109,7 +109,7 @@ abstract class Base extends TestCase
         $this->container['emailClient'] = $this->createStub('\Kanboard\Core\Mail\Client');
         $this->container['emailClient']
             ->method('getAvailableTransports')
-            ->willReturn(array('mail' => 'mail', 'smtp' => 'smtp'));
+            ->willReturn(['mail' => 'mail', 'smtp' => 'smtp']);
 
         $this->container['userNotificationTypeModel'] = new \Kanboard\Model\UserNotificationTypeModel($this->container);
 

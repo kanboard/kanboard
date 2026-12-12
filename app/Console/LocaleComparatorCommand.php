@@ -20,7 +20,7 @@ class LocaleComparatorCommand extends BaseCommand
 
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
-        $strings = array();
+        $strings = [];
         $it = new RecursiveIteratorIterator(new RecursiveDirectoryIterator(APP_DIR));
         $it->rewind();
 
@@ -62,7 +62,7 @@ class LocaleComparatorCommand extends BaseCommand
     public function search($filename)
     {
         $content = file_get_contents($filename);
-        $strings = array();
+        $strings = [];
 
         if (preg_match_all('/\b[et]\s*\(\s*(\'\K.*?\')\s*[\)\,]/', $content, $matches) && isset($matches[1])) {
             $strings = $matches[1];

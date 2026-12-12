@@ -158,7 +158,7 @@ class TaskDuplicationControllerTest extends Base
     public function testDestinationListExcludesProjectsWhereUserIsViewer()
     {
         $this->createProjects(Role::PROJECT_MEMBER);
-        $this->assertEquals(3, $this->container['projectModel']->create(array('name' => 'Read only')));
+        $this->assertEquals(3, $this->container['projectModel']->create(['name' => 'Read only']));
         $this->assertTrue($this->container['projectUserRoleModel']->addUser(3, 2, Role::PROJECT_VIEWER));
         $this->buildDestinationRequest();
         $params = $this->captureTemplateParams();
@@ -166,7 +166,7 @@ class TaskDuplicationControllerTest extends Base
         $controller = new TaskDuplicationController($this->container);
         $controller->copy();
 
-        $this->assertSame(array(2 => 'Destination'), $params['task_duplication/copy']['projects_list']);
+        $this->assertSame([2 => 'Destination'], $params['task_duplication/copy']['projects_list']);
     }
 
     public function testDestinationListExcludesProjectsWithoutAllowedColumn()
@@ -180,7 +180,7 @@ class TaskDuplicationControllerTest extends Base
         $controller = new TaskDuplicationController($this->container);
         $controller->move();
 
-        $this->assertSame(array(), $params['task_duplication/move']['projects_list']);
+        $this->assertSame([], $params['task_duplication/move']['projects_list']);
     }
 
     public function testDestinationColumnsExcludeColumnsWithTaskCreationBlocked()
@@ -194,8 +194,8 @@ class TaskDuplicationControllerTest extends Base
         $controller = new TaskDuplicationController($this->container);
         $controller->copy();
 
-        $this->assertSame(array(2 => 'Destination'), $params['task_duplication/copy']['projects_list']);
-        $this->assertSame(array(6, 7, 8), array_keys($params['task_duplication/copy']['columns_list']));
+        $this->assertSame([2 => 'Destination'], $params['task_duplication/copy']['projects_list']);
+        $this->assertSame([6, 7, 8], array_keys($params['task_duplication/copy']['columns_list']));
     }
 
     public function testDuplicateAsMember()
@@ -247,17 +247,17 @@ class TaskDuplicationControllerTest extends Base
     {
         $this->container['request'] = new Request(
             $this->container,
-            array('REQUEST_METHOD' => 'GET'),
-            array(
+            ['REQUEST_METHOD' => 'GET'],
+            [
                 'task_id' => 1,
                 'confirmation' => 'yes',
                 'csrf_token' => $this->container['token']->getCSRFToken(),
-            )
+            ]
         );
 
         $this->container['response'] = $this->getMockBuilder(Response::class)
-            ->setConstructorArgs(array($this->container))
-            ->onlyMethods(array('redirect', 'html'))
+            ->setConstructorArgs([$this->container])
+            ->onlyMethods(['redirect', 'html'])
             ->getMock();
 
         $this->container['response']
@@ -277,34 +277,34 @@ class TaskDuplicationControllerTest extends Base
         $taskCreationModel = new TaskCreationModel($this->container);
         $userModel = new UserModel($this->container);
 
-        $this->assertEquals(2, $userModel->create(array('username' => 'user')));
-        $this->assertEquals(1, $projectModel->create(array('name' => 'Project')));
+        $this->assertEquals(2, $userModel->create(['username' => 'user']));
+        $this->assertEquals(1, $projectModel->create(['name' => 'Project']));
 
         if ($role === 'Custom Role') {
             $this->assertEquals(1, $projectRoleModel->create(1, 'Custom Role'));
         }
 
         $this->assertTrue($projectUserRoleModel->addUser(1, 2, $role));
-        $this->assertEquals(1, $taskCreationModel->create(array('project_id' => 1, 'title' => 'Task')));
+        $this->assertEquals(1, $taskCreationModel->create(['project_id' => 1, 'title' => 'Task']));
 
-        $_SESSION['user'] = array(
+        $_SESSION['user'] = [
             'id' => 2,
             'role' => Role::APP_USER,
             'username' => 'user',
-        );
+        ];
     }
 
     private function buildDestinationRequest($expectHtml = true)
     {
         $this->container['request'] = new Request(
             $this->container,
-            array('REQUEST_METHOD' => 'GET'),
-            array('task_id' => 1, 'project_id' => 1)
+            ['REQUEST_METHOD' => 'GET'],
+            ['task_id' => 1, 'project_id' => 1]
         );
 
         $this->container['response'] = $this->getMockBuilder(Response::class)
-            ->setConstructorArgs(array($this->container))
-            ->onlyMethods(array('redirect', 'html'))
+            ->setConstructorArgs([$this->container])
+            ->onlyMethods(['redirect', 'html'])
             ->getMock();
 
         $this->container['response']->expects($this->never())->method('redirect');
@@ -318,7 +318,7 @@ class TaskDuplicationControllerTest extends Base
         $this->container['template'] = $this->createStub(Template::class);
         $this->container['template']
             ->method('render')
-            ->willReturnCallback(function ($template, array $templateParams = array()) use ($params) {
+            ->willReturnCallback(function ($template, array $templateParams = []) use ($params) {
                 $params[$template] = $templateParams;
                 return '';
             });
@@ -330,9 +330,9 @@ class TaskDuplicationControllerTest extends Base
     {
         $this->container['request'] = new Request(
             $this->container,
-            array('REQUEST_METHOD' => 'POST'),
-            array('task_id' => 1, 'project_id' => 1),
-            array(
+            ['REQUEST_METHOD' => 'POST'],
+            ['task_id' => 1, 'project_id' => 1],
+            [
                 'id' => 1,
                 'project_id' => 2,
                 'swimlane_id' => 2,
@@ -340,12 +340,12 @@ class TaskDuplicationControllerTest extends Base
                 'category_id' => 0,
                 'owner_id' => 0,
                 'csrf_token' => $this->container['token']->getCSRFToken(),
-            )
+            ]
         );
 
         $this->container['response'] = $this->getMockBuilder(Response::class)
-            ->setConstructorArgs(array($this->container))
-            ->onlyMethods(array('redirect', 'html'))
+            ->setConstructorArgs([$this->container])
+            ->onlyMethods(['redirect', 'html'])
             ->getMock();
 
         $this->container['response']
@@ -365,9 +365,9 @@ class TaskDuplicationControllerTest extends Base
         $taskCreationModel = new TaskCreationModel($this->container);
         $userModel = new UserModel($this->container);
 
-        $this->assertEquals(2, $userModel->create(array('username' => 'user')));
-        $this->assertEquals(1, $projectModel->create(array('name' => 'Source')));
-        $this->assertEquals(2, $projectModel->create(array('name' => 'Destination')));
+        $this->assertEquals(2, $userModel->create(['username' => 'user']));
+        $this->assertEquals(1, $projectModel->create(['name' => 'Source']));
+        $this->assertEquals(2, $projectModel->create(['name' => 'Destination']));
         if ($sourceRole === 'Custom Role') {
             $this->assertEquals(1, $projectRoleModel->create(1, 'Custom Role'));
         }
@@ -379,12 +379,12 @@ class TaskDuplicationControllerTest extends Base
         }
 
         $this->assertTrue($projectUserRoleModel->addUser(2, 2, $destinationRole));
-        $this->assertEquals(1, $taskCreationModel->create(array('project_id' => 1, 'title' => 'Task')));
+        $this->assertEquals(1, $taskCreationModel->create(['project_id' => 1, 'title' => 'Task']));
 
-        $_SESSION['user'] = array(
+        $_SESSION['user'] = [
             'id' => 2,
             'role' => Role::APP_USER,
             'username' => 'user',
-        );
+        ];
     }
 }

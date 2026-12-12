@@ -15,9 +15,9 @@ class UserSyncTest extends Base
     public function testSynchronizeNewUserEnablesNotifications()
     {
         $configModel = new ConfigModel($this->container);
-        $configModel->save(array('notifications_enabled' => 1));
+        $configModel->save(['notifications_enabled' => 1]);
 
-        $user = new LdapUserProvider('ldapId', 'bob', 'Bob', '', Role::APP_MANAGER, array());
+        $user = new LdapUserProvider('ldapId', 'bob', 'Bob', '', Role::APP_MANAGER, []);
         $userSync = new UserSync($this->container);
         $result = $userSync->synchronize($user);
 
@@ -26,17 +26,17 @@ class UserSyncTest extends Base
 
     public function testSynchronizeNewUser()
     {
-        $user = new LdapUserProvider('ldapId', 'bob', 'Bob', '', Role::APP_MANAGER, array());
+        $user = new LdapUserProvider('ldapId', 'bob', 'Bob', '', Role::APP_MANAGER, []);
         $userSync = new UserSync($this->container);
         $result = $userSync->synchronize($user);
-        $profile = array(
+        $profile = [
             'id' => 2,
             'username' => 'bob',
             'name' => 'Bob',
             'email' => '',
             'role' => Role::APP_MANAGER,
             'is_ldap_user' => 1,
-        );
+        ];
 
         foreach ($profile as $key => $value) {
             $this->assertEquals($value, $result[$key]);
@@ -48,30 +48,30 @@ class UserSyncTest extends Base
         $this->assertTrue($this->container['userModel']->update(array('id' => 1, 'is_ldap_user' => 1)));
 
         $userSync = new UserSync($this->container);
-        $user = new LdapUserProvider('ldapId', 'admin', 'Admin', 'email@localhost', Role::APP_MANAGER, array());
+        $user = new LdapUserProvider('ldapId', 'admin', 'Admin', 'email@localhost', Role::APP_MANAGER, []);
 
-        $profile = array(
+        $profile = [
             'id' => 1,
             'username' => 'admin',
             'name' => 'Admin',
             'email' => 'email@localhost',
             'role' => Role::APP_MANAGER,
-        );
+        ];
 
         $result = $userSync->synchronize($user);
         foreach ($profile as $key => $value) {
             $this->assertEquals($value, $result[$key]);
         }
 
-        $user = new LdapUserProvider('ldapId', 'admin', '', '', Role::APP_ADMIN, array());
+        $user = new LdapUserProvider('ldapId', 'admin', '', '', Role::APP_ADMIN, []);
 
-        $profile = array(
+        $profile = [
             'id' => 1,
             'username' => 'admin',
             'name' => 'Admin',
             'email' => 'email@localhost',
             'role' => Role::APP_ADMIN,
-        );
+        ];
 
         $result = $userSync->synchronize($user);
         foreach ($profile as $key => $value) {

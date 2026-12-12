@@ -12,7 +12,7 @@ use Kanboard\Core\Filter\FormatterInterface;
  */
 class UserMentionFormatter extends BaseFormatter implements FormatterInterface
 {
-    protected $users = array();
+    protected $users = [];
 
     /**
      * Set users
@@ -33,7 +33,7 @@ class UserMentionFormatter extends BaseFormatter implements FormatterInterface
      */
     public function format()
     {
-        $result = array();
+        $result = [];
 
         foreach ($this->users as $user) {
             $html = $this->helper->avatar->small(
@@ -51,10 +51,10 @@ class UserMentionFormatter extends BaseFormatter implements FormatterInterface
                 $html .= ' <small aria-hidden="true">'.$this->helper->text->e($user['name']).'</small>';
             }
 
-            $result[] = array(
+            $result[] = [
                 'value' => $user['username'],
                 'html' => $html,
-            );
+            ];
         }
 
         return $result;

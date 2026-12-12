@@ -14,12 +14,12 @@ class TemplateTest extends Base
         $template = new Template($this->container['helper']);
 
         $this->assertStringEndsWith(
-            implode(DIRECTORY_SEPARATOR, array('app', 'Core', '..', 'Template', 'a', 'b.php')),
+            implode(DIRECTORY_SEPARATOR, ['app', 'Core', '..', 'Template', 'a', 'b.php']),
             $template->getTemplateFile('a'.DIRECTORY_SEPARATOR.'b')
         );
 
         $this->assertStringEndsWith(
-            implode(DIRECTORY_SEPARATOR, array('app', 'Core', '..', 'Template', 'a', 'b.php')),
+            implode(DIRECTORY_SEPARATOR, ['app', 'Core', '..', 'Template', 'a', 'b.php']),
             $template->getTemplateFile('kanboard:a'.DIRECTORY_SEPARATOR.'b')
         );
     }
@@ -28,7 +28,7 @@ class TemplateTest extends Base
     {
         $template = new Template($this->container['helper']);
         $this->assertStringEndsWith(
-            implode(DIRECTORY_SEPARATOR, array(PLUGINS_DIR, 'Myplugin', 'Template', 'a', 'b.php')),
+            implode(DIRECTORY_SEPARATOR, [PLUGINS_DIR, 'Myplugin', 'Template', 'a', 'b.php']),
             $template->getTemplateFile('myplugin:a'.DIRECTORY_SEPARATOR.'b')
         );
     }
@@ -39,25 +39,25 @@ class TemplateTest extends Base
         $template->setTemplateOverride('a'.DIRECTORY_SEPARATOR.'b', 'myplugin:c');
 
         $this->assertStringEndsWith(
-            implode(DIRECTORY_SEPARATOR, array(PLUGINS_DIR, 'Myplugin', 'Template', 'c.php')),
+            implode(DIRECTORY_SEPARATOR, [PLUGINS_DIR, 'Myplugin', 'Template', 'c.php']),
             $template->getTemplateFile('a'.DIRECTORY_SEPARATOR.'b')
         );
 
         $this->assertStringEndsWith(
-            implode(DIRECTORY_SEPARATOR, array('app', 'Core', '..', 'Template', 'd.php')),
+            implode(DIRECTORY_SEPARATOR, ['app', 'Core', '..', 'Template', 'd.php']),
             $template->getTemplateFile('d')
         );
     }
 
     public function testCommentReplyEscapesTemplateClosingTags()
     {
-        $_SESSION['user'] = array(
+        $_SESSION['user'] = [
             'id' => 2,
             'role' => Role::APP_USER,
-        );
+        ];
 
-        $html = $this->container['template']->render('comment/show', array(
-            'comment' => array(
+        $html = $this->container['template']->render('comment/show', [
+            'comment' => [
                 'id' => 1,
                 'user_id' => 1,
                 'username' => 'alice',
@@ -68,11 +68,11 @@ class TemplateTest extends Base
                 'date_modification' => 0,
                 'visibility' => Role::APP_USER,
                 'comment' => '</textarea></template><base href="http://127.0.0.1:8899/">',
-            ),
-            'task' => array('id' => 1, 'project_id' => 1),
+            ],
+            'task' => ['id' => 1, 'project_id' => 1],
             'editable' => false,
             'hide_actions' => true,
-        ));
+        ]);
 
         $this->assertStringNotContainsString(
             '<base href="http://127.0.0.1:8899/">',
@@ -86,15 +86,15 @@ class TemplateTest extends Base
 
     public function testAnalyticAjaxLayoutEscapesProjectNameInTitle()
     {
-        $this->container['request'] = new Request($this->container, array(
+        $this->container['request'] = new Request($this->container, [
             'HTTP_X_REQUESTED_WITH' => 'XMLHttpRequest',
-        ));
+        ]);
 
-        $html = $this->container['helper']->layout->analytic('analytic/task_distribution', array(
-            'project' => array('id' => 1, 'name' => '<img src=x onerror=alert(document.domain)>'),
-            'metrics' => array(),
+        $html = $this->container['helper']->layout->analytic('analytic/task_distribution', [
+            'project' => ['id' => 1, 'name' => '<img src=x onerror=alert(document.domain)>'],
+            'metrics' => [],
             'title' => 'Task distribution',
-        ));
+        ]);
 
         $this->assertStringNotContainsString(
             '<img src=x onerror=alert(document.domain)>',

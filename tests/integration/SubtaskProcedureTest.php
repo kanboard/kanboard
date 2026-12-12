@@ -26,11 +26,11 @@ class SubtaskProcedureTest extends BaseProcedureTest
 
     public function assertUpdateSubtask()
     {
-        $this->assertTrue($this->app->execute('updateSubtask', array(
+        $this->assertTrue($this->app->execute('updateSubtask', [
             'id' => $this->subtaskId,
             'task_id' => $this->taskId,
             'title' => 'test',
-        )));
+        ]));
 
         $subtask = $this->app->getSubtask($this->subtaskId);
         $this->assertEquals('test', $subtask['title']);
@@ -53,15 +53,15 @@ class SubtaskProcedureTest extends BaseProcedureTest
 
     public function testUpdateSubtaskCannotModifySubtaskFromAnotherProjectWithForgedTaskId()
     {
-        $projectIdA = $this->manager->createProject(array(
+        $projectIdA = $this->manager->createProject([
             'name' => 'Project A',
             'owner_id' => $this->managerUserId,
-        ));
+        ]);
 
-        $projectIdB = $this->manager->createProject(array(
+        $projectIdB = $this->manager->createProject([
             'name' => 'Project B',
             'owner_id' => $this->managerUserId,
-        ));
+        ]);
 
         $this->assertNotFalse($projectIdA);
         $this->assertNotFalse($projectIdB);
@@ -75,12 +75,12 @@ class SubtaskProcedureTest extends BaseProcedureTest
         $this->assertNotFalse($taskIdB);
         $this->assertNotFalse($subtaskIdB);
 
-        $this->assertFalse($this->user->execute('updateSubtask', array(
+        $this->assertFalse($this->user->execute('updateSubtask', [
             'id' => $subtaskIdB,
             'task_id' => $taskIdA,
             'title' => 'Hacked title',
             'status' => 2,
-        )));
+        ]));
 
         $subtask = $this->manager->getSubtask($subtaskIdB);
         $this->assertEquals($taskIdB, $subtask['task_id']);
@@ -89,10 +89,10 @@ class SubtaskProcedureTest extends BaseProcedureTest
 
     public function testSubtaskCannotBeAssignedToSomebodyOutsideOfTheProject()
     {
-        $projectId = $this->manager->createProject(array(
+        $projectId = $this->manager->createProject([
             'name' => 'Project with a subtask assignee',
             'owner_id' => $this->managerUserId,
-        ));
+        ]);
 
         $this->assertNotFalse($projectId);
         $this->assertTrue($this->manager->addProjectUser($projectId, $this->userUserId, 'project-member'));
@@ -101,25 +101,25 @@ class SubtaskProcedureTest extends BaseProcedureTest
         $this->assertNotFalse($taskId);
 
         // The administrator is not a member of the project
-        $this->assertFalse($this->user->execute('createSubtask', array(
+        $this->assertFalse($this->user->execute('createSubtask', [
             'task_id' => $taskId,
             'title' => 'subtask',
             'user_id' => $this->adminUserId,
-        )));
+        ]));
 
-        $subtaskId = $this->user->execute('createSubtask', array(
+        $subtaskId = $this->user->execute('createSubtask', [
             'task_id' => $taskId,
             'title' => 'subtask',
             'user_id' => $this->userUserId,
-        ));
+        ]);
 
         $this->assertNotFalse($subtaskId);
 
-        $this->assertFalse($this->user->execute('updateSubtask', array(
+        $this->assertFalse($this->user->execute('updateSubtask', [
             'id' => $subtaskId,
             'task_id' => $taskId,
             'user_id' => $this->adminUserId,
-        )));
+        ]));
 
         $subtask = $this->manager->getSubtask($subtaskId);
         $this->assertEquals($this->userUserId, $subtask['user_id']);

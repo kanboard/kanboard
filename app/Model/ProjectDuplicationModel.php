@@ -22,7 +22,7 @@ class ProjectDuplicationModel extends Base
      */
     public function getOptionalSelection()
     {
-        return array(
+        return [
             'categoryModel',
             'projectRoleModel',
             'projectPermissionModel',
@@ -31,7 +31,7 @@ class ProjectDuplicationModel extends Base
             'customFilterModel',
             'projectMetadataModel',
             'projectTaskDuplicationModel',
-        );
+        ];
     }
 
     /**
@@ -42,7 +42,7 @@ class ProjectDuplicationModel extends Base
      */
     public function getPossibleSelection()
     {
-        return array(
+        return [
             'swimlaneModel',
             'boardModel',
             'categoryModel',
@@ -54,7 +54,7 @@ class ProjectDuplicationModel extends Base
             'customFilterModel',
             'projectMetadataModel',
             'projectTaskDuplicationModel',
-        );
+        ];
     }
 
     /**
@@ -87,7 +87,7 @@ class ProjectDuplicationModel extends Base
      * @param  string     $identifier           Identifier of the project
      * @return integer                          Cloned Project Id
      */
-    public function duplicate($src_project_id, $selection = array('projectPermissionModel', 'categoryModel', 'actionModel'), $owner_id = 0, $name = null, $private = null, $identifier = null)
+    public function duplicate($src_project_id, $selection = ['projectPermissionModel', 'categoryModel', 'actionModel'], $owner_id = 0, $name = null, $private = null, $identifier = null)
     {
         $this->db->startTransaction();
 
@@ -148,7 +148,7 @@ class ProjectDuplicationModel extends Base
             $identifier = strtoupper($identifier);
         }
 
-        $values = array(
+        $values = [
             'name' => $name ?: $this->getClonedProjectName($project['name']),
             'is_active' => 1,
             'last_modified' => time(),
@@ -162,7 +162,7 @@ class ProjectDuplicationModel extends Base
             'per_swimlane_task_limits' => empty($project['per_swimlane_task_limits']) ? 0 : 1,
             'task_limit' => $project['task_limit'],
             'identifier' => $identifier,
-        );
+        ];
 
         return $this->db->table(ProjectModel::TABLE)->persist($values);
     }

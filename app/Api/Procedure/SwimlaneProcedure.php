@@ -61,11 +61,11 @@ class SwimlaneProcedure extends BaseProcedure
             return false;
         }
 
-        $values = array(
+        $values = [
             'project_id' => $project_id,
             'id'         => $swimlane_id,
             'name'       => $name,
-        );
+        ];
 
         if (! is_null($description)) {
             $values['description'] = $description;

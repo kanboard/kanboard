@@ -19,7 +19,7 @@ class TaskProcedureTest extends BaseProcedureTest
 
     public function assertUpdateTask()
     {
-        $this->assertTrue($this->app->updateTask(array('id' => $this->taskId, 'color_id' => 'red')));
+        $this->assertTrue($this->app->updateTask(['id' => $this->taskId, 'color_id' => 'red']));
     }
 
     public function assertGetTaskById()
@@ -33,7 +33,7 @@ class TaskProcedureTest extends BaseProcedureTest
 
     public function assertGetTaskByReference()
     {
-        $taskId = $this->app->createTask(array('title' => 'task with reference', 'project_id' => $this->projectId, 'reference' => 'test'));
+        $taskId = $this->app->createTask(['title' => 'task with reference', 'project_id' => $this->projectId, 'reference' => 'test']);
         $this->assertNotFalse($taskId);
 
         $task = $this->app->getTaskByReference($this->projectId, 'test');
@@ -57,10 +57,10 @@ class TaskProcedureTest extends BaseProcedureTest
 
     public function testRemoveTaskPermissions()
     {
-        $projectId = $this->manager->createProject(array(
+        $projectId = $this->manager->createProject([
             'name' => 'Project to test task removal',
             'owner_id' => $this->managerUserId,
-        ));
+        ]);
 
         $this->assertNotFalse($projectId);
         $this->assertTrue($this->manager->addProjectUser($projectId, $this->userUserId, 'project-member'));

@@ -21,7 +21,7 @@ class TaskPriorityFilter extends BaseComparisonFilter implements FilterInterface
      */
     public function getAttributes()
     {
-        return array('priority');
+        return ['priority'];
     }
 
     /**

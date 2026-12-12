@@ -13,7 +13,7 @@ class CronjobControllerTest extends Base
 {
     public function testWrongTokenIsForbidden()
     {
-        $this->buildRequest(array('token' => 'wrong'));
+        $this->buildRequest(['token' => 'wrong']);
 
         $this->expectException(AccessForbiddenException::class);
         (new CronjobController($this->container))->run();
@@ -22,8 +22,8 @@ class CronjobControllerTest extends Base
     public function testEmptyWebhookTokenIsForbidden()
     {
         $configModel = new ConfigModel($this->container);
-        $this->assertTrue($configModel->save(array('webhook_token' => '')));
-        $this->buildRequest(array());
+        $this->assertTrue($configModel->save(['webhook_token' => '']));
+        $this->buildRequest([]);
 
         $this->expectException(AccessForbiddenException::class);
         (new CronjobController($this->container))->run();
@@ -31,10 +31,10 @@ class CronjobControllerTest extends Base
 
     private function buildRequest(array $params)
     {
-        $this->container['request'] = new Request($this->container, array('REQUEST_METHOD' => 'GET'), $params);
+        $this->container['request'] = new Request($this->container, ['REQUEST_METHOD' => 'GET'], $params);
         $this->container['response'] = $this->getMockBuilder(Response::class)
-            ->setConstructorArgs(array($this->container))
-            ->onlyMethods(array('html'))
+            ->setConstructorArgs([$this->container])
+            ->onlyMethods(['html'])
             ->getMock();
 
         $this->container['response']

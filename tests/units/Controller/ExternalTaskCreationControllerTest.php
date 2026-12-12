@@ -17,7 +17,7 @@ class ExternalTaskCreationControllerTest extends Base
     public function testStep3UsesAuthorizedProject()
     {
         $this->createProjects();
-        $this->buildRequest(array(
+        $this->buildRequest([
             'title'             => 'External task',
             'project_id'        => 2,
             'column_id'         => 1,
@@ -25,7 +25,7 @@ class ExternalTaskCreationControllerTest extends Base
             'creator_id'        => 3,
             'external_provider' => 'Provider',
             'external_uri'      => 'https://example.org/issue/1',
-        ), 'redirect');
+        ], 'redirect');
 
         $controller = new ExternalTaskCreationController($this->container);
         $controller->step3();
@@ -42,12 +42,12 @@ class ExternalTaskCreationControllerTest extends Base
     public function testStep3WithColumnFromAnotherProject()
     {
         $this->createProjects();
-        $this->buildRequest(array(
+        $this->buildRequest([
             'title'       => 'External task',
             'project_id'  => 2,
             'column_id'   => 5,
             'swimlane_id' => 2,
-        ), 'redirect');
+        ], 'redirect');
 
         $controller = new ExternalTaskCreationController($this->container);
         $controller->step3();
@@ -61,14 +61,14 @@ class ExternalTaskCreationControllerTest extends Base
 
         $this->container['request'] = new Request(
             $this->container,
-            array('REQUEST_METHOD' => 'POST'),
-            array('project_id' => 1),
+            ['REQUEST_METHOD' => 'POST'],
+            ['project_id' => 1],
             $values
         );
 
         $this->container['response'] = $this->getMockBuilder(Response::class)
-            ->setConstructorArgs(array($this->container))
-            ->onlyMethods(array('redirect', 'html'))
+            ->setConstructorArgs([$this->container])
+            ->onlyMethods(['redirect', 'html'])
             ->getMock();
 
         $this->container['response']
@@ -87,19 +87,19 @@ class ExternalTaskCreationControllerTest extends Base
         $taskCreationModel = new TaskCreationModel($this->container);
         $userModel = new UserModel($this->container);
 
-        $this->assertEquals(2, $userModel->create(array('username' => 'member')));
-        $this->assertEquals(3, $userModel->create(array('username' => 'outsider')));
+        $this->assertEquals(2, $userModel->create(['username' => 'member']));
+        $this->assertEquals(3, $userModel->create(['username' => 'outsider']));
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'Project A')));
-        $this->assertEquals(2, $projectModel->create(array('name' => 'Project B')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'Project A']));
+        $this->assertEquals(2, $projectModel->create(['name' => 'Project B']));
         $this->assertTrue($projectUserRoleModel->addUser(1, 2, Role::PROJECT_MEMBER));
 
-        $this->assertEquals(1, $taskCreationModel->create(array('project_id' => 1, 'title' => 'Task A1')));
+        $this->assertEquals(1, $taskCreationModel->create(['project_id' => 1, 'title' => 'Task A1']));
 
-        $_SESSION['user'] = array(
+        $_SESSION['user'] = [
             'id' => 2,
             'role' => Role::APP_USER,
             'username' => 'member',
-        );
+        ];
     }
 }

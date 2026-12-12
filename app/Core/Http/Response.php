@@ -14,7 +14,7 @@ use Kanboard\Core\Csv;
 class Response extends Base
 {
     private $httpStatusCode = 200;
-    private $httpHeaders = array();
+    private $httpHeaders = [];
     private $httpBody = '';
     private $responseSent = false;
 
@@ -88,7 +88,7 @@ class Response extends Base
      * @access public
      * @return $this
      */
-    public function withContentSecurityPolicy(array $policies = array())
+    public function withContentSecurityPolicy(array $policies = [])
     {
         $values = '';
 

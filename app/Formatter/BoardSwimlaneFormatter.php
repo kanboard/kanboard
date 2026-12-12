@@ -12,11 +12,11 @@ use Kanboard\Core\Filter\FormatterInterface;
  */
 class BoardSwimlaneFormatter extends BaseFormatter implements FormatterInterface
 {
-    protected $swimlanes = array();
-    protected $columns = array();
-    protected $tasks = array();
-    protected $tags = array();
-    protected $taskCountBySwimlaneAndColumn = array();
+    protected $swimlanes = [];
+    protected $columns = [];
+    protected $tasks = [];
+    protected $tags = [];
+    protected $taskCountBySwimlaneAndColumn = [];
 
     /**
      * Set swimlanes

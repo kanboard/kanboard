@@ -20,7 +20,7 @@ class TaskScoreFilter extends BaseComparisonFilter implements FilterInterface
      */
     public function getAttributes()
     {
-        return array('score', 'complexity');
+        return ['score', 'complexity'];
     }
 
     /**

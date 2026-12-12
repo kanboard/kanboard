@@ -89,7 +89,7 @@ class ClientTest extends Base
 
         self::$functions = $this
             ->getMockBuilder(ClientFunctionsProxy::class)
-            ->onlyMethods(array(
+            ->onlyMethods([
                 'ldap_connect',
                 'ldap_set_option',
                 'ldap_get_option',
@@ -97,7 +97,7 @@ class ClientTest extends Base
                 'ldap_start_tls',
                 'ldap_error',
                 'ldap_errno'
-            ))
+            ])
             ->getMock();
     }
 

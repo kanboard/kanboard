@@ -30,7 +30,7 @@ class Request extends Base
      *
      * @access public
      */
-    public function __construct(Container $container, array $server = array(), array $get = array(), array $post = array(), array $files = array(), array $cookies = array())
+    public function __construct(Container $container, array $server = [], array $get = [], array $post = [], array $files = [], array $cookies = [])
     {
         parent::__construct($container);
         $this->server = empty($server) ? $_SERVER : $server;
@@ -100,7 +100,7 @@ class Request extends Base
             return $this->filterValues($this->post);
         }
 
-        return array();
+        return [];
     }
 
     /**
@@ -144,10 +144,10 @@ class Request extends Base
     public function getJson($enforceContentType = true)
     {
         if ($enforceContentType && ! $this->isJsonContentType()) {
-            return array();
+            return [];
         }
 
-        return json_decode($this->getBody(), true) ?: array();
+        return json_decode($this->getBody(), true) ?: [];
     }
 
     /**
@@ -187,7 +187,7 @@ class Request extends Base
      */
     public function getFileInfo($name)
     {
-        return $this->files[$name] ?? array();
+        return $this->files[$name] ?? [];
     }
 
     /**

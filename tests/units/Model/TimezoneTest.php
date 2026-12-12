@@ -24,10 +24,10 @@ class TimezoneTest extends Base
         $timezoneModel = new TimezoneModel($this->container);
         $this->assertEquals('UTC', $timezoneModel->getCurrentTimezone());
 
-        $_SESSION['user'] = array('timezone' => 'Europe/Paris');
+        $_SESSION['user'] = ['timezone' => 'Europe/Paris'];
         $this->assertEquals('Europe/Paris', $timezoneModel->getCurrentTimezone());
 
-        $_SESSION['user'] = array('timezone' => 'Something');
+        $_SESSION['user'] = ['timezone' => 'Something'];
         $this->assertEquals('Something', $timezoneModel->getCurrentTimezone());
     }
 }

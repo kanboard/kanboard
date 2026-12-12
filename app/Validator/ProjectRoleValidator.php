@@ -24,10 +24,10 @@ class ProjectRoleValidator extends BaseValidator
     {
         $v = new Validator($values, $this->commonValidationRules());
 
-        return array(
+        return [
             $v->execute(),
             $v->getErrors()
-        );
+        ];
     }
 
     /**
@@ -39,16 +39,16 @@ class ProjectRoleValidator extends BaseValidator
      */
     public function validateModification(array $values)
     {
-        $rules = array(
+        $rules = [
             new Validators\Required('role_id', t('The id is required')),
-        );
+        ];
 
         $v = new Validator($values, array_merge($rules, $this->commonValidationRules()));
 
-        return array(
+        return [
             $v->execute(),
             $v->getErrors()
-        );
+        ];
     }
 
     /**
@@ -59,12 +59,12 @@ class ProjectRoleValidator extends BaseValidator
      */
     private function commonValidationRules()
     {
-        return array(
+        return [
             new Validators\Required('role', t('This field is required')),
             new Validators\MaxLength('role', t('The maximum length is %d characters', 100), 100),
             new Validators\Required('project_id', t('This field is required')),
             new Validators\Integer('project_id', t('This value must be an integer')),
             new Validators\Integer('role_id', t('This value must be an integer')),
-        );
+        ];
     }
 }

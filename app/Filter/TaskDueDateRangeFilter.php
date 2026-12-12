@@ -19,7 +19,7 @@ class TaskDueDateRangeFilter extends BaseFilter implements FilterInterface
     {
         parent::__construct($value);
 
-        if (! in_array($startColumn, array('date_creation', 'date_started'), true)) {
+        if (! in_array($startColumn, ['date_creation', 'date_started'], true)) {
             throw new \InvalidArgumentException('Invalid start date column');
         }
 
@@ -34,7 +34,7 @@ class TaskDueDateRangeFilter extends BaseFilter implements FilterInterface
      */
     public function getAttributes()
     {
-        return array();
+        return [];
     }
 
     /**

@@ -27,10 +27,10 @@ class SessionManagerTest extends Base
     {
         $this->container['request'] = new Request(
             $this->container,
-            array(
+            [
                 'PHP_SELF' => $phpSelf,
                 'REQUEST_METHOD' => 'GET',
-            )
+            ]
         );
 
         return new SessionManager($this->container);

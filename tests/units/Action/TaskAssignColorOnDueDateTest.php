@@ -18,12 +18,12 @@ class TaskAssignColorOnDueDateTest extends Base
         $taskCreationModel = new TaskCreationModel($this->container);
         $taskFinderModel = new TaskFinderModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'test1')));
-        $this->assertEquals(1, $taskCreationModel->create(array('project_id' => 1, 'title' => 'test', 'date_due' => strtotime('-1 day'))));
-        $this->assertEquals(2, $taskCreationModel->create(array('project_id' => 1, 'title' => 'test')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'test1']));
+        $this->assertEquals(1, $taskCreationModel->create(['project_id' => 1, 'title' => 'test', 'date_due' => strtotime('-1 day')]));
+        $this->assertEquals(2, $taskCreationModel->create(['project_id' => 1, 'title' => 'test']));
 
         $tasks = $taskFinderModel->getAll(1);
-        $event = new TaskListEvent(array('tasks' => $tasks, 'project_id' => 1));
+        $event = new TaskListEvent(['tasks' => $tasks, 'project_id' => 1]);
 
         $action = new TaskAssignColorOnDueDate($this->container);
         $action->setProjectId(1);
@@ -42,11 +42,11 @@ class TaskAssignColorOnDueDateTest extends Base
         $taskCreationModel = new TaskCreationModel($this->container);
         $taskFinderModel = new TaskFinderModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'test1')));
-        $this->assertEquals(1, $taskCreationModel->create(array('project_id' => 1, 'title' => 'test', 'date_due' => strtotime('-1 day'), 'color_id' => 'red')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'test1']));
+        $this->assertEquals(1, $taskCreationModel->create(['project_id' => 1, 'title' => 'test', 'date_due' => strtotime('-1 day'), 'color_id' => 'red']));
 
         $tasks = $taskFinderModel->getAll(1);
-        $event = new TaskListEvent(array('tasks' => $tasks, 'project_id' => 1));
+        $event = new TaskListEvent(['tasks' => $tasks, 'project_id' => 1]);
 
         $action = new TaskAssignColorOnDueDate($this->container);
         $action->setProjectId(1);

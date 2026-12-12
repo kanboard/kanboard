@@ -16,7 +16,7 @@ class Entry
      * @access protected
      * @var array
      */
-    protected $entry = array();
+    protected $entry = [];
 
     /**
      * Constructor
@@ -37,7 +37,7 @@ class Entry
      */
     public function getAll($attribute)
     {
-        $attributes = array();
+        $attributes = [];
 
         if ($attribute === null) {
             return $attributes;

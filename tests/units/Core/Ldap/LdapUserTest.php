@@ -27,33 +27,33 @@ class LdapUserTest extends Base
 
         $this->client = $this
             ->getMockBuilder('\Kanboard\Core\Ldap\Client')
-            ->onlyMethods(array(
+            ->onlyMethods([
                 'getConnection',
-            ))
+            ])
             ->getMock();
 
         $this->query = $this
             ->getMockBuilder('\Kanboard\Core\Ldap\Query')
-            ->setConstructorArgs(array($this->client))
-            ->onlyMethods(array(
+            ->setConstructorArgs([$this->client])
+            ->onlyMethods([
                 'execute',
                 'hasResult',
                 'getEntries',
-            ))
+            ])
             ->getMock();
 
         $this->group = $this
             ->getMockBuilder('\Kanboard\Core\Ldap\Group')
-            ->setConstructorArgs(array(new Query($this->client)))
-            ->onlyMethods(array(
+            ->setConstructorArgs([new Query($this->client)])
+            ->onlyMethods([
                 'find',
-            ))
+            ])
             ->getMock();
 
         $this->user = $this
             ->getMockBuilder('\Kanboard\Core\Ldap\User')
-            ->setConstructorArgs(array($this->query, $this->group))
-            ->onlyMethods(array(
+            ->setConstructorArgs([$this->query, $this->group])
+            ->onlyMethods([
                 'getAttributeUsername',
                 'getAttributeEmail',
                 'getAttributeName',
@@ -63,35 +63,35 @@ class LdapUserTest extends Base
                 'getGroupAdminDn',
                 'getGroupManagerDn',
                 'getBaseDn',
-            ))
+            ])
             ->getMock();
     }
 
     public function testGetUserWithNoGroupConfigured()
     {
-        $entries = new Entries(array(
+        $entries = new Entries([
             'count' => 1,
-            0 => array(
+            0 => [
                 'count' => 2,
                 'dn' => 'uid=my_ldap_user,ou=People,dc=kanboard,dc=local',
-                'displayname' => array(
+                'displayname' => [
                     'count' => 1,
                     0 => 'My LDAP user',
-                ),
-                'mail' => array(
+                ],
+                'mail' => [
                     'count' => 2,
                     0 => 'user1@localhost',
                     1 => 'user2@localhost',
-                ),
-                'samaccountname' => array(
+                ],
+                'samaccountname' => [
                     'count' => 1,
                     0 => 'my_ldap_user',
-                ),
+                ],
                 0 => 'displayname',
                 1 => 'mail',
                 2 => 'samaccountname',
-            )
-        ));
+            ]
+        ]);
 
         $this->client
             ->method('getConnection')
@@ -139,39 +139,39 @@ class LdapUserTest extends Base
         $this->assertEquals('user1@localhost', $user->getEmail());
         $this->assertEquals(null, $user->getRole());
         $this->assertSame('', $user->getPhoto());
-        $this->assertEquals(array(), $user->getExternalGroupIds());
-        $this->assertEquals(array('is_ldap_user' => 1), $user->getExtraAttributes());
+        $this->assertEquals([], $user->getExternalGroupIds());
+        $this->assertEquals(['is_ldap_user' => 1], $user->getExtraAttributes());
     }
 
     public function testGetUserWithPhoto()
     {
-        $entries = new Entries(array(
+        $entries = new Entries([
             'count' => 1,
-            0 => array(
+            0 => [
                 'count' => 2,
                 'dn' => 'uid=my_ldap_user,ou=People,dc=kanboard,dc=local',
-                'displayname' => array(
+                'displayname' => [
                     'count' => 1,
                     0 => 'My LDAP user',
-                ),
-                'mail' => array(
+                ],
+                'mail' => [
                     'count' => 2,
                     0 => 'user1@localhost',
                     1 => 'user2@localhost',
-                ),
-                'samaccountname' => array(
+                ],
+                'samaccountname' => [
                     'count' => 1,
                     0 => 'my_ldap_user',
-                ),
-                'jpegPhoto' => array(
+                ],
+                'jpegPhoto' => [
                     'count' => 1,
                     0 => 'my photo',
-                ),
+                ],
                 0 => 'displayname',
                 1 => 'mail',
                 2 => 'samaccountname',
-            )
-        ));
+            ]
+        ]);
 
         $this->client
             ->method('getConnection')
@@ -210,36 +210,36 @@ class LdapUserTest extends Base
 
     public function testGetUserWithAdminRole()
     {
-        $entries = new Entries(array(
+        $entries = new Entries([
             'count' => 1,
-            0 => array(
+            0 => [
                 'count' => 2,
                 'dn' => 'uid=my_ldap_user,ou=People,dc=kanboard,dc=local',
-                'displayname' => array(
+                'displayname' => [
                     'count' => 1,
                     0 => 'My LDAP user',
-                ),
-                'mail' => array(
+                ],
+                'mail' => [
                     'count' => 2,
                     0 => 'user1@localhost',
                     1 => 'user2@localhost',
-                ),
-                'samaccountname' => array(
+                ],
+                'samaccountname' => [
                     'count' => 1,
                     0 => 'my_ldap_user',
-                ),
-                'memberof' => array(
+                ],
+                'memberof' => [
                     'count' => 3,
                     0 => 'CN=Kanboard-Users,CN=Users,DC=kanboard,DC=local',
                     1 => 'CN=Kanboard-Managers,CN=Users,DC=kanboard,DC=local',
                     2 => 'CN=Kanboard-Admins,CN=Users,DC=kanboard,DC=local',
-                ),
+                ],
                 0 => 'displayname',
                 1 => 'mail',
                 2 => 'samaccountname',
                 3 => 'memberof',
-            )
-        ));
+            ]
+        ]);
 
         $this->client
             ->method('getConnection')
@@ -295,47 +295,47 @@ class LdapUserTest extends Base
         $this->assertEquals('user1@localhost', $user->getEmail());
         $this->assertEquals(Role::APP_ADMIN, $user->getRole());
         $this->assertEquals(
-            array(
+            [
                 'CN=Kanboard-Users,CN=Users,DC=kanboard,DC=local',
                 'CN=Kanboard-Managers,CN=Users,DC=kanboard,DC=local',
                 'CN=Kanboard-Admins,CN=Users,DC=kanboard,DC=local',
-            ),
+            ],
             $user->getExternalGroupIds()
         );
-        $this->assertEquals(array('is_ldap_user' => 1), $user->getExtraAttributes());
+        $this->assertEquals(['is_ldap_user' => 1], $user->getExtraAttributes());
     }
 
     public function testGetUserWithManagerRole()
     {
-        $entries = new Entries(array(
+        $entries = new Entries([
             'count' => 1,
-            0 => array(
+            0 => [
                 'count' => 2,
                 'dn' => 'uid=my_ldap_user,ou=People,dc=kanboard,dc=local',
-                'displayname' => array(
+                'displayname' => [
                     'count' => 1,
                     0 => 'My LDAP user',
-                ),
-                'mail' => array(
+                ],
+                'mail' => [
                     'count' => 2,
                     0 => 'user1@localhost',
                     1 => 'user2@localhost',
-                ),
-                'samaccountname' => array(
+                ],
+                'samaccountname' => [
                     'count' => 1,
                     0 => 'my_ldap_user',
-                ),
-                'memberof' => array(
+                ],
+                'memberof' => [
                     'count' => 2,
                     0 => 'CN=Kanboard-Users,CN=Users,DC=kanboard,DC=local',
                     1 => 'CN=Kanboard-Managers,CN=Users,DC=kanboard,DC=local',
-                ),
+                ],
                 0 => 'displayname',
                 1 => 'mail',
                 2 => 'samaccountname',
                 3 => 'memberof',
-            )
-        ));
+            ]
+        ]);
 
         $this->client
             ->method('getConnection')
@@ -390,8 +390,8 @@ class LdapUserTest extends Base
         $this->assertEquals('My LDAP user', $user->getName());
         $this->assertEquals('user1@localhost', $user->getEmail());
         $this->assertEquals(Role::APP_MANAGER, $user->getRole());
-        $this->assertEquals(array('CN=Kanboard-Users,CN=Users,DC=kanboard,DC=local', 'CN=Kanboard-Managers,CN=Users,DC=kanboard,DC=local'), $user->getExternalGroupIds());
-        $this->assertEquals(array('is_ldap_user' => 1), $user->getExtraAttributes());
+        $this->assertEquals(['CN=Kanboard-Users,CN=Users,DC=kanboard,DC=local', 'CN=Kanboard-Managers,CN=Users,DC=kanboard,DC=local'], $user->getExternalGroupIds());
+        $this->assertEquals(['is_ldap_user' => 1], $user->getExtraAttributes());
     }
 
     public function testGetUserNotFound()
@@ -439,33 +439,33 @@ class LdapUserTest extends Base
 
     public function testGetUserWithAdminRoleAndPosixGroups()
     {
-        $entries = new Entries(array(
+        $entries = new Entries([
             'count' => 1,
-            0 => array(
+            0 => [
                 'count' => 2,
                 'dn' => 'uid=my_ldap_user,ou=Users,dc=kanboard,dc=local',
-                'cn' => array(
+                'cn' => [
                     'count' => 1,
                     0 => 'My LDAP user',
-                ),
-                'mail' => array(
+                ],
+                'mail' => [
                     'count' => 2,
                     0 => 'user1@localhost',
                     1 => 'user2@localhost',
-                ),
-                'uid' => array(
+                ],
+                'uid' => [
                     'count' => 1,
                     0 => 'my_ldap_user',
-                ),
+                ],
                 0 => 'cn',
                 1 => 'mail',
                 2 => 'uid',
-            )
-        ));
+            ]
+        ]);
 
-        $groups = array(
+        $groups = [
             new LdapGroupProvider('CN=Kanboard Admins,OU=Groups,DC=kanboard,DC=local', 'Kanboard Admins')
-        );
+        ];
 
         $this->client
             ->method('getConnection')
@@ -529,41 +529,41 @@ class LdapUserTest extends Base
         $this->assertEquals('my_ldap_user', $user->getUsername());
         $this->assertEquals('My LDAP user', $user->getName());
         $this->assertEquals('user1@localhost', $user->getEmail());
-        $this->assertEquals(array('CN=Kanboard Admins,OU=Groups,DC=kanboard,DC=local'), $user->getExternalGroupIds());
+        $this->assertEquals(['CN=Kanboard Admins,OU=Groups,DC=kanboard,DC=local'], $user->getExternalGroupIds());
         $this->assertEquals(Role::APP_ADMIN, $user->getRole());
-        $this->assertEquals(array('is_ldap_user' => 1), $user->getExtraAttributes());
+        $this->assertEquals(['is_ldap_user' => 1], $user->getExtraAttributes());
     }
 
     public function testGetUserWithManagerRoleAndPosixGroups()
     {
-        $entries = new Entries(array(
+        $entries = new Entries([
             'count' => 1,
-            0 => array(
+            0 => [
                 'count' => 2,
                 'dn' => 'uid=my_ldap_user,ou=Users,dc=kanboard,dc=local',
-                'cn' => array(
+                'cn' => [
                     'count' => 1,
                     0 => 'My LDAP user',
-                ),
-                'mail' => array(
+                ],
+                'mail' => [
                     'count' => 2,
                     0 => 'user1@localhost',
                     1 => 'user2@localhost',
-                ),
-                'uid' => array(
+                ],
+                'uid' => [
                     'count' => 1,
                     0 => 'my_ldap_user',
-                ),
+                ],
                 0 => 'cn',
                 1 => 'mail',
                 2 => 'uid',
-            )
-        ));
+            ]
+        ]);
 
-        $groups = array(
+        $groups = [
             new LdapGroupProvider('CN=Kanboard Users,OU=Groups,DC=kanboard,DC=local', 'Kanboard Users'),
             new LdapGroupProvider('CN=Kanboard Managers,OU=Groups,DC=kanboard,DC=local', 'Kanboard Managers'),
-        );
+        ];
 
         $this->client
             ->method('getConnection')
@@ -628,45 +628,45 @@ class LdapUserTest extends Base
         $this->assertEquals('My LDAP user', $user->getName());
         $this->assertEquals('user1@localhost', $user->getEmail());
         $this->assertEquals(
-            array(
+            [
                 'CN=Kanboard Users,OU=Groups,DC=kanboard,DC=local',
                 'CN=Kanboard Managers,OU=Groups,DC=kanboard,DC=local',
-            ),
+            ],
             $user->getExternalGroupIds()
         );
         $this->assertEquals(Role::APP_MANAGER, $user->getRole());
-        $this->assertEquals(array('is_ldap_user' => 1), $user->getExtraAttributes());
+        $this->assertEquals(['is_ldap_user' => 1], $user->getExtraAttributes());
     }
 
     public function testGetUserWithUserRoleAndPosixGroups()
     {
-        $entries = new Entries(array(
+        $entries = new Entries([
             'count' => 1,
-            0 => array(
+            0 => [
                 'count' => 2,
                 'dn' => 'uid=my_ldap_user,ou=Users,dc=kanboard,dc=local',
-                'cn' => array(
+                'cn' => [
                     'count' => 1,
                     0 => 'My LDAP user',
-                ),
-                'mail' => array(
+                ],
+                'mail' => [
                     'count' => 2,
                     0 => 'user1@localhost',
                     1 => 'user2@localhost',
-                ),
-                'uid' => array(
+                ],
+                'uid' => [
                     'count' => 1,
                     0 => 'my_ldap_user',
-                ),
+                ],
                 0 => 'cn',
                 1 => 'mail',
                 2 => 'uid',
-            )
-        ));
+            ]
+        ]);
 
-        $groups = array(
+        $groups = [
             new LdapGroupProvider('CN=Kanboard Users,OU=Groups,DC=kanboard,DC=local', 'Kanboard Users'),
-        );
+        ];
 
         $this->client
             ->method('getConnection')
@@ -731,13 +731,13 @@ class LdapUserTest extends Base
         $this->assertEquals('My LDAP user', $user->getName());
         $this->assertEquals('user1@localhost', $user->getEmail());
         $this->assertEquals(
-            array(
+            [
                 'CN=Kanboard Users,OU=Groups,DC=kanboard,DC=local',
-            ),
+            ],
             $user->getExternalGroupIds()
         );
         $this->assertEquals(Role::APP_USER, $user->getRole());
-        $this->assertEquals(array('is_ldap_user' => 1), $user->getExtraAttributes());
+        $this->assertEquals(['is_ldap_user' => 1], $user->getExtraAttributes());
     }
 
     public function testGetLdapUserPatternNotConfigured()

@@ -47,20 +47,20 @@ class ColumnRestrictionControllerTest extends Base
     {
         $this->container['request'] = new Request(
             $this->container,
-            array('REQUEST_METHOD' => 'POST'),
-            array('project_id' => 1),
-            array(
+            ['REQUEST_METHOD' => 'POST'],
+            ['project_id' => 1],
+            [
                 'csrf_token' => $this->container['token']->getCSRFToken(),
                 'project_id' => 1,
                 'role_id' => $roleId,
                 'column_id' => $columnId,
                 'rule' => ColumnRestrictionModel::RULE_ALLOW_TASK_CREATION,
-            )
+            ]
         );
 
         $this->container['response'] = $this->getMockBuilder(Response::class)
-            ->setConstructorArgs(array($this->container))
-            ->onlyMethods(array('redirect'))
+            ->setConstructorArgs([$this->container])
+            ->onlyMethods(['redirect'])
             ->getMock();
 
         $this->container['response']
@@ -73,8 +73,8 @@ class ColumnRestrictionControllerTest extends Base
         $projectModel = new ProjectModel($this->container);
         $projectRoleModel = new ProjectRoleModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'Project A')));
-        $this->assertEquals(2, $projectModel->create(array('name' => 'Project B')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'Project A']));
+        $this->assertEquals(2, $projectModel->create(['name' => 'Project B']));
         $this->assertEquals(1, $projectRoleModel->create(1, 'Role A'));
         $this->assertEquals(2, $projectRoleModel->create(2, 'Role B'));
     }

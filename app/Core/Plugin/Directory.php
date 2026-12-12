@@ -22,8 +22,8 @@ class Directory extends BaseCore
     public function getAvailablePlugins($url = PLUGIN_API_URL)
     {
         $plugins = $this->httpClient->getJson($url);
-        $plugins = array_filter($plugins, array($this, 'isCompatible'));
-        return array_filter($plugins, array($this, 'isInstallable'));
+        $plugins = array_filter($plugins, [$this, 'isCompatible']);
+        return array_filter($plugins, [$this, 'isInstallable']);
     }
 
     /**

@@ -56,7 +56,7 @@ class BoardFormatter extends BaseFormatter implements FormatterInterface
         }
 
         if (empty($swimlanes) || empty($columns)) {
-            return array();
+            return [];
         }
 
         $this->hook->reference('formatter:board:query', $this->query);

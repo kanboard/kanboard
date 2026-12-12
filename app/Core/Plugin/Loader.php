@@ -22,8 +22,8 @@ class Loader extends \Kanboard\Core\Base
      * @access protected
      * @var array
      */
-    protected $plugins = array();
-    protected $incompatiblePlugins = array();
+    protected $plugins = [];
+    protected $incompatiblePlugins = [];
 
     /**
      * Get list of loaded plugins
@@ -118,7 +118,7 @@ class Loader extends \Kanboard\Core\Base
                 $this->loadSchema($pluginName);
 
                 if (method_exists($plugin, 'onStartup')) {
-                    $this->dispatcher->addListener('app.bootstrap', array($plugin, 'onStartup'));
+                    $this->dispatcher->addListener('app.bootstrap', [$plugin, 'onStartup']);
                 }
 
                 Tool::buildDIC($this->container, $plugin->getClasses());

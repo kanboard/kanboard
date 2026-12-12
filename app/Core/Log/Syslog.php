@@ -59,7 +59,7 @@ class Syslog extends Base
      *
      * @param  mixed   $level
      */
-    public function log($level, string|\Stringable $message, array $context = array()): void
+    public function log($level, string|\Stringable $message, array $context = []): void
     {
         $syslogPriority = $this->getSyslogPriority($level);
         $syslogMessage = $this->interpolate($message, $context);

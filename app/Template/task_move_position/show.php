@@ -4,8 +4,8 @@
 
 <form>
 
-<?= $this->app->component('task-move-position', array(
-    'saveUrl' => $this->url->href('TaskMovePositionController', 'save', array('task_id' => $task['id'], 'csrf_token' => $this->app->getToken()->getReusableCSRFToken())),
+<?= $this->app->component('task-move-position', [
+    'saveUrl' => $this->url->href('TaskMovePositionController', 'save', ['task_id' => $task['id'], 'csrf_token' => $this->app->getToken()->getReusableCSRFToken()]),
     'board' => $board,
     'task' => $task,
     'swimlaneLabel' => t('Swimlane'),
@@ -13,7 +13,7 @@
     'positionLabel' => t('Position'),
     'beforeLabel' => t('Insert before this task'),
     'afterLabel' => t('Insert after this task'),
-)) ?>
+]) ?>
 
 <?= $this->modal->submitButtons() ?>
 

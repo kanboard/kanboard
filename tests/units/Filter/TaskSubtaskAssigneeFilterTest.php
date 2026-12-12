@@ -19,9 +19,9 @@ class TaskSubtaskAssigneeFilterTest extends Base
         $projectModel = new ProjectModel($this->container);
         $subtaskModel = new SubtaskModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'Test')));
-        $this->assertEquals(1, $taskCreation->create(array('title' => 'Test', 'project_id' => 1)));
-        $this->assertEquals(1, $subtaskModel->create(array('title' => 'subtask', 'task_id' => 1, 'user_id' => 1)));
+        $this->assertEquals(1, $projectModel->create(['name' => 'Test']));
+        $this->assertEquals(1, $taskCreation->create(['title' => 'Test', 'project_id' => 1]));
+        $this->assertEquals(1, $subtaskModel->create(['title' => 'subtask', 'task_id' => 1, 'user_id' => 1]));
 
         $query = $taskFinder->getExtendedQuery();
         $filter = new TaskSubtaskAssigneeFilter();
@@ -49,9 +49,9 @@ class TaskSubtaskAssigneeFilterTest extends Base
         $projectModel = new ProjectModel($this->container);
         $subtaskModel = new SubtaskModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'Test')));
-        $this->assertEquals(1, $taskCreation->create(array('title' => 'Test', 'project_id' => 1)));
-        $this->assertEquals(1, $subtaskModel->create(array('title' => 'subtask', 'task_id' => 1, 'user_id' => 1)));
+        $this->assertEquals(1, $projectModel->create(['name' => 'Test']));
+        $this->assertEquals(1, $taskCreation->create(['title' => 'Test', 'project_id' => 1]));
+        $this->assertEquals(1, $subtaskModel->create(['title' => 'subtask', 'task_id' => 1, 'user_id' => 1]));
 
         $query = $taskFinder->getExtendedQuery();
         $filter = new TaskSubtaskAssigneeFilter();
@@ -79,9 +79,9 @@ class TaskSubtaskAssigneeFilterTest extends Base
         $projectModel = new ProjectModel($this->container);
         $subtaskModel = new SubtaskModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'Test')));
-        $this->assertEquals(1, $taskCreation->create(array('title' => 'Test', 'project_id' => 1)));
-        $this->assertEquals(1, $subtaskModel->create(array('title' => 'subtask', 'task_id' => 1, 'user_id' => 1)));
+        $this->assertEquals(1, $projectModel->create(['name' => 'Test']));
+        $this->assertEquals(1, $taskCreation->create(['title' => 'Test', 'project_id' => 1]));
+        $this->assertEquals(1, $subtaskModel->create(['title' => 'subtask', 'task_id' => 1, 'user_id' => 1]));
 
         $query = $taskFinder->getExtendedQuery();
         $filter = new TaskSubtaskAssigneeFilter();
@@ -110,10 +110,10 @@ class TaskSubtaskAssigneeFilterTest extends Base
         $subtaskModel = new SubtaskModel($this->container);
         $userModel = new UserModel($this->container);
 
-        $this->assertEquals(2, $userModel->create(array('username' => 'foobar', 'name' => 'Foo Bar')));
-        $this->assertEquals(1, $projectModel->create(array('name' => 'Test')));
-        $this->assertEquals(1, $taskCreation->create(array('title' => 'Test', 'project_id' => 1)));
-        $this->assertEquals(1, $subtaskModel->create(array('title' => 'subtask', 'task_id' => 1, 'user_id' => 2)));
+        $this->assertEquals(2, $userModel->create(['username' => 'foobar', 'name' => 'Foo Bar']));
+        $this->assertEquals(1, $projectModel->create(['name' => 'Test']));
+        $this->assertEquals(1, $taskCreation->create(['title' => 'Test', 'project_id' => 1]));
+        $this->assertEquals(1, $subtaskModel->create(['title' => 'subtask', 'task_id' => 1, 'user_id' => 2]));
 
         $query = $taskFinder->getExtendedQuery();
         $filter = new TaskSubtaskAssigneeFilter();
@@ -141,9 +141,9 @@ class TaskSubtaskAssigneeFilterTest extends Base
         $projectModel = new ProjectModel($this->container);
         $subtaskModel = new SubtaskModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'Test')));
-        $this->assertEquals(1, $taskCreation->create(array('title' => 'Test', 'project_id' => 1)));
-        $this->assertEquals(1, $subtaskModel->create(array('title' => 'subtask', 'task_id' => 1)));
+        $this->assertEquals(1, $projectModel->create(['name' => 'Test']));
+        $this->assertEquals(1, $taskCreation->create(['title' => 'Test', 'project_id' => 1]));
+        $this->assertEquals(1, $subtaskModel->create(['title' => 'subtask', 'task_id' => 1]));
 
         $query = $taskFinder->getExtendedQuery();
         $filter = new TaskSubtaskAssigneeFilter();
@@ -162,9 +162,9 @@ class TaskSubtaskAssigneeFilterTest extends Base
         $projectModel = new ProjectModel($this->container);
         $subtaskModel = new SubtaskModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'Test')));
-        $this->assertEquals(1, $taskCreation->create(array('title' => 'Test', 'project_id' => 1)));
-        $this->assertEquals(1, $subtaskModel->create(array('title' => 'subtask', 'task_id' => 1, 'user_id' => 1)));
+        $this->assertEquals(1, $projectModel->create(['name' => 'Test']));
+        $this->assertEquals(1, $taskCreation->create(['title' => 'Test', 'project_id' => 1]));
+        $this->assertEquals(1, $subtaskModel->create(['title' => 'subtask', 'task_id' => 1, 'user_id' => 1]));
 
         $query = $taskFinder->getExtendedQuery();
         $filter = new TaskSubtaskAssigneeFilter();
@@ -195,19 +195,19 @@ class TaskSubtaskAssigneeFilterTest extends Base
         $subtaskModel = new SubtaskModel($this->container);
         $userModel = new UserModel($this->container);
 
-        $this->assertEquals(2, $userModel->create(array('username' => 'foobar', 'name' => 'Foo Bar')));
-        $this->assertEquals(1, $projectModel->create(array('name' => 'Test')));
-        $this->assertEquals(1, $taskCreation->create(array('title' => 'Test', 'project_id' => 1)));
-        $this->assertEquals(1, $subtaskModel->create(array('title' => 'subtask #1', 'task_id' => 1, 'user_id' => 2)));
-        $this->assertEquals(2, $subtaskModel->create(array('title' => 'subtask #2', 'task_id' => 1, 'user_id' => 1)));
+        $this->assertEquals(2, $userModel->create(['username' => 'foobar', 'name' => 'Foo Bar']));
+        $this->assertEquals(1, $projectModel->create(['name' => 'Test']));
+        $this->assertEquals(1, $taskCreation->create(['title' => 'Test', 'project_id' => 1]));
+        $this->assertEquals(1, $subtaskModel->create(['title' => 'subtask #1', 'task_id' => 1, 'user_id' => 2]));
+        $this->assertEquals(2, $subtaskModel->create(['title' => 'subtask #2', 'task_id' => 1, 'user_id' => 1]));
 
-        $this->assertEquals(2, $taskCreation->create(array('title' => 'Test 2', 'project_id' => 1)));
-        $this->assertEquals(3, $subtaskModel->create(array('title' => 'subtask #3', 'task_id' => 2)));
-        $this->assertEquals(4, $subtaskModel->create(array('title' => 'subtask #4', 'task_id' => 2, 'user_id' => 1)));
+        $this->assertEquals(2, $taskCreation->create(['title' => 'Test 2', 'project_id' => 1]));
+        $this->assertEquals(3, $subtaskModel->create(['title' => 'subtask #3', 'task_id' => 2]));
+        $this->assertEquals(4, $subtaskModel->create(['title' => 'subtask #4', 'task_id' => 2, 'user_id' => 1]));
 
-        $this->assertEquals(3, $taskCreation->create(array('title' => 'Test 3', 'project_id' => 1)));
-        $this->assertEquals(5, $subtaskModel->create(array('title' => 'subtask #5', 'task_id' => 3)));
-        $this->assertEquals(6, $subtaskModel->create(array('title' => 'subtask #6', 'task_id' => 3, 'user_id' => 2)));
+        $this->assertEquals(3, $taskCreation->create(['title' => 'Test 3', 'project_id' => 1]));
+        $this->assertEquals(5, $subtaskModel->create(['title' => 'subtask #5', 'task_id' => 3]));
+        $this->assertEquals(6, $subtaskModel->create(['title' => 'subtask #6', 'task_id' => 3, 'user_id' => 2]));
 
         $query = $taskFinder->getExtendedQuery();
         $filter = new TaskSubtaskAssigneeFilter();

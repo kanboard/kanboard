@@ -19,12 +19,12 @@ class DashboardController extends BaseController
     {
         $user = $this->getUser();
 
-        $this->response->html($this->helper->layout->dashboard('dashboard/overview', array(
+        $this->response->html($this->helper->layout->dashboard('dashboard/overview', [
             'title'              => t('Dashboard for %s', $this->helper->user->getFullname($user)),
             'user'               => $user,
             'overview_paginator' => $this->dashboardPagination->getOverview($user['id']),
             'project_paginator'  => $this->projectPagination->getDashboardPaginator($user['id'], 'show', DASHBOARD_MAX_PROJECTS),
-        )));
+        ]));
     }
 
     /**
@@ -36,11 +36,11 @@ class DashboardController extends BaseController
     {
         $user = $this->getUser();
 
-        $this->response->html($this->helper->layout->dashboard('dashboard/tasks', array(
+        $this->response->html($this->helper->layout->dashboard('dashboard/tasks', [
             'title' => t('Tasks overview for %s', $this->helper->user->getFullname($user)),
             'paginator' => $this->taskPagination->getDashboardPaginator($user['id'], 'tasks', 50),
             'user' => $user,
-        )));
+        ]));
     }
 
     /**
@@ -52,12 +52,12 @@ class DashboardController extends BaseController
     {
         $user = $this->getUser();
 
-        $this->response->html($this->helper->layout->dashboard('dashboard/subtasks', array(
+        $this->response->html($this->helper->layout->dashboard('dashboard/subtasks', [
             'title' => t('Subtasks overview for %s', $this->helper->user->getFullname($user)),
             'paginator' => $this->subtaskPagination->getDashboardPaginator($user['id']),
             'user' => $user,
             'nb_subtasks' => $this->subtaskModel->countByAssigneeAndTaskStatus($user['id']),
-        )));
+        ]));
     }
 
     /**
@@ -69,10 +69,10 @@ class DashboardController extends BaseController
     {
         $user = $this->getUser();
 
-        $this->response->html($this->helper->layout->dashboard('dashboard/projects', array(
+        $this->response->html($this->helper->layout->dashboard('dashboard/projects', [
             'title' => t('Projects overview for %s', $this->helper->user->getFullname($user)),
             'paginator' => $this->projectPagination->getDashboardPaginator($user['id'], 'projects', 25),
             'user' => $user,
-        )));
+        ]));
     }
 }

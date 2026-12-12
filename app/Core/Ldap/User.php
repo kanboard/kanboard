@@ -92,7 +92,7 @@ class User
         } elseif ('dn' == $this->getGroupUserAttribute()) {
             $userattr = $entry->getDn();
         }
-        $groupIds = array();
+        $groupIds = [];
 
         if (! empty($userattr) && $this->group !== null && $this->hasGroupUserFilter()) {
             $escapedUserAttribute = ldap_escape($userattr, '', LDAP_ESCAPE_FILTER);
@@ -178,14 +178,14 @@ class User
      */
     public function getAttributes()
     {
-        return array_values(array_filter(array(
+        return array_values(array_filter([
             $this->getAttributeUsername(),
             $this->getAttributeName(),
             $this->getAttributeEmail(),
             $this->getAttributeGroup(),
             $this->getAttributePhoto(),
             $this->getAttributeLanguage(),
-        )));
+        ]));
     }
 
     /**

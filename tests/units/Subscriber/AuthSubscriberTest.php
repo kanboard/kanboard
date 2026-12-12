@@ -16,11 +16,11 @@ class AuthSubscriberTest extends Base
 
         $this->container['request'] = new Request(
             $this->container,
-            array('REMOTE_ADDR' => '192.0.2.1'),
-            array(),
-            array(),
-            array(),
-            array()
+            ['REMOTE_ADDR' => '192.0.2.1'],
+            [],
+            [],
+            [],
+            []
         );
     }
 
@@ -84,10 +84,10 @@ class AuthSubscriberTest extends Base
 
     private function enableTwoFactor()
     {
-        $this->container['userModel']->update(array(
+        $this->container['userModel']->update([
             'id' => 1,
             'twofactor_activated' => 1,
             'twofactor_secret' => 'JBSWY3DPEHPK3PXP',
-        ));
+        ]);
     }
 }

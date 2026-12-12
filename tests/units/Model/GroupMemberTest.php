@@ -40,11 +40,11 @@ class GroupMemberTest extends Base
         $this->assertEquals(1, $groupModel->create('Group A'));
         $this->assertEquals(2, $groupModel->create('Group B'));
 
-        $this->assertEquals(2, $userModel->create(array('username' => 'user1')));
-        $this->assertEquals(3, $userModel->create(array('username' => 'user2')));
-        $this->assertEquals(4, $userModel->create(array('username' => 'user3')));
-        $this->assertEquals(5, $userModel->create(array('username' => 'user4')));
-        $this->assertEquals(6, $userModel->create(array('username' => 'user5')));
+        $this->assertEquals(2, $userModel->create(['username' => 'user1']));
+        $this->assertEquals(3, $userModel->create(['username' => 'user2']));
+        $this->assertEquals(4, $userModel->create(['username' => 'user3']));
+        $this->assertEquals(5, $userModel->create(['username' => 'user4']));
+        $this->assertEquals(6, $userModel->create(['username' => 'user5']));
         $this->assertTrue($userModel->disable(6));
 
         $this->assertTrue($groupMemberModel->addUser(1, 1));

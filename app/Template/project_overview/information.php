@@ -27,9 +27,9 @@
                 <?php endif ?>
 
                 <?php if ($project['is_public']): ?>
-                    <li><?= $this->url->icon('share-alt', t('Public link'), 'BoardViewController', 'readonly', array('token' => $project['token']), false, '', '', true) ?></li>
-                    <li><?= $this->url->icon('rss-square', t('RSS feed'), 'FeedController', 'project', array('token' => $project['token']), false, '', '', true) ?></li>
-                    <li><?= $this->url->icon('calendar', t('iCal feed'), 'ICalendarController', 'project', array('token' => $project['token'])) ?></li>
+                    <li><?= $this->url->icon('share-alt', t('Public link'), 'BoardViewController', 'readonly', ['token' => $project['token']], false, '', '', true) ?></li>
+                    <li><?= $this->url->icon('rss-square', t('RSS feed'), 'FeedController', 'project', ['token' => $project['token']], false, '', '', true) ?></li>
+                    <li><?= $this->url->icon('calendar', t('iCal feed'), 'ICalendarController', 'project', ['token' => $project['token']]) ?></li>
                 <?php endif ?>
             </ul>
         </div>

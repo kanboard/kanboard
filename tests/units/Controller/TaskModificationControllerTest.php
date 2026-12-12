@@ -18,7 +18,7 @@ class TaskModificationControllerTest extends Base
     public function testUpdateIgnoresFieldsOutsideTheForm()
     {
         $this->createProjects();
-        $this->buildRequest(array(
+        $this->buildRequest([
             'title'          => 'Changed',
             'column_id'      => 6,
             'swimlane_id'    => 2,
@@ -27,7 +27,7 @@ class TaskModificationControllerTest extends Base
             'creator_id'     => 3,
             'date_completed' => 123,
             'project_id'     => 2,
-        ), 'redirect');
+        ], 'redirect');
 
         $controller = new TaskModificationController($this->container);
         $controller->update();
@@ -46,7 +46,7 @@ class TaskModificationControllerTest extends Base
     public function testUpdateWithCategoryFromAnotherProject()
     {
         $this->createProjects();
-        $this->buildRequest(array('title' => 'Changed', 'category_id' => 2), 'html');
+        $this->buildRequest(['title' => 'Changed', 'category_id' => 2], 'html');
 
         $controller = new TaskModificationController($this->container);
         $controller->update();
@@ -59,7 +59,7 @@ class TaskModificationControllerTest extends Base
     public function testUpdateWithCategoryFromSameProject()
     {
         $this->createProjects();
-        $this->buildRequest(array('title' => 'Changed', 'category_id' => 1), 'redirect');
+        $this->buildRequest(['title' => 'Changed', 'category_id' => 1], 'redirect');
 
         $controller = new TaskModificationController($this->container);
         $controller->update();
@@ -71,7 +71,7 @@ class TaskModificationControllerTest extends Base
     public function testUpdateWithUnassignableOwner()
     {
         $this->createProjects();
-        $this->buildRequest(array('title' => 'Changed', 'owner_id' => 3), 'html');
+        $this->buildRequest(['title' => 'Changed', 'owner_id' => 3], 'html');
 
         $controller = new TaskModificationController($this->container);
         $controller->update();
@@ -84,7 +84,7 @@ class TaskModificationControllerTest extends Base
     public function testUpdateWithAssignableOwner()
     {
         $this->createProjects();
-        $this->buildRequest(array('title' => 'Changed', 'owner_id' => 2), 'redirect');
+        $this->buildRequest(['title' => 'Changed', 'owner_id' => 2], 'redirect');
 
         $controller = new TaskModificationController($this->container);
         $controller->update();
@@ -99,14 +99,14 @@ class TaskModificationControllerTest extends Base
 
         $this->container['request'] = new Request(
             $this->container,
-            array('REQUEST_METHOD' => 'POST'),
-            array('task_id' => 1),
+            ['REQUEST_METHOD' => 'POST'],
+            ['task_id' => 1],
             $values
         );
 
         $this->container['response'] = $this->getMockBuilder(Response::class)
-            ->setConstructorArgs(array($this->container))
-            ->onlyMethods(array('redirect', 'html'))
+            ->setConstructorArgs([$this->container])
+            ->onlyMethods(['redirect', 'html'])
             ->getMock();
 
         $this->container['response']
@@ -126,22 +126,22 @@ class TaskModificationControllerTest extends Base
         $taskCreationModel = new TaskCreationModel($this->container);
         $userModel = new UserModel($this->container);
 
-        $this->assertEquals(2, $userModel->create(array('username' => 'member')));
-        $this->assertEquals(3, $userModel->create(array('username' => 'outsider')));
+        $this->assertEquals(2, $userModel->create(['username' => 'member']));
+        $this->assertEquals(3, $userModel->create(['username' => 'outsider']));
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'Project A')));
-        $this->assertEquals(2, $projectModel->create(array('name' => 'Project B')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'Project A']));
+        $this->assertEquals(2, $projectModel->create(['name' => 'Project B']));
         $this->assertTrue($projectUserRoleModel->addUser(1, 2, Role::PROJECT_MEMBER));
 
-        $this->assertEquals(1, $categoryModel->create(array('project_id' => 1, 'name' => 'Category A')));
-        $this->assertEquals(2, $categoryModel->create(array('project_id' => 2, 'name' => 'Category B')));
+        $this->assertEquals(1, $categoryModel->create(['project_id' => 1, 'name' => 'Category A']));
+        $this->assertEquals(2, $categoryModel->create(['project_id' => 2, 'name' => 'Category B']));
 
-        $this->assertEquals(1, $taskCreationModel->create(array('project_id' => 1, 'title' => 'Task A1')));
+        $this->assertEquals(1, $taskCreationModel->create(['project_id' => 1, 'title' => 'Task A1']));
 
-        $_SESSION['user'] = array(
+        $_SESSION['user'] = [
             'id' => 2,
             'role' => Role::APP_USER,
             'username' => 'member',
-        );
+        ];
     }
 }

@@ -59,11 +59,11 @@ class TaskStatusController extends BaseController
                 $this->flash->failure($failure_message);
             }
 
-            $this->response->redirect($this->helper->url->to('TaskViewController', 'show', array('task_id' => $task['id'])), true);
+            $this->response->redirect($this->helper->url->to('TaskViewController', 'show', ['task_id' => $task['id']]), true);
         } else {
-            $this->response->html($this->template->render($template, array(
+            $this->response->html($this->template->render($template, [
                 'task' => $task,
-            )));
+            ]));
         }
     }
 }

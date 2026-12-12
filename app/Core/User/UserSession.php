@@ -31,7 +31,7 @@ class UserSession extends Base
             $this->initialize($this->userModel->getById($user_id));
 
             if (! $renewCredentialsFingerprint) {
-                session_merge('user', array('credentials_fingerprint' => $fingerprint));
+                session_merge('user', ['credentials_fingerprint' => $fingerprint]);
             }
         }
     }
@@ -46,7 +46,7 @@ class UserSession extends Base
         // Keep a fingerprint of the credentials to invalidate the session when they change
         $fingerprint = $this->userModel->getCredentialsFingerprint($user);
 
-        foreach (array('password', 'is_admin', 'is_project_admin', 'twofactor_secret') as $column) {
+        foreach (['password', 'is_admin', 'is_project_admin', 'twofactor_secret'] as $column) {
             if (isset($user[$column])) {
                 unset($user[$column]);
             }

@@ -95,18 +95,18 @@ class TaskStatusControllerTest extends Base
 
     private function buildRequest($confirmation, $responseMethod = null)
     {
-        $params = array('task_id' => 1);
+        $params = ['task_id' => 1];
 
         if ($confirmation) {
             $params['confirmation'] = 'yes';
             $params['csrf_token'] = $this->container['token']->getCSRFToken();
         }
 
-        $this->container['request'] = new Request($this->container, array('REQUEST_METHOD' => 'GET'), $params);
+        $this->container['request'] = new Request($this->container, ['REQUEST_METHOD' => 'GET'], $params);
 
         $this->container['response'] = $this->getMockBuilder(Response::class)
-            ->setConstructorArgs(array($this->container))
-            ->onlyMethods(array('redirect', 'html'))
+            ->setConstructorArgs([$this->container])
+            ->onlyMethods(['redirect', 'html'])
             ->getMock();
 
         $this->container['response']
@@ -126,20 +126,20 @@ class TaskStatusControllerTest extends Base
         $taskCreationModel = new TaskCreationModel($this->container);
         $userModel = new UserModel($this->container);
 
-        $this->assertEquals(2, $userModel->create(array('username' => 'user')));
-        $this->assertEquals(1, $projectModel->create(array('name' => 'Project')));
+        $this->assertEquals(2, $userModel->create(['username' => 'user']));
+        $this->assertEquals(1, $projectModel->create(['name' => 'Project']));
 
         if ($role === 'Custom Role') {
             $this->assertEquals(1, $projectRoleModel->create(1, 'Custom Role'));
         }
 
         $this->assertTrue($projectUserRoleModel->addUser(1, 2, $role));
-        $this->assertEquals(1, $taskCreationModel->create(array('project_id' => 1, 'column_id' => 1, 'title' => 'Task')));
+        $this->assertEquals(1, $taskCreationModel->create(['project_id' => 1, 'column_id' => 1, 'title' => 'Task']));
 
-        $_SESSION['user'] = array(
+        $_SESSION['user'] = [
             'id' => 2,
             'role' => Role::APP_USER,
             'username' => 'user',
-        );
+        ];
     }
 }

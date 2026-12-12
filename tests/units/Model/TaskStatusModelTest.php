@@ -21,13 +21,13 @@ class TaskStatusModelTest extends Base
         $projectModel = new ProjectModel($this->container);
         $swimlaneModel = new SwimlaneModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'test')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'test']));
         $this->assertEquals(2, $swimlaneModel->create(1, 'Swimlane #1'));
-        $this->assertEquals(1, $taskCreationModel->create(array('title' => 'test', 'project_id' => 1)));
-        $this->assertEquals(2, $taskCreationModel->create(array('title' => 'test', 'project_id' => 1)));
-        $this->assertEquals(3, $taskCreationModel->create(array('title' => 'test', 'project_id' => 1, 'column_id' => 2)));
-        $this->assertEquals(4, $taskCreationModel->create(array('title' => 'test', 'project_id' => 1, 'swimlane_id' => 2)));
-        $this->assertEquals(5, $taskCreationModel->create(array('title' => 'test', 'project_id' => 1, 'is_active' => 0, 'date_completed' => strtotime('2015-01-01'))));
+        $this->assertEquals(1, $taskCreationModel->create(['title' => 'test', 'project_id' => 1]));
+        $this->assertEquals(2, $taskCreationModel->create(['title' => 'test', 'project_id' => 1]));
+        $this->assertEquals(3, $taskCreationModel->create(['title' => 'test', 'project_id' => 1, 'column_id' => 2]));
+        $this->assertEquals(4, $taskCreationModel->create(['title' => 'test', 'project_id' => 1, 'swimlane_id' => 2]));
+        $this->assertEquals(5, $taskCreationModel->create(['title' => 'test', 'project_id' => 1, 'is_active' => 0, 'date_completed' => strtotime('2015-01-01')]));
 
         $taskBefore = $taskFinderModel->getById(5);
 
@@ -62,8 +62,8 @@ class TaskStatusModelTest extends Base
         $taskStatusModel = new TaskStatusModel($this->container);
         $projectModel = new ProjectModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'test')));
-        $this->assertEquals(1, $taskCreationModel->create(array('title' => 'test', 'project_id' => 1)));
+        $this->assertEquals(1, $projectModel->create(['name' => 'test']));
+        $this->assertEquals(1, $taskCreationModel->create(['title' => 'test', 'project_id' => 1]));
 
         // The task must be open
 
@@ -77,8 +77,8 @@ class TaskStatusModelTest extends Base
 
         // We close the task
 
-        $this->container['dispatcher']->addListener(TaskModel::EVENT_CLOSE, array($this, 'onTaskClose'));
-        $this->container['dispatcher']->addListener(TaskModel::EVENT_OPEN, array($this, 'onTaskOpen'));
+        $this->container['dispatcher']->addListener(TaskModel::EVENT_CLOSE, [$this, 'onTaskClose']);
+        $this->container['dispatcher']->addListener(TaskModel::EVENT_OPEN, [$this, 'onTaskOpen']);
 
         $this->assertTrue($taskStatusModel->close(1));
         $this->assertTrue($taskStatusModel->isClosed(1));
@@ -125,11 +125,11 @@ class TaskStatusModelTest extends Base
         $subtaskModel = new SubtaskModel($this->container);
         $projectModel = new ProjectModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'test1')));
-        $this->assertEquals(1, $taskCreationModel->create(array('title' => 'test 1', 'project_id' => 1)));
+        $this->assertEquals(1, $projectModel->create(['name' => 'test1']));
+        $this->assertEquals(1, $taskCreationModel->create(['title' => 'test 1', 'project_id' => 1]));
 
-        $this->assertEquals(1, $subtaskModel->create(array('title' => 'subtask #1', 'task_id' => 1)));
-        $this->assertEquals(2, $subtaskModel->create(array('title' => 'subtask #2', 'task_id' => 1)));
+        $this->assertEquals(1, $subtaskModel->create(['title' => 'subtask #1', 'task_id' => 1]));
+        $this->assertEquals(2, $subtaskModel->create(['title' => 'subtask #2', 'task_id' => 1]));
 
         $this->assertTrue($taskStatusModel->close(1));
 

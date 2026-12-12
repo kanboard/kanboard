@@ -63,11 +63,11 @@ class SubtaskModel extends Base
      */
     public function getStatusList()
     {
-        return array(
+        return [
             self::STATUS_TODO       => 'Todo',
             self::STATUS_INPROGRESS => 'In progress',
             self::STATUS_DONE       => 'Done',
-        );
+        ];
     }
 
     /**
@@ -129,7 +129,7 @@ class SubtaskModel extends Base
     public function getAllByTaskIds(array $taskIds)
     {
         if (empty($taskIds)) {
-            return array();
+            return [];
         }
 
         return $this->subtaskListFormatter
@@ -146,7 +146,7 @@ class SubtaskModel extends Base
     public function getAllByTaskIdsAndAssignee(array $taskIds, $userId)
     {
         if (empty($taskIds)) {
-            return array();
+            return [];
         }
 
         return $this->subtaskListFormatter
@@ -221,7 +221,7 @@ class SubtaskModel extends Base
 
             $this->queueManager->push($this->subtaskEventJob->withParams(
                 $subtaskId,
-                array(self::EVENT_CREATE_UPDATE, self::EVENT_CREATE)
+                [self::EVENT_CREATE_UPDATE, self::EVENT_CREATE]
             ));
         }
 
@@ -249,7 +249,7 @@ class SubtaskModel extends Base
             if ($fireEvent) {
                 $this->queueManager->push($this->subtaskEventJob->withParams(
                     $subtask['id'],
-                    array(self::EVENT_CREATE_UPDATE, self::EVENT_UPDATE),
+                    [self::EVENT_CREATE_UPDATE, self::EVENT_UPDATE],
                     $values
                 ));
             }
@@ -267,7 +267,7 @@ class SubtaskModel extends Base
      */
     public function remove($subtaskId)
     {
-        $this->subtaskEventJob->execute($subtaskId, array(self::EVENT_DELETE));
+        $this->subtaskEventJob->execute($subtaskId, [self::EVENT_DELETE]);
 
         $subtask = $this->getById($subtaskId);
         $result = $this->db->table(self::TABLE)->eq('id', $subtaskId)->remove();
@@ -313,8 +313,8 @@ class SubtaskModel extends Base
      */
     protected function prepare(array &$values)
     {
-        $this->helper->model->removeFields($values, array('another_subtask'));
-        $this->helper->model->resetFields($values, array('time_estimated', 'time_spent'));
+        $this->helper->model->removeFields($values, ['another_subtask']);
+        $this->helper->model->resetFields($values, ['time_estimated', 'time_spent']);
         $this->hook->reference('model:subtask:modification:prepare', $values);
     }
 

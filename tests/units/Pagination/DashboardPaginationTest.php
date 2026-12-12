@@ -22,17 +22,17 @@ class DashboardPaginationTest extends Base
         $subtaskModel = new SubtaskModel($this->container);
         $dashboardPagination = new DashboardPagination($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'Project #1')));
-        $this->assertEquals(2, $projectModel->create(array('name' => 'Project #2')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'Project #1']));
+        $this->assertEquals(2, $projectModel->create(['name' => 'Project #2']));
 
         $this->assertTrue($projectUserRoleModel->addUser(1, 1, Role::PROJECT_MEMBER));
 
-        $this->assertEquals(1, $taskCreationModel->create(array('title' => 'Task #1', 'project_id' => 2)));
-        $this->assertEquals(2, $taskCreationModel->create(array('title' => 'Task #2', 'project_id' => 1, 'column_id' => 2, 'owner_id' => 1)));
+        $this->assertEquals(1, $taskCreationModel->create(['title' => 'Task #1', 'project_id' => 2]));
+        $this->assertEquals(2, $taskCreationModel->create(['title' => 'Task #2', 'project_id' => 1, 'column_id' => 2, 'owner_id' => 1]));
 
-        $this->assertEquals(1, $subtaskModel->create(array('task_id' => 1, 'title' => 'subtask A', 'user_id' => 1)));
-        $this->assertEquals(2, $subtaskModel->create(array('task_id' => 2, 'title' => 'subtask B', 'user_id' => 1)));
-        $this->assertEquals(3, $subtaskModel->create(array('task_id' => 2, 'title' => 'subtask C')));
+        $this->assertEquals(1, $subtaskModel->create(['task_id' => 1, 'title' => 'subtask A', 'user_id' => 1]));
+        $this->assertEquals(2, $subtaskModel->create(['task_id' => 2, 'title' => 'subtask B', 'user_id' => 1]));
+        $this->assertEquals(3, $subtaskModel->create(['task_id' => 2, 'title' => 'subtask C']));
 
         $dashboard = $dashboardPagination->getOverview(1);
         $this->assertCount(1, $dashboard);
@@ -55,22 +55,22 @@ class DashboardPaginationTest extends Base
         $subtaskModel = new SubtaskModel($this->container);
         $dashboardPagination = new DashboardPagination($this->container);
 
-        $this->assertEquals(2, $userModel->create(array('username' => 'user1')));
+        $this->assertEquals(2, $userModel->create(['username' => 'user1']));
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'Project #1')));
-        $this->assertEquals(2, $projectModel->create(array('name' => 'Project #2')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'Project #1']));
+        $this->assertEquals(2, $projectModel->create(['name' => 'Project #2']));
 
         $this->assertTrue($projectUserRoleModel->addUser(1, 1, Role::PROJECT_MEMBER));
         $this->assertTrue($projectUserRoleModel->addUser(1, 2, Role::PROJECT_MEMBER));
         $this->assertTrue($projectUserRoleModel->addUser(2, 2, Role::PROJECT_MEMBER));
 
-        $this->assertEquals(1, $taskCreationModel->create(array('title' => 'Task #1', 'project_id' => 2, 'priority' => 3)));
-        $this->assertEquals(2, $taskCreationModel->create(array('title' => 'Task #2', 'project_id' => 1, 'column_id' => 2, 'owner_id' => 2)));
-        $this->assertEquals(3, $taskCreationModel->create(array('title' => 'Task #3', 'project_id' => 2, 'owner_id' => 2)));
+        $this->assertEquals(1, $taskCreationModel->create(['title' => 'Task #1', 'project_id' => 2, 'priority' => 3]));
+        $this->assertEquals(2, $taskCreationModel->create(['title' => 'Task #2', 'project_id' => 1, 'column_id' => 2, 'owner_id' => 2]));
+        $this->assertEquals(3, $taskCreationModel->create(['title' => 'Task #3', 'project_id' => 2, 'owner_id' => 2]));
 
-        $this->assertEquals(1, $subtaskModel->create(array('task_id' => 1, 'title' => 'subtask A', 'user_id' => 2)));
-        $this->assertEquals(2, $subtaskModel->create(array('task_id' => 2, 'title' => 'subtask B', 'user_id' => 1)));
-        $this->assertEquals(3, $subtaskModel->create(array('task_id' => 2, 'title' => 'subtask C')));
+        $this->assertEquals(1, $subtaskModel->create(['task_id' => 1, 'title' => 'subtask A', 'user_id' => 2]));
+        $this->assertEquals(2, $subtaskModel->create(['task_id' => 2, 'title' => 'subtask B', 'user_id' => 1]));
+        $this->assertEquals(3, $subtaskModel->create(['task_id' => 2, 'title' => 'subtask C']));
 
         $dashboard = $dashboardPagination->getOverview(1);
         $this->assertCount(1, $dashboard);
@@ -108,11 +108,11 @@ class DashboardPaginationTest extends Base
         $subtaskModel = new SubtaskModel($this->container);
         $dashboardPagination = new DashboardPagination($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'Project #1')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'Project #1']));
         $this->assertTrue($projectUserRoleModel->addUser(1, 1, Role::PROJECT_MEMBER));
 
-        $this->assertEquals(1, $taskCreationModel->create(array('title' => 'Task #1', 'project_id' => 1, 'column_id' => 1)));
-        $this->assertEquals(1, $subtaskModel->create(array('task_id' => 1, 'title' => 'subtask #1', 'user_id' => 1)));
+        $this->assertEquals(1, $taskCreationModel->create(['title' => 'Task #1', 'project_id' => 1, 'column_id' => 1]));
+        $this->assertEquals(1, $subtaskModel->create(['task_id' => 1, 'title' => 'subtask #1', 'user_id' => 1]));
 
         $this->assertCount(1, $dashboardPagination->getOverview(1));
 

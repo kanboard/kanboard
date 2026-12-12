@@ -10,7 +10,7 @@
      data-owner-id="<?= $task['owner_id'] ?>"
      data-category-id="<?= $task['category_id'] ?>"
      data-due-date="<?= $task['date_due'] ?>"
-     data-task-url="<?= $this->url->href('TaskViewController', 'show', array('task_id' => $task['id'])) ?>">
+     data-task-url="<?= $this->url->href('TaskViewController', 'show', ['task_id' => $task['id']]) ?>">
 
     <div class="task-board-sort-handle" style="display: none;"><i class="fa fa-arrows-alt"></i></div>
 
@@ -18,9 +18,9 @@
         <div class="task-board-collapsed">
             <div class="task-board-saving-icon" style="display: none;"><i class="fa fa-spinner fa-pulse"></i></div>
             <?php if ($this->user->hasProjectAccess('TaskModificationController', 'edit', $task['project_id'])): ?>
-                <?= $this->render('task/dropdown', array('task' => $task, 'redirect' => 'board')) ?>
+                <?= $this->render('task/dropdown', ['task' => $task, 'redirect' => 'board']) ?>
                 <?php if ($this->projectRole->canUpdateTask($task)): ?>
-                    <?= $this->modal->large('edit', '', 'TaskModificationController', 'edit', array('task_id' => $task['id'])) ?>
+                    <?= $this->modal->large('edit', '', 'TaskModificationController', 'edit', ['task_id' => $task['id']]) ?>
                 <?php endif ?>
             <?php else: ?>
                 <strong><?= '#'.$task['id'] ?></strong>
@@ -31,16 +31,16 @@
                     <?= $this->text->e($this->user->getInitials($task['assignee_name'] ?: $task['assignee_username'])) ?>
                 </span> -
             <?php endif ?>
-            <?= $this->url->link($this->text->e($task['title']), 'TaskViewController', 'show', array('task_id' => $task['id']), false, '', $this->text->e($task['title'])) ?>
+            <?= $this->url->link($this->text->e($task['title']), 'TaskViewController', 'show', ['task_id' => $task['id']], false, '', $this->text->e($task['title'])) ?>
         </div>
     <?php else: ?>
         <div class="task-board-expanded">
             <div class="task-board-saving-icon" style="display: none;"><i class="fa fa-spinner fa-pulse fa-2x"></i></div>
             <div class="task-board-header">
                 <?php if ($this->user->hasProjectAccess('TaskModificationController', 'edit', $task['project_id'])): ?>
-                    <?= $this->render('task/dropdown', array('task' => $task, 'redirect' => 'board')) ?>
+                    <?= $this->render('task/dropdown', ['task' => $task, 'redirect' => 'board']) ?>
                     <?php if ($this->projectRole->canUpdateTask($task)): ?>
-                        <?= $this->modal->large('edit', '', 'TaskModificationController', 'edit', array('task_id' => $task['id'])) ?>
+                        <?= $this->modal->large('edit', '', 'TaskModificationController', 'edit', ['task_id' => $task['id']]) ?>
                     <?php endif ?>
                 <?php else: ?>
                     <strong><?= '#'.$task['id'] ?></strong>
@@ -52,20 +52,20 @@
                     </span>
                 <?php endif ?>
 
-                <?= $this->render('board/task_avatar', array('task' => $task)) ?>
+                <?= $this->render('board/task_avatar', ['task' => $task]) ?>
             </div>
 
-            <?= $this->hook->render('template:board:private:task:before-title', array('task' => $task)) ?>
+            <?= $this->hook->render('template:board:private:task:before-title', ['task' => $task]) ?>
             <div class="task-board-title">
-                <?= $this->url->link($this->text->e($task['title']), 'TaskViewController', 'show', array('task_id' => $task['id'])) ?>
+                <?= $this->url->link($this->text->e($task['title']), 'TaskViewController', 'show', ['task_id' => $task['id']]) ?>
             </div>
-            <?= $this->hook->render('template:board:private:task:after-title', array('task' => $task)) ?>
+            <?= $this->hook->render('template:board:private:task:after-title', ['task' => $task]) ?>
 
-            <?= $this->render('board/task_footer', array(
+            <?= $this->render('board/task_footer', [
                 'task' => $task,
                 'not_editable' => $not_editable,
                 'project' => $project,
-            )) ?>
+            ]) ?>
         </div>
     <?php endif ?>
 </div>

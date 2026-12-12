@@ -22,12 +22,12 @@ class PluginController extends BaseController
      */
     public function show()
     {
-        $this->response->html($this->helper->layout->plugin('plugin/show', array(
+        $this->response->html($this->helper->layout->plugin('plugin/show', [
             'plugins' => $this->pluginLoader->getPlugins(),
             'incompatible_plugins' => $this->pluginLoader->getIncompatiblePlugins(),
             'title' => t('Installed Plugins'),
             'is_configured' => Installer::isConfigured(),
-        )));
+        ]));
     }
 
     /**
@@ -47,12 +47,12 @@ class PluginController extends BaseController
             $availablePlugins = Directory::getInstance($this->container)->getAvailablePlugins();
         }
 
-        $this->response->html($this->helper->layout->plugin('plugin/directory', array(
+        $this->response->html($this->helper->layout->plugin('plugin/directory', [
             'installed_plugins' => $installedPlugins,
             'available_plugins' => $availablePlugins,
             'title' => t('Plugin Directory'),
             'is_configured' => $isConfigured,
-        )));
+        ]));
     }
 
     /**
@@ -122,10 +122,10 @@ class PluginController extends BaseController
             $this->pluginLoader->getIncompatiblePlugins()
         );
 
-        $this->response->html($this->template->render('plugin/remove', array(
+        $this->response->html($this->template->render('plugin/remove', [
             'plugin_id' => $pluginId,
             'plugin' => $plugins[$pluginId],
-        )));
+        ]));
     }
 
     /**

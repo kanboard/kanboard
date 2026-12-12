@@ -43,4 +43,4 @@
     <?= $this->text->markdown($task['description'], true, $task['project_id']) ?>
 <?php endif ?>
 
-<?= $this->render('notification/footer', array('task' => $task)) ?>
+<?= $this->render('notification/footer', ['task' => $task]) ?>

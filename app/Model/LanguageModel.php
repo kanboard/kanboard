@@ -22,7 +22,7 @@ class LanguageModel extends Base
      */
     public static function getCodes()
     {
-        return array(
+        return [
             'id_ID',
             'bg_BG',
             'bs_BA',
@@ -64,7 +64,7 @@ class LanguageModel extends Base
             'fa_IR',
             'ar_SY',
             'az_AZ',
-        );
+        ];
     }
 
     /**
@@ -91,7 +91,7 @@ class LanguageModel extends Base
     public function getLanguages($prepend = false)
     {
         // Sorted by value
-        $languages = array(
+        $languages = [
             'id_ID' => 'Bahasa Indonesia',
             'bg_BG' => 'Български',
             'bs_BA' => 'Bosanski',
@@ -133,10 +133,10 @@ class LanguageModel extends Base
             'fa_IR' => 'فارسی',
             'ar_SY' => 'عربي',
             'az_AZ' => 'Azərbaycanca',
-        );
+        ];
 
         if ($prepend) {
-            return array('' => t('Application default')) + $languages;
+            return ['' => t('Application default')] + $languages;
         }
 
         return $languages;
@@ -150,7 +150,7 @@ class LanguageModel extends Base
      */
     public function getJsLanguageCode()
     {
-        $languages = array(
+        $languages = [
             'bg_BG' => 'bg',
             'cs_CZ' => 'cs',
             'ca_ES' => 'ca',
@@ -192,7 +192,7 @@ class LanguageModel extends Base
             'my_MY' => 'my',
             'ar_SY' => 'ar',
             'az_AZ' => 'az',
-        );
+        ];
 
         $lang = $this->getCurrentLanguage();
 
@@ -207,10 +207,10 @@ class LanguageModel extends Base
      */
     public function isRtlLanguage()
     {
-        $rtlJsLanguageCodes = array(
+        $rtlJsLanguageCodes = [
             'ar',
             'fa',
-        );
+        ];
 
         $lang = $this->getJsLanguageCode();
 
