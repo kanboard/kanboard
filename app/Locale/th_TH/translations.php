@@ -1473,4 +1473,8 @@ return [
     'This user is not allowed to be assigned to this task' => 'ผู้ใช้นี้ไม่ได้รับอนุญาตให้ได้รับมอบหมายงานนี้',
     'This user cannot be assigned to tasks of this project' => 'ไม่สามารถมอบหมายงานของโปรเจคนี้ให้ผู้ใช้นี้ได้',
     'Search task title, description, and comments by default' => 'ค้นหาในหัวเรื่อง คำอธิบาย และความคิดเห็นของงานตามค่าเริ่มต้น',
+    // 'Email (grouped per task)' => '',
+    // '%d updates on the task #%d: %s' => '',
+    // '%d updates on this task:' => '',
+    // 'Email (grouped per task): the notifications of a task are sent together in one email, at most %d minute(s) after the first one. Mentions, closing and reopening a task are sent at once. If both email methods are selected, only the grouped one is used.' => '',
 ];

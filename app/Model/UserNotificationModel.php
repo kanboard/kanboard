@@ -5,6 +5,8 @@ namespace Kanboard\Model;
 use Kanboard\Core\Base;
 use Kanboard\Core\Security\Role;
 use Kanboard\Core\Translator;
+use Kanboard\Notification\MailDigestNotification;
+use Kanboard\Notification\MailNotification;
 
 /**
  * User Notification
@@ -54,7 +56,7 @@ class UserNotificationModel extends Base
             Translator::load($this->configModel->get('application_language', 'en_US'));
         }
 
-        foreach ($this->userNotificationTypeModel->getSelectedTypes($user['id']) as $type) {
+        foreach ($this->getNotificationTypes($user['id']) as $type) {
             $this->userNotificationTypeModel->getType($type)->notifyUser($user, $event_name, $event_data);
         }
 
@@ -63,12 +65,56 @@ class UserNotificationModel extends Base
     }
 
     /**
-     * Return true if the application role of the user allows to see the comment
+     * Get the notification types selected by a user
+     *
+     * When both "Email" and "Email (grouped per task)" are selected, only the grouped one is used,
+     * so that the user does not receive every email twice.
      *
      * @access private
+     * @param  integer $user_id
+     * @return string[]
+     */
+    private function getNotificationTypes($user_id)
+    {
+        $types = $this->userNotificationTypeModel->getSelectedTypes($user_id);
+
+        if (in_array(MailDigestNotification::TYPE, $types, true)) {
+            $types = array_values(array_diff($types, array(MailNotification::TYPE)));
+        }
+
+        return $types;
+    }
+
+    /**
+     * Get the notification types to select in the settings form
+     *
+     * When "Email (grouped per task)" is selected but not offered (turned off), its emails are sent
+     * at once: the form shows "Email" instead, and saving the form keeps the user on "Email".
+     *
+     * @access private
+     * @param  integer $user_id
+     * @return string[]
+     */
+    private function getDisplayedNotificationTypes($user_id)
+    {
+        $types = $this->userNotificationTypeModel->getSelectedTypes($user_id);
+        $offeredTypes = $this->userNotificationTypeModel->getTypes();
+
+        if (in_array(MailDigestNotification::TYPE, $types, true) && ! isset($offeredTypes[MailDigestNotification::TYPE])) {
+            $types = array_diff($types, array(MailDigestNotification::TYPE));
+            $types[] = MailNotification::TYPE;
+        }
+
+        return array_values(array_unique($types));
+    }
+
+    /**
+     * Return true if the application role of the user allows to see the comment
+     *
+     * @access public
      * @return bool
      */
-    private function canSeeComment(array $user, array $comment)
+    public function canSeeComment(array $user, array $comment)
     {
         $visibility = $comment['visibility'] ?? Role::APP_USER;
         $role = $user['role'] ?? '';
@@ -163,7 +209,7 @@ class UserNotificationModel extends Base
     public function readSettings($user_id)
     {
         $values = $this->db->table(UserModel::TABLE)->eq('id', $user_id)->columns('notifications_enabled', 'notifications_filter')->findOne();
-        $values['notification_types'] = $this->userNotificationTypeModel->getSelectedTypes($user_id);
+        $values['notification_types'] = $this->getDisplayedNotificationTypes($user_id);
         $values['notification_projects'] = $this->userNotificationFilterModel->getSelectedProjects($user_id);
         return $values;
     }
