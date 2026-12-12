@@ -314,7 +314,7 @@ class UserNotificationTest extends Base
         $this->assertSame([2], $notifier->userIds);
     }
 
-    private function mockNotifier()
+    private function mockNotifier(): object
     {
         $notifier = new class {
             public $userIds = [];

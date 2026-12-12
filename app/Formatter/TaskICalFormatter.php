@@ -195,7 +195,7 @@ class TaskICalFormatter extends BaseFormatter implements FormatterInterface
      * @param  T     $component
      * @return T
      */
-    private function setTaskProperties(Component $component, array $task)
+    private function setTaskProperties(Component $component, array $task): Component
     {
         $component
             ->setCreated($this->toDateTime($task['date_creation']))

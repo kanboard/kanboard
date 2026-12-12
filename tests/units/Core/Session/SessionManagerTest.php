@@ -23,7 +23,7 @@ class SessionManagerTest extends Base
         $this->assertEquals('/apps/kanboard', $this->buildSessionManager('/apps/kanboard/index.php')->getCookiePath());
     }
 
-    private function buildSessionManager(string $phpSelf)
+    private function buildSessionManager(string $phpSelf): SessionManager
     {
         $this->container['request'] = new Request(
             $this->container,

@@ -106,7 +106,7 @@ class DatabaseProvider implements ServiceProviderInterface
      * @access private
      * @return \PicoDb\Database
      */
-    private function getSqliteInstance()
+    private function getSqliteInstance(): Database
     {
         require_once __DIR__.'/../Schema/Sqlite.php';
 
@@ -123,7 +123,7 @@ class DatabaseProvider implements ServiceProviderInterface
      * @access private
      * @return \PicoDb\Database
      */
-    private function getMysqlInstance()
+    private function getMysqlInstance(): Database
     {
         require_once __DIR__.'/../Schema/Mysql.php';
 
@@ -149,7 +149,7 @@ class DatabaseProvider implements ServiceProviderInterface
      * @access private
      * @return \PicoDb\Database
      */
-    private function getPostgresInstance()
+    private function getPostgresInstance(): Database
     {
         require_once __DIR__.'/../Schema/Postgres.php';
 
@@ -170,7 +170,7 @@ class DatabaseProvider implements ServiceProviderInterface
      * @access private
      * @return \PicoDb\Database
      */
-    private function getMssqlInstance()
+    private function getMssqlInstance(): Database
     {
         require_once __DIR__.'/../Schema/Mssql.php';
 
