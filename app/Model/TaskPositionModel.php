@@ -273,7 +273,7 @@ class TaskPositionModel extends Base
      * @param  integer    $swimlane_id
      * @return boolean
      */
-    private function saveTaskPosition($task_id, $position, $column_id, $swimlane_id): bool
+    private function saveTaskPosition($task_id, int $position, $column_id, $swimlane_id): bool
     {
         $result = $this->db->table(TaskModel::TABLE)->eq('id', $task_id)->update([
             'position' => $position,
