@@ -176,7 +176,7 @@ class TaskDuplicationController extends BaseController
      * @param  integer $project_id
      * @return array
      */
-    private function getColumnsForTaskCreation($project_id)
+    private function getColumnsForTaskCreation($project_id): array
     {
         return array_filter($this->columnModel->getList($project_id), function ($column_id) use ($project_id) {
             return $this->canCreateTaskInDestination($project_id, $column_id);

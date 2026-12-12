@@ -200,7 +200,7 @@ class ProjectDailyColumnStatsModel extends Base
      * @param  integer $project_id
      * @return array
      */
-    private function getScoreByColumns($project_id)
+    private function getScoreByColumns($project_id): array
     {
         $stats = $this->db->table(TaskModel::TABLE)
             ->columns('column_id', 'SUM(score) AS score')
@@ -220,7 +220,7 @@ class ProjectDailyColumnStatsModel extends Base
      * @param  integer $project_id
      * @return array
      */
-    private function getTotalByColumns($project_id)
+    private function getTotalByColumns($project_id): array
     {
         $stats = $this->db->table(TaskModel::TABLE)
             ->columns('column_id', 'COUNT(*) AS total')

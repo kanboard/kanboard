@@ -30,7 +30,7 @@ class UserAjaxControllerTest extends Base
         }
     }
 
-    private function getMentionedUsernames($project_id)
+    private function getMentionedUsernames($project_id): array
     {
         $this->container['request'] = new Request(
             $this->container,

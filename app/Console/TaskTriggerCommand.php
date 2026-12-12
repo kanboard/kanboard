@@ -30,7 +30,7 @@ class TaskTriggerCommand extends BaseCommand
         return 0;
     }
 
-    private function getProjectIds()
+    private function getProjectIds(): array
     {
         $listeners = $this->dispatcher->getListeners(TaskModel::EVENT_DAILY_CRONJOB);
         $project_ids = [];

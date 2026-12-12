@@ -100,7 +100,7 @@ class TaskSearchFilterTest extends Base
         $this->assertSame([3], $this->search('Task 3', Role::APP_USER));
     }
 
-    private function search($value, $role = null)
+    private function search($value, $role = null): array
     {
         $taskFinder = new TaskFinderModel($this->container);
         $query = $taskFinder->getExtendedQuery();
