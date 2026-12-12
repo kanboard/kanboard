@@ -59,13 +59,13 @@ class CaptchaModel extends Base
         }
 
         $now = time();
-        return array_filter($data, fn ($entry) => is_array($entry) && ($entry['expiration_date'] ?? 0) > $now);
+        return array_filter($data, fn ($entry): bool => is_array($entry) && ($entry['expiration_date'] ?? 0) > $now);
     }
 
     protected function setCaptchaData(array $data)
     {
         if (count($data) > self::MAX_ENTRIES) {
-            uasort($data, fn ($a, $b) => $b['expiration_date'] <=> $a['expiration_date']);
+            uasort($data, fn ($a, $b): int => $b['expiration_date'] <=> $a['expiration_date']);
             $data = array_slice($data, 0, self::MAX_ENTRIES, true);
         }
 
