@@ -159,7 +159,7 @@ class PluginController extends BaseController
      * @param  string $archiveUrl
      * @throws PluginInstallerException
      */
-    private function checkArchiveUrl($archiveUrl): void
+    private function checkArchiveUrl(string $archiveUrl): void
     {
         if (! Directory::getInstance($this->container)->isAvailableArchiveUrl($archiveUrl)) {
             throw new PluginInstallerException(t('This URL is invalid'));

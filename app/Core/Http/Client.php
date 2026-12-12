@@ -760,7 +760,7 @@ class Client extends Base
      * @param  string     $ipAddress
      * @return array      [url, headers, TLS peer name]
      */
-    private function getPinnedSocketRequest($url, array $headers, $ipAddress): array
+    private function getPinnedSocketRequest(string $url, array $headers, $ipAddress): array
     {
         $components = parse_url($url);
         $port = isset($components['port']) ? ':'.$components['port'] : '';
