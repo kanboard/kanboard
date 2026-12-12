@@ -48,6 +48,17 @@ class UserProfileTest extends Base
         $this->assertEquals('bob', $_SESSION['user']['username']);
     }
 
+    public function testInitializeRemoteUserDoesNotTakeOverLocalUser()
+    {
+        $this->assertEquals(2, $this->container['userModel']->create(array('username' => 'bob')));
+
+        $userProfile = new UserProfile($this->container);
+        $user = new LdapUserProvider('ldapId', 'bob', 'Bob', '', Role::APP_MANAGER, array());
+
+        $this->assertFalse($userProfile->initialize($user));
+        $this->assertFalse(isset($_SESSION['user']));
+    }
+
     public function testAssignRemoteUser()
     {
         $userProfile = new UserProfile($this->container);

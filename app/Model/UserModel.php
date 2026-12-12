@@ -485,7 +485,7 @@ class UserModel extends Base
      * @param  string    $name                Full name
      * @param  string    $externalIdColumn    Column name for the external id (e.g. google_id, github_id, etc.)
      * @param  string    $externalId          External id (e.g. Google id, GitHub id, etc.)
-     * @return integer                        User id
+     * @return integer                        User id, 0 when a local account already uses this username
      */
     public function getOrCreateExternalUserId($username, $name, $externalIdColumn, $externalId)
     {
@@ -493,17 +493,39 @@ class UserModel extends Base
             throw new InvalidArgumentException('Invalid external id column name');
         }
 
-        $userId = $this->db->table(self::TABLE)->eq($externalIdColumn, $externalId)->findOneColumn('id');
+        $user = $this->db->table(self::TABLE)->columns('id', 'is_ldap_user')->eq($externalIdColumn, $externalId)->findOne();
 
-        if (empty($userId)) {
-            $userId = $this->create(array(
-                'username' => $username,
-                'name' => $name,
-                'is_ldap_user' => 1,
-                $externalIdColumn => $externalId,
-            ));
+        if (! empty($user)) {
+            if ($this->isLocalUserConflict($externalIdColumn, $user)) {
+                $this->logger->error('External user "'.$externalId.'" not linked: a local account already uses this username, mark it as a remote user to link it');
+                return 0;
+            }
+
+            return $user['id'];
         }
 
-        return $userId;
+        return $this->create(array(
+            'username' => $username,
+            'name' => $name,
+            'is_ldap_user' => 1,
+            $externalIdColumn => $externalId,
+        ));
+    }
+
+    /**
+     * Return true if an external user matched by username would take over a local account
+     *
+     * Anyone allowed to create a local account chooses its username, so a matching username
+     * does not prove that the local account belongs to the remote identity.
+     * Administrators link such an account by marking it as a remote user.
+     *
+     * @access public
+     * @param  string  $externalIdColumn    Column used to match the external user
+     * @param  array   $user                Local user found with this column
+     * @return boolean
+     */
+    public function isLocalUserConflict($externalIdColumn, array $user)
+    {
+        return $externalIdColumn === 'username' && empty($user['is_ldap_user']);
     }
 }
