@@ -642,7 +642,7 @@ class Client extends Base
      * @param  string     $url
      * @return string|null
      */
-    private function getUrlHost($url)
+    private function getUrlHost($url): ?string
     {
         $components = parse_url(trim($url));
 
@@ -680,7 +680,7 @@ class Client extends Base
      * @param  string     $packedAddress
      * @return string|null Packed IPv4 address
      */
-    private function getEmbeddedIPv4Address($packedAddress)
+    private function getEmbeddedIPv4Address($packedAddress): ?string
     {
         $prefix = substr($packedAddress, 0, 12);
 
