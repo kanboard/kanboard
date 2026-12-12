@@ -9,11 +9,11 @@ function ldap_connect($hostname, $port)
     return ClientTest::$functions->ldap_connect($hostname, $port);
 }
 
-function ldap_set_option()
+function ldap_set_option(): void
 {
 }
 
-function ldap_get_option($link_identifier, $option, &$error)
+function ldap_get_option($link_identifier, $option, &$error): void
 {
     $error = 'some extended error';
 }

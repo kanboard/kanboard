@@ -5,7 +5,7 @@ namespace Schema;
 use PDO;
 use Kanboard\Core\Security\Token;
 
-function migrate_default_swimlane(PDO $pdo)
+function migrate_default_swimlane(PDO $pdo): void
 {
     $projects = get_all_projects($pdo);
 
@@ -79,7 +79,7 @@ function get_last_insert_id(PDO $pdo)
     return $pdo->lastInsertId();
 }
 
-function rotate_leaked_tokens(PDO $pdo)
+function rotate_leaked_tokens(PDO $pdo): void
 {
     $tokens = [
         '083531659240f36021edc73a4ed3920646ef8798b798c5894e2277f048a2',

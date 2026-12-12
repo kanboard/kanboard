@@ -10,22 +10,22 @@ use Kanboard\Core\Security\Role;
 
 const VERSION = 4;
 
-function version_4(PDO $pdo)
+function version_4(PDO $pdo): void
 {
     $pdo->exec('ALTER TABLE dbo.invites ADD date_expiration bigint DEFAULT 0 NOT NULL');
 }
 
-function version_3(PDO $pdo)
+function version_3(PDO $pdo): void
 {
     $pdo->exec("ALTER TABLE dbo.comments ADD visibility nvarchar(25) DEFAULT N'".Role::APP_USER."' NOT NULL");
 }
 
-function version_2(PDO $pdo)
+function version_2(PDO $pdo): void
 {
     $pdo->exec("ALTER TABLE dbo.users ADD theme nvarchar(50) DEFAULT N'light' NOT NULL");
 }
 
-function version_1(PDO $pdo)
+function version_1(PDO $pdo): void
 {
     // create tables
     $pdo->exec("
