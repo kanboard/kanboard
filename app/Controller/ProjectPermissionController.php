@@ -175,8 +175,8 @@ class ProjectPermissionController extends BaseController
         $project = $this->getProject();
         $values = $this->request->getValues();
 
-        if (empty($values['group_id']) && ! empty($values['external_id'])) {
-            $values['group_id'] = $this->groupModel->getOrCreateExternalGroupId($values['name'], $values['external_id']);
+        if (empty($values['group_id']) && ! empty($values['name']) && ! empty($values['external_id'])) {
+            $values['group_id'] = $this->getExternalGroupId($values['name'], $values['external_id']);
         }
 
         if (empty($values['group_id'])) {
@@ -190,6 +190,25 @@ class ProjectPermissionController extends BaseController
         }
 
         $this->response->redirect($this->helper->url->to('ProjectPermissionController', 'index', array('project_id' => $project['id'])));
+    }
+
+    /**
+     * Get or create the local group of an external group returned by the group backends
+     *
+     * @access private
+     * @param  string  $name
+     * @param  string  $externalId
+     * @return integer
+     */
+    private function getExternalGroupId($name, $externalId)
+    {
+        foreach ($this->groupManager->find($name) as $group) {
+            if ($group->getName() === $name && (string) $group->getExternalId() === $externalId) {
+                return $this->groupModel->getOrCreateExternalGroupId($group->getName(), $group->getExternalId());
+            }
+        }
+
+        return 0;
     }
 
     /**
