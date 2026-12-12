@@ -3,11 +3,14 @@
 namespace KanboardTests\units\Controller;
 
 use Kanboard\Controller\ProjectPermissionController;
+use Kanboard\Core\Group\GroupBackendProviderInterface;
+use Kanboard\Core\Group\GroupManager;
 use Kanboard\Core\Http\Request;
 use Kanboard\Core\Http\Response;
 use Kanboard\Core\Security\Role;
 use Kanboard\Core\User\UserBackendProviderInterface;
 use Kanboard\Core\User\UserManager;
+use Kanboard\Group\LdapGroupProvider;
 use Kanboard\Model\ProjectModel;
 use Kanboard\Model\ProjectUserRoleModel;
 use Kanboard\Model\UserModel;
@@ -92,7 +95,82 @@ class ProjectPermissionControllerTest extends Base
         $this->assertSame(Role::PROJECT_MEMBER, $this->container['projectUserRoleModel']->getUserRole(1, 3));
     }
 
+    public function testAddGroupIgnoresExternalIdWithoutBackend()
+    {
+        $this->createProject(array());
+
+        $this->addGroup(array(
+            'name' => 'Administrators',
+            'external_id' => 'cn=admins,ou=groups,dc=example,dc=org',
+        ));
+
+        $this->assertEmpty($this->container['groupModel']->getAll());
+        $this->assertEmpty($this->container['projectGroupRoleModel']->getGroups(1));
+    }
+
+    public function testAddGroupCreatesGroupReturnedByBackend()
+    {
+        $this->createProject(array(), array(new LdapGroupProvider('cn=dev,ou=groups,dc=example,dc=org', 'Developers')));
+
+        $this->addGroup(array(
+            'name' => 'Developers',
+            'external_id' => 'cn=dev,ou=groups,dc=example,dc=org',
+        ));
+
+        $group = $this->container['groupModel']->getByExternalId('cn=dev,ou=groups,dc=example,dc=org');
+        $this->assertNotEmpty($group);
+        $this->assertSame('Developers', $group['name']);
+        $this->assertCount(1, $this->container['groupModel']->getAll());
+        $this->assertSame(Role::PROJECT_MEMBER, $this->container['projectGroupRoleModel']->getGroups(1)[0]['role']);
+    }
+
+    public function testAddGroupRejectsNameNotReturnedByBackend()
+    {
+        $this->createProject(array(), array(new LdapGroupProvider('cn=dev,ou=groups,dc=example,dc=org', 'Developers')));
+
+        $this->addGroup(array(
+            'name' => 'Administrators',
+            'external_id' => 'cn=dev,ou=groups,dc=example,dc=org',
+        ));
+
+        $this->assertEmpty($this->container['groupModel']->getAll());
+        $this->assertEmpty($this->container['projectGroupRoleModel']->getGroups(1));
+    }
+
+    public function testAddGroupRejectsExternalIdNotReturnedByBackend()
+    {
+        $this->createProject(array(), array(new LdapGroupProvider('cn=dev,ou=groups,dc=example,dc=org', 'Developers')));
+
+        $this->addGroup(array(
+            'name' => 'Developers',
+            'external_id' => 'cn=admins,ou=groups,dc=example,dc=org',
+        ));
+
+        $this->assertEmpty($this->container['groupModel']->getAll());
+        $this->assertEmpty($this->container['projectGroupRoleModel']->getGroups(1));
+    }
+
+    public function testAddGroupWithInternalGroupId()
+    {
+        $this->createProject(array());
+        $this->assertEquals(1, $this->container['groupModel']->create('Local'));
+
+        $this->addGroup(array('group_id' => 1));
+
+        $this->assertSame(Role::PROJECT_MEMBER, $this->container['projectGroupRoleModel']->getGroups(1)[0]['role']);
+    }
+
     private function addUser(array $values)
+    {
+        $this->submit('addUser', $values);
+    }
+
+    private function addGroup(array $values)
+    {
+        $this->submit('addGroup', $values);
+    }
+
+    private function submit($action, array $values)
     {
         $values['role'] = Role::PROJECT_MEMBER;
         $values['csrf_token'] = $this->container['token']->getCSRFToken();
@@ -114,10 +192,10 @@ class ProjectPermissionControllerTest extends Base
             ->method('redirect');
 
         $controller = new ProjectPermissionController($this->container);
-        $controller->addUser();
+        $controller->$action();
     }
 
-    private function createProject(array $backendUsers)
+    private function createProject(array $backendUsers, array $backendGroups = array())
     {
         $projectModel = new ProjectModel($this->container);
         $projectUserRoleModel = new ProjectUserRoleModel($this->container);
@@ -139,6 +217,21 @@ class ProjectPermissionControllerTest extends Base
             public function find($input)
             {
                 return $this->users;
+            }
+        });
+
+        $this->container['groupManager'] = new GroupManager();
+        $this->container['groupManager']->register(new class($backendGroups) implements GroupBackendProviderInterface {
+            private $groups;
+
+            public function __construct(array $groups)
+            {
+                $this->groups = $groups;
+            }
+
+            public function find($input)
+            {
+                return $this->groups;
             }
         });
 
