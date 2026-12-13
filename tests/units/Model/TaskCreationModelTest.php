@@ -6,6 +6,7 @@ use KanboardTests\units\Base;
 use Kanboard\Model\CategoryModel;
 use Kanboard\Model\ConfigModel;
 use Kanboard\Model\TaskModel;
+use Kanboard\Model\TaskStatusModel;
 use Kanboard\Model\TaskCreationModel;
 use Kanboard\Model\TaskFinderModel;
 use Kanboard\Model\ProjectModel;
@@ -244,6 +245,25 @@ class TaskCreationModelTest extends Base
         $this->assertEquals(2, $task['id']);
         $this->assertEquals(2, $task['column_id']);
         $this->assertEquals(2, $task['position']);
+    }
+
+    public function testPositionAfterClosingTasks()
+    {
+        $projectModel = new ProjectModel($this->container);
+        $taskCreationModel = new TaskCreationModel($this->container);
+        $taskFinderModel = new TaskFinderModel($this->container);
+        $taskStatusModel = new TaskStatusModel($this->container);
+
+        $this->assertEquals(1, $projectModel->create(array('name' => 'test')));
+        $this->assertEquals(1, $taskCreationModel->create(array('project_id' => 1, 'title' => 'test 1')));
+        $this->assertEquals(2, $taskCreationModel->create(array('project_id' => 1, 'title' => 'test 2')));
+        $this->assertEquals(3, $taskCreationModel->create(array('project_id' => 1, 'title' => 'test 3')));
+        $this->assertTrue($taskStatusModel->close(1));
+        $this->assertTrue($taskStatusModel->close(2));
+        $this->assertEquals(4, $taskCreationModel->create(array('project_id' => 1, 'title' => 'test 4')));
+
+        $this->assertEquals(3, $taskFinderModel->getById(3)['position']);
+        $this->assertEquals(4, $taskFinderModel->getById(4)['position']);
     }
 
     public function testDescription()

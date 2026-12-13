@@ -109,6 +109,30 @@ class TaskPositionModel extends Base
     }
 
     /**
+     * Get the position after the last task of a column and swimlane
+     *
+     * Positions can have gaps (closed, removed or moved out tasks), so the
+     * highest position is used instead of the number of tasks.
+     *
+     * @access public
+     * @param  integer $project_id
+     * @param  integer $column_id
+     * @param  integer $swimlane_id
+     * @return integer
+     */
+    public function getBottomPosition($project_id, $column_id, $swimlane_id)
+    {
+        $result = $this->db->table(TaskModel::TABLE)
+            ->eq('project_id', $project_id)
+            ->eq('swimlane_id', $swimlane_id)
+            ->eq('column_id', $column_id)
+            ->columns('MAX(position) AS pos')
+            ->findOne();
+
+        return empty($result) ? 1 : (int) $result['pos'] + 1;
+    }
+
+    /**
      * Return true if the task, column and swimlane belong to the project
      *
      * @access private
