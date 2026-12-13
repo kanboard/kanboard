@@ -461,7 +461,7 @@ class FormHelper extends Base
      * @param  string $name    Field name
      * @return string
      */
-    private function formValue(array $values, $name): string
+    private function formValue($values, $name): string
     {
         if (isset($values->$name)) {
             return 'value="'.$this->helper->text->e($values->$name).'"';
