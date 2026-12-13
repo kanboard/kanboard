@@ -14,6 +14,27 @@ use Kanboard\Model\SwimlaneModel;
 
 class TaskPositionModelTest extends Base
 {
+    public function testMoveTaskAfterClosingTheFirstOne()
+    {
+        $taskFinderModel = new TaskFinderModel($this->container);
+        $taskPositionModel = new TaskPositionModel($this->container);
+        $taskCreationModel = new TaskCreationModel($this->container);
+        $taskStatusModel = new TaskStatusModel($this->container);
+        $projectModel = new ProjectModel($this->container);
+
+        $this->assertEquals(1, $projectModel->create(array('name' => 'Project #1')));
+        $this->assertEquals(1, $taskCreationModel->create(array('title' => 'Task #1', 'project_id' => 1)));
+        $this->assertEquals(2, $taskCreationModel->create(array('title' => 'Task #2', 'project_id' => 1)));
+        $this->assertEquals(3, $taskCreationModel->create(array('title' => 'Task #3', 'project_id' => 1)));
+        $this->assertTrue($taskStatusModel->close(1));
+
+        // The first open task has the position 2 already
+        $this->assertTrue($taskPositionModel->movePosition(1, 2, 1, 2));
+
+        $this->assertEquals(1, $taskFinderModel->getById(3)['position']);
+        $this->assertEquals(2, $taskFinderModel->getById(2)['position']);
+    }
+
     public function testGetTaskProgression()
     {
         $taskModel = new TaskModel($this->container);

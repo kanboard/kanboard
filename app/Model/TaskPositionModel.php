@@ -97,7 +97,7 @@ class TaskPositionModel extends Base
             $result = $this->saveSwimlaneChange($project_id, $task_id, $position, $task['column_id'], $column_id, $task['swimlane_id'], $swimlane_id);
         } elseif ($task['column_id'] != $column_id) {
             $result = $this->saveColumnChange($project_id, $task_id, $position, $swimlane_id, $task['column_id'], $column_id);
-        } elseif ($task['position'] != $position) {
+        } else {
             $result = $this->savePositionChange($project_id, $task_id, $position, $column_id, $swimlane_id);
         }
 
