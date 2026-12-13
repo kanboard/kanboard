@@ -50,10 +50,10 @@ class UserProfileTest extends Base
 
     public function testInitializeRemoteUserDoesNotTakeOverLocalUser()
     {
-        $this->assertEquals(2, $this->container['userModel']->create(array('username' => 'bob')));
+        $this->assertEquals(2, $this->container['userModel']->create(['username' => 'bob']));
 
         $userProfile = new UserProfile($this->container);
-        $user = new LdapUserProvider('ldapId', 'bob', 'Bob', '', Role::APP_MANAGER, array());
+        $user = new LdapUserProvider('ldapId', 'bob', 'Bob', '', Role::APP_MANAGER, []);
 
         $this->assertFalse($userProfile->initialize($user));
         $this->assertFalse(isset($_SESSION['user']));

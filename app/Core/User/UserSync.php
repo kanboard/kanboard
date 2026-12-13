@@ -26,7 +26,7 @@ class UserSync extends Base
 
         if (! empty($profile) && $this->userModel->isLocalUserConflict($user->getExternalIdColumn(), $profile)) {
             $this->logger->error('External login refused for "'.$user->getExternalId().'": a local account already uses this username, mark it as a remote user to link it');
-            return array();
+            return [];
         }
 
         $properties = UserProperty::getProperties($user);

@@ -11,6 +11,7 @@ $finder = (new Finder())
 return (new Config())
     ->setParallelConfig(PhpCsFixer\Runner\Parallel\ParallelConfigFactory::detect())
     ->setRules([
+        'array_syntax' => ['syntax' => 'short'],
         'no_multiline_whitespace_around_double_arrow' => true,
         'no_whitespace_before_comma_in_array' => true,
         'trim_array_spaces' => true,

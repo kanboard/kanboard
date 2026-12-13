@@ -45,7 +45,7 @@ class UserSyncTest extends Base
 
     public function testSynchronizeExistingUser()
     {
-        $this->assertTrue($this->container['userModel']->update(array('id' => 1, 'is_ldap_user' => 1)));
+        $this->assertTrue($this->container['userModel']->update(['id' => 1, 'is_ldap_user' => 1]));
 
         $userSync = new UserSync($this->container);
         $user = new LdapUserProvider('ldapId', 'admin', 'Admin', 'email@localhost', Role::APP_MANAGER, []);
@@ -82,10 +82,10 @@ class UserSyncTest extends Base
     public function testSynchronizeLdapUserDoesNotTakeOverLocalUserWithSameUsername()
     {
         $userModel = new UserModel($this->container);
-        $this->assertEquals(2, $userModel->create(array('username' => 'jdoe', 'email' => 'local@example.org')));
+        $this->assertEquals(2, $userModel->create(['username' => 'jdoe', 'email' => 'local@example.org']));
 
         $userSync = new UserSync($this->container);
-        $user = new LdapUserProvider('cn=jdoe', 'jdoe', 'John Doe', 'jdoe@example.org', Role::APP_USER, array());
+        $user = new LdapUserProvider('cn=jdoe', 'jdoe', 'John Doe', 'jdoe@example.org', Role::APP_USER, []);
 
         $this->assertEmpty($userSync->synchronize($user));
         $this->assertLocalUserUnchanged($userModel->getById(2));
@@ -95,7 +95,7 @@ class UserSyncTest extends Base
     public function testSynchronizeReverseProxyUserDoesNotTakeOverLocalUserWithSameUsername()
     {
         $userModel = new UserModel($this->container);
-        $this->assertEquals(2, $userModel->create(array('username' => 'jdoe', 'email' => 'local@example.org')));
+        $this->assertEquals(2, $userModel->create(['username' => 'jdoe', 'email' => 'local@example.org']));
 
         $userSync = new UserSync($this->container);
         $user = new ReverseProxyUserProvider('jdoe', 'jdoe@example.org', 'John Doe', $userModel->getByUsername('jdoe'));

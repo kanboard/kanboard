@@ -80,7 +80,7 @@ class AuthenticationManagerTest extends Base
 
     public function testPreAuthenticationSuccessful()
     {
-        $this->assertTrue($this->container['userModel']->update(array('id' => 1, 'is_ldap_user' => 1)));
+        $this->assertTrue($this->container['userModel']->update(['id' => 1, 'is_ldap_user' => 1]));
 
         $request = $this
             ->getMockBuilder(Request::class)
@@ -108,14 +108,14 @@ class AuthenticationManagerTest extends Base
     {
         $request = $this
             ->getMockBuilder(Request::class)
-            ->setConstructorArgs(array($this->container, array(REVERSE_PROXY_USER_HEADER => 'admin')))
-            ->onlyMethods(array('isTrustedProxy'))
+            ->setConstructorArgs([$this->container, [REVERSE_PROXY_USER_HEADER => 'admin']])
+            ->onlyMethods(['isTrustedProxy'])
             ->getMock();
 
         $request->method('isTrustedProxy')->willReturn(true);
 
         $this->container['request'] = $request;
-        $this->container['dispatcher']->addListener(AuthenticationManager::EVENT_SUCCESS, array($this, 'onSuccess'));
+        $this->container['dispatcher']->addListener(AuthenticationManager::EVENT_SUCCESS, [$this, 'onSuccess']);
 
         $authManager = new AuthenticationManager($this->container);
         $authManager->register(new ReverseProxyAuth($this->container));
