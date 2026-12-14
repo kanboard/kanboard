@@ -1,3 +1,84 @@
+Version 1.2.59 (December 13, 2026)
+----------------------------------
+
+* style: enforce short array syntax
+* refactor: use str_starts_with() instead of strpos() and substr() prefix checks
+* refactor: use str_ends_with() instead of substr() comparisons
+* refactor: use str_contains() instead of strpos() !== false
+* refactor: use static::class instead of get_class($this)
+* refactor: use static::class instead of get_called_class()
+* refactor: use short array syntax
+* refactor: use ** operator instead of pow()
+* refactor: use null coalescing operator instead of isset() ternary on variables
+* refactor: use null coalescing operator instead of isset() ternary on array keys
+* refactor: use null coalescing operator instead of if isset() return
+* refactor: use null coalescing assignment operator
+* refactor: use null coalescing assignment instead of if not set assign
+* refactor: use elvis operator instead of ternary repeating the condition
+* refactor: use boolean and instead of ternary with false
+* refactor: use $object::class instead of get_class()
+* refactor: return values directly instead of through a variable
+* refactor: remove unused variables in catch blocks
+* refactor: remove ternaries that repeat the condition value
+* refactor: remove string casts in concatenation
+* refactor: remove @return tags that repeat native types
+* refactor: remove @param tags that repeat native types
+* refactor: remove null default from untyped properties
+* refactor: merge duplicated switch cases
+* refactor: add native types to closures, private methods and properties
+* fix(user): restrict public profiles to users sharing a project
+* fix(user): invalidate sessions when two-factor authentication changes
+* fix(task): stop serving closed tasks on the public task URL
+* fix(task): keep monthly recurrence within the target month
+* fix(task): hide internal links to tasks in inaccessible projects
+* fix(task): enforce source move restrictions when moving to another project
+* fix(task): check task creation restrictions when duplicating a task
+* fix(task): apply project role restrictions to status and bulk changes
+* fix(task): append moved tasks to the destination column and swimlane
+* fix(task): append moved tasks after the highest position
+* fix(tag): match tag names literally instead of as LIKE patterns
+* fix(tag): keep task tags saved with a different letter case
+* fix(tag): escape the SQL Server bracket wildcard in tag names
+* fix(subtask): validate request token when converting to a task
+* fix(subtask): ignore the posted subtask ID in the restriction dialog
+* fix(storage): require file paths to be inside the base folder
+* fix(session): restore compatibility with SQLite older than 3.24
+* fix(session): implement create_sid() and validateId() for PHP 8.6
+* fix(session): ignore a negative SESSION_DURATION
+* fix(security): stop shipping API and webhook tokens in SQL dumps
+* fix(security): sandbox SVG files opened in the browser
+* fix(security): reject javascript, data and vbscript URLs in validator
+* fix(security): only auto-link http and https task references
+* fix(security): ignore trusted proxy networks with an invalid mask
+* fix(security): expire user invitation tokens after 7 days
+* fix(search): apply comment visibility to task search filters
+* fix(restrictions): enforce assigned-only column move restrictions in list and move actions
+* fix(project): reject roles and columns of other projects in restrictions
+* fix(project): only add external groups returned by the group backends
+* fix(project): ignore the posted external ID column when adding users
+* fix(project): apply user role precedence to assignable users
+* fix(plugin): only install archives listed in the plugin directory
+* fix(notification): notify subtask assignees
+* fix(notification): escape link label in internal link emails
+* fix(markdown): only link public task references within the same project
+* fix(filter): match task references literally except for "*"
+* fix(filter): check permissions before showing the filter removal dialog
+* fix(config): validate uploaded database and reopen the connection
+* fix(auth): stop linking external users to local accounts by username
+* fix(auth): prune expired entries from the IP captcha data
+* fix(auth): keep the IP captcha on for BRUTEFORCE_LOCKDOWN_DURATION minutes
+* fix(api): synchronize LDAP groups when creating a user with createLdapUser
+* fix(api): log 2FA hint only when authentication fails
+* fix(api): ignore case when checking user-only procedures
+* fix(api): check task ownership in removeTask
+* fix(action): require task creation access for destination projects
+* feat(locale): update translation files
+* feat(http): add HTTP_CLIENT_BACKEND option to choose the HTTP client backend
+* feat(docker): pass HTTP_CLIENT_BACKEND through to PHP-FPM
+* docs: re-enable private vulnerability reporting
+* ci: install jshint without a lockfile
+* ci: fix actionlint and zizmor findings
+
 Version 1.2.58 (November 20, 2026)
 ----------------------------------
 
