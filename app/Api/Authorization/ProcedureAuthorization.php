@@ -25,7 +25,9 @@ class ProcedureAuthorization extends Base
 
     public function check($procedure)
     {
-        if (! $this->userSession->isLogged() && in_array($procedure, $this->userSpecificProcedures)) {
+        $userSpecificProcedures = array_map('strtolower', $this->userSpecificProcedures);
+
+        if (! $this->userSession->isLogged() && in_array(strtolower($procedure), $userSpecificProcedures, true)) {
             throw new AccessDeniedException('This procedure is not available with the API credentials');
         }
     }
