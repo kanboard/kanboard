@@ -92,7 +92,7 @@ class TaskCreationModel extends Base
         $values['date_creation'] = time();
         $values['date_modification'] = $values['date_creation'];
         $values['date_moved'] = $values['date_creation'];
-        $values['position'] = $this->taskFinderModel->countByColumnAndSwimlaneId($values['project_id'], $values['column_id'], $values['swimlane_id']) + 1;
+        $values['position'] = $this->taskPositionModel->getBottomPosition($values['project_id'], $values['column_id'], $values['swimlane_id']);
 
         $this->hook->reference('model:task:creation:prepare', $values);
     }
