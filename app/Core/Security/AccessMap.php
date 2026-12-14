@@ -22,17 +22,15 @@ class AccessMap
      * Role hierarchy
      *
      * @access private
-     * @var array
      */
-    private $hierarchy = [];
+    private array $hierarchy = [];
 
     /**
      * Access map
      *
      * @access private
-     * @var array
      */
-    private $map = [];
+    private array $map = [];
 
     /**
      * Define the default role when nothing match
@@ -133,9 +131,9 @@ class AccessMap
      * @param  string $controller
      * @param  string $method
      * @param  string $role
-     * @return AccessMap
+     * @return static
      */
-    private function addRule($controller, $method, $role)
+    private function addRule($controller, $method, $role): static
     {
         $controller = strtolower($controller);
         $method = strtolower($method);

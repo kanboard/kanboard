@@ -141,9 +141,8 @@ class TaskPositionModel extends Base
      * @param  integer    $new_column_id
      * @param  integer    $original_swimlane_id
      * @param  integer    $new_swimlane_id
-     * @return boolean
      */
-    private function saveSwimlaneChange($project_id, $task_id, $position, $original_column_id, $new_column_id, $original_swimlane_id, $new_swimlane_id)
+    private function saveSwimlaneChange($project_id, $task_id, $position, $original_column_id, $new_column_id, $original_swimlane_id, $new_swimlane_id): bool
     {
         $this->db->startTransaction();
         $r1 = $this->saveTaskPositions($project_id, $task_id, 0, $original_column_id, $original_swimlane_id);
@@ -164,9 +163,8 @@ class TaskPositionModel extends Base
      * @param  integer    $swimlane_id
      * @param  integer    $original_column_id
      * @param  integer    $new_column_id
-     * @return boolean
      */
-    private function saveColumnChange($project_id, $task_id, $position, $swimlane_id, $original_column_id, $new_column_id)
+    private function saveColumnChange($project_id, $task_id, $position, $swimlane_id, $original_column_id, $new_column_id): bool
     {
         $this->db->startTransaction();
         $r1 = $this->saveTaskPositions($project_id, $task_id, 0, $original_column_id, $swimlane_id);
@@ -208,7 +206,7 @@ class TaskPositionModel extends Base
      * @param  integer    $swimlane_id
      * @return boolean
      */
-    private function saveTaskPositions($project_id, $task_id, $position, $column_id, $swimlane_id)
+    private function saveTaskPositions($project_id, $task_id, $position, $column_id, $swimlane_id): bool
     {
         $tasks_ids = $this->db->table(TaskModel::TABLE)
             ->eq('is_active', 1)
@@ -275,7 +273,7 @@ class TaskPositionModel extends Base
      * @param  integer    $swimlane_id
      * @return boolean
      */
-    private function saveTaskPosition($task_id, $position, $column_id, $swimlane_id)
+    private function saveTaskPosition($task_id, int $position, $column_id, $swimlane_id): bool
     {
         $result = $this->db->table(TaskModel::TABLE)->eq('id', $task_id)->update([
             'position' => $position,
@@ -299,7 +297,7 @@ class TaskPositionModel extends Base
      * @param  integer   $new_position
      * @param  integer   $new_swimlane_id
      */
-    private function fireEvents(array $task, $new_column_id, $new_position, $new_swimlane_id)
+    private function fireEvents(array $task, $new_column_id, $new_position, $new_swimlane_id): void
     {
         $changes = [
             'project_id' => $task['project_id'],

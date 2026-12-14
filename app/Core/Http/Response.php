@@ -14,9 +14,9 @@ use Kanboard\Core\Csv;
 class Response extends Base
 {
     private $httpStatusCode = 200;
-    private $httpHeaders = [];
+    private array $httpHeaders = [];
     private $httpBody = '';
-    private $responseSent = false;
+    private bool $responseSent = false;
 
     /**
      * Return true if the response have been sent to the user agent

@@ -125,7 +125,7 @@ class TaskDuplicationController extends BaseController
      * @access private
      * @param  string  $template
      */
-    private function chooseDestination(array $task, $template)
+    private function chooseDestination(array $task, string $template): void
     {
         $values = [];
         $projects_list = $this->projectUserRoleModel->getActiveProjectsByUser($this->userSession->getId());
@@ -176,7 +176,7 @@ class TaskDuplicationController extends BaseController
      * @param  integer $project_id
      * @return array
      */
-    private function getColumnsForTaskCreation($project_id)
+    private function getColumnsForTaskCreation($project_id): array
     {
         return array_filter($this->columnModel->getList($project_id), function ($column_id) use ($project_id) {
             return $this->canCreateTaskInDestination($project_id, $column_id);
@@ -190,7 +190,7 @@ class TaskDuplicationController extends BaseController
      * @param  integer $project_id
      * @return bool
      */
-    private function hasColumnForTaskCreation($project_id)
+    private function hasColumnForTaskCreation($project_id): bool
     {
         foreach (array_keys($this->columnModel->getList($project_id)) as $column_id) {
             if ($this->canCreateTaskInDestination($project_id, $column_id)) {

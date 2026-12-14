@@ -190,7 +190,7 @@ class TaskFileModelTest extends Base
         $this->container['objectStorage']
             ->expects($this->exactly(2))
             ->method('moveUploadedFile')
-            ->willReturnCallback(function ($path) {
+            ->willReturnCallback(function ($path): void {
                 static $calls = 0;
                 $calls++;
                 $expected = $calls === 1 ? '/tmp/phpYzdqkD' : '/tmp/phpeEwEWG';
@@ -426,7 +426,7 @@ class TaskFileModelTest extends Base
         $this->container['objectStorage']
             ->expects($this->exactly(2))
             ->method('remove')
-            ->willReturnCallback(function ($path) {
+            ->willReturnCallback(function ($path): void {
                 static $calls = 0;
                 $calls++;
                 $expected = $calls === 1 ? 'tmp/image.gif' : 'thumbnails'.DIRECTORY_SEPARATOR.'tmp/image.gif';

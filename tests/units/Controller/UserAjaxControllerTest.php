@@ -30,7 +30,7 @@ class UserAjaxControllerTest extends Base
         }
     }
 
-    private function getMentionedUsernames($project_id)
+    private function getMentionedUsernames($project_id): array
     {
         $this->container['request'] = new Request(
             $this->container,
@@ -48,7 +48,7 @@ class UserAjaxControllerTest extends Base
         $this->container['response']
             ->expects($this->once())
             ->method('json')
-            ->willReturnCallback(function (array $data) use ($result) {
+            ->willReturnCallback(function (array $data) use ($result): void {
                 $result->exchangeArray($data);
             });
 
@@ -58,7 +58,7 @@ class UserAjaxControllerTest extends Base
         return array_column($result->getArrayCopy(), 'value');
     }
 
-    private function createProject()
+    private function createProject(): void
     {
         $projectModel = new ProjectModel($this->container);
         $projectUserRoleModel = new ProjectUserRoleModel($this->container);

@@ -98,7 +98,7 @@ class ActionValidator extends BaseValidator
      * @param  mixed   $value
      * @return boolean
      */
-    private function isValidParameter($project_id, $name, $value)
+    private function isValidParameter($project_id, $name, $value): bool
     {
         if (str_contains($name, 'project_id')) {
             return $this->isValidId($value);
@@ -121,9 +121,8 @@ class ActionValidator extends BaseValidator
      *
      * @access private
      * @param  mixed $value
-     * @return boolean
      */
-    private function isValidId($value)
+    private function isValidId($value): bool
     {
         return is_int($value) || (is_string($value) && ctype_digit($value));
     }
@@ -167,7 +166,7 @@ class ActionValidator extends BaseValidator
      * @param  array   $params      Action parameters
      * @return boolean
      */
-    private function canCreateTaskInDestination($project_id, $user_id, array $params)
+    private function canCreateTaskInDestination($project_id, $user_id, array $params): bool
     {
         // There is no user session when the API is used with the application credentials
         if (! $this->userSession->isLogged()) {

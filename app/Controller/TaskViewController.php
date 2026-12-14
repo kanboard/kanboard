@@ -38,14 +38,14 @@ class TaskViewController extends BaseController
         $links = $this->taskLinkModel->getAllGroupedByLabel($task['id']);
 
         foreach ($links as $label => $grouped_links) {
-            $links[$label] = array_values(array_filter($grouped_links, function ($link) use ($task) {
+            $links[$label] = array_values(array_filter($grouped_links, function (array $link) use ($task): bool {
                 return $link['project_id'] == $task['project_id'] && $link['is_active'] == TaskModel::STATUS_OPEN;
             }));
         }
 
         $this->response->html($this->helper->layout->app('task/public', [
             'project' => $project,
-            'comments' => array_filter($this->commentModel->getAll($task['id']), function ($comment) {
+            'comments' => array_filter($this->commentModel->getAll($task['id']), function (array $comment): bool {
                 return $comment['visibility'] === Role::APP_USER;
             }),
             'subtasks' => $this->subtaskModel->getAll($task['id']),

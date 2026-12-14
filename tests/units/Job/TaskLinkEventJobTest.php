@@ -20,7 +20,7 @@ class TaskLinkEventJobTest extends Base
 
     public function testWithMissingLink()
     {
-        $this->container['dispatcher']->addListener(TaskLinkModel::EVENT_CREATE_UPDATE, function () {
+        $this->container['dispatcher']->addListener(TaskLinkModel::EVENT_CREATE_UPDATE, function (): void {
         });
 
         $taskLinkEventJob = new TaskLinkEventJob($this->container);
@@ -32,7 +32,7 @@ class TaskLinkEventJobTest extends Base
 
     public function testTriggerCreationEvents()
     {
-        $this->container['dispatcher']->addListener(TaskLinkModel::EVENT_CREATE_UPDATE, function () {
+        $this->container['dispatcher']->addListener(TaskLinkModel::EVENT_CREATE_UPDATE, function (): void {
         });
 
         $taskCreationModel = new TaskCreationModel($this->container);
@@ -50,7 +50,7 @@ class TaskLinkEventJobTest extends Base
 
     public function testTriggerDeleteEvents()
     {
-        $this->container['dispatcher']->addListener(TaskLinkModel::EVENT_DELETE, function () {
+        $this->container['dispatcher']->addListener(TaskLinkModel::EVENT_DELETE, function (): void {
         });
 
         $taskCreationModel = new TaskCreationModel($this->container);

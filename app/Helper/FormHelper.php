@@ -423,7 +423,7 @@ class FormHelper extends Base
      * @param string  $name     Field name
      * @return string
      */
-    private function errorClass(array $errors, $name)
+    private function errorClass(array $errors, $name): string
     {
         return ! isset($errors[$name]) ? '' : ' form-error';
     }
@@ -436,7 +436,7 @@ class FormHelper extends Base
      * @param string  $name     Field name
      * @return string
      */
-    private function errorList(array $errors, $name)
+    private function errorList(array $errors, $name): string
     {
         $html = '';
 
@@ -461,7 +461,7 @@ class FormHelper extends Base
      * @param  string $name    Field name
      * @return string
      */
-    private function formValue($values, $name)
+    private function formValue($values, $name): string
     {
         if (isset($values->$name)) {
             return 'value="'.$this->helper->text->e($values->$name).'"';

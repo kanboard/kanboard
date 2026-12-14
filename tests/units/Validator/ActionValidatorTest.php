@@ -177,7 +177,7 @@ class ActionValidatorTest extends Base
         $this->assertFalse($actionValidator->validateParameters(1, 0, ['column_id' => 5]));
     }
 
-    private function createProjects()
+    private function createProjects(): void
     {
         $projectModel = new ProjectModel($this->container);
         $projectUserRoleModel = new ProjectUserRoleModel($this->container);
@@ -205,7 +205,7 @@ class ActionValidatorTest extends Base
         $this->assertTrue($projectUserRoleModel->addUser(3, 3, Role::PROJECT_MANAGER));
     }
 
-    private function createDestinationProject($destinationRole)
+    private function createDestinationProject($destinationRole): void
     {
         $projectModel = new ProjectModel($this->container);
         $projectRoleModel = new ProjectRoleModel($this->container);

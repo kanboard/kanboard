@@ -107,7 +107,7 @@ class TaskEmailNoActivity extends Base
      * @param  integer $task_id
      * @return boolean
      */
-    private function sendEmail($task_id, array $user)
+    private function sendEmail($task_id, array $user): bool
     {
         $task = $this->taskFinderModel->getDetails($task_id);
 

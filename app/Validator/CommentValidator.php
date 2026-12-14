@@ -90,7 +90,7 @@ class CommentValidator extends BaseValidator
      * @access private
      * @return array
      */
-    private function commonValidationRules()
+    private function commonValidationRules(): array
     {
         return [
             new Validators\Integer('id', t('This value must be an integer')),

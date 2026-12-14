@@ -175,7 +175,7 @@ class ProjectDuplicationModel extends Base
      * @param  integer $owner_id
      * @return boolean
      */
-    private function makeOwnerManager($dst_project_id, $owner_id)
+    private function makeOwnerManager($dst_project_id, $owner_id): bool
     {
         if ($owner_id > 0) {
             $this->projectUserRoleModel->removeUser($dst_project_id, $owner_id);

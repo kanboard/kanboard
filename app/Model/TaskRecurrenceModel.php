@@ -162,7 +162,7 @@ class TaskRecurrenceModel extends TaskDuplicationModel
      * @access private
      * @param  integer  $months
      */
-    private function shiftMonths(DateTime $date, $months)
+    private function shiftMonths(DateTime $date, $months): void
     {
         $day = (int) $date->format('j');
         $date->modify('first day of this month');

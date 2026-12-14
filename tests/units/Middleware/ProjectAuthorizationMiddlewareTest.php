@@ -11,10 +11,7 @@ use KanboardTests\units\Base;
 #[\PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations]
 class ProjectAuthorizationMiddlewareTest extends Base
 {
-    /**
-     * @var ProjectAuthorizationMiddleware
-     */
-    private $middleware;
+    private ?ProjectAuthorizationMiddleware $middleware = null;
     private $nextMiddleware;
 
     protected function setUp(): void
@@ -120,7 +117,7 @@ class ProjectAuthorizationMiddlewareTest extends Base
         $this->middleware->execute();
     }
 
-    private function createFixtures()
+    private function createFixtures(): void
     {
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);

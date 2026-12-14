@@ -58,7 +58,7 @@ class GroupValidator extends BaseValidator
      * @access private
      * @return array
      */
-    private function commonValidationRules()
+    private function commonValidationRules(): array
     {
         return [
             new Validators\Required('name', t('The name is required')),

@@ -75,7 +75,7 @@ class ActionCreationControllerTest extends Base
         $this->container['template'] = $this->createStub(Template::class);
         $this->container['template']
             ->method('render')
-            ->willReturnCallback(function ($template, array $templateParams = []) use ($params) {
+            ->willReturnCallback(function ($template, array $templateParams = []) use ($params): string {
                 $params[$template] = $templateParams;
                 return '';
             });
@@ -108,7 +108,7 @@ class ActionCreationControllerTest extends Base
         $this->assertEquals(['column_id' => 1, 'project_id' => 2], $actions[0]['params']);
     }
 
-    private function buildSaveRequest($destination_project_id)
+    private function buildSaveRequest(int $destination_project_id): void
     {
         $this->container['request'] = new Request(
             $this->container,
@@ -128,7 +128,7 @@ class ActionCreationControllerTest extends Base
         );
     }
 
-    private function createProjects($destination_role = Role::PROJECT_MANAGER)
+    private function createProjects($destination_role = Role::PROJECT_MANAGER): void
     {
         $this->assertEquals(2, $this->container['userModel']->create(['username' => 'user1']));
 

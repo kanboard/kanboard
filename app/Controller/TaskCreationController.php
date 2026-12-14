@@ -144,7 +144,7 @@ class TaskCreationController extends BaseController
             throw new AccessForbiddenException();
         }
 
-        $project_ids = array_filter(array_map('intval', $values['project_ids']), function ($project_id) {
+        $project_ids = array_filter(array_map('intval', $values['project_ids']), function ($project_id): bool {
             return $project_id > 0;
         });
 

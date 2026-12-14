@@ -101,7 +101,7 @@ class TaskLayoutProjectControllerTest extends Base
         $this->container['response']
             ->expects($this->once())
             ->method('html')
-            ->willReturnCallback(function ($data) use (&$html) {
+            ->willReturnCallback(function ($data) use (&$html): void {
                 $html = $data;
             });
 
@@ -111,7 +111,7 @@ class TaskLayoutProjectControllerTest extends Base
         return $html;
     }
 
-    private function createProject()
+    private function createProject(): void
     {
         $projectModel = new ProjectModel($this->container);
         $projectUserRoleModel = new ProjectUserRoleModel($this->container);

@@ -180,9 +180,8 @@ class UserNotificationFilterModel extends Base
      * Return true if the user is the task assignee or the assignee of the subtask concerned by the event
      *
      * @access private
-     * @return boolean
      */
-    private function isAssignee(array $user, array $event_data)
+    private function isAssignee(array $user, array $event_data): bool
     {
         return $event_data['task']['owner_id'] == $user['id'] ||
                (isset($event_data['subtask']['user_id']) && $event_data['subtask']['user_id'] == $user['id']);

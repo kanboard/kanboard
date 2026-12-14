@@ -61,7 +61,7 @@ abstract class Base extends \Kanboard\Core\Base
     {
         $container = $this->container;
 
-        $this->dispatcher->addListener($event, function () use ($container, $callback) {
+        $this->dispatcher->addListener($event, function () use ($container, $callback): void {
             call_user_func($callback, $container);
         });
     }

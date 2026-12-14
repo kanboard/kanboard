@@ -29,32 +29,32 @@ function session_get($key)
     return $_SESSION[$key] ?? null;
 }
 
-function session_set($key, $value)
+function session_set($key, $value): void
 {
     $_SESSION[$key] = $value;
 }
 
-function session_remove($key)
+function session_remove($key): void
 {
     unset($_SESSION[$key]);
 }
 
-function session_exists($key)
+function session_exists($key): bool
 {
     return isset($_SESSION[$key]);
 }
 
-function session_is_true($key)
+function session_is_true($key): bool
 {
     return isset($_SESSION[$key]) && $_SESSION[$key] === true;
 }
 
-function session_merge($key, array $value)
+function session_merge($key, array $value): void
 {
     $_SESSION[$key] = array_merge($_SESSION[$key], $value);
 }
 
-function session_flush()
+function session_flush(): void
 {
     $_SESSION = [];
 }
@@ -68,7 +68,7 @@ function session_flush()
 function explode_csv_field($str)
 {
     $fields = explode(',', $str);
-    array_walk($fields, function (&$value) {
+    array_walk($fields, function (&$value): void {
         $value = trim($value);
     });
     return array_filter($fields);
@@ -80,7 +80,7 @@ function explode_csv_field($str)
  * @param string $relation
  * @param string $column
  */
-function array_merge_relation(array &$input, array &$relations, $relation, $column)
+function array_merge_relation(array &$input, array &$relations, $relation, $column): void
 {
     foreach ($input as &$row) {
         if (isset($row[$column]) && isset($relations[$row[$column]])) {

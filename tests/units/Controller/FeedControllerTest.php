@@ -51,7 +51,7 @@ class FeedControllerTest extends Base
         }
     }
 
-    private function getSessions()
+    private function getSessions(): array
     {
         return [
             'anonymous' => [],
@@ -59,7 +59,7 @@ class FeedControllerTest extends Base
         ];
     }
 
-    private function renderFeed($action, $token)
+    private function renderFeed(string $action, $token)
     {
         $this->container['request'] = new Request($this->container, ['REQUEST_METHOD' => 'GET'], ['token' => $token]);
 
@@ -71,7 +71,7 @@ class FeedControllerTest extends Base
         $this->container['response']
             ->expects($this->once())
             ->method('xml')
-            ->willReturnCallback(function ($data) use (&$xml) {
+            ->willReturnCallback(function ($data) use (&$xml): void {
                 $xml = $data;
             });
 
@@ -80,7 +80,7 @@ class FeedControllerTest extends Base
         return $xml;
     }
 
-    private function createCommentEvents()
+    private function createCommentEvents(): void
     {
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);

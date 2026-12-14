@@ -32,9 +32,8 @@ class Csv
      * CSV/SQL columns
      *
      * @access private
-     * @var array
      */
-    private $columns = [];
+    private array $columns = [];
 
     /**
      * Constructor
@@ -203,7 +202,7 @@ class Csv
      * @access private
      * @return array
      */
-    private function associateColumns(array $row)
+    private function associateColumns(array $row): array
     {
         $line = [];
         $index = 0;
@@ -227,7 +226,7 @@ class Csv
      * @access private
      * @return array
      */
-    private function filterRow(array $row)
+    private function filterRow(array $row): array
     {
         return array_filter($row);
     }

@@ -41,9 +41,9 @@ class TaskProjectDuplicationModelTest extends Base
             'priority' => 3,
         ]));
 
-        $this->container['dispatcher']->addListener(TaskModel::EVENT_CREATE_UPDATE, function () {
+        $this->container['dispatcher']->addListener(TaskModel::EVENT_CREATE_UPDATE, function (): void {
         });
-        $this->container['dispatcher']->addListener(TaskModel::EVENT_CREATE, function () {
+        $this->container['dispatcher']->addListener(TaskModel::EVENT_CREATE, function (): void {
         });
 
         // We duplicate our task to the 2nd project

@@ -82,7 +82,7 @@ class LetterAvatarProvider extends Base implements AvatarProviderInterface
         $q = $lightness < 0.5 ? $lightness * (1 + $saturation) : $lightness + $saturation - $lightness * $saturation;
         $p = 2 * $lightness - $q;
 
-        return array_map(function ($color) use ($q, $p) {
+        return array_map(function ($color) use ($q, $p): float {
             if ($color < 0) {
                 $color++;
             }

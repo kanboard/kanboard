@@ -21,7 +21,7 @@ class TwoFactorController extends UserViewController
      * @access private
      * @throws AccessForbiddenException
      */
-    private function checkCurrentUser(array $user)
+    private function checkCurrentUser(array $user): void
     {
         if ($user['id'] != $this->userSession->getId()) {
             throw new AccessForbiddenException();

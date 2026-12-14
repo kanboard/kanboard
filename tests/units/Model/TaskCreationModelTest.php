@@ -29,9 +29,9 @@ class TaskCreationModelTest extends Base
         $taskCreationModel = new TaskCreationModel($this->container);
         $taskFinderModel = new TaskFinderModel($this->container);
 
-        $this->container['dispatcher']->addListener(TaskModel::EVENT_CREATE_UPDATE, function () {
+        $this->container['dispatcher']->addListener(TaskModel::EVENT_CREATE_UPDATE, function (): void {
         });
-        $this->container['dispatcher']->addListener(TaskModel::EVENT_CREATE, function () {
+        $this->container['dispatcher']->addListener(TaskModel::EVENT_CREATE, function (): void {
         });
 
         $this->assertEquals(1, $projectModel->create(['name' => 'test']));
@@ -53,7 +53,7 @@ class TaskCreationModelTest extends Base
         $taskCreationModel = new TaskCreationModel($this->container);
         $finderModel = new TaskFinderModel($this->container);
 
-        $this->container['dispatcher']->addListener(TaskModel::EVENT_CREATE_UPDATE, function () {
+        $this->container['dispatcher']->addListener(TaskModel::EVENT_CREATE_UPDATE, function (): void {
         });
         $this->container['dispatcher']->addListener(TaskModel::EVENT_CREATE, [$this, 'onCreate']);
 

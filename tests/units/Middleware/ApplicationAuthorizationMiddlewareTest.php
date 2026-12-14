@@ -8,10 +8,7 @@ use stdClass;
 
 class ApplicationAuthorizationMiddlewareTest extends Base
 {
-    /**
-     * @var ApplicationAuthorizationMiddleware
-     */
-    private $middleware;
+    private ?ApplicationAuthorizationMiddleware $middleware = null;
     private $nextMiddleware;
 
     protected function setUp(): void

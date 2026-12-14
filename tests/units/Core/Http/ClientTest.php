@@ -30,7 +30,7 @@ class ClientTest extends Base
         return $client;
     }
 
-    private function invokePrivateMethod(Client $client, $name, array $arguments)
+    private function invokePrivateMethod(Client $client, string $name, array $arguments)
     {
         return (new ReflectionMethod($client, $name))->invokeArgs($client, $arguments);
     }
@@ -278,7 +278,7 @@ class ClientTest extends Base
         $this->container['queueManager']
             ->expects($this->exactly(2))
             ->method('push')
-            ->with($this->callback(function (HttpAsyncJob $job) {
+            ->with($this->callback(function (HttpAsyncJob $job): bool {
                 $params = $job->getJobParams();
                 return $params[1] === 'https://example.org/' && $params[5] === true;
             }));

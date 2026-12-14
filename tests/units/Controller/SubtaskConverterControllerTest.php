@@ -59,7 +59,7 @@ class SubtaskConverterControllerTest extends Base
         $this->assertEquals('Subtask', $this->container['taskFinderModel']->getById(2)['title']);
     }
 
-    private function buildRequest(array $params, $expectRedirect)
+    private function buildRequest(array $params, bool $expectRedirect): void
     {
         $this->container['request'] = new Request($this->container, ['REQUEST_METHOD' => 'GET'], $params);
 
@@ -77,7 +77,7 @@ class SubtaskConverterControllerTest extends Base
             ->method('html');
     }
 
-    private function createProject()
+    private function createProject(): void
     {
         $projectModel = new ProjectModel($this->container);
         $projectUserRoleModel = new ProjectUserRoleModel($this->container);

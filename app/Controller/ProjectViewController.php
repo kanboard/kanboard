@@ -180,7 +180,7 @@ class ProjectViewController extends BaseController
         // Remove current project from the list of the user's projects.
         $otherProjects = array_filter(
             $this->projectUserRoleModel->getActiveProjectsByUser($this->userSession->getId()),
-            static function ($projectId) use ($project) {
+            static function ($projectId) use ($project): bool {
                 return (int) $project['id'] !== $projectId;
             },
             ARRAY_FILTER_USE_KEY

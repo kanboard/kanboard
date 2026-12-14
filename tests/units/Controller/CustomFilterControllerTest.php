@@ -216,7 +216,7 @@ class CustomFilterControllerTest extends Base
         $this->assertEquals(0, $filter['is_shared'], 'a member must not create a shared filter');
     }
 
-    private function createProjectsAndFilter()
+    private function createProjectsAndFilter(): void
     {
         $this->assertEquals(2, $this->container['userModel']->create(['username' => 'victim']));
         $this->assertEquals(3, $this->container['userModel']->create(['username' => 'attacker']));
@@ -245,14 +245,14 @@ class CustomFilterControllerTest extends Base
         $this->container['response']
             ->expects($expectation)
             ->method('html')
-            ->willReturnCallback(function ($data) use ($html) {
+            ->willReturnCallback(function ($data) use ($html): void {
                 $html->value = $data;
             });
 
         return $html;
     }
 
-    private function buildRequest($method, $projectId, $filterId, array $values = [])
+    private function buildRequest(string $method, int $projectId, int $filterId, array $values = []): void
     {
         $this->container['request'] = new Request(
             $this->container,

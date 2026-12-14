@@ -124,7 +124,7 @@ class TaskCreationControllerTest extends Base
         $this->container['template'] = $this->createStub(Template::class);
         $this->container['template']
             ->method('render')
-            ->willReturnCallback(function ($template, array $templateParams = []) use ($params) {
+            ->willReturnCallback(function ($template, array $templateParams = []) use ($params): string {
                 $params[$template] = $templateParams;
                 return '';
             });
@@ -135,7 +135,7 @@ class TaskCreationControllerTest extends Base
         $this->assertSame([2 => 'Project B'], $params['task_creation/duplicate_projects']['projects_list']);
     }
 
-    private function buildRequest(array $values, $responseMethod)
+    private function buildRequest(array $values, string $responseMethod): void
     {
         $values['csrf_token'] = $this->container['token']->getCSRFToken();
 
@@ -160,7 +160,7 @@ class TaskCreationControllerTest extends Base
             ->method('html');
     }
 
-    private function createProjects()
+    private function createProjects(): void
     {
         $projectModel = new ProjectModel($this->container);
         $projectUserRoleModel = new ProjectUserRoleModel($this->container);

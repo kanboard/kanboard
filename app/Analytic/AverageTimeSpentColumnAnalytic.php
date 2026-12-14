@@ -37,7 +37,7 @@ class AverageTimeSpentColumnAnalytic extends Base
      * @param  integer $project_id
      * @return array
      */
-    private function initialize($project_id)
+    private function initialize($project_id): array
     {
         $stats = [];
         $columns = $this->columnModel->getList($project_id);
@@ -60,7 +60,7 @@ class AverageTimeSpentColumnAnalytic extends Base
      * @access private
      * @param  integer $project_id
      */
-    private function processTasks(array &$stats, $project_id)
+    private function processTasks(array &$stats, $project_id): void
     {
         $tasks = $this->getTasks($project_id);
 
@@ -79,7 +79,7 @@ class AverageTimeSpentColumnAnalytic extends Base
      *
      * @access private
      */
-    private function calculateAverage(array &$stats)
+    private function calculateAverage(array &$stats): void
     {
         foreach ($stats as &$column) {
             $this->calculateColumnAverage($column);
@@ -91,7 +91,7 @@ class AverageTimeSpentColumnAnalytic extends Base
      *
      * @access private
      */
-    private function calculateColumnAverage(array &$column)
+    private function calculateColumnAverage(array &$column): void
     {
         if ($column['count'] > 0) {
             $column['average'] = (int) ($column['time_spent'] / $column['count']);

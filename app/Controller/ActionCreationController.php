@@ -117,7 +117,7 @@ class ActionCreationController extends BaseController
      * @param  array     $values    Form values
      * @throws AccessForbiddenException
      */
-    private function doCreation(array $project, array $values)
+    private function doCreation(array $project, array $values): void
     {
         $values['project_id'] = $project['id'];
         $params = isset($values['params']) && is_array($values['params']) ? $values['params'] : [];

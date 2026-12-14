@@ -233,7 +233,7 @@ class UserViewController extends BaseController
         ]));
     }
 
-    private function canViewProfile($user_id)
+    private function canViewProfile($user_id): bool
     {
         $current_user_id = $this->userSession->getId();
 

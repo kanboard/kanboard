@@ -71,7 +71,7 @@ class SubtaskValidator extends BaseValidator
      * @access private
      * @return array
      */
-    private function commonValidationRules()
+    private function commonValidationRules(): array
     {
         return [
             new Validators\Integer('id', t('The subtask id must be an integer')),
@@ -92,7 +92,7 @@ class SubtaskValidator extends BaseValidator
      * @param  array   $rules            List of validation rules
      * @return array   $valid, $errors   [0] = Success or not, [1] = List of errors
      */
-    private function executeRules(array $values, array $rules)
+    private function executeRules(array $values, array $rules): array
     {
         $v = new Validator($values, $rules);
         $result = $v->execute();
@@ -118,9 +118,8 @@ class SubtaskValidator extends BaseValidator
      *
      * @access private
      * @param  array $values Form values
-     * @return boolean
      */
-    private function isValidAssignee(array $values)
+    private function isValidAssignee(array $values): bool
     {
         if (empty($values['user_id'])) {
             return true;

@@ -155,7 +155,7 @@ class AnalyticController extends BaseController
      * @param string $column
      * @param string $title
      */
-    private function commonAggregateMetrics($template, $column, $title)
+    private function commonAggregateMetrics(string $template, string $column, $title): void
     {
         $project = $this->getProject();
         list($from, $to) = $this->getDates();
@@ -175,7 +175,7 @@ class AnalyticController extends BaseController
         ]));
     }
 
-    private function getDates()
+    private function getDates(): array
     {
         $values = $this->request->getValues();
 

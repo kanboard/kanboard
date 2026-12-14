@@ -117,7 +117,7 @@ class ProjectDailyColumnStatsModel extends Base
      * @param  string  $field
      * @return array
      */
-    private function buildAggregate(array &$metrics, array &$columns, $field)
+    private function buildAggregate(array &$metrics, array &$columns, $field): array
     {
         $column_ids = array_keys($columns);
         $days = array_unique(array_column($metrics, 'day'));
@@ -138,7 +138,7 @@ class ProjectDailyColumnStatsModel extends Base
      * @param  string  $field
      * @return array
      */
-    private function buildRowAggregate(array &$metrics, array &$column_ids, $day, $field)
+    private function buildRowAggregate(array &$metrics, array &$column_ids, $day, $field): array
     {
         $row = [$day];
 
@@ -158,7 +158,7 @@ class ProjectDailyColumnStatsModel extends Base
      * @param  string  $field
      * @return integer
      */
-    private function findValueInMetrics(array &$metrics, $day, $column_id, $field)
+    private function findValueInMetrics(array &$metrics, $day, $column_id, $field): int
     {
         foreach ($metrics as $metric) {
             if ($metric['day'] === $day && $metric['column_id'] == $column_id) {
@@ -176,7 +176,7 @@ class ProjectDailyColumnStatsModel extends Base
      * @param  integer $project_id
      * @return array
      */
-    private function getStatsByColumns($project_id)
+    private function getStatsByColumns($project_id): array
     {
         $totals = $this->getTotalByColumns($project_id);
         $scores = $this->getScoreByColumns($project_id);
@@ -200,7 +200,7 @@ class ProjectDailyColumnStatsModel extends Base
      * @param  integer $project_id
      * @return array
      */
-    private function getScoreByColumns($project_id)
+    private function getScoreByColumns($project_id): array
     {
         $stats = $this->db->table(TaskModel::TABLE)
             ->columns('column_id', 'SUM(score) AS score')
@@ -220,7 +220,7 @@ class ProjectDailyColumnStatsModel extends Base
      * @param  integer $project_id
      * @return array
      */
-    private function getTotalByColumns($project_id)
+    private function getTotalByColumns($project_id): array
     {
         $stats = $this->db->table(TaskModel::TABLE)
             ->columns('column_id', 'COUNT(*) AS total')
@@ -238,7 +238,7 @@ class ProjectDailyColumnStatsModel extends Base
      * @access private
      * @return array
      */
-    private function getTaskStatusConfig()
+    private function getTaskStatusConfig(): array
     {
         if ($this->configModel->get('cfd_include_closed_tasks') == 1) {
             return [TaskModel::STATUS_OPEN, TaskModel::STATUS_CLOSED];

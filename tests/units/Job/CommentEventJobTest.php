@@ -21,7 +21,7 @@ class CommentEventJobTest extends Base
 
     public function testWithMissingComment()
     {
-        $this->container['dispatcher']->addListener(CommentModel::EVENT_CREATE, function () {
+        $this->container['dispatcher']->addListener(CommentModel::EVENT_CREATE, function (): void {
         });
 
         $commentEventJob = new CommentEventJob($this->container);
@@ -33,11 +33,11 @@ class CommentEventJobTest extends Base
 
     public function testTriggerEvents()
     {
-        $this->container['dispatcher']->addListener(CommentModel::EVENT_CREATE, function () {
+        $this->container['dispatcher']->addListener(CommentModel::EVENT_CREATE, function (): void {
         });
-        $this->container['dispatcher']->addListener(CommentModel::EVENT_UPDATE, function () {
+        $this->container['dispatcher']->addListener(CommentModel::EVENT_UPDATE, function (): void {
         });
-        $this->container['dispatcher']->addListener(CommentModel::EVENT_DELETE, function () {
+        $this->container['dispatcher']->addListener(CommentModel::EVENT_DELETE, function (): void {
         });
 
         $commentModel = new CommentModel($this->container);

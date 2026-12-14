@@ -16,10 +16,7 @@ class SessionHandler implements SessionHandlerInterface, SessionIdInterface, Ses
 {
     const TABLE = 'sessions';
 
-    /**
-     * @var Database
-     */
-    private $db;
+    private ?Database $db = null;
 
     public function __construct(Database $db)
     {

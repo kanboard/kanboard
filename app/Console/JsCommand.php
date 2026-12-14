@@ -27,7 +27,7 @@ class JsCommand extends BaseCommand
 {
     const CSS_DIST_PATH = 'assets/js/';
 
-    private $appFiles = [
+    private array $appFiles = [
         'assets/vendor/text-caret/index.js',
         'assets/js/polyfills/*.js',
         'assets/js/core/base.js',
@@ -55,7 +55,7 @@ class JsCommand extends BaseCommand
         'assets/js/src/Bootstrap.js'
     ];
 
-    private $vendorFiles = [
+    private array $vendorFiles = [
         'assets/vendor/jquery/jquery-3.6.1.min.js',
         'assets/vendor/jquery-ui/jquery-ui.min.js',
         'assets/vendor/jquery-ui/i18n/datepicker-*.js',

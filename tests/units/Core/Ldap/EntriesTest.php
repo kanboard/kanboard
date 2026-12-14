@@ -7,7 +7,7 @@ use Kanboard\Core\Ldap\Entries;
 
 class EntriesTest extends Base
 {
-    private $entries = [
+    private array $entries = [
         'count' => 2,
         0 => [
             'cn' => [

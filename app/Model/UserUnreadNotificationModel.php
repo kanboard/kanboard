@@ -112,7 +112,7 @@ class UserUnreadNotificationModel extends Base
         return $this->db->table(self::TABLE)->eq('user_id', $user_id)->exists();
     }
 
-    private function unserialize(&$event)
+    private function unserialize(&$event): void
     {
         $event['event_data'] = json_decode($event['event_data'], true);
         $event['title'] = $this->notificationModel->getTitleWithoutAuthor($event['event_name'], $event['event_data']);

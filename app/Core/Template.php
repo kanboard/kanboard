@@ -29,17 +29,15 @@ class Template
      * Helper object
      *
      * @access private
-     * @var Helper
      */
-    private $helper;
+    private ?Helper $helper = null;
 
     /**
      * List of template overrides
      *
      * @access private
-     * @var array
      */
-    private $overrides = [];
+    private array $overrides = [];
 
     /**
      * Template constructor

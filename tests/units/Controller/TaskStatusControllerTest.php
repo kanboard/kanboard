@@ -93,7 +93,7 @@ class TaskStatusControllerTest extends Base
         $this->assertEquals(0, $this->container['taskFinderModel']->getById(1)['is_active']);
     }
 
-    private function buildRequest($confirmation, $responseMethod = null)
+    private function buildRequest(bool $confirmation, $responseMethod = null): void
     {
         $params = ['task_id' => 1];
 
@@ -118,7 +118,7 @@ class TaskStatusControllerTest extends Base
             ->method('html');
     }
 
-    private function createProject($role)
+    private function createProject($role): void
     {
         $projectModel = new ProjectModel($this->container);
         $projectRoleModel = new ProjectRoleModel($this->container);

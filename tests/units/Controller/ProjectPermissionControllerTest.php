@@ -176,17 +176,17 @@ class ProjectPermissionControllerTest extends Base
         $this->assertSame(Role::PROJECT_MEMBER, $this->container['projectGroupRoleModel']->getGroups(1)[0]['role']);
     }
 
-    private function addUser(array $values)
+    private function addUser(array $values): void
     {
         $this->submit('addUser', $values);
     }
 
-    private function addGroup(array $values)
+    private function addGroup(array $values): void
     {
         $this->submit('addGroup', $values);
     }
 
-    private function submit($action, array $values)
+    private function submit($action, array $values): void
     {
         $values['role'] = Role::PROJECT_MEMBER;
         $values['csrf_token'] = $this->container['token']->getCSRFToken();
@@ -211,7 +211,7 @@ class ProjectPermissionControllerTest extends Base
         $controller->$action();
     }
 
-    private function createProject(array $backendUsers, array $backendGroups = [])
+    private function createProject(array $backendUsers, array $backendGroups = []): void
     {
         $projectModel = new ProjectModel($this->container);
         $projectUserRoleModel = new ProjectUserRoleModel($this->container);
@@ -223,7 +223,7 @@ class ProjectPermissionControllerTest extends Base
 
         $this->container['userManager'] = new UserManager();
         $this->container['userManager']->register(new class($backendUsers) implements UserBackendProviderInterface {
-            private $users;
+            private array $users;
 
             public function __construct(array $users)
             {

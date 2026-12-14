@@ -38,17 +38,15 @@ class Helper
      * Helper instances
      *
      * @access private
-     * @var \Pimple\Container
      */
-    private $helpers;
+    private ?Container $helpers = null;
 
     /**
      * Container instance
      *
      * @access private
-     * @var \Pimple\Container
      */
-    private $container;
+    private ?Container $container = null;
 
     /**
      * Constructor

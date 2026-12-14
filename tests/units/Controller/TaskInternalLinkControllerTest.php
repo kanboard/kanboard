@@ -25,7 +25,7 @@ class TaskInternalLinkControllerTest extends Base
         $this->container['response']
             ->expects($this->once())
             ->method('html')
-            ->willReturnCallback(function ($data) use (&$html) {
+            ->willReturnCallback(function ($data) use (&$html): void {
                 $html = $data;
             });
 
@@ -47,7 +47,7 @@ class TaskInternalLinkControllerTest extends Base
         (new TaskInternalLinkController($this->container))->edit();
     }
 
-    private function buildRequest(array $params)
+    private function buildRequest(array $params): void
     {
         $this->container['request'] = new Request($this->container, ['REQUEST_METHOD' => 'GET'], $params);
         $this->container['response'] = $this->getMockBuilder(Response::class)
@@ -56,7 +56,7 @@ class TaskInternalLinkControllerTest extends Base
             ->getMock();
     }
 
-    private function createLinkedTasks()
+    private function createLinkedTasks(): void
     {
         $projectModel = new ProjectModel($this->container);
         $projectUserRoleModel = new ProjectUserRoleModel($this->container);

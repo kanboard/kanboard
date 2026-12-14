@@ -66,9 +66,8 @@ class UserNotificationModel extends Base
      * Return true if the application role of the user allows to see the comment
      *
      * @access private
-     * @return bool
      */
-    private function canSeeComment(array $user, array $comment)
+    private function canSeeComment(array $user, array $comment): bool
     {
         $visibility = $comment['visibility'] ?? Role::APP_USER;
         $role = $user['role'] ?? '';

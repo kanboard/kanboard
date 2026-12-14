@@ -82,7 +82,7 @@ class AuthSubscriberTest extends Base
         $this->assertTrue($this->container['userLockingModel']->isLocked('admin'));
     }
 
-    private function enableTwoFactor()
+    private function enableTwoFactor(): void
     {
         $this->container['userModel']->update([
             'id' => 1,

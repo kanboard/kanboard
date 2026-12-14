@@ -98,7 +98,7 @@ class AvatarFileController extends BaseController
      * @param  string  $filename
      * @param  integer $size
      */
-    private function render($filename, $size)
+    private function render($filename, $size): void
     {
         try {
             $blob = $this->objectStorage->get($filename);

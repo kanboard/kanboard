@@ -19,17 +19,15 @@ class Router extends Base
      * Plugin name
      *
      * @access private
-     * @var string
      */
-    private $currentPluginName = '';
+    private string $currentPluginName = '';
 
     /**
      * Controller
      *
      * @access private
-     * @var string
      */
-    private $currentControllerName = '';
+    private string $currentControllerName = '';
 
     /**
      * Action

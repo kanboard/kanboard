@@ -17,11 +17,11 @@ class BatchRequestTest extends TestCase
             {"jsonrpc": "2.0", "method": "getVersion", "id": 3}
         ]');
 
-        $server->register('getVersion', function () {
+        $server->register('getVersion', function (): string {
             return '1.2.3';
         });
 
-        $server->register('getProjectById', function () {
+        $server->register('getProjectById', function (): never {
             throw new AccessDeniedException('Forbidden');
         });
 
@@ -42,11 +42,11 @@ class BatchRequestTest extends TestCase
             {"jsonrpc": "2.0", "method": "getProjectById", "id": 2}
         ]');
 
-        $server->register('getVersion', function () {
+        $server->register('getVersion', function (): string {
             return '1.2.3';
         });
 
-        $server->register('getProjectById', function () {
+        $server->register('getProjectById', function (): never {
             throw new AuthenticationFailureException('Wrong credentials');
         });
 

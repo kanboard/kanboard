@@ -19,7 +19,7 @@ class ProjectFileEventJobTest extends Base
 
     public function testWithMissingFile()
     {
-        $this->container['dispatcher']->addListener(ProjectFileModel::EVENT_CREATE, function () {
+        $this->container['dispatcher']->addListener(ProjectFileModel::EVENT_CREATE, function (): void {
         });
 
         $projectFileEventJob = new ProjectFileEventJob($this->container);
@@ -31,7 +31,7 @@ class ProjectFileEventJobTest extends Base
 
     public function testTriggerEvents()
     {
-        $this->container['dispatcher']->addListener(ProjectFileModel::EVENT_CREATE, function () {
+        $this->container['dispatcher']->addListener(ProjectFileModel::EVENT_CREATE, function (): void {
         });
 
         $projectModel = new ProjectModel($this->container);

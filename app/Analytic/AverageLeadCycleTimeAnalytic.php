@@ -52,7 +52,7 @@ class AverageLeadCycleTimeAnalytic extends Base
      * @param  string $field
      * @return float
      */
-    private function calculateAverage(array &$stats, $field)
+    private function calculateAverage(array &$stats, string $field): int
     {
         if ($stats['count'] > 0) {
             return (int) ($stats[$field] / $stats['count']);
@@ -83,7 +83,7 @@ class AverageLeadCycleTimeAnalytic extends Base
      * @param  array  &$task
      * @return integer
      */
-    private function calculateCycleTime(array &$task)
+    private function calculateCycleTime(array &$task): int
     {
         $end = (int) $task['date_completed'] ?: time();
         $start = (int) $task['date_started'];

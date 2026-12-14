@@ -57,7 +57,7 @@ class UserMentionJob extends BaseJob
         $users = [];
 
         if ($text !== null && preg_match_all('/@([^\s,!:?]+)/', $text, $matches)) {
-            array_walk($matches[1], function (&$username) {
+            array_walk($matches[1], function (&$username): void {
                 $username = rtrim($username, '.');
             });
             $users = $this->db->table(UserModel::TABLE)

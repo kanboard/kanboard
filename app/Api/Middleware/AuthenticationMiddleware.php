@@ -80,9 +80,8 @@ class AuthenticationMiddleware extends Base implements MiddlewareInterface
      * @access public
      * @param  string  $username
      * @param  string  $password
-     * @return boolean
      */
-    private function isAppAuthenticated($username, $password)
+    private function isAppAuthenticated($username, $password): bool
     {
         $token = $this->getApiToken();
 

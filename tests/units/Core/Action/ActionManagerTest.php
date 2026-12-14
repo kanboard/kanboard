@@ -213,7 +213,7 @@ class ActionManagerTest extends Base
         ]));
 
         $actionManager->attachEvents();
-        $this->dispatcher->addListener(TaskModel::EVENT_CREATE, function () {
+        $this->dispatcher->addListener(TaskModel::EVENT_CREATE, function (): void {
         });
 
         $listeners = $this->dispatcher->getListeners(TaskModel::EVENT_CREATE);

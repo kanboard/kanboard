@@ -122,7 +122,7 @@ class TaskBulkMoveColumnControllerTest extends Base
         (new TaskBulkMoveColumnController($this->container))->save();
     }
 
-    private function createProjectWithOnlyAssignedMoveRestriction()
+    private function createProjectWithOnlyAssignedMoveRestriction(): void
     {
         $userModel = new UserModel($this->container);
         $this->assertEquals(2, $userModel->create(['username' => 'restricted']));
@@ -148,7 +148,7 @@ class TaskBulkMoveColumnControllerTest extends Base
         ];
     }
 
-    private function buildRequest(array $values, $responseMethod = null)
+    private function buildRequest(array $values, $responseMethod = null): void
     {
         $values['csrf_token'] = $this->container['token']->getCSRFToken();
 
@@ -169,7 +169,7 @@ class TaskBulkMoveColumnControllerTest extends Base
             ->method('redirect');
     }
 
-    private function createProjects()
+    private function createProjects(): void
     {
         $projectModel = new ProjectModel($this->container);
         $projectUserRoleModel = new ProjectUserRoleModel($this->container);

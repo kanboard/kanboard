@@ -56,10 +56,8 @@ class Client extends Base
 
     /**
      * Refuse connections to non-public IP addresses
-     *
-     * @var bool
      */
-    private $blockPrivateNetworks = false;
+    private bool $blockPrivateNetworks = false;
 
     /**
      * Get a client that only connects to publicly routable IP addresses
@@ -414,7 +412,7 @@ class Client extends Base
      * @param  bool       $followRedirects
      * @return array
      */
-    private function getContext($method, $content, array $headers, $raiseForErrors = false, $followRedirects = true)
+    private function getContext($method, $content, array $headers, $raiseForErrors = false, $followRedirects = true): array
     {
         $default_headers = [
             'User-Agent: '.self::HTTP_USER_AGENT,
@@ -456,7 +454,7 @@ class Client extends Base
         return $context;
     }
 
-    private function getStatusCode(array $lines)
+    private function getStatusCode(array $lines): int
     {
         $status = 200;
 
@@ -490,7 +488,7 @@ class Client extends Base
      * @param  bool   $curlAvailable      Whether the cURL extension is loaded
      * @return string
      */
-    private static function selectBackend($configuredBackend, $curlAvailable)
+    private static function selectBackend($configuredBackend, bool $curlAvailable): string
     {
         if (strtolower(trim((string) $configuredBackend)) === 'socket') {
             return 'socket';
@@ -644,7 +642,7 @@ class Client extends Base
      * @param  string     $url
      * @return string|null
      */
-    private function getUrlHost($url)
+    private function getUrlHost($url): ?string
     {
         $components = parse_url(trim($url));
 
@@ -668,9 +666,8 @@ class Client extends Base
      *
      * @access private
      * @param  string     $host
-     * @return bool
      */
-    private function isNumericHost($host)
+    private function isNumericHost($host): bool
     {
         $labels = explode('.', $host);
         return preg_match('/^(0x[0-9a-f]*|[0-9]+)$/i', end($labels)) === 1;
@@ -683,7 +680,7 @@ class Client extends Base
      * @param  string     $packedAddress
      * @return string|null Packed IPv4 address
      */
-    private function getEmbeddedIPv4Address($packedAddress)
+    private function getEmbeddedIPv4Address($packedAddress): ?string
     {
         $prefix = substr($packedAddress, 0, 12);
 
@@ -710,7 +707,7 @@ class Client extends Base
      * @param  string[]   $networks
      * @return bool
      */
-    private function isPackedAddressInNetworks($packedAddress, array $networks)
+    private function isPackedAddressInNetworks($packedAddress, array $networks): bool
     {
         foreach ($networks as $network) {
             list($subnet, $prefixLength) = explode('/', $network);
@@ -746,7 +743,7 @@ class Client extends Base
      * @param  string     $ipAddress
      * @return string
      */
-    private function getCurlConnectTo($ipAddress)
+    private function getCurlConnectTo($ipAddress): string
     {
         return '::'.(str_contains($ipAddress, ':') ? '['.$ipAddress.']' : $ipAddress).':';
     }
@@ -763,7 +760,7 @@ class Client extends Base
      * @param  string     $ipAddress
      * @return array      [url, headers, TLS peer name]
      */
-    private function getPinnedSocketRequest($url, array $headers, $ipAddress)
+    private function getPinnedSocketRequest(string $url, array $headers, $ipAddress): array
     {
         $components = parse_url($url);
         $port = isset($components['port']) ? ':'.$components['port'] : '';
@@ -778,7 +775,7 @@ class Client extends Base
         $pinnedUrl .= $components['path'] ?? '/';
         $pinnedUrl .= isset($components['query']) ? '?'.$components['query'] : '';
 
-        $headers = array_values(array_filter($headers, function ($header) {
+        $headers = array_values(array_filter($headers, function ($header): bool {
             return stripos(ltrim($header), 'host:') !== 0;
         }));
 

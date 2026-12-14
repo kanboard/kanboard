@@ -29,7 +29,7 @@ class BootstrapMiddleware extends BaseMiddleware
      *
      * @access private
      */
-    private function sendHeaders()
+    private function sendHeaders(): void
     {
         $this->response->withContentSecurityPolicy($this->container['cspRules']);
         $this->response->withSecurityHeaders();

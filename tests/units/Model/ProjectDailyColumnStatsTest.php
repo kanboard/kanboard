@@ -257,7 +257,7 @@ class ProjectDailyColumnStatsTest extends Base
         $this->assertSame($expected, $projectDailyColumnStats->getAggregatedMetrics(1, '2016-01-16', '2016-01-18', 'score'));
     }
 
-    private function createTasks($column_id, $score, $is_active)
+    private function createTasks(int $column_id, int $score, int $is_active): void
     {
         $taskCreationModel = new TaskCreationModel($this->container);
         $this->assertNotFalse($taskCreationModel->create(['project_id' => 1, 'title' => 'test', 'column_id' => $column_id, 'score' => $score, 'is_active' => $is_active]));

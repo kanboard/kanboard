@@ -43,7 +43,7 @@ class ProjectRoleRestrictionControllerTest extends Base
         (new ProjectRoleRestrictionController($this->container))->save();
     }
 
-    private function buildRequest(array $values, $redirectExpectation)
+    private function buildRequest(array $values, $redirectExpectation): void
     {
         $this->container['request'] = new Request(
             $this->container,
@@ -66,7 +66,7 @@ class ProjectRoleRestrictionControllerTest extends Base
             ->method('redirect');
     }
 
-    private function createProjects()
+    private function createProjects(): void
     {
         $projectModel = new ProjectModel($this->container);
         $projectRoleModel = new ProjectRoleModel($this->container);

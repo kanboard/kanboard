@@ -46,7 +46,7 @@ class TranslatorTest extends Base
 
     public function testLoadingAllLanguages()
     {
-        $languageCodes = array_map(function ($value) {
+        $languageCodes = array_map(function ($value): string {
             return basename($value);
         }, glob(Translator::getDefaultFolder().DIRECTORY_SEPARATOR.'*', GLOB_ONLYDIR));
 

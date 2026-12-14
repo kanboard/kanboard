@@ -18,9 +18,8 @@ class EventManager
      * Extended events
      *
      * @access private
-     * @var array
      */
-    private $events = [];
+    private array $events = [];
 
     /**
      * Add new event

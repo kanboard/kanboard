@@ -523,7 +523,7 @@ class ICalendarControllerTest extends Base
     /**
      * Get the unfolded lines of a component
      */
-    private function getComponent($uid)
+    private function getComponent(string $uid)
     {
         $pattern = '/BEGIN:(VEVENT|VTODO)\r\nUID:'.preg_quote($uid, '/').'@[^\r]+\r\n.*?END:\1\r\n/s';
         $this->assertSame(1, preg_match($pattern, $this->calendar, $matches), 'Component not found: '.$uid);
@@ -531,7 +531,7 @@ class ICalendarControllerTest extends Base
         return str_replace("\r\n ", '', $matches[0]);
     }
 
-    private function createFixtures()
+    private function createFixtures(): void
     {
         $this->assertEquals(2, $this->container['userModel']->create(['username' => 'user1']));
         $this->assertTrue($this->container['userModel']->enablePublicAccess(2));
@@ -545,7 +545,7 @@ class ICalendarControllerTest extends Base
         $this->assertEquals(2, $this->createTask(2, 'Private task', 1));
     }
 
-    private function createTask($projectId, $title, $ownerId)
+    private function createTask(int $projectId, string $title, int $ownerId)
     {
         return $this->container['taskCreationModel']->create([
             'project_id' => $projectId,
@@ -556,7 +556,7 @@ class ICalendarControllerTest extends Base
         ]);
     }
 
-    private function createTaskWithoutDates($projectId, $title, $ownerId)
+    private function createTaskWithoutDates(int $projectId, string $title, int $ownerId)
     {
         return $this->container['taskCreationModel']->create([
             'project_id' => $projectId,
@@ -565,7 +565,7 @@ class ICalendarControllerTest extends Base
         ]);
     }
 
-    private function renderCalendar(array $params, array $server = [])
+    private function renderCalendar(array $params, array $server = []): ICalendarController
     {
         $this->container['request'] = new Request($this->container, ['REQUEST_METHOD' => 'GET'] + $server, $params);
 
@@ -577,7 +577,7 @@ class ICalendarControllerTest extends Base
         $this->container['response']
             ->expects($this->once())
             ->method('ical')
-            ->willReturnCallback(function ($calendar) {
+            ->willReturnCallback(function ($calendar): void {
                 $this->calendar = $calendar;
             });
 

@@ -117,7 +117,7 @@ abstract class Base extends TestCase
 
         $this->container->register(new ActionProvider);
 
-        $this->container['flash'] = function ($c) {
+        $this->container['flash'] = function ($c): FlashMessage {
             return new FlashMessage($c);
         };
 

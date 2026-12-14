@@ -88,7 +88,7 @@ class UserViewControllerTest extends Base
         $this->getProfile(2, 1, false);
     }
 
-    private function getProfile($viewer_id, $user_id, $visible = true)
+    private function getProfile(int $viewer_id, int $user_id, bool $visible = true)
     {
         $this->container['userSession']->initialize($this->container['userModel']->getById($viewer_id));
 
@@ -106,7 +106,7 @@ class UserViewControllerTest extends Base
         $this->container['response']
             ->expects($visible ? $this->once() : $this->never())
             ->method('html')
-            ->willReturnCallback(function ($data) use (&$html) {
+            ->willReturnCallback(function ($data) use (&$html): void {
                 $html = $data;
             });
 
@@ -115,7 +115,7 @@ class UserViewControllerTest extends Base
         return $html;
     }
 
-    private function createUsers()
+    private function createUsers(): void
     {
         $userModel = new UserModel($this->container);
 

@@ -14,7 +14,7 @@ use Kanboard\Core\Security\Role;
  */
 class ProjectUserOverviewController extends BaseController
 {
-    private function common()
+    private function common(): array
     {
         $user_id = $this->request->getIntegerParam('user_id', UserModel::EVERYBODY_ID);
 
@@ -27,7 +27,7 @@ class ProjectUserOverviewController extends BaseController
         return [$user_id, $project_ids, $this->userModel->getActiveUsersList(true)];
     }
 
-    private function role($role, $action, $title, $title_user)
+    private function role($role, string $action, $title, string $title_user): void
     {
         list($user_id, $project_ids, $users) = $this->common();
 
@@ -53,7 +53,7 @@ class ProjectUserOverviewController extends BaseController
         ]));
     }
 
-    private function tasks($is_active, $action, $title, $title_user)
+    private function tasks($is_active, string $action, $title, string $title_user): void
     {
         list($user_id, $project_ids, $users) = $this->common();
 

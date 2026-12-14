@@ -259,7 +259,7 @@ class TaskBulkChangePropertyControllerTest extends Base
         }
     }
 
-    private function buildRequest(array $values, $responseMethod = null)
+    private function buildRequest(array $values, $responseMethod = null): void
     {
         $values['csrf_token'] = $this->container['token']->getCSRFToken();
 
@@ -280,7 +280,7 @@ class TaskBulkChangePropertyControllerTest extends Base
             ->method('redirect');
     }
 
-    private function createProjectWithCustomRole($rule)
+    private function createProjectWithCustomRole($rule): void
     {
         $userModel = new UserModel($this->container);
         $this->assertEquals(2, $userModel->create(['username' => 'restricted']));
@@ -305,7 +305,7 @@ class TaskBulkChangePropertyControllerTest extends Base
         ];
     }
 
-    private function createProjects()
+    private function createProjects(): void
     {
         $projectModel = new ProjectModel($this->container);
         $projectUserRoleModel = new ProjectUserRoleModel($this->container);
