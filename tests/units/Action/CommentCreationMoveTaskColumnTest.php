@@ -12,7 +12,7 @@ use Kanboard\Action\CommentCreationMoveTaskColumn;
 
 class CommentCreationMoveTaskColumnTest extends Base
 {
-    public function testSuccess()
+    public function testSuccess(): void
     {
         $_SESSION['user'] = ['id' => 1];
 
@@ -38,7 +38,7 @@ class CommentCreationMoveTaskColumnTest extends Base
         $this->assertEquals('Moved to column Ready', $comment['comment']);
     }
 
-    public function testWithUserNotLogged()
+    public function testWithUserNotLogged(): void
     {
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);

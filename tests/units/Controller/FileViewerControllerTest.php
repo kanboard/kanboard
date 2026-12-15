@@ -16,7 +16,7 @@ use KanboardTests\units\Base;
 
 class FileViewerControllerTest extends Base
 {
-    public function testDownloadTaskFileWithTheProjectIdOfAnotherProject()
+    public function testDownloadTaskFileWithTheProjectIdOfAnotherProject(): void
     {
         $this->createFixtures();
         $this->buildRequest(['project_id' => 1, 'task_id' => 1, 'file_id' => 1]);
@@ -28,7 +28,7 @@ class FileViewerControllerTest extends Base
         $controller->download();
     }
 
-    public function testDownloadTaskFileWithTheProjectIdOfTheTask()
+    public function testDownloadTaskFileWithTheProjectIdOfTheTask(): void
     {
         $this->createFixtures();
         $this->buildRequest(['project_id' => 2, 'task_id' => 1, 'file_id' => 1]);
@@ -38,7 +38,7 @@ class FileViewerControllerTest extends Base
         $controller->download();
     }
 
-    public function testDownloadTaskFileWithoutProjectId()
+    public function testDownloadTaskFileWithoutProjectId(): void
     {
         $this->createFixtures();
         $this->buildRequest(['task_id' => 1, 'file_id' => 1]);
@@ -48,7 +48,7 @@ class FileViewerControllerTest extends Base
         $controller->download();
     }
 
-    public function testDownloadProjectFileWithoutProjectId()
+    public function testDownloadProjectFileWithoutProjectId(): void
     {
         $this->createFixtures();
 
@@ -64,7 +64,7 @@ class FileViewerControllerTest extends Base
         $controller->download();
     }
 
-    public function testBrowserSandboxesSvgFile()
+    public function testBrowserSandboxesSvgFile(): void
     {
         $this->createFixtures();
 
@@ -92,7 +92,7 @@ class FileViewerControllerTest extends Base
         $controller->browser();
     }
 
-    public function testBrowserDoesNotSandboxPdfFile()
+    public function testBrowserDoesNotSandboxPdfFile(): void
     {
         $this->createFixtures();
 

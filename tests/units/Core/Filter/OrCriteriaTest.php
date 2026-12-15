@@ -13,7 +13,7 @@ use Kanboard\Model\UserModel;
 
 class OrCriteriaTest extends Base
 {
-    public function testWithSameFilter()
+    public function testWithSameFilter(): void
     {
         $taskFinder = new TaskFinderModel($this->container);
         $taskCreation = new TaskCreationModel($this->container);
@@ -36,7 +36,7 @@ class OrCriteriaTest extends Base
         $this->assertCount(2, $query->findAll());
     }
 
-    public function testWithDifferentFilter()
+    public function testWithDifferentFilter(): void
     {
         $taskFinder = new TaskFinderModel($this->container);
         $taskCreation = new TaskCreationModel($this->container);

@@ -11,7 +11,7 @@ use KanboardTests\units\Base;
 
 class ProjectActionDuplicationControllerTest extends Base
 {
-    public function testSaveSkipsActionsWithDestinationProjectWhereUserCannotCreateTasks()
+    public function testSaveSkipsActionsWithDestinationProjectWhereUserCannotCreateTasks(): void
     {
         $this->assertEquals(2, $this->container['userModel']->create(['username' => 'user']));
 

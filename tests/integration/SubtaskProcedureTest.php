@@ -6,7 +6,7 @@ class SubtaskProcedureTest extends BaseProcedureTest
 {
     protected $projectName = 'My project to test subtasks';
 
-    public function testAll()
+    public function testAll(): void
     {
         $this->assertCreateTeamProject();
         $this->assertCreateTask();
@@ -17,14 +17,14 @@ class SubtaskProcedureTest extends BaseProcedureTest
         $this->assertRemoveSubtask();
     }
 
-    public function assertGetSubtask()
+    public function assertGetSubtask(): void
     {
         $subtask = $this->app->getSubtask($this->subtaskId);
         $this->assertEquals($this->taskId, $subtask['task_id']);
         $this->assertEquals('subtask #1', $subtask['title']);
     }
 
-    public function assertUpdateSubtask()
+    public function assertUpdateSubtask(): void
     {
         $this->assertTrue($this->app->execute('updateSubtask', [
             'id' => $this->subtaskId,
@@ -36,14 +36,14 @@ class SubtaskProcedureTest extends BaseProcedureTest
         $this->assertEquals('test', $subtask['title']);
     }
 
-    public function assertGetAllSubtasks()
+    public function assertGetAllSubtasks(): void
     {
         $subtasks = $this->app->getAllSubtasks($this->taskId);
         $this->assertCount(1, $subtasks);
         $this->assertEquals('test', $subtasks[0]['title']);
     }
 
-    public function assertRemoveSubtask()
+    public function assertRemoveSubtask(): void
     {
         $this->assertTrue($this->app->removeSubtask($this->subtaskId));
 
@@ -51,7 +51,7 @@ class SubtaskProcedureTest extends BaseProcedureTest
         $this->assertCount(0, $subtasks);
     }
 
-    public function testUpdateSubtaskCannotModifySubtaskFromAnotherProjectWithForgedTaskId()
+    public function testUpdateSubtaskCannotModifySubtaskFromAnotherProjectWithForgedTaskId(): void
     {
         $projectIdA = $this->manager->createProject([
             'name' => 'Project A',
@@ -87,7 +87,7 @@ class SubtaskProcedureTest extends BaseProcedureTest
         $this->assertEquals('Project B subtask', $subtask['title']);
     }
 
-    public function testSubtaskCannotBeAssignedToSomebodyOutsideOfTheProject()
+    public function testSubtaskCannotBeAssignedToSomebodyOutsideOfTheProject(): void
     {
         $projectId = $this->manager->createProject([
             'name' => 'Project with a subtask assignee',

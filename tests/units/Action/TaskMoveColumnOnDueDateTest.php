@@ -12,7 +12,7 @@ use Kanboard\Model\TaskModel;
 
 class TaskMoveColumnOnDueDateTest extends Base
 {
-    public function testAction()
+    public function testAction(): void
     {
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);

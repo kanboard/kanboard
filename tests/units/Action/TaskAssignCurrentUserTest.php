@@ -12,7 +12,7 @@ use Kanboard\Action\TaskAssignCurrentUser;
 
 class TaskAssignCurrentUserTest extends Base
 {
-    public function testChangeUser()
+    public function testChangeUser(): void
     {
         $_SESSION['user'] = ['id' => 1];
 
@@ -35,7 +35,7 @@ class TaskAssignCurrentUserTest extends Base
         $this->assertEquals(1, $task['owner_id']);
     }
 
-    public function testWithNoUserSession()
+    public function testWithNoUserSession(): void
     {
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);

@@ -30,7 +30,7 @@ class EntryTest extends Base
         2 => 'samaccountname',
     ];
 
-    public function testGetAll()
+    public function testGetAll(): void
     {
         $expected = [
             'user1@localhost',
@@ -43,7 +43,7 @@ class EntryTest extends Base
         $this->assertEmpty($entry->getAll('broken'));
     }
 
-    public function testGetFirst()
+    public function testGetFirst(): void
     {
         $entry = new Entry($this->entry);
         $this->assertEquals('user1@localhost', $entry->getFirstValue('mail'));
@@ -52,7 +52,7 @@ class EntryTest extends Base
         $this->assertEquals('default', $entry->getFirstValue('broken', 'default'));
     }
 
-    public function testGetDn()
+    public function testGetDn(): void
     {
         $entry = new Entry($this->entry);
         $this->assertEquals('uid=my_user,ou=People,dc=kanboard,dc=local', $entry->getDn());
@@ -61,7 +61,7 @@ class EntryTest extends Base
         $this->assertEquals('', $entry->getDn());
     }
 
-    public function testHasValue()
+    public function testHasValue(): void
     {
         $entry = new Entry($this->entry);
         $this->assertTrue($entry->hasValue('mail', 'user2@localhost'));

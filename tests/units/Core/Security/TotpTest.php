@@ -9,7 +9,7 @@ class TotpTest extends Base
 {
     const RFC_SECRET = 'GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ';
 
-    public function testHotpWithRfc4226Vectors()
+    public function testHotpWithRfc4226Vectors(): void
     {
         $totp = new Totp;
         $expected = ['755224', '287082', '359152', '969429', '338314', '254676', '287922', '162583', '399871', '520489'];
@@ -19,7 +19,7 @@ class TotpTest extends Base
         }
     }
 
-    public function testVerifyWithRfc6238Vectors()
+    public function testVerifyWithRfc6238Vectors(): void
     {
         $totp = new Totp;
         $vectors = [
@@ -36,7 +36,7 @@ class TotpTest extends Base
         }
     }
 
-    public function testVerifyTimeWindow()
+    public function testVerifyTimeWindow(): void
     {
         $totp = new Totp;
         $timestamp = 1234567890;
@@ -50,7 +50,7 @@ class TotpTest extends Base
         $this->assertFalse($totp->verify(self::RFC_SECRET, $code, $timestamp + 30, 0));
     }
 
-    public function testVerifyRejectsInvalidCodes()
+    public function testVerifyRejectsInvalidCodes(): void
     {
         $totp = new Totp;
         $secret = $totp->generateSecret();
@@ -60,7 +60,7 @@ class TotpTest extends Base
         $this->assertFalse($totp->verify($secret, 'abcdef'));
     }
 
-    public function testBase32Decode()
+    public function testBase32Decode(): void
     {
         $totp = new Totp;
 
@@ -70,7 +70,7 @@ class TotpTest extends Base
         $this->assertSame('', $totp->base32Decode(''));
     }
 
-    public function testGenerateSecret()
+    public function testGenerateSecret(): void
     {
         $totp = new Totp;
         $secret = $totp->generateSecret();
@@ -80,7 +80,7 @@ class TotpTest extends Base
         $this->assertSame(10, strlen($totp->base32Decode($secret)));
     }
 
-    public function testGetKeyUri()
+    public function testGetKeyUri(): void
     {
         $totp = new Totp;
 

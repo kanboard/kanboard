@@ -13,7 +13,7 @@ use Kanboard\Action\TaskMoveAnotherProject;
 
 class TaskMoveAnotherProjectTest extends Base
 {
-    public function testSuccess()
+    public function testSuccess(): void
     {
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
@@ -45,7 +45,7 @@ class TaskMoveAnotherProjectTest extends Base
         $this->assertEquals(5, $task['column_id']);
     }
 
-    public function testWithWrongColumn()
+    public function testWithWrongColumn(): void
     {
         $projectModel = new ProjectModel($this->container);
 

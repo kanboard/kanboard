@@ -8,7 +8,7 @@ use Kanboard\Model\UserModel;
 
 class RememberMeSessionModelTest extends Base
 {
-    public function testRemoveAll()
+    public function testRemoveAll(): void
     {
         $userModel = new UserModel($this->container);
         $rememberMeSessionModel = new RememberMeSessionModel($this->container);
@@ -28,7 +28,7 @@ class RememberMeSessionModelTest extends Base
         $this->assertCount(1, $rememberMeSessionModel->getAll(2));
     }
 
-    public function testRemoveAllOnPasswordChange()
+    public function testRemoveAllOnPasswordChange(): void
     {
         $userModel = new UserModel($this->container);
         $rememberMeSessionModel = new RememberMeSessionModel($this->container);
@@ -44,7 +44,7 @@ class RememberMeSessionModelTest extends Base
         $this->assertCount(0, $rememberMeSessionModel->getAll(1));
     }
 
-    public function testRemoveAllOnTwoFactorChange()
+    public function testRemoveAllOnTwoFactorChange(): void
     {
         $userModel = new UserModel($this->container);
         $rememberMeSessionModel = new RememberMeSessionModel($this->container);

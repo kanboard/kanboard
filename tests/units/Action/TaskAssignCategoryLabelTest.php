@@ -12,7 +12,7 @@ use Kanboard\Action\TaskAssignCategoryLabel;
 
 class TaskAssignCategoryLabelTest extends Base
 {
-    public function testChangeCategory()
+    public function testChangeCategory(): void
     {
         $categoryModel = new CategoryModel($this->container);
         $projectModel = new ProjectModel($this->container);
@@ -38,7 +38,7 @@ class TaskAssignCategoryLabelTest extends Base
         $this->assertEquals(1, $task['category_id']);
     }
 
-    public function testWithWrongLabel()
+    public function testWithWrongLabel(): void
     {
         $categoryModel = new CategoryModel($this->container);
         $projectModel = new ProjectModel($this->container);
@@ -59,7 +59,7 @@ class TaskAssignCategoryLabelTest extends Base
         $this->assertFalse($action->execute($event, 'test.event'));
     }
 
-    public function testWithExistingCategory()
+    public function testWithExistingCategory(): void
     {
         $categoryModel = new CategoryModel($this->container);
         $projectModel = new ProjectModel($this->container);

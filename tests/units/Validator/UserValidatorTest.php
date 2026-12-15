@@ -8,7 +8,7 @@ use Kanboard\Core\Security\Role;
 
 class UserValidatorTest extends Base
 {
-    public function testValidatePasswordModification()
+    public function testValidatePasswordModification(): void
     {
         $userValidator = new UserValidator($this->container);
 

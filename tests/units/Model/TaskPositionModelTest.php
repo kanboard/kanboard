@@ -14,7 +14,7 @@ use Kanboard\Model\SwimlaneModel;
 
 class TaskPositionModelTest extends Base
 {
-    public function testGetTaskProgression()
+    public function testGetTaskProgression(): void
     {
         $taskModel = new TaskModel($this->container);
         $taskStatusModel = new TaskStatusModel($this->container);
@@ -41,7 +41,7 @@ class TaskPositionModelTest extends Base
         $this->assertEquals(100, $taskModel->getProgress($taskFinderModel->getById(1), $columnModel->getList(1)));
     }
 
-    public function testMoveTaskToWrongPosition()
+    public function testMoveTaskToWrongPosition(): void
     {
         $taskPositionModel = new TaskPositionModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
@@ -68,7 +68,7 @@ class TaskPositionModelTest extends Base
         $this->assertEquals(2, $task['position']);
     }
 
-    public function testMoveTaskToGreaterPosition()
+    public function testMoveTaskToGreaterPosition(): void
     {
         $taskPositionModel = new TaskPositionModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
@@ -95,7 +95,7 @@ class TaskPositionModelTest extends Base
         $this->assertEquals(1, $task['position']);
     }
 
-    public function testMoveTaskToEmptyColumn()
+    public function testMoveTaskToEmptyColumn(): void
     {
         $taskPositionModel = new TaskPositionModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
@@ -122,7 +122,7 @@ class TaskPositionModelTest extends Base
         $this->assertEquals(1, $task['position']);
     }
 
-    public function testMoveTaskToAnotherColumn()
+    public function testMoveTaskToAnotherColumn(): void
     {
         $taskPositionModel = new TaskPositionModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
@@ -185,7 +185,7 @@ class TaskPositionModelTest extends Base
         $this->assertEquals(3, $task['position']);
     }
 
-    public function testMoveTaskTop()
+    public function testMoveTaskTop(): void
     {
         $taskPositionModel = new TaskPositionModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
@@ -223,7 +223,7 @@ class TaskPositionModelTest extends Base
         $this->assertEquals(1, $task['position']);
     }
 
-    public function testMoveTaskBottom()
+    public function testMoveTaskBottom(): void
     {
         $taskPositionModel = new TaskPositionModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
@@ -261,7 +261,7 @@ class TaskPositionModelTest extends Base
         $this->assertEquals(3, $task['position']);
     }
 
-    public function testMovePosition()
+    public function testMovePosition(): void
     {
         $taskPositionModel = new TaskPositionModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
@@ -414,7 +414,7 @@ class TaskPositionModelTest extends Base
         $this->assertEquals($task_per_column + 1, $taskFinderModel->countByColumnId(1, 4));
     }
 
-    public function testMoveTaskSwimlane()
+    public function testMoveTaskSwimlane(): void
     {
         $taskPositionModel = new TaskPositionModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
@@ -521,7 +521,7 @@ class TaskPositionModelTest extends Base
         $this->assertEquals(1, $task['swimlane_id']);
     }
 
-    public function testEvents()
+    public function testEvents(): void
     {
         $taskPositionModel = new TaskPositionModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
@@ -590,7 +590,7 @@ class TaskPositionModelTest extends Base
         $this->assertCount(3, $called);
     }
 
-    public function onMoveColumn($event)
+    public function onMoveColumn($event): void
     {
         $this->assertInstanceOf('Kanboard\Event\TaskEvent', $event);
 
@@ -602,7 +602,7 @@ class TaskPositionModelTest extends Base
         $this->assertEquals(1, $event_data['project_id']);
     }
 
-    public function onMovePosition($event)
+    public function onMovePosition($event): void
     {
         $this->assertInstanceOf('Kanboard\Event\TaskEvent', $event);
 
@@ -614,7 +614,7 @@ class TaskPositionModelTest extends Base
         $this->assertEquals(1, $event_data['project_id']);
     }
 
-    public function onMoveSwimlane($event)
+    public function onMoveSwimlane($event): void
     {
         $this->assertInstanceOf('Kanboard\Event\TaskEvent', $event);
 
@@ -627,7 +627,7 @@ class TaskPositionModelTest extends Base
         $this->assertEquals(2, $event_data['swimlane_id']);
     }
 
-    public function testMoveRejectsReferencesFromAnotherProject()
+    public function testMoveRejectsReferencesFromAnotherProject(): void
     {
         $taskPositionModel = new TaskPositionModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);

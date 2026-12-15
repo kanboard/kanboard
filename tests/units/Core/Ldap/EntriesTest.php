@@ -29,7 +29,7 @@ class EntriesTest extends Base
         ],
     ];
 
-    public function testGetAll()
+    public function testGetAll(): void
     {
         $entries = new Entries([]);
         $this->assertEmpty($entries->getAll());
@@ -42,7 +42,7 @@ class EntriesTest extends Base
         $this->assertEquals('Kanboard Users', $result[1]->getFirstValue('cn'));
     }
 
-    public function testGetFirst()
+    public function testGetFirst(): void
     {
         $entries = new Entries([]);
         $this->assertEquals('', $entries->getFirstEntry()->getDn());

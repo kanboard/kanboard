@@ -48,7 +48,7 @@ class LdapGroupTest extends Base
             ->getMock();
     }
 
-    public function testGetGroups()
+    public function testGetGroups(): void
     {
         $entries = new Entries([
             'count' => 2,
@@ -112,7 +112,7 @@ class LdapGroupTest extends Base
         $this->assertEquals('CN=Kanboard Users,CN=Users,DC=kanboard,DC=local', $groups[1]->getExternalId());
     }
 
-    public function testGetGroupsWithNoResult()
+    public function testGetGroupsWithNoResult(): void
     {
         $entries = new Entries([]);
 
@@ -149,7 +149,7 @@ class LdapGroupTest extends Base
         $this->assertCount(0, $groups);
     }
 
-    public function testGetBaseDnNotConfigured()
+    public function testGetBaseDnNotConfigured(): void
     {
         $this->expectException('\LogicException');
 

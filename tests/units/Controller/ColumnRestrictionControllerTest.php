@@ -13,7 +13,7 @@ use KanboardTests\units\Base;
 
 class ColumnRestrictionControllerTest extends Base
 {
-    public function testSave()
+    public function testSave(): void
     {
         $this->createProjects();
         $this->buildRequest(1, 1, $this->once());
@@ -25,7 +25,7 @@ class ColumnRestrictionControllerTest extends Base
         $this->assertEquals(1, $restrictions[0]['column_id']);
     }
 
-    public function testSaveWithColumnOfAnotherProjectIsForbidden()
+    public function testSaveWithColumnOfAnotherProjectIsForbidden(): void
     {
         $this->createProjects();
         $this->buildRequest(1, 5, $this->never());
@@ -34,7 +34,7 @@ class ColumnRestrictionControllerTest extends Base
         (new ColumnRestrictionController($this->container))->save();
     }
 
-    public function testSaveWithRoleOfAnotherProjectIsForbidden()
+    public function testSaveWithRoleOfAnotherProjectIsForbidden(): void
     {
         $this->createProjects();
         $this->buildRequest(2, 1, $this->never());

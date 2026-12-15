@@ -30,7 +30,7 @@ class TwoFactorControllerTest extends Base
         $this->container['userSession']->initialize($this->container['userModel']->getById(1));
     }
 
-    public function testCheckWithValidCode()
+    public function testCheckWithValidCode(): void
     {
         $this->container['userLockingModel']->incrementFailedLogin('admin');
         $this->container['userLockingModel']->incrementFailedLogin('admin');
@@ -42,7 +42,7 @@ class TwoFactorControllerTest extends Base
         $this->assertSame(0, $this->container['userLockingModel']->getFailedLogin('admin'));
     }
 
-    public function testCheckWithInvalidCode()
+    public function testCheckWithInvalidCode(): void
     {
         $this->expectRedirect('TwoFactorController', 'code');
         $this->submit(['code' => self::INVALID_CODE]);
@@ -52,7 +52,7 @@ class TwoFactorControllerTest extends Base
         $this->assertFalse($this->container['userLockingModel']->isLocked('admin'));
     }
 
-    public function testCheckLocksAccountAfterTooManyInvalidCodes()
+    public function testCheckLocksAccountAfterTooManyInvalidCodes(): void
     {
         $this->expectRedirect('TwoFactorController', 'code', BRUTEFORCE_LOCKDOWN + 1);
 
@@ -68,7 +68,7 @@ class TwoFactorControllerTest extends Base
         $this->assertFalse($this->container['userSession']->isPostAuthenticationValidated());
     }
 
-    public function testCheckRefusesValidCodeWhenAccountIsLocked()
+    public function testCheckRefusesValidCodeWhenAccountIsLocked(): void
     {
         $this->container['userLockingModel']->lock('admin');
 
@@ -84,7 +84,7 @@ class TwoFactorControllerTest extends Base
         );
     }
 
-    public function testCheckWithoutCsrfTokenIsNotCounted()
+    public function testCheckWithoutCsrfTokenIsNotCounted(): void
     {
         $this->expectRedirect('TwoFactorController', 'code', 2);
 
@@ -96,7 +96,7 @@ class TwoFactorControllerTest extends Base
         $this->assertSame(0, $this->container['userLockingModel']->getFailedLogin('admin'));
     }
 
-    public function testCheckWithEmptyCodeIsNotCounted()
+    public function testCheckWithEmptyCodeIsNotCounted(): void
     {
         $this->expectRedirect('TwoFactorController', 'code');
         $this->submit(['code' => '']);
@@ -105,7 +105,7 @@ class TwoFactorControllerTest extends Base
         $this->assertSame(0, $this->container['userLockingModel']->getFailedLogin('admin'));
     }
 
-    public function testPasswordAuthenticationDoesNotResetFailedLoginWhileCodeIsPending()
+    public function testPasswordAuthenticationDoesNotResetFailedLoginWhileCodeIsPending(): void
     {
         $this->expectRedirect('TwoFactorController', 'code', 3);
 

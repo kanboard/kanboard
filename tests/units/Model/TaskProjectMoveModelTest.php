@@ -19,7 +19,7 @@ use Kanboard\Model\UserModel;
 
 class TaskProjectMoveModelTest extends Base
 {
-    public function onMoveProject($event)
+    public function onMoveProject($event): void
     {
         $this->assertInstanceOf('Kanboard\Event\TaskEvent', $event);
 
@@ -29,7 +29,7 @@ class TaskProjectMoveModelTest extends Base
         $this->assertEquals('test', $event_data['task']['title']);
     }
 
-    public function testMoveAnotherProject()
+    public function testMoveAnotherProject(): void
     {
         $taskProjectMoveModel = new TaskProjectMoveModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
@@ -74,7 +74,7 @@ class TaskProjectMoveModelTest extends Base
         $this->assertEquals('test', $task['title']);
     }
 
-    public function testMoveAnotherProjectAppendsToDestinationColumn()
+    public function testMoveAnotherProjectAppendsToDestinationColumn(): void
     {
         $taskProjectMoveModel = new TaskProjectMoveModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
@@ -98,7 +98,7 @@ class TaskProjectMoveModelTest extends Base
         $this->assertEquals(3, $task['position']);
     }
 
-    public function testMoveAnotherProjectAppendsAfterPositionGap()
+    public function testMoveAnotherProjectAppendsAfterPositionGap(): void
     {
         $taskProjectMoveModel = new TaskProjectMoveModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
@@ -125,7 +125,7 @@ class TaskProjectMoveModelTest extends Base
         $this->assertEquals(3, $taskFinderModel->getById(3)['position']);
     }
 
-    public function testMoveAnotherProjectCountsOnlyDestinationSwimlane()
+    public function testMoveAnotherProjectCountsOnlyDestinationSwimlane(): void
     {
         $taskProjectMoveModel = new TaskProjectMoveModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
@@ -151,7 +151,7 @@ class TaskProjectMoveModelTest extends Base
         $this->assertEquals(1, $task['position']);
     }
 
-    public function testMoveAnotherProjectWithCategory()
+    public function testMoveAnotherProjectWithCategory(): void
     {
         $taskProjectMoveModel = new TaskProjectMoveModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
@@ -186,7 +186,7 @@ class TaskProjectMoveModelTest extends Base
         $this->assertEquals('test', $task['title']);
     }
 
-    public function testMoveAnotherProjectWithUser()
+    public function testMoveAnotherProjectWithUser(): void
     {
         $taskProjectMoveModel = new TaskProjectMoveModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
@@ -219,7 +219,7 @@ class TaskProjectMoveModelTest extends Base
         $this->assertEquals(6, $task['column_id']);
     }
 
-    public function testMoveAnotherProjectWithForbiddenUser()
+    public function testMoveAnotherProjectWithForbiddenUser(): void
     {
         $taskProjectMoveModel = new TaskProjectMoveModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
@@ -252,7 +252,7 @@ class TaskProjectMoveModelTest extends Base
         $this->assertEquals(6, $task['column_id']);
     }
 
-    public function testMoveAnotherProjectWithSwimlane()
+    public function testMoveAnotherProjectWithSwimlane(): void
     {
         $taskProjectMoveModel = new TaskProjectMoveModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
@@ -285,7 +285,7 @@ class TaskProjectMoveModelTest extends Base
         $this->assertEquals('test', $task['title']);
     }
 
-    public function testMoveAnotherProjectWithoutSwimlane()
+    public function testMoveAnotherProjectWithoutSwimlane(): void
     {
         $taskProjectMoveModel = new TaskProjectMoveModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
@@ -318,7 +318,7 @@ class TaskProjectMoveModelTest extends Base
         $this->assertEquals('test', $task['title']);
     }
 
-    public function testMoveAnotherProjectWithDifferentTags()
+    public function testMoveAnotherProjectWithDifferentTags(): void
     {
         $taskProjectMoveModel = new TaskProjectMoveModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);

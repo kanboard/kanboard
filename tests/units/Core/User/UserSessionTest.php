@@ -8,7 +8,7 @@ use Kanboard\Core\Security\Role;
 
 class UserSessionTest extends Base
 {
-    public function testInitialize()
+    public function testInitialize(): void
     {
         $userSession = new UserSession($this->container);
         $user = [
@@ -41,7 +41,7 @@ class UserSessionTest extends Base
         $this->assertEquals('john', $userSession->getUsername());
     }
 
-    public function testGetId()
+    public function testGetId(): void
     {
         $userSession = new UserSession($this->container);
 
@@ -54,7 +54,7 @@ class UserSessionTest extends Base
         $this->assertEquals(2, $userSession->getId());
     }
 
-    public function testIsLogged()
+    public function testIsLogged(): void
     {
         $userSession = new UserSession($this->container);
         $this->assertFalse($userSession->isLogged());
@@ -66,7 +66,7 @@ class UserSessionTest extends Base
         $this->assertTrue($userSession->isLogged());
     }
 
-    public function testIsAdmin()
+    public function testIsAdmin(): void
     {
         $userSession = new UserSession($this->container);
         $this->assertFalse($userSession->isAdmin());
@@ -81,7 +81,7 @@ class UserSessionTest extends Base
         $this->assertFalse($userSession->isAdmin());
     }
 
-    public function testFilters()
+    public function testFilters(): void
     {
         $userSession = new UserSession($this->container);
         $this->assertEquals('status:open', $userSession->getFilters(1));
@@ -98,7 +98,7 @@ class UserSessionTest extends Base
         $this->assertEquals('assignee:bob', $userSession->getFilters(2));
     }
 
-    public function testListOrder()
+    public function testListOrder(): void
     {
         $userSession = new UserSession($this->container);
         list($order, $direction) = $userSession->getListOrder(1);
@@ -120,7 +120,7 @@ class UserSessionTest extends Base
         $this->assertEquals('DESC', $direction);
     }
 
-    public function testPostAuthentication()
+    public function testPostAuthentication(): void
     {
         $userSession = new UserSession($this->container);
         $this->assertFalse($userSession->isPostAuthenticationValidated());

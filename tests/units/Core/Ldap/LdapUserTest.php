@@ -67,7 +67,7 @@ class LdapUserTest extends Base
             ->getMock();
     }
 
-    public function testGetUserWithNoGroupConfigured()
+    public function testGetUserWithNoGroupConfigured(): void
     {
         $entries = new Entries([
             'count' => 1,
@@ -143,7 +143,7 @@ class LdapUserTest extends Base
         $this->assertEquals(['is_ldap_user' => 1], $user->getExtraAttributes());
     }
 
-    public function testGetUserWithPhoto()
+    public function testGetUserWithPhoto(): void
     {
         $entries = new Entries([
             'count' => 1,
@@ -208,7 +208,7 @@ class LdapUserTest extends Base
         $this->assertEquals('my photo', $user->getPhoto());
     }
 
-    public function testGetUserWithAdminRole()
+    public function testGetUserWithAdminRole(): void
     {
         $entries = new Entries([
             'count' => 1,
@@ -305,7 +305,7 @@ class LdapUserTest extends Base
         $this->assertEquals(['is_ldap_user' => 1], $user->getExtraAttributes());
     }
 
-    public function testGetUserWithManagerRole()
+    public function testGetUserWithManagerRole(): void
     {
         $entries = new Entries([
             'count' => 1,
@@ -394,7 +394,7 @@ class LdapUserTest extends Base
         $this->assertEquals(['is_ldap_user' => 1], $user->getExtraAttributes());
     }
 
-    public function testGetUserNotFound()
+    public function testGetUserNotFound(): void
     {
         $this->client
             ->method('getConnection')
@@ -437,7 +437,7 @@ class LdapUserTest extends Base
         $this->assertEquals(null, $user);
     }
 
-    public function testGetUserWithAdminRoleAndPosixGroups()
+    public function testGetUserWithAdminRoleAndPosixGroups(): void
     {
         $entries = new Entries([
             'count' => 1,
@@ -534,7 +534,7 @@ class LdapUserTest extends Base
         $this->assertEquals(['is_ldap_user' => 1], $user->getExtraAttributes());
     }
 
-    public function testGetUserWithManagerRoleAndPosixGroups()
+    public function testGetUserWithManagerRoleAndPosixGroups(): void
     {
         $entries = new Entries([
             'count' => 1,
@@ -638,7 +638,7 @@ class LdapUserTest extends Base
         $this->assertEquals(['is_ldap_user' => 1], $user->getExtraAttributes());
     }
 
-    public function testGetUserWithUserRoleAndPosixGroups()
+    public function testGetUserWithUserRoleAndPosixGroups(): void
     {
         $entries = new Entries([
             'count' => 1,
@@ -740,7 +740,7 @@ class LdapUserTest extends Base
         $this->assertEquals(['is_ldap_user' => 1], $user->getExtraAttributes());
     }
 
-    public function testGetLdapUserPatternNotConfigured()
+    public function testGetLdapUserPatternNotConfigured(): void
     {
         $this->expectException('\LogicException');
 
@@ -748,7 +748,7 @@ class LdapUserTest extends Base
         $user->getLdapUserPattern('test');
     }
 
-    public function testGetLdapUserWithMultiplePlaceholders()
+    public function testGetLdapUserWithMultiplePlaceholders(): void
     {
         $filter = '(|(&(objectClass=user)(mail=%s))(&(objectClass=user)(sAMAccountName=%s)))';
         $expected = '(|(&(objectClass=user)(mail=test))(&(objectClass=user)(sAMAccountName=test)))';
@@ -757,7 +757,7 @@ class LdapUserTest extends Base
         $this->assertEquals($expected, $user->getLdapUserPattern('test', $filter));
     }
 
-    public function testGetLdapUserWithOnePlaceholder()
+    public function testGetLdapUserWithOnePlaceholder(): void
     {
         $filter = '(sAMAccountName=%s)';
         $expected = '(sAMAccountName=test)';
@@ -766,7 +766,7 @@ class LdapUserTest extends Base
         $this->assertEquals($expected, $user->getLdapUserPattern('test', $filter));
     }
 
-    public function testGetLdapUserPatternWithSpecialCharacters()
+    public function testGetLdapUserPatternWithSpecialCharacters(): void
     {
         $username = 'admin*';
         $filter = '(uid=%s)';
@@ -775,13 +775,13 @@ class LdapUserTest extends Base
         $this->assertEquals($expected, $this->user->getLdapUserPattern($username, $filter));
     }
 
-    public function testGetGroupUserFilter()
+    public function testGetGroupUserFilter(): void
     {
         $user = new User($this->query);
         $this->assertSame('', $user->getGroupUserFilter());
     }
 
-    public function testHasGroupUserFilterWithEmptyString()
+    public function testHasGroupUserFilterWithEmptyString(): void
     {
         $this->user
             ->method('getGroupUserFilter')
@@ -790,7 +790,7 @@ class LdapUserTest extends Base
         $this->assertFalse($this->user->hasGroupUserFilter());
     }
 
-    public function testHasGroupUserFilterWithNull()
+    public function testHasGroupUserFilterWithNull(): void
     {
         $this->user
             ->method('getGroupUserFilter')
@@ -799,7 +799,7 @@ class LdapUserTest extends Base
         $this->assertFalse($this->user->hasGroupUserFilter());
     }
 
-    public function testHasGroupUserFilterWithValue()
+    public function testHasGroupUserFilterWithValue(): void
     {
         $this->user
             ->method('getGroupUserFilter')
@@ -808,7 +808,7 @@ class LdapUserTest extends Base
         $this->assertTrue($this->user->hasGroupUserFilter());
     }
 
-    public function testHasGroupsConfigured()
+    public function testHasGroupsConfigured(): void
     {
         $this->user
             ->method('getGroupAdminDn')
@@ -821,7 +821,7 @@ class LdapUserTest extends Base
         $this->assertTrue($this->user->hasGroupsConfigured());
     }
 
-    public function testHasGroupAdminDnConfigured()
+    public function testHasGroupAdminDnConfigured(): void
     {
         $this->user
             ->method('getGroupAdminDn')
@@ -834,7 +834,7 @@ class LdapUserTest extends Base
         $this->assertTrue($this->user->hasGroupsConfigured());
     }
 
-    public function testHasGroupManagerDnConfigured()
+    public function testHasGroupManagerDnConfigured(): void
     {
         $this->user
             ->method('getGroupAdminDn')
@@ -847,7 +847,7 @@ class LdapUserTest extends Base
         $this->assertTrue($this->user->hasGroupsConfigured());
     }
 
-    public function testHasGroupsNotConfigured()
+    public function testHasGroupsNotConfigured(): void
     {
         $this->user
             ->method('getGroupAdminDn')

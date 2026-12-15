@@ -19,7 +19,7 @@ use KanboardTests\units\Base;
 
 class ProjectPermissionControllerTest extends Base
 {
-    public function testAddUserIgnoresPostedApiTokenColumn()
+    public function testAddUserIgnoresPostedApiTokenColumn(): void
     {
         $this->createProject([]);
 
@@ -35,7 +35,7 @@ class ProjectPermissionControllerTest extends Base
         $this->assertSame(2, $this->container['userModel']->count());
     }
 
-    public function testAddUserIgnoresPostedRoleColumn()
+    public function testAddUserIgnoresPostedRoleColumn(): void
     {
         $this->createProject([]);
 
@@ -50,7 +50,7 @@ class ProjectPermissionControllerTest extends Base
         $this->assertSame(2, $this->container['userModel']->count());
     }
 
-    public function testAddUserCreatesUserReturnedByBackend()
+    public function testAddUserCreatesUserReturnedByBackend(): void
     {
         $this->createProject([new LdapUserProvider('cn=jdoe', 'jdoe', 'John Doe', '', null, [])]);
 
@@ -70,7 +70,7 @@ class ProjectPermissionControllerTest extends Base
         $this->assertSame(Role::PROJECT_MEMBER, $this->container['projectUserRoleModel']->getUserRole(1, $user['id']));
     }
 
-    public function testAddUserRejectsExternalIdNotReturnedByBackend()
+    public function testAddUserRejectsExternalIdNotReturnedByBackend(): void
     {
         $this->createProject([new LdapUserProvider('cn=jdoe', 'jdoe', 'John Doe', '', null, [])]);
 
@@ -85,7 +85,7 @@ class ProjectPermissionControllerTest extends Base
         $this->assertSame(2, $this->container['userModel']->count());
     }
 
-    public function testAddUserDoesNotGrantLocalUserWithSameUsername()
+    public function testAddUserDoesNotGrantLocalUserWithSameUsername(): void
     {
         $this->createProject([new LdapUserProvider('cn=jdoe', 'jdoe', 'John Doe', '', null, [])]);
         $this->assertEquals(3, $this->container['userModel']->create(['username' => 'jdoe']));
@@ -101,7 +101,7 @@ class ProjectPermissionControllerTest extends Base
         $this->assertSame(3, $this->container['userModel']->count());
     }
 
-    public function testAddUserWithInternalUserId()
+    public function testAddUserWithInternalUserId(): void
     {
         $this->createProject([]);
         $this->assertEquals(3, $this->container['userModel']->create(['username' => 'alice']));
@@ -111,7 +111,7 @@ class ProjectPermissionControllerTest extends Base
         $this->assertSame(Role::PROJECT_MEMBER, $this->container['projectUserRoleModel']->getUserRole(1, 3));
     }
 
-    public function testAddGroupIgnoresExternalIdWithoutBackend()
+    public function testAddGroupIgnoresExternalIdWithoutBackend(): void
     {
         $this->createProject([]);
 
@@ -124,7 +124,7 @@ class ProjectPermissionControllerTest extends Base
         $this->assertEmpty($this->container['projectGroupRoleModel']->getGroups(1));
     }
 
-    public function testAddGroupCreatesGroupReturnedByBackend()
+    public function testAddGroupCreatesGroupReturnedByBackend(): void
     {
         $this->createProject([], [new LdapGroupProvider('cn=dev,ou=groups,dc=example,dc=org', 'Developers')]);
 
@@ -140,7 +140,7 @@ class ProjectPermissionControllerTest extends Base
         $this->assertSame(Role::PROJECT_MEMBER, $this->container['projectGroupRoleModel']->getGroups(1)[0]['role']);
     }
 
-    public function testAddGroupRejectsNameNotReturnedByBackend()
+    public function testAddGroupRejectsNameNotReturnedByBackend(): void
     {
         $this->createProject([], [new LdapGroupProvider('cn=dev,ou=groups,dc=example,dc=org', 'Developers')]);
 
@@ -153,7 +153,7 @@ class ProjectPermissionControllerTest extends Base
         $this->assertEmpty($this->container['projectGroupRoleModel']->getGroups(1));
     }
 
-    public function testAddGroupRejectsExternalIdNotReturnedByBackend()
+    public function testAddGroupRejectsExternalIdNotReturnedByBackend(): void
     {
         $this->createProject([], [new LdapGroupProvider('cn=dev,ou=groups,dc=example,dc=org', 'Developers')]);
 
@@ -166,7 +166,7 @@ class ProjectPermissionControllerTest extends Base
         $this->assertEmpty($this->container['projectGroupRoleModel']->getGroups(1));
     }
 
-    public function testAddGroupWithInternalGroupId()
+    public function testAddGroupWithInternalGroupId(): void
     {
         $this->createProject([]);
         $this->assertEquals(1, $this->container['groupModel']->create('Local'));

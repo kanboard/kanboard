@@ -14,7 +14,7 @@ use Kanboard\Model\TaskFinderModel;
 
 class ProjectActivityHelperTest extends Base
 {
-    public function testGetProjectEvents()
+    public function testGetProjectEvents(): void
     {
         $taskFinder = new TaskFinderModel($this->container);
         $taskCreation = new TaskCreationModel($this->container);
@@ -42,7 +42,7 @@ class ProjectActivityHelperTest extends Base
         $this->assertIsArray($events[0]['task']);
     }
 
-    public function testGetProjectsEvents()
+    public function testGetProjectsEvents(): void
     {
         $taskFinder = new TaskFinderModel($this->container);
         $taskCreation = new TaskCreationModel($this->container);
@@ -72,7 +72,7 @@ class ProjectActivityHelperTest extends Base
         $this->assertIsArray($events[0]['task']);
     }
 
-    public function testGetTaskEvents()
+    public function testGetTaskEvents(): void
     {
         $taskFinder = new TaskFinderModel($this->container);
         $taskCreation = new TaskCreationModel($this->container);
@@ -98,7 +98,7 @@ class ProjectActivityHelperTest extends Base
         $this->assertIsArray($events[0]['task']);
     }
 
-    public function testGetProjectEventsWithCommentVisibility()
+    public function testGetProjectEventsWithCommentVisibility(): void
     {
         $taskFinder = new TaskFinderModel($this->container);
         $taskCreation = new TaskCreationModel($this->container);

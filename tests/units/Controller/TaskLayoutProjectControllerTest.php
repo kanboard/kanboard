@@ -32,7 +32,7 @@ class TaskLayoutProjectControllerTest extends Base
     }
 
     #[DataProvider('controllers')]
-    public function testCreateRendersTheProjectHeaderAsAFullPage(string $class, string $formAction)
+    public function testCreateRendersTheProjectHeaderAsAFullPage(string $class, string $formAction): void
     {
         $this->createProject();
         $html = $this->renderCreate($class, false);
@@ -41,7 +41,7 @@ class TaskLayoutProjectControllerTest extends Base
         $this->assertStringContainsString($formAction, $html);
     }
 
-    public function testTaskLayoutLoadsTheProjectWhenTheCallerDoesNotPassIt()
+    public function testTaskLayoutLoadsTheProjectWhenTheCallerDoesNotPassIt(): void
     {
         $this->createProject();
         $taskFinderModel = new TaskFinderModel($this->container);
@@ -55,7 +55,7 @@ class TaskLayoutProjectControllerTest extends Base
         $this->assertStringContainsString('class="project-header"', $html);
     }
 
-    public function testTaskLayoutKeepsAProjectPassedByTheCaller()
+    public function testTaskLayoutKeepsAProjectPassedByTheCaller(): void
     {
         $this->createProject();
         $projectModel = new ProjectModel($this->container);
@@ -72,7 +72,7 @@ class TaskLayoutProjectControllerTest extends Base
         $this->assertStringContainsString('project_id=2', $html);
     }
 
-    public function testPredefinedEmailSubjectsAreShownInTheModal()
+    public function testPredefinedEmailSubjectsAreShownInTheModal(): void
     {
         $this->createProject();
         $projectModel = new ProjectModel($this->container);

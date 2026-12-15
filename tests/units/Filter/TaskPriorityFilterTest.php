@@ -10,7 +10,7 @@ use Kanboard\Model\TaskFinderModel;
 
 class TaskPriorityFilterTest extends Base
 {
-    public function testWithDefinedPriority()
+    public function testWithDefinedPriority(): void
     {
         $taskFinder = new TaskFinderModel($this->container);
         $taskCreation = new TaskCreationModel($this->container);
@@ -28,7 +28,7 @@ class TaskPriorityFilterTest extends Base
         $this->assertCount(1, $query->findAll());
     }
 
-    public function testWithNoPriority()
+    public function testWithNoPriority(): void
     {
         $taskFinder = new TaskFinderModel($this->container);
         $taskCreation = new TaskCreationModel($this->container);

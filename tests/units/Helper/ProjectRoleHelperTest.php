@@ -19,7 +19,7 @@ use Kanboard\Model\UserModel;
 
 class ProjectRoleHelperTest extends Base
 {
-    public function testCanCreateTaskInColumnWithProjectViewer()
+    public function testCanCreateTaskInColumnWithProjectViewer(): void
     {
         $projectRoleHelper = new ProjectRoleHelper($this->container);
         $projectModel = new ProjectModel($this->container);
@@ -38,7 +38,7 @@ class ProjectRoleHelperTest extends Base
         $this->assertFalse($projectRoleHelper->canCreateTaskInColumn(1, 1));
     }
 
-    public function testCanCreateTaskInColumnWithProjectMember()
+    public function testCanCreateTaskInColumnWithProjectMember(): void
     {
         $projectRoleHelper = new ProjectRoleHelper($this->container);
         $projectModel = new ProjectModel($this->container);
@@ -57,7 +57,7 @@ class ProjectRoleHelperTest extends Base
         $this->assertTrue($projectRoleHelper->canCreateTaskInColumn(1, 1));
     }
 
-    public function testCanCreateTaskInColumnWithCustomProjectRole()
+    public function testCanCreateTaskInColumnWithCustomProjectRole(): void
     {
         $projectRoleHelper = new ProjectRoleHelper($this->container);
         $projectModel = new ProjectModel($this->container);
@@ -79,7 +79,7 @@ class ProjectRoleHelperTest extends Base
         $this->assertTrue($projectRoleHelper->canCreateTaskInColumn(1, 1));
     }
 
-    public function testCanCreateTaskInColumnWithCustomProjectRoleAndRestrictions()
+    public function testCanCreateTaskInColumnWithCustomProjectRoleAndRestrictions(): void
     {
         $projectRoleHelper = new ProjectRoleHelper($this->container);
         $projectModel = new ProjectModel($this->container);
@@ -107,7 +107,7 @@ class ProjectRoleHelperTest extends Base
         $this->assertFalse($projectRoleHelper->canCreateTaskInColumn(1, 2));
     }
 
-    public function testCanRemoveTaskWithCustomProjectRoleAndRestriction()
+    public function testCanRemoveTaskWithCustomProjectRoleAndRestriction(): void
     {
         $projectRoleHelper = new ProjectRoleHelper($this->container);
         $projectModel = new ProjectModel($this->container);
@@ -136,7 +136,7 @@ class ProjectRoleHelperTest extends Base
         $this->assertFalse($projectRoleHelper->canRemoveTask($task));
     }
 
-    public function testCanRemoveTaskWithCustomProjectRole()
+    public function testCanRemoveTaskWithCustomProjectRole(): void
     {
         $projectRoleHelper = new ProjectRoleHelper($this->container);
         $projectModel = new ProjectModel($this->container);
@@ -162,7 +162,7 @@ class ProjectRoleHelperTest extends Base
         $this->assertTrue($projectRoleHelper->canRemoveTask($task));
     }
 
-    public function testCanChangeAssigneeWithCustomProjectRoleAndRestriction()
+    public function testCanChangeAssigneeWithCustomProjectRoleAndRestriction(): void
     {
         $projectRoleHelper = new ProjectRoleHelper($this->container);
         $projectModel = new ProjectModel($this->container);
@@ -191,7 +191,7 @@ class ProjectRoleHelperTest extends Base
         $this->assertFalse($projectRoleHelper->canChangeAssignee($task));
     }
 
-    public function testCanChangeAssigneeWithCustomProjectRole()
+    public function testCanChangeAssigneeWithCustomProjectRole(): void
     {
         $projectRoleHelper = new ProjectRoleHelper($this->container);
         $projectModel = new ProjectModel($this->container);
@@ -217,7 +217,7 @@ class ProjectRoleHelperTest extends Base
         $this->assertTrue($projectRoleHelper->canChangeAssignee($task));
     }
 
-    public function testCanChangeTaskStatusInColumnWithProjectViewer()
+    public function testCanChangeTaskStatusInColumnWithProjectViewer(): void
     {
         $projectRoleHelper = new ProjectRoleHelper($this->container);
         $projectModel = new ProjectModel($this->container);
@@ -236,7 +236,7 @@ class ProjectRoleHelperTest extends Base
         $this->assertFalse($projectRoleHelper->canChangeTaskStatusInColumn(1, 1));
     }
 
-    public function testCanChangeTaskStatusInColumnWithProjectMember()
+    public function testCanChangeTaskStatusInColumnWithProjectMember(): void
     {
         $projectRoleHelper = new ProjectRoleHelper($this->container);
         $projectModel = new ProjectModel($this->container);
@@ -255,7 +255,7 @@ class ProjectRoleHelperTest extends Base
         $this->assertTrue($projectRoleHelper->canChangeTaskStatusInColumn(1, 1));
     }
 
-    public function testCanChangeTaskStatusInColumnWithCustomProjectRole()
+    public function testCanChangeTaskStatusInColumnWithCustomProjectRole(): void
     {
         $projectRoleHelper = new ProjectRoleHelper($this->container);
         $projectModel = new ProjectModel($this->container);
@@ -277,7 +277,7 @@ class ProjectRoleHelperTest extends Base
         $this->assertTrue($projectRoleHelper->canChangeTaskStatusInColumn(1, 1));
     }
 
-    public function testCanChangeTaskStatusInColumnWithCustomProjectRoleAndRestrictions()
+    public function testCanChangeTaskStatusInColumnWithCustomProjectRoleAndRestrictions(): void
     {
         $projectRoleHelper = new ProjectRoleHelper($this->container);
         $projectModel = new ProjectModel($this->container);
@@ -305,7 +305,7 @@ class ProjectRoleHelperTest extends Base
         $this->assertFalse($projectRoleHelper->canChangeTaskStatusInColumn(1, 2));
     }
 
-    public function testIsDraggableWithProjectMember()
+    public function testIsDraggableWithProjectMember(): void
     {
         $projectRoleHelper = new ProjectRoleHelper($this->container);
         $projectModel = new ProjectModel($this->container);
@@ -328,7 +328,7 @@ class ProjectRoleHelperTest extends Base
         $this->assertTrue($projectRoleHelper->isDraggable($task));
     }
 
-    public function testIsDraggableWithClosedTask()
+    public function testIsDraggableWithClosedTask(): void
     {
         $projectRoleHelper = new ProjectRoleHelper($this->container);
         $projectModel = new ProjectModel($this->container);
@@ -353,7 +353,7 @@ class ProjectRoleHelperTest extends Base
         $this->assertFalse($projectRoleHelper->isDraggable($task));
     }
 
-    public function testIsDraggableWithColumnRestrictions()
+    public function testIsDraggableWithColumnRestrictions(): void
     {
         $projectRoleHelper = new ProjectRoleHelper($this->container);
         $projectModel = new ProjectModel($this->container);
@@ -394,7 +394,7 @@ class ProjectRoleHelperTest extends Base
         $this->assertFalse($projectRoleHelper->isDraggable($task));
     }
 
-    public function testCanMoveTaskWithOnlyAssignedColumnMoveRestriction()
+    public function testCanMoveTaskWithOnlyAssignedColumnMoveRestriction(): void
     {
         $projectRoleHelper = new ProjectRoleHelper($this->container);
         $projectModel = new ProjectModel($this->container);
@@ -427,7 +427,7 @@ class ProjectRoleHelperTest extends Base
         $this->assertFalse($projectRoleHelper->canMoveTask(1, 1, 1, 0));
     }
 
-    public function testCanMoveTaskToAnotherProject()
+    public function testCanMoveTaskToAnotherProject(): void
     {
         $projectRoleHelper = new ProjectRoleHelper($this->container);
         $projectModel = new ProjectModel($this->container);
@@ -452,7 +452,7 @@ class ProjectRoleHelperTest extends Base
         $this->assertTrue($projectRoleHelper->canMoveTaskToAnotherProject(2));
     }
 
-    public function testCanMoveTaskToAnotherProjectWithTaskMoveRestriction()
+    public function testCanMoveTaskToAnotherProjectWithTaskMoveRestriction(): void
     {
         $projectRoleHelper = new ProjectRoleHelper($this->container);
         $projectModel = new ProjectModel($this->container);
@@ -476,7 +476,7 @@ class ProjectRoleHelperTest extends Base
         $this->assertFalse($projectRoleHelper->canMoveTaskToAnotherProject(1));
     }
 
-    public function testCanMoveTaskToAnotherProjectWithColumnMoveRestriction()
+    public function testCanMoveTaskToAnotherProjectWithColumnMoveRestriction(): void
     {
         $projectRoleHelper = new ProjectRoleHelper($this->container);
         $projectModel = new ProjectModel($this->container);
@@ -500,7 +500,7 @@ class ProjectRoleHelperTest extends Base
         $this->assertFalse($projectRoleHelper->canMoveTaskToAnotherProject(1));
     }
 
-    public function testCanRemoveTask()
+    public function testCanRemoveTask(): void
     {
         $taskCreationModel = new TaskCreationModel($this->container);
         $taskFinderModel = new TaskFinderModel($this->container);

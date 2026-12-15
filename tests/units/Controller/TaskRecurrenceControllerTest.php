@@ -15,7 +15,7 @@ use KanboardTests\units\Base;
 
 class TaskRecurrenceControllerTest extends Base
 {
-    public function testUpdateOnlyChangesRecurrenceFields()
+    public function testUpdateOnlyChangesRecurrenceFields(): void
     {
         $projectModel = new ProjectModel($this->container);
         $projectUserRoleModel = new ProjectUserRoleModel($this->container);

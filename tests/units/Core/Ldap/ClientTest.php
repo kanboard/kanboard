@@ -107,14 +107,14 @@ class ClientTest extends Base
         self::$functions = null;
     }
 
-    public function testGetLdapServerNotConfigured()
+    public function testGetLdapServerNotConfigured(): void
     {
         $this->expectException('\LogicException');
         $ldap = new Client;
         $ldap->getLdapServer();
     }
 
-    public function testConnectSuccess()
+    public function testConnectSuccess(): void
     {
         self::$functions
             ->expects($this->once())
@@ -130,7 +130,7 @@ class ClientTest extends Base
         $this->assertEquals('my_ldap_resource', $ldap->getConnection());
     }
 
-    public function testConnectFailure()
+    public function testConnectFailure(): void
     {
         self::$functions
             ->expects($this->once())
@@ -148,7 +148,7 @@ class ClientTest extends Base
         $this->assertNotEquals('my_ldap_resource', $ldap->getConnection());
     }
 
-    public function testConnectSuccessWithTLS()
+    public function testConnectSuccessWithTLS(): void
     {
         self::$functions
             ->expects($this->once())
@@ -172,7 +172,7 @@ class ClientTest extends Base
         $this->assertEquals('my_ldap_resource', $ldap->getConnection());
     }
 
-    public function testConnectFailureWithTLS()
+    public function testConnectFailureWithTLS(): void
     {
         self::$functions
             ->expects($this->once())
@@ -198,7 +198,7 @@ class ClientTest extends Base
         $this->assertNotEquals('my_ldap_resource', $ldap->getConnection());
     }
 
-    public function testAnonymousAuthenticationSuccess()
+    public function testAnonymousAuthenticationSuccess(): void
     {
         self::$functions
             ->expects($this->once())
@@ -209,7 +209,7 @@ class ClientTest extends Base
         $this->assertTrue($ldap->useAnonymousAuthentication());
     }
 
-    public function testAnonymousAuthenticationFailure()
+    public function testAnonymousAuthenticationFailure(): void
     {
         self::$functions
             ->expects($this->once())
@@ -222,7 +222,7 @@ class ClientTest extends Base
         $ldap->useAnonymousAuthentication();
     }
 
-    public function testUserAuthenticationSuccess()
+    public function testUserAuthenticationSuccess(): void
     {
         self::$functions
             ->expects($this->once())
@@ -248,7 +248,7 @@ class ClientTest extends Base
         $this->assertTrue($ldap->authenticate('my_ldap_user', 'my_ldap_password'));
     }
 
-    public function testUserAuthenticationFailure()
+    public function testUserAuthenticationFailure(): void
     {
         self::$functions
             ->expects($this->once())

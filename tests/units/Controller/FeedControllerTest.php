@@ -17,7 +17,7 @@ use KanboardTests\units\Base;
 
 class FeedControllerTest extends Base
 {
-    public function testProjectFeedHidesRestrictedComments()
+    public function testProjectFeedHidesRestrictedComments(): void
     {
         $this->createCommentEvents();
         $project = $this->container['projectModel']->getById(1);
@@ -31,7 +31,7 @@ class FeedControllerTest extends Base
         }
     }
 
-    public function testUserFeedHidesRestrictedComments()
+    public function testUserFeedHidesRestrictedComments(): void
     {
         $userModel = new UserModel($this->container);
         $projectUserRoleModel = new ProjectUserRoleModel($this->container);

@@ -9,7 +9,7 @@ use Kanboard\Analytic\EstimatedTimeComparisonAnalytic;
 
 class EstimatedTimeComparisonAnalyticTest extends Base
 {
-    public function testBuild()
+    public function testBuild(): void
     {
         $taskCreationModel = new TaskCreationModel($this->container);
         $projectModel = new ProjectModel($this->container);
@@ -40,7 +40,7 @@ class EstimatedTimeComparisonAnalyticTest extends Base
         $this->assertEquals($expected, $estimatedTimeComparisonAnalytic->build(1));
     }
 
-    public function testBuildWithNoClosedTask()
+    public function testBuildWithNoClosedTask(): void
     {
         $taskCreationModel = new TaskCreationModel($this->container);
         $projectModel = new ProjectModel($this->container);
@@ -69,7 +69,7 @@ class EstimatedTimeComparisonAnalyticTest extends Base
         $this->assertEquals($expected, $estimatedTimeComparisonAnalytic->build(1));
     }
 
-    public function testBuildWithOnlyClosedTask()
+    public function testBuildWithOnlyClosedTask(): void
     {
         $taskCreationModel = new TaskCreationModel($this->container);
         $projectModel = new ProjectModel($this->container);

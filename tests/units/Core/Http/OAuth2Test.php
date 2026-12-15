@@ -19,7 +19,7 @@ class OAuth2Test extends Base
             ->getMock();
     }
 
-    public function testAuthUrl()
+    public function testAuthUrl(): void
     {
         $oauth = new OAuth2($this->container);
         $oauth->createService('A', 'B', 'C', 'D', 'E', ['f', 'g']);
@@ -27,7 +27,7 @@ class OAuth2Test extends Base
         $this->assertEquals('D?response_type=code&client_id=A&redirect_uri=C&scope=f+g&state='.$state, $oauth->getAuthorizationUrl());
     }
 
-    public function testAuthHeader()
+    public function testAuthHeader(): void
     {
         $oauth = new OAuth2($this->container);
         $oauth->createService('A', 'B', 'C', 'D', 'E', ['f', 'g']);
@@ -39,7 +39,7 @@ class OAuth2Test extends Base
         $this->assertEquals('', $oauth->getAuthorizationHeader());
     }
 
-    public function testAccessToken()
+    public function testAccessToken(): void
     {
         $oauth = new OAuth2($this->container);
 

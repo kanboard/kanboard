@@ -13,7 +13,7 @@ use Kanboard\Model\UserModel;
 
 class TaskCreationModelTest extends Base
 {
-    public function onCreate($event)
+    public function onCreate($event): void
     {
         $this->assertInstanceOf('Kanboard\Event\TaskEvent', $event);
 
@@ -23,7 +23,7 @@ class TaskCreationModelTest extends Base
         $this->assertEquals('test', $event_data['task']['title']);
     }
 
-    public function testNoTitle()
+    public function testNoTitle(): void
     {
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
@@ -47,7 +47,7 @@ class TaskCreationModelTest extends Base
         $this->assertEquals(1, $task['project_id']);
     }
 
-    public function testMinimum()
+    public function testMinimum(): void
     {
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
@@ -93,7 +93,7 @@ class TaskCreationModelTest extends Base
         $this->assertEquals(0, $task['score']);
     }
 
-    public function testColorId()
+    public function testColorId(): void
     {
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
@@ -109,7 +109,7 @@ class TaskCreationModelTest extends Base
         $this->assertEquals('blue', $task['color_id']);
     }
 
-    public function testOwnerId()
+    public function testOwnerId(): void
     {
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
@@ -125,7 +125,7 @@ class TaskCreationModelTest extends Base
         $this->assertEquals(1, $task['owner_id']);
     }
 
-    public function testCategoryId()
+    public function testCategoryId(): void
     {
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
@@ -144,7 +144,7 @@ class TaskCreationModelTest extends Base
         $this->assertEquals(1, $task['category_id']);
     }
 
-    public function testCreatorId()
+    public function testCreatorId(): void
     {
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
@@ -185,7 +185,7 @@ class TaskCreationModelTest extends Base
         $this->assertEquals(2, $task['creator_id']);
     }
 
-    public function testThatCreatorIsDefined()
+    public function testThatCreatorIsDefined(): void
     {
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
@@ -203,7 +203,7 @@ class TaskCreationModelTest extends Base
         $this->assertEquals(1, $task['creator_id']);
     }
 
-    public function testColumnId()
+    public function testColumnId(): void
     {
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
@@ -220,7 +220,7 @@ class TaskCreationModelTest extends Base
         $this->assertEquals(1, $task['position']);
     }
 
-    public function testPosition()
+    public function testPosition(): void
     {
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
@@ -246,7 +246,7 @@ class TaskCreationModelTest extends Base
         $this->assertEquals(2, $task['position']);
     }
 
-    public function testDescription()
+    public function testDescription(): void
     {
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
@@ -262,7 +262,7 @@ class TaskCreationModelTest extends Base
         $this->assertEquals('test', $task['description']);
     }
 
-    public function testReference()
+    public function testReference(): void
     {
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
@@ -278,7 +278,7 @@ class TaskCreationModelTest extends Base
         $this->assertEquals('test', $task['reference']);
     }
 
-    public function testDateDue()
+    public function testDateDue(): void
     {
         $date = '2014-11-23 14:30';
         $timestamp = strtotime('+2days');
@@ -306,7 +306,7 @@ class TaskCreationModelTest extends Base
         $this->assertEquals(0, $task['date_due']);
     }
 
-    public function testDateStarted()
+    public function testDateStarted(): void
     {
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
@@ -344,7 +344,7 @@ class TaskCreationModelTest extends Base
         $this->assertEquals(0, $task['date_started']);
     }
 
-    public function testTime()
+    public function testTime(): void
     {
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
@@ -367,7 +367,7 @@ class TaskCreationModelTest extends Base
         $this->assertEquals(0, $task['time_spent']);
     }
 
-    public function testStripColumn()
+    public function testStripColumn(): void
     {
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
@@ -380,7 +380,7 @@ class TaskCreationModelTest extends Base
         $this->assertNotEmpty($task);
     }
 
-    public function testScore()
+    public function testScore(): void
     {
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
@@ -395,7 +395,7 @@ class TaskCreationModelTest extends Base
         $this->assertEquals(3, $task['score']);
     }
 
-    public function testDefaultColor()
+    public function testDefaultColor(): void
     {
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
@@ -419,7 +419,7 @@ class TaskCreationModelTest extends Base
         $this->assertEquals('orange', $task['color_id']);
     }
 
-    public function testDueDateYear2038TimestampBug()
+    public function testDueDateYear2038TimestampBug(): void
     {
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
@@ -433,7 +433,7 @@ class TaskCreationModelTest extends Base
         $this->assertEquals('2050-01-10 12:30', date('Y-m-d H:i', $task['date_due']));
     }
 
-    public function testRejectReferencesFromAnotherProject()
+    public function testRejectReferencesFromAnotherProject(): void
     {
         $projectModel = new ProjectModel($this->container);
         $categoryModel = new CategoryModel($this->container);

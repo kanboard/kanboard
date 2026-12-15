@@ -9,7 +9,7 @@ use KanboardTests\units\Base;
 
 class ColorValidatorTest extends Base
 {
-    public function testTaskColorMustBeRegistered()
+    public function testTaskColorMustBeRegistered(): void
     {
         $validator = new TaskValidator($this->container);
 
@@ -19,7 +19,7 @@ class ColorValidatorTest extends Base
         $this->assertFalse($validator->validateApiModification(['id' => 1, 'color_id' => 'blue"><style>'])[0]);
     }
 
-    public function testTagColorMustBeRegistered()
+    public function testTagColorMustBeRegistered(): void
     {
         $validator = new TagValidator($this->container);
 
@@ -29,7 +29,7 @@ class ColorValidatorTest extends Base
         $this->assertFalse($validator->validateModification(['id' => 1, 'project_id' => 1, 'name' => 'Tag', 'color_id' => 'blue"><style>'])[0]);
     }
 
-    public function testCategoryColorMustBeRegistered()
+    public function testCategoryColorMustBeRegistered(): void
     {
         $validator = new CategoryValidator($this->container);
 

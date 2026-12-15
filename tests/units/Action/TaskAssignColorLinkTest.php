@@ -12,7 +12,7 @@ use Kanboard\Action\TaskAssignColorLink;
 
 class TaskAssignColorLinkTest extends Base
 {
-    public function testChangeColor()
+    public function testChangeColor(): void
     {
         $taskCreationModel = new TaskCreationModel($this->container);
         $taskFinderModel = new TaskFinderModel($this->container);
@@ -39,7 +39,7 @@ class TaskAssignColorLinkTest extends Base
         $this->assertEquals('red', $task['color_id']);
     }
 
-    public function testWithWrongLink()
+    public function testWithWrongLink(): void
     {
         $taskCreationModel = new TaskCreationModel($this->container);
         $taskFinderModel = new TaskFinderModel($this->container);

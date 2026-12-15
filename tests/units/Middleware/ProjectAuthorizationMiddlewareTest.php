@@ -40,7 +40,7 @@ class ProjectAuthorizationMiddlewareTest extends Base
         $this->middleware->setNextMiddleware($this->nextMiddleware);
     }
 
-    public function testWithAccessDenied()
+    public function testWithAccessDenied(): void
     {
         $this->container['request']
             ->method('getIntegerParam')
@@ -59,7 +59,7 @@ class ProjectAuthorizationMiddlewareTest extends Base
         $this->middleware->execute();
     }
 
-    public function testWithAccessGranted()
+    public function testWithAccessGranted(): void
     {
         $this->container['request']
             ->method('getIntegerParam')
@@ -77,7 +77,7 @@ class ProjectAuthorizationMiddlewareTest extends Base
         $this->middleware->execute();
     }
 
-    public function testWithTaskFromAnotherProject()
+    public function testWithTaskFromAnotherProject(): void
     {
         $this->createFixtures();
 
@@ -98,7 +98,7 @@ class ProjectAuthorizationMiddlewareTest extends Base
         $this->middleware->execute();
     }
 
-    public function testWithTaskFromTheSameProject()
+    public function testWithTaskFromTheSameProject(): void
     {
         $this->createFixtures();
 

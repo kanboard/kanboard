@@ -11,7 +11,7 @@ use Kanboard\Model\ProjectModel;
 
 class ProjectActivityTest extends Base
 {
-    public function testCreation()
+    public function testCreation(): void
     {
         $projectActivity = new ProjectActivityModel($this->container);
         $taskCreation = new TaskCreationModel($this->container);
@@ -34,7 +34,7 @@ class ProjectActivityTest extends Base
         $this->assertEquals(TaskModel::EVENT_CLOSE, $events[1]['event_name']);
     }
 
-    public function testCleanup()
+    public function testCleanup(): void
     {
         $projectActivity = new ProjectActivityModel($this->container);
         $taskCreation = new TaskCreationModel($this->container);

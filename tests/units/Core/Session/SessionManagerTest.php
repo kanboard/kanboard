@@ -8,17 +8,17 @@ use Kanboard\Core\Session\SessionManager;
 
 class SessionManagerTest extends Base
 {
-    public function testCookiePathAtRoot()
+    public function testCookiePathAtRoot(): void
     {
         $this->assertEquals('/', $this->buildSessionManager('/index.php')->getCookiePath());
     }
 
-    public function testCookiePathInSubDirectoryHasNoTrailingSlash()
+    public function testCookiePathInSubDirectoryHasNoTrailingSlash(): void
     {
         $this->assertEquals('/kanboard', $this->buildSessionManager('/kanboard/index.php')->getCookiePath());
     }
 
-    public function testCookiePathInNestedSubDirectoryHasNoTrailingSlash()
+    public function testCookiePathInNestedSubDirectoryHasNoTrailingSlash(): void
     {
         $this->assertEquals('/apps/kanboard', $this->buildSessionManager('/apps/kanboard/index.php')->getCookiePath());
     }

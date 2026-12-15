@@ -7,7 +7,7 @@ use Kanboard\Group\LdapBackendGroupProvider;
 
 class LdapBackendGroupProviderTest extends Base
 {
-    public function testGetLdapGroupPatternWithEmptyFilter()
+    public function testGetLdapGroupPatternWithEmptyFilter(): void
     {
         $this->expectException('LogicException', 'LDAP group filter is empty. Please configure the LDAP_GROUP_FILTER parameter in your configuration file');
 
@@ -15,7 +15,7 @@ class LdapBackendGroupProviderTest extends Base
         $backend->getLdapGroupPattern('test');
     }
 
-    public function testGetLdapGroupPatternWithUserInput()
+    public function testGetLdapGroupPatternWithUserInput(): void
     {
         $backend = new LdapBackendGroupProvider($this->container);
         $input = 'mygroup';
@@ -25,7 +25,7 @@ class LdapBackendGroupProviderTest extends Base
         $this->assertEquals($expected, $backend->getLdapGroupPattern($input, $filter));
     }
 
-    public function testGetLdapGroupPatternWithSpecialCharacters()
+    public function testGetLdapGroupPatternWithSpecialCharacters(): void
     {
         $backend = new LdapBackendGroupProvider($this->container);
         $input = 'group*';

@@ -6,13 +6,13 @@ class BoardProcedureTest extends BaseProcedureTest
 {
     protected $projectName = 'My project to test board';
 
-    public function testAll()
+    public function testAll(): void
     {
         $this->assertCreateTeamProject();
         $this->assertGetBoard();
     }
 
-    public function assertGetBoard()
+    public function assertGetBoard(): void
     {
         $board = $this->app->getBoard($this->projectId);
         $this->assertNotNull($board);

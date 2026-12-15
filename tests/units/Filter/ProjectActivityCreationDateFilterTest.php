@@ -12,7 +12,7 @@ use Kanboard\Model\TaskModel;
 
 class ProjectActivityCreationDateFilterTest extends Base
 {
-    public function testWithToday()
+    public function testWithToday(): void
     {
         $taskFinder = new TaskFinderModel($this->container);
         $taskCreation = new TaskCreationModel($this->container);
@@ -32,7 +32,7 @@ class ProjectActivityCreationDateFilterTest extends Base
         $this->assertCount(1, $events);
     }
 
-    public function testWithYesterday()
+    public function testWithYesterday(): void
     {
         $taskFinder = new TaskFinderModel($this->container);
         $taskCreation = new TaskCreationModel($this->container);
@@ -52,7 +52,7 @@ class ProjectActivityCreationDateFilterTest extends Base
         $this->assertCount(0, $events);
     }
 
-    public function testWithStrtotimeString()
+    public function testWithStrtotimeString(): void
     {
         $taskFinder = new TaskFinderModel($this->container);
         $taskCreation = new TaskCreationModel($this->container);
@@ -72,7 +72,7 @@ class ProjectActivityCreationDateFilterTest extends Base
         $this->assertCount(0, $events);
     }
 
-    public function testWithIsoDate()
+    public function testWithIsoDate(): void
     {
         $taskFinder = new TaskFinderModel($this->container);
         $taskCreation = new TaskCreationModel($this->container);
@@ -92,7 +92,7 @@ class ProjectActivityCreationDateFilterTest extends Base
         $this->assertCount(1, $events);
     }
 
-    public function testWithOperatorAndIsoDate()
+    public function testWithOperatorAndIsoDate(): void
     {
         $taskFinder = new TaskFinderModel($this->container);
         $taskCreation = new TaskCreationModel($this->container);

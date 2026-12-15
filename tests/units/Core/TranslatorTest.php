@@ -13,7 +13,7 @@ class TranslatorTest extends Base
         Translator::unload();
     }
 
-    public function testLoading()
+    public function testLoading(): void
     {
         $translator = new Translator();
         $this->assertSame('Yes', $translator->translate('Yes'));
@@ -28,7 +28,7 @@ class TranslatorTest extends Base
         $this->assertSame('Ja', $translator->translate('Yes'));
     }
 
-    public function testNumberFormatting()
+    public function testNumberFormatting(): void
     {
         $translator = new Translator();
         $this->assertSame('1,024.42', $translator->number(1024.42));
@@ -37,14 +37,14 @@ class TranslatorTest extends Base
         $this->assertSame('1 024,42', $translator->number(1024.42));
     }
 
-    public function testTranslateEscaping()
+    public function testTranslateEscaping(): void
     {
         $translator = new Translator();
         $this->assertSame('&lt;b&gt;', $translator->translate('<b>'));
         $this->assertSame('<b>', $translator->translateNoEscaping('<b>'));
     }
 
-    public function testLoadingAllLanguages()
+    public function testLoadingAllLanguages(): void
     {
         $languageCodes = array_map(function ($value): string {
             return basename($value);

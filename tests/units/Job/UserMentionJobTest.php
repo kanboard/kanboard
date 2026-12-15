@@ -13,7 +13,7 @@ use Kanboard\Model\UserModel;
 
 class UserMentionJobTest extends Base
 {
-    public function testGetMentionedUsersWithNoMentions()
+    public function testGetMentionedUsersWithNoMentions(): void
     {
         $userModel = new UserModel($this->container);
         $userMentionJob = new UserMentionJob($this->container);
@@ -22,7 +22,7 @@ class UserMentionJobTest extends Base
         $this->assertEmpty($userMentionJob->getMentionedUsers('test'));
     }
 
-    public function testGetMentionedUsersWithNotficationDisabled()
+    public function testGetMentionedUsersWithNotficationDisabled(): void
     {
         $userModel = new UserModel($this->container);
         $userMentionJob = new UserMentionJob($this->container);
@@ -31,7 +31,7 @@ class UserMentionJobTest extends Base
         $this->assertEmpty($userMentionJob->getMentionedUsers('test @user1'));
     }
 
-    public function testGetMentionedUsersWithNotficationEnabled()
+    public function testGetMentionedUsersWithNotficationEnabled(): void
     {
         $userModel = new UserModel($this->container);
         $userMentionJob = new UserMentionJob($this->container);
@@ -47,7 +47,7 @@ class UserMentionJobTest extends Base
         $this->assertEquals('', $users[0]['language']);
     }
 
-    public function testGetMentionedUsersWithNotficationEnabledAndPunctuationMarks()
+    public function testGetMentionedUsersWithNotficationEnabledAndPunctuationMarks(): void
     {
         $userModel = new UserModel($this->container);
         $userMentionJob = new UserMentionJob($this->container);
@@ -69,7 +69,7 @@ class UserMentionJobTest extends Base
         $this->assertEquals('', $users[1]['language']);
     }
 
-    public function testGetMentionedUsersWithNotficationEnabledAndUserLoggedIn()
+    public function testGetMentionedUsersWithNotficationEnabledAndUserLoggedIn(): void
     {
         $_SESSION['user'] = ['id' => 3];
         $userModel = new UserModel($this->container);
@@ -81,7 +81,7 @@ class UserMentionJobTest extends Base
         $this->assertEmpty($userMentionJob->getMentionedUsers('test @user2'));
     }
 
-    public function testFireEventsWithMultipleMentions()
+    public function testFireEventsWithMultipleMentions(): void
     {
         $projectUserRoleModel = new ProjectUserRoleModel($this->container);
         $projectModel = new ProjectModel($this->container);
@@ -103,7 +103,7 @@ class UserMentionJobTest extends Base
         $this->assertCount(1, $called);
     }
 
-    public function onUserMention($event)
+    public function onUserMention($event): void
     {
         $this->assertInstanceOf('Kanboard\Event\GenericEvent', $event);
         $this->assertEquals(['id' => '3', 'username' => 'user2', 'name' => 'User 2', 'email' => null, 'language' => null, 'role' => Role::APP_USER], $event['mention']);

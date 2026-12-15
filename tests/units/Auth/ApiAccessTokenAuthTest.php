@@ -8,13 +8,13 @@ use Kanboard\Model\UserModel;
 
 class ApiAccessTokenAuthTest extends Base
 {
-    public function testGetName()
+    public function testGetName(): void
     {
         $provider = new ApiAccessTokenAuth($this->container);
         $this->assertEquals('API Access Token', $provider->getName());
     }
 
-    public function testAuthenticateWithoutToken()
+    public function testAuthenticateWithoutToken(): void
     {
         $provider = new ApiAccessTokenAuth($this->container);
 
@@ -24,7 +24,7 @@ class ApiAccessTokenAuthTest extends Base
         $this->assertNull($provider->getUser());
     }
 
-    public function testAuthenticateWithEmptyPassword()
+    public function testAuthenticateWithEmptyPassword(): void
     {
         $provider = new ApiAccessTokenAuth($this->container);
 
@@ -33,7 +33,7 @@ class ApiAccessTokenAuthTest extends Base
         $this->assertFalse($provider->authenticate());
     }
 
-    public function testAuthenticateWithTokenAndNoScope()
+    public function testAuthenticateWithTokenAndNoScope(): void
     {
         $provider = new ApiAccessTokenAuth($this->container);
         $userModel = new UserModel($this->container);
@@ -48,7 +48,7 @@ class ApiAccessTokenAuthTest extends Base
         $this->assertFalse($provider->authenticate());
     }
 
-    public function testAuthenticateWithToken()
+    public function testAuthenticateWithToken(): void
     {
         $_SESSION['scope'] = 'API';
 

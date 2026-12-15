@@ -7,13 +7,13 @@ use Kanboard\Helper\DateHelper;
 
 class DatetimeHelperTest extends Base
 {
-    public function testGetTime()
+    public function testGetTime(): void
     {
         $helper = new DateHelper($this->container);
         $this->assertEquals('17:25', $helper->time(1422206700));
     }
 
-    public function testGetDate()
+    public function testGetDate(): void
     {
         $helper = new DateHelper($this->container);
         $this->assertEquals('01/25/2015', $helper->date(1422206700));
@@ -23,13 +23,13 @@ class DatetimeHelperTest extends Base
         $this->assertEquals('', $helper->date(''));
     }
 
-    public function testGetDatetime()
+    public function testGetDatetime(): void
     {
         $helper = new DateHelper($this->container);
         $this->assertEquals('01/25/2015 17:25', $helper->datetime(1422206700));
     }
 
-    public function testAge()
+    public function testAge(): void
     {
         $helper = new DateHelper($this->container);
 
@@ -42,7 +42,7 @@ class DatetimeHelperTest extends Base
         $this->assertEquals('2d', $helper->age(0, 65*3600));
     }
 
-    public function testGetDayHours()
+    public function testGetDayHours(): void
     {
         $helper = new DateHelper($this->container);
 
@@ -58,7 +58,7 @@ class DatetimeHelperTest extends Base
         $this->assertArrayNotHasKey('24:00', $slots);
     }
 
-    public function testGetWeekDays()
+    public function testGetWeekDays(): void
     {
         $helper = new DateHelper($this->container);
 
@@ -70,7 +70,7 @@ class DatetimeHelperTest extends Base
         $this->assertContains('Sunday', $slots);
     }
 
-    public function testGetWeekDay()
+    public function testGetWeekDay(): void
     {
         $helper = new DateHelper($this->container);
 

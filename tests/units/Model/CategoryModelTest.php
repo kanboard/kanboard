@@ -11,7 +11,7 @@ use Kanboard\Model\CategoryModel;
 
 class CategoryModelTest extends Base
 {
-    public function testCreation()
+    public function testCreation(): void
     {
         $taskCreationModel = new TaskCreationModel($this->container);
         $taskFinderModel = new TaskFinderModel($this->container);
@@ -32,7 +32,7 @@ class CategoryModelTest extends Base
         $this->assertEquals(1, $category['project_id']);
     }
 
-    public function testExists()
+    public function testExists(): void
     {
         $projectModel = new ProjectModel($this->container);
         $categoryModel = new CategoryModel($this->container);
@@ -43,7 +43,7 @@ class CategoryModelTest extends Base
         $this->assertFalse($categoryModel->exists(2));
     }
 
-    public function testGetById()
+    public function testGetById(): void
     {
         $projectModel = new ProjectModel($this->container);
         $categoryModel = new CategoryModel($this->container);
@@ -58,7 +58,7 @@ class CategoryModelTest extends Base
         $this->assertEquals('test', $category['description']);
     }
 
-    public function testGetNameById()
+    public function testGetNameById(): void
     {
         $projectModel = new ProjectModel($this->container);
         $categoryModel = new CategoryModel($this->container);
@@ -70,7 +70,7 @@ class CategoryModelTest extends Base
         $this->assertEquals('', $categoryModel->getNameById(2));
     }
 
-    public function testGetIdByName()
+    public function testGetIdByName(): void
     {
         $projectModel = new ProjectModel($this->container);
         $categoryModel = new CategoryModel($this->container);
@@ -82,7 +82,7 @@ class CategoryModelTest extends Base
         $this->assertSame(0, $categoryModel->getIdByName(1, 'Category #2'));
     }
 
-    public function testGetProjectId()
+    public function testGetProjectId(): void
     {
         $projectModel = new ProjectModel($this->container);
         $categoryModel = new CategoryModel($this->container);
@@ -94,7 +94,7 @@ class CategoryModelTest extends Base
         $this->assertSame(0, $categoryModel->getProjectId(2));
     }
 
-    public function testGetList()
+    public function testGetList(): void
     {
         $projectModel = new ProjectModel($this->container);
         $categoryModel = new CategoryModel($this->container);
@@ -128,7 +128,7 @@ class CategoryModelTest extends Base
         $this->assertEquals('Category #2', $categories[2]);
     }
 
-    public function testGetAll()
+    public function testGetAll(): void
     {
         $projectModel = new ProjectModel($this->container);
         $categoryModel = new CategoryModel($this->container);
@@ -151,7 +151,7 @@ class CategoryModelTest extends Base
         $this->assertEquals(2, $categories[1]['id']);
     }
 
-    public function testCreateDefaultCategories()
+    public function testCreateDefaultCategories(): void
     {
         $projectModel = new ProjectModel($this->container);
         $categoryModel = new CategoryModel($this->container);
@@ -169,7 +169,7 @@ class CategoryModelTest extends Base
         $this->assertEquals('C3', $categories[2]['name']);
     }
 
-    public function testUpdate()
+    public function testUpdate(): void
     {
         $projectModel = new ProjectModel($this->container);
         $categoryModel = new CategoryModel($this->container);
@@ -184,7 +184,7 @@ class CategoryModelTest extends Base
         $this->assertEquals('test', $category['description']);
     }
 
-    public function testRemove()
+    public function testRemove(): void
     {
         $taskCreationModel = new TaskCreationModel($this->container);
         $taskFinderModel = new TaskFinderModel($this->container);
@@ -207,7 +207,7 @@ class CategoryModelTest extends Base
         $this->assertEquals(0, $task['category_id']);
     }
 
-    public function testDuplicate()
+    public function testDuplicate(): void
     {
         $projectModel = new ProjectModel($this->container);
         $categoryModel = new CategoryModel($this->container);

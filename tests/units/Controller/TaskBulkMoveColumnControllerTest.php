@@ -18,7 +18,7 @@ use KanboardTests\units\Base;
 
 class TaskBulkMoveColumnControllerTest extends Base
 {
-    public function testMoveTasks()
+    public function testMoveTasks(): void
     {
         $this->createProjects();
         $this->buildRequest(['task_ids' => '1', 'column_id' => 3, 'swimlane_id' => 1], 'redirect');
@@ -30,7 +30,7 @@ class TaskBulkMoveColumnControllerTest extends Base
         $this->assertEquals(3, $task['column_id']);
     }
 
-    public function testMoveTaskFromAnotherProject()
+    public function testMoveTaskFromAnotherProject(): void
     {
         $this->createProjects();
         $this->buildRequest(['task_ids' => '2', 'column_id' => 3, 'swimlane_id' => 1]);
@@ -47,7 +47,7 @@ class TaskBulkMoveColumnControllerTest extends Base
         $this->assertEquals(5, $task['column_id']);
     }
 
-    public function testMoveTasksToColumnFromAnotherProject()
+    public function testMoveTasksToColumnFromAnotherProject(): void
     {
         $this->createProjects();
         $this->buildRequest(['task_ids' => '1', 'column_id' => 6, 'swimlane_id' => 2], 'redirect');
@@ -60,7 +60,7 @@ class TaskBulkMoveColumnControllerTest extends Base
         $this->assertEquals(1, $task['swimlane_id']);
     }
 
-    public function testMoveAssignedAndUnassignedTasksWithOnlyAssignedColumnRestriction()
+    public function testMoveAssignedAndUnassignedTasksWithOnlyAssignedColumnRestriction(): void
     {
         $this->createProjectWithOnlyAssignedMoveRestriction();
 
@@ -88,7 +88,7 @@ class TaskBulkMoveColumnControllerTest extends Base
         }
     }
 
-    public function testNoPartialMoveWhenOneSelectedTaskIsForbidden()
+    public function testNoPartialMoveWhenOneSelectedTaskIsForbidden(): void
     {
         $this->createProjectWithOnlyAssignedMoveRestriction();
 
@@ -103,7 +103,7 @@ class TaskBulkMoveColumnControllerTest extends Base
         }
     }
 
-    public function testMoveTaskForbiddenByRoleMoveRestriction()
+    public function testMoveTaskForbiddenByRoleMoveRestriction(): void
     {
         $userModel = new UserModel($this->container);
         $this->assertEquals(2, $userModel->create(['username' => 'restricted']));

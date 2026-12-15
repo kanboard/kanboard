@@ -12,7 +12,7 @@ use Kanboard\Action\TaskUpdateStartDate;
 
 class TaskUpdateStartDateTest extends Base
 {
-    public function testAction()
+    public function testAction(): void
     {
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
@@ -40,7 +40,7 @@ class TaskUpdateStartDateTest extends Base
         $this->assertEqualsWithDelta(time(), $task['date_started'], 2, 'Date started delta');
     }
 
-    public function testWithWrongColumn()
+    public function testWithWrongColumn(): void
     {
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);

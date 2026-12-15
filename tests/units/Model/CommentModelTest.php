@@ -10,7 +10,7 @@ use Kanboard\Model\CommentModel;
 
 class CommentModelTest extends Base
 {
-    public function testCreate()
+    public function testCreate(): void
     {
         $commentModel = new CommentModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
@@ -40,7 +40,7 @@ class CommentModelTest extends Base
         $this->assertEqualsWithDelta(time(), $comment['date_modification'], 3, '');
     }
 
-    public function testGetAll()
+    public function testGetAll(): void
     {
         $commentModel = new CommentModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
@@ -63,7 +63,7 @@ class CommentModelTest extends Base
         $this->assertEquals(3, $commentModel->count(1));
     }
 
-    public function testUpdate()
+    public function testUpdate(): void
     {
         $commentModel = new CommentModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
@@ -80,7 +80,7 @@ class CommentModelTest extends Base
         $this->assertEqualsWithDelta(time(), $comment['date_modification'], 3, '');
     }
 
-    public function testRemove()
+    public function testRemove(): void
     {
         $commentModel = new CommentModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
@@ -95,7 +95,7 @@ class CommentModelTest extends Base
         $this->assertFalse($commentModel->remove(1111));
     }
 
-    public function testGetProjectId()
+    public function testGetProjectId(): void
     {
         $commentModel = new CommentModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
@@ -109,7 +109,7 @@ class CommentModelTest extends Base
         $this->assertSame(0, $commentModel->getProjectId(2));
     }
 
-    public function testGetVisibilitiesByRole()
+    public function testGetVisibilitiesByRole(): void
     {
         $this->assertSame([Role::APP_USER, Role::APP_MANAGER, Role::APP_ADMIN], CommentModel::getVisibilitiesByRole(Role::APP_ADMIN));
         $this->assertSame([Role::APP_USER, Role::APP_MANAGER], CommentModel::getVisibilitiesByRole(Role::APP_MANAGER));

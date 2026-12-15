@@ -13,7 +13,7 @@ use KanboardTests\units\Base;
 
 class ProjectRoleRestrictionControllerTest extends Base
 {
-    public function testSave()
+    public function testSave(): void
     {
         $this->createProjects();
         $this->buildRequest(['role_id' => 1], $this->once());
@@ -25,7 +25,7 @@ class ProjectRoleRestrictionControllerTest extends Base
         $this->assertEquals(1, $restrictions[0]['role_id']);
     }
 
-    public function testSaveWithRoleOfAnotherProjectIsForbidden()
+    public function testSaveWithRoleOfAnotherProjectIsForbidden(): void
     {
         $this->createProjects();
         $this->buildRequest(['role_id' => 2], $this->never());
@@ -34,7 +34,7 @@ class ProjectRoleRestrictionControllerTest extends Base
         (new ProjectRoleRestrictionController($this->container))->save();
     }
 
-    public function testSaveWithoutRoleIsForbidden()
+    public function testSaveWithoutRoleIsForbidden(): void
     {
         $this->createProjects();
         $this->buildRequest([], $this->never());

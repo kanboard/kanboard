@@ -9,7 +9,7 @@ use KanboardTests\units\Base;
 
 class CurrencyControllerTest extends Base
 {
-    public function testChangingTheCurrencyDoesNotSaveOtherSettings()
+    public function testChangingTheCurrencyDoesNotSaveOtherSettings(): void
     {
         $this->container['request'] = new Request(
             $this->container,

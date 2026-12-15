@@ -10,14 +10,14 @@ use Kanboard\Model\TaskCreationModel;
 
 class SubtaskEventBuilderTest extends Base
 {
-    public function testWithMissingSubtask()
+    public function testWithMissingSubtask(): void
     {
         $subtaskEventBuilder = new SubtaskEventBuilder($this->container);
         $subtaskEventBuilder->withSubtaskId(42);
         $this->assertNull($subtaskEventBuilder->buildEvent());
     }
 
-    public function testBuildWithoutChanges()
+    public function testBuildWithoutChanges(): void
     {
         $subtaskModel = new SubtaskModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
@@ -36,7 +36,7 @@ class SubtaskEventBuilderTest extends Base
         $this->assertArrayNotHasKey('changes', $event);
     }
 
-    public function testBuildWithChanges()
+    public function testBuildWithChanges(): void
     {
         $subtaskModel = new SubtaskModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);

@@ -13,7 +13,7 @@ use KanboardTests\units\Base;
 
 class TaskLinkProcedureTest extends Base
 {
-    public function testGetAllTaskLinksHidesTasksOfInaccessibleProjectsForUsers()
+    public function testGetAllTaskLinksHidesTasksOfInaccessibleProjectsForUsers(): void
     {
         $this->createLinkedTasks();
         $_SESSION['user'] = (new UserModel($this->container))->getById(2);
@@ -25,7 +25,7 @@ class TaskLinkProcedureTest extends Base
         $this->assertEquals('Task A2', $links[0]['title']);
     }
 
-    public function testGetAllTaskLinksReturnsEveryLinkWithApplicationCredentials()
+    public function testGetAllTaskLinksReturnsEveryLinkWithApplicationCredentials(): void
     {
         $this->createLinkedTasks();
 

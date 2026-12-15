@@ -9,7 +9,7 @@ use Kanboard\Model\ConfigModel;
 
 class BoardTest extends Base
 {
-    public function testCreation()
+    public function testCreation(): void
     {
         $p = new ProjectModel($this->container);
         $columnModel = new ColumnModel($this->container);

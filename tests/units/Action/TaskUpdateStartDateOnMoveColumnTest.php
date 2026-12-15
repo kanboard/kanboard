@@ -12,7 +12,7 @@ use Kanboard\Action\TaskUpdateStartDateOnMoveColumn;
 
 class TaskUpdateStartDateOnMoveColumnTest extends Base
 {
-    public function testChangeColumn()
+    public function testChangeColumn(): void
     {
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
@@ -38,7 +38,7 @@ class TaskUpdateStartDateOnMoveColumnTest extends Base
         $this->assertTrue($task['date_started'] > 0, 'task start date updated');
     }
 
-    public function testWithWrongColumn()
+    public function testWithWrongColumn(): void
     {
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
@@ -61,7 +61,7 @@ class TaskUpdateStartDateOnMoveColumnTest extends Base
         $this->assertFalse($action->execute($event, TaskModel::EVENT_MOVE_COLUMN));
     }
 
-    public function testWithStarted()
+    public function testWithStarted(): void
     {
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);

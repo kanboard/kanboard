@@ -12,7 +12,7 @@ use Kanboard\Action\TaskAssignCurrentUserColumn;
 
 class TaskAssignCurrentUserColumnTest extends Base
 {
-    public function testChangeUser()
+    public function testChangeUser(): void
     {
         $_SESSION['user'] = ['id' => 1];
 
@@ -42,7 +42,7 @@ class TaskAssignCurrentUserColumnTest extends Base
         $this->assertEquals(1, $task['owner_id']);
     }
 
-    public function testWithWrongColumn()
+    public function testWithWrongColumn(): void
     {
         $_SESSION['user'] = ['id' => 1];
 
@@ -67,7 +67,7 @@ class TaskAssignCurrentUserColumnTest extends Base
         $this->assertFalse($action->execute($event, TaskModel::EVENT_MOVE_COLUMN));
     }
 
-    public function testWithNoUserSession()
+    public function testWithNoUserSession(): void
     {
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);

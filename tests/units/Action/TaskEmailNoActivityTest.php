@@ -24,7 +24,7 @@ class TaskEmailNoActivityTest extends Base
             ->getMock();
     }
 
-    public function testSendEmail()
+    public function testSendEmail(): void
     {
         $userModel = new UserModel($this->container);
         $projectModel = new ProjectModel($this->container);
@@ -55,7 +55,7 @@ class TaskEmailNoActivityTest extends Base
         $this->assertTrue($action->execute($event, TaskModel::EVENT_DAILY_CRONJOB));
     }
 
-    public function testUserWithNoEmail()
+    public function testUserWithNoEmail(): void
     {
         $userModel = new UserModel($this->container);
         $projectModel = new ProjectModel($this->container);
@@ -85,7 +85,7 @@ class TaskEmailNoActivityTest extends Base
         $this->assertFalse($action->execute($event, TaskModel::EVENT_DAILY_CRONJOB));
     }
 
-    public function testTooRecent()
+    public function testTooRecent(): void
     {
         $userModel = new UserModel($this->container);
         $projectModel = new ProjectModel($this->container);

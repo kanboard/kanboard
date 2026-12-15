@@ -7,7 +7,7 @@ use Kanboard\Model\LastLoginModel;
 
 class LastLoginTest extends Base
 {
-    public function testCreate()
+    public function testCreate(): void
     {
         $lastLoginModel = new LastLoginModel($this->container);
 
@@ -28,7 +28,7 @@ class LastLoginTest extends Base
         $this->assertEquals('127.0.0.1', $connections[2]['ip']);
     }
 
-    public function testCleanup()
+    public function testCleanup(): void
     {
         $lastLoginModel = new LastLoginModel($this->container);
 

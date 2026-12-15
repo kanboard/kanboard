@@ -15,7 +15,7 @@ use Kanboard\Model\UserModel;
 
 class UserHelperTest extends Base
 {
-    public function testGetFullname()
+    public function testGetFullname(): void
     {
         $userModel = new UserModel($this->container);
         $userHelper = new UserHelper($this->container);
@@ -30,7 +30,7 @@ class UserHelperTest extends Base
         $this->assertEquals('User #2', $userHelper->getFullname($user2));
     }
 
-    public function testInitials()
+    public function testInitials(): void
     {
         $helper = new UserHelper($this->container);
 
@@ -40,7 +40,7 @@ class UserHelperTest extends Base
         $this->assertEquals('Ü君', $helper->getInitials('Ü 君が代'));
     }
 
-    public function testGetRoleName()
+    public function testGetRoleName(): void
     {
         $helper = new UserHelper($this->container);
         $this->assertEquals('Administrator', $helper->getRoleName(Role::APP_ADMIN));
@@ -48,13 +48,13 @@ class UserHelperTest extends Base
         $this->assertEquals('Project Viewer', $helper->getRoleName(Role::PROJECT_VIEWER));
     }
 
-    public function testHasAccessWithoutSession()
+    public function testHasAccessWithoutSession(): void
     {
         $helper = new UserHelper($this->container);
         $this->assertFalse($helper->hasAccess('UserCreationController', 'create'));
     }
 
-    public function testHasAccessForAdmins()
+    public function testHasAccessForAdmins(): void
     {
         $helper = new UserHelper($this->container);
 
@@ -68,7 +68,7 @@ class UserHelperTest extends Base
         $this->assertTrue($helper->hasAccess('ProjectCreationController', 'createPrivate'));
     }
 
-    public function testHasAccessForManagers()
+    public function testHasAccessForManagers(): void
     {
         $helper = new UserHelper($this->container);
 
@@ -82,7 +82,7 @@ class UserHelperTest extends Base
         $this->assertTrue($helper->hasAccess('ProjectCreationController', 'createPrivate'));
     }
 
-    public function testHasAccessForUsers()
+    public function testHasAccessForUsers(): void
     {
         $helper = new UserHelper($this->container);
 
@@ -96,7 +96,7 @@ class UserHelperTest extends Base
         $this->assertTrue($helper->hasAccess('ProjectCreationController', 'createPrivate'));
     }
 
-    public function testHasProjectAccessWithoutSession()
+    public function testHasProjectAccessWithoutSession(): void
     {
         $helper = new UserHelper($this->container);
         $project = new ProjectModel($this->container);
@@ -105,7 +105,7 @@ class UserHelperTest extends Base
         $this->assertFalse($helper->hasProjectAccess('ProjectEditController', 'edit', 1));
     }
 
-    public function testHasProjectAccessForAdmins()
+    public function testHasProjectAccessForAdmins(): void
     {
         $helper = new UserHelper($this->container);
         $project = new ProjectModel($this->container);
@@ -121,7 +121,7 @@ class UserHelperTest extends Base
         $this->assertTrue($helper->hasProjectAccess('BoardViewController', 'show', 1));
     }
 
-    public function testHasProjectAccessForManagers()
+    public function testHasProjectAccessForManagers(): void
     {
         $helper = new UserHelper($this->container);
         $project = new ProjectModel($this->container);
@@ -137,7 +137,7 @@ class UserHelperTest extends Base
         $this->assertFalse($helper->hasProjectAccess('BoardViewController', 'show', 1));
     }
 
-    public function testHasProjectAccessForUsers()
+    public function testHasProjectAccessForUsers(): void
     {
         $helper = new UserHelper($this->container);
         $project = new ProjectModel($this->container);
@@ -153,7 +153,7 @@ class UserHelperTest extends Base
         $this->assertFalse($helper->hasProjectAccess('BoardViewController', 'show', 1));
     }
 
-    public function testHasProjectAccessForAppManagerAndProjectManagers()
+    public function testHasProjectAccessForAppManagerAndProjectManagers(): void
     {
         $helper = new UserHelper($this->container);
         $user = new UserModel($this->container);
@@ -181,7 +181,7 @@ class UserHelperTest extends Base
         $this->assertFalse($helper->hasProjectAccess('TaskCreationController', 'save', 2));
     }
 
-    public function testHasProjectAccessForProjectManagers()
+    public function testHasProjectAccessForProjectManagers(): void
     {
         $helper = new UserHelper($this->container);
         $user = new UserModel($this->container);
@@ -209,7 +209,7 @@ class UserHelperTest extends Base
         $this->assertFalse($helper->hasProjectAccess('TaskCreationController', 'save', 2));
     }
 
-    public function testHasProjectAccessForProjectMembers()
+    public function testHasProjectAccessForProjectMembers(): void
     {
         $helper = new UserHelper($this->container);
         $user = new UserModel($this->container);
@@ -237,7 +237,7 @@ class UserHelperTest extends Base
         $this->assertFalse($helper->hasProjectAccess('TaskCreationController', 'save', 2));
     }
 
-    public function testHasProjectAccessForProjectViewers()
+    public function testHasProjectAccessForProjectViewers(): void
     {
         $helper = new UserHelper($this->container);
         $user = new UserModel($this->container);
@@ -265,7 +265,7 @@ class UserHelperTest extends Base
         $this->assertFalse($helper->hasProjectAccess('TaskCreationController', 'save', 2));
     }
 
-    public function testHasProjectAccessForCustomProjectRole()
+    public function testHasProjectAccessForCustomProjectRole(): void
     {
         $helper = new UserHelper($this->container);
         $user = new UserModel($this->container);

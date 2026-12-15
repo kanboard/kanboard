@@ -8,7 +8,7 @@ use Kanboard\Model\ProjectMetadataModel;
 
 class ProjectMetadataTest extends Base
 {
-    public function testOperations()
+    public function testOperations(): void
     {
         $projectModel = new ProjectModel($this->container);
         $projectMetadataModel = new ProjectMetadataModel($this->container);
@@ -38,7 +38,7 @@ class ProjectMetadataTest extends Base
         $this->assertEquals(['key2' => 'value2'], $projectMetadataModel->getAll(2));
     }
 
-    public function testAutomaticRemove()
+    public function testAutomaticRemove(): void
     {
         $projectModel = new ProjectModel($this->container);
         $projectMetadataModel = new ProjectMetadataModel($this->container);
@@ -51,7 +51,7 @@ class ProjectMetadataTest extends Base
         $this->assertFalse($projectMetadataModel->exists(1, 'key1'));
     }
 
-    public function testDuplicate()
+    public function testDuplicate(): void
     {
         $projectModel = new ProjectModel($this->container);
         $projectMetadataModel = new ProjectMetadataModel($this->container);

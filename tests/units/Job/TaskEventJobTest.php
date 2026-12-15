@@ -16,7 +16,7 @@ use Kanboard\Model\TaskStatusModel;
 #[\PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations]
 class TaskEventJobTest extends Base
 {
-    public function testJobParams()
+    public function testJobParams(): void
     {
         $taskEventJob = new TaskEventJob($this->container);
         $taskEventJob->withParams(123, ['foobar'], ['k' => 'v'], ['k1' => 'v1'], ['k2' => 'v2']);
@@ -27,7 +27,7 @@ class TaskEventJobTest extends Base
         );
     }
 
-    public function testWithMissingTask()
+    public function testWithMissingTask(): void
     {
         $this->container['dispatcher']->addListener(TaskModel::EVENT_CREATE, function (): void {
         });
@@ -39,7 +39,7 @@ class TaskEventJobTest extends Base
         $this->assertEmpty($called);
     }
 
-    public function testTriggerCreateEvent()
+    public function testTriggerCreateEvent(): void
     {
         $this->container['dispatcher']->addListener(TaskModel::EVENT_CREATE, function (): void {
         });
@@ -56,7 +56,7 @@ class TaskEventJobTest extends Base
         $this->assertCount(2, $called);
     }
 
-    public function testTriggerUpdateEvent()
+    public function testTriggerUpdateEvent(): void
     {
         $this->container['dispatcher']->addListener(TaskModel::EVENT_UPDATE, function (): void {
         });
@@ -75,7 +75,7 @@ class TaskEventJobTest extends Base
         $this->assertCount(3, $called);
     }
 
-    public function testTriggerAssigneeChangeEvent()
+    public function testTriggerAssigneeChangeEvent(): void
     {
         $this->container['dispatcher']->addListener(TaskModel::EVENT_ASSIGNEE_CHANGE, function (): void {
         });
@@ -92,7 +92,7 @@ class TaskEventJobTest extends Base
         $this->assertCount(1, $called);
     }
 
-    public function testTriggerCloseEvent()
+    public function testTriggerCloseEvent(): void
     {
         $this->container['dispatcher']->addListener(TaskModel::EVENT_CLOSE, function (): void {
         });
@@ -109,7 +109,7 @@ class TaskEventJobTest extends Base
         $this->assertCount(1, $called);
     }
 
-    public function testTriggerOpenEvent()
+    public function testTriggerOpenEvent(): void
     {
         $this->container['dispatcher']->addListener(TaskModel::EVENT_OPEN, function (): void {
         });
@@ -127,7 +127,7 @@ class TaskEventJobTest extends Base
         $this->assertCount(1, $called);
     }
 
-    public function testTriggerMovePositionEvent()
+    public function testTriggerMovePositionEvent(): void
     {
         $this->container['dispatcher']->addListener(TaskModel::EVENT_MOVE_POSITION, function (): void {
         });
@@ -145,7 +145,7 @@ class TaskEventJobTest extends Base
         $this->assertCount(1, $called);
     }
 
-    public function testTriggerMoveColumnEvent()
+    public function testTriggerMoveColumnEvent(): void
     {
         $this->container['dispatcher']->addListener(TaskModel::EVENT_MOVE_COLUMN, function (): void {
         });
@@ -162,7 +162,7 @@ class TaskEventJobTest extends Base
         $this->assertCount(1, $called);
     }
 
-    public function testTriggerMoveSwimlaneEvent()
+    public function testTriggerMoveSwimlaneEvent(): void
     {
         $this->container['dispatcher']->addListener(TaskModel::EVENT_MOVE_SWIMLANE, function (): void {
         });
@@ -181,7 +181,7 @@ class TaskEventJobTest extends Base
         $this->assertCount(1, $called);
     }
 
-    public function testTriggerMoveProjectEvent()
+    public function testTriggerMoveProjectEvent(): void
     {
         $this->container['dispatcher']->addListener(TaskModel::EVENT_MOVE_PROJECT, function (): void {
         });
@@ -199,7 +199,7 @@ class TaskEventJobTest extends Base
         $this->assertCount(1, $called);
     }
 
-    public function testThatUserMentionJobIsCalled()
+    public function testThatUserMentionJobIsCalled(): void
     {
         $description = 'something';
 

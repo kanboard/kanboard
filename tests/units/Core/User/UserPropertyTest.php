@@ -9,7 +9,7 @@ use Kanboard\User\LdapUserProvider;
 
 class UserPropertyTest extends Base
 {
-    public function testGetProperties()
+    public function testGetProperties(): void
     {
         $user = new LdapUserProvider('ldapId', 'bob', 'Bob', '', Role::APP_USER, []);
 
@@ -32,7 +32,7 @@ class UserPropertyTest extends Base
         $this->assertEquals($expected, UserProperty::getProperties($user));
     }
 
-    public function testFilterPropertiesDoNotOverrideExistingValue()
+    public function testFilterPropertiesDoNotOverrideExistingValue(): void
     {
         $profile = [
             'id' => 123,
@@ -83,7 +83,7 @@ class UserPropertyTest extends Base
         $this->assertEquals($expected, UserProperty::filterProperties($profile, $properties));
     }
 
-    public function testFilterPropertiesOverrideExistingValueWhenNecessary()
+    public function testFilterPropertiesOverrideExistingValueWhenNecessary(): void
     {
         $profile = [
             'id' => 123,
@@ -111,7 +111,7 @@ class UserPropertyTest extends Base
         $this->assertEquals($expected, UserProperty::filterProperties($profile, $properties));
     }
 
-    public function testFilterPropertiesDoNotOverrideSameValue()
+    public function testFilterPropertiesDoNotOverrideSameValue(): void
     {
         $profile = [
             'id' => 123,

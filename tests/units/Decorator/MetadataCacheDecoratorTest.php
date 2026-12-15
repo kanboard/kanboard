@@ -56,7 +56,7 @@ class MetadataCacheDecoratorTest extends Base
         );
     }
 
-    public function testSet()
+    public function testSet(): void
     {
         $this->cacheMock
             ->expects($this->once())
@@ -75,7 +75,7 @@ class MetadataCacheDecoratorTest extends Base
         $this->metadataCacheDecorator->set('key', 'value');
     }
 
-    public function testGetWithCache()
+    public function testGetWithCache(): void
     {
         $this->cacheMock
             ->expects($this->once())
@@ -87,7 +87,7 @@ class MetadataCacheDecoratorTest extends Base
         $this->assertEquals('foobar', $this->metadataCacheDecorator->get('key', 'default'));
     }
 
-    public function testGetWithCacheAndDefaultValue()
+    public function testGetWithCacheAndDefaultValue(): void
     {
         $this->cacheMock
             ->expects($this->once())
@@ -99,7 +99,7 @@ class MetadataCacheDecoratorTest extends Base
         $this->assertEquals('default', $this->metadataCacheDecorator->get('key', 'default'));
     }
 
-    public function testGetWithoutCache()
+    public function testGetWithoutCache(): void
     {
         $this->cacheMock
             ->expects($this->once())

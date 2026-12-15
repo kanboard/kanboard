@@ -9,7 +9,7 @@ use Kanboard\Core\Http\Request;
 
 class RouterTest extends Base
 {
-    public function testSanitize()
+    public function testSanitize(): void
     {
         $dispatcher = new Router($this->container);
 
@@ -22,28 +22,28 @@ class RouterTest extends Base
         $this->assertEquals('userImport', $dispatcher->sanitize('userImport', 'default'));
     }
 
-    public function testGetPathWithFolder()
+    public function testGetPathWithFolder(): void
     {
         $router = new Router($this->container);
         $this->container['request'] = new Request($this->container, ['PHP_SELF' => '/index.php', 'REQUEST_URI' => '/a/b/c', 'REQUEST_METHOD' => 'GET']);
         $this->assertEquals('a/b/c', $router->getPath());
     }
 
-    public function testGetPathWithQueryString()
+    public function testGetPathWithQueryString(): void
     {
         $router = new Router($this->container);
         $this->container['request'] = new Request($this->container, ['PHP_SELF' => '/index.php', 'REQUEST_URI' => '/a/b/something?test=a', 'QUERY_STRING' => 'test=a', 'REQUEST_METHOD' => 'GET']);
         $this->assertEquals('a/b/something', $router->getPath());
     }
 
-    public function testGetPathWithSubFolderAndQueryString()
+    public function testGetPathWithSubFolderAndQueryString(): void
     {
         $router = new Router($this->container);
         $this->container['request'] = new Request($this->container, ['PHP_SELF' => '/a/index.php', 'REQUEST_URI' => '/a/b/something?test=a', 'QUERY_STRING' => 'test=a', 'REQUEST_METHOD' => 'GET']);
         $this->assertEquals('b/something', $router->getPath());
     }
 
-    public function testDispatcherWithNoUrlRewrite()
+    public function testDispatcherWithNoUrlRewrite(): void
     {
         $this->container['request'] = new Request(
             $this->container,
@@ -69,7 +69,7 @@ class RouterTest extends Base
         $this->assertEquals('value1', $this->container['request']->getStringParam('myvar'));
     }
 
-    public function testDispatcherWithNoUrlRewriteAndPlugin()
+    public function testDispatcherWithNoUrlRewriteAndPlugin(): void
     {
         $this->container['request'] = new Request(
             $this->container,
@@ -96,7 +96,7 @@ class RouterTest extends Base
         $this->assertEquals('value1', $this->container['request']->getStringParam('myvar'));
     }
 
-    public function testDispatcherWithUrlRewrite()
+    public function testDispatcherWithUrlRewrite(): void
     {
         $this->container['request'] = new Request(
             $this->container,
@@ -125,7 +125,7 @@ class RouterTest extends Base
         $this->assertEquals('123', $this->container['request']->getStringParam('param'));
     }
 
-    public function testDispatcherWithUrlRewriteWithPlugin()
+    public function testDispatcherWithUrlRewriteWithPlugin(): void
     {
         $this->container['request'] = new Request(
             $this->container,

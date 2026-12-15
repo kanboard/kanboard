@@ -11,7 +11,7 @@ use KanboardTests\units\Base;
 
 class UserModificationControllerTest extends Base
 {
-    public function testSavePersistsTaskSearchPreference()
+    public function testSavePersistsTaskSearchPreference(): void
     {
         $user = $this->container['userModel']->getById(1);
         $this->container['userSession']->initialize($user);

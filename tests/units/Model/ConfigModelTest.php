@@ -7,7 +7,7 @@ use Kanboard\Model\ConfigModel;
 
 class ConfigModelTest extends Base
 {
-    public function testRegenerateToken()
+    public function testRegenerateToken(): void
     {
         $configModel = new ConfigModel($this->container);
         $token = $configModel->getOption('api_token');
@@ -15,7 +15,7 @@ class ConfigModelTest extends Base
         $this->assertNotEquals($token, $configModel->getOption('api_token'));
     }
 
-    public function testGenerateMissingTokens()
+    public function testGenerateMissingTokens(): void
     {
         $configModel = new ConfigModel($this->container);
         $this->assertTrue($configModel->save(['api_token' => '']));
@@ -31,7 +31,7 @@ class ConfigModelTest extends Base
         $this->assertSame($configModel->get('webhook_token'), $configModel->getOption('webhook_token'));
     }
 
-    public function testGenerateMissingTokensKeepsExistingTokens()
+    public function testGenerateMissingTokensKeepsExistingTokens(): void
     {
         $configModel = new ConfigModel($this->container);
         $apiToken = $configModel->getOption('api_token');
@@ -45,7 +45,7 @@ class ConfigModelTest extends Base
         $this->assertSame($webhookToken, $configModel->getOption('webhook_token'));
     }
 
-    public function testCRUDOperations()
+    public function testCRUDOperations(): void
     {
         $configModel = new ConfigModel($this->container);
 
@@ -70,7 +70,7 @@ class ConfigModelTest extends Base
         $this->assertContains('value2', $configModel->getAll());
     }
 
-    public function testSaveApplicationUrl()
+    public function testSaveApplicationUrl(): void
     {
         $configModel = new ConfigModel($this->container);
 
@@ -84,7 +84,7 @@ class ConfigModelTest extends Base
         $this->assertEquals('', $configModel->getOption('application_url'));
     }
 
-    public function testDefaultValues()
+    public function testDefaultValues(): void
     {
         $configModel = new ConfigModel($this->container);
 
@@ -121,7 +121,7 @@ class ConfigModelTest extends Base
         $this->assertNotEmpty($configModel->getOption('api_token'));
     }
 
-    public function testGetOption()
+    public function testGetOption(): void
     {
         $configModel = new ConfigModel($this->container);
 
@@ -130,7 +130,7 @@ class ConfigModelTest extends Base
         $this->assertEquals(0, $configModel->getOption('board_columns', 0));
     }
 
-    public function testGetWithCaching()
+    public function testGetWithCaching(): void
     {
         $configModel = new ConfigModel($this->container);
 
@@ -145,7 +145,7 @@ class ConfigModelTest extends Base
         $this->assertEquals('test', $configModel->get('empty_value', 'test'));
     }
 
-    public function testValueLength()
+    public function testValueLength(): void
     {
         $configModel = new ConfigModel($this->container);
         $string = str_repeat('a', 65535);
@@ -154,7 +154,7 @@ class ConfigModelTest extends Base
         $this->assertSame($string, $configModel->getOption('application_stylesheet'));
     }
 
-    public function testUploadDatabaseRejectsFileThatIsNotSqlite()
+    public function testUploadDatabaseRejectsFileThatIsNotSqlite(): void
     {
         $configModel = new ConfigModel($this->container);
         $file = tempnam(sys_get_temp_dir(), 'kb');

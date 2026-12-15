@@ -9,7 +9,7 @@ class ProjectPermissionProcedureTest extends BaseProcedureTest
     protected $groupName1 = 'My group A for project permission';
     protected $groupName2 = 'My group B for project permission';
 
-    public function testAll()
+    public function testAll(): void
     {
         $this->assertCreateTeamProject();
         $this->assertCreateGroups();
@@ -28,12 +28,12 @@ class ProjectPermissionProcedureTest extends BaseProcedureTest
         $this->assertRemoveProjectGroup();
     }
 
-    public function assertAddProjectUser()
+    public function assertAddProjectUser(): void
     {
         $this->assertTrue($this->app->addProjectUser($this->projectId, $this->userId));
     }
 
-    public function assertGetProjectUsers()
+    public function assertGetProjectUsers(): void
     {
         $members = $this->app->getProjectUsers($this->projectId);
         $this->assertCount(1, $members);
@@ -41,7 +41,7 @@ class ProjectPermissionProcedureTest extends BaseProcedureTest
         $this->assertEquals($this->username, $members[$this->userId]);
     }
 
-    public function assertGetAssignableUsers()
+    public function assertGetAssignableUsers(): void
     {
         $members = $this->app->getAssignableUsers($this->projectId);
         $this->assertCount(1, $members);
@@ -49,7 +49,7 @@ class ProjectPermissionProcedureTest extends BaseProcedureTest
         $this->assertEquals($this->username, $members[$this->userId]);
     }
 
-    public function assertChangeProjectUserRole()
+    public function assertChangeProjectUserRole(): void
     {
         $this->assertTrue($this->app->changeProjectUserRole($this->projectId, $this->userId, 'project-viewer'));
 
@@ -57,7 +57,7 @@ class ProjectPermissionProcedureTest extends BaseProcedureTest
         $this->assertCount(0, $members);
     }
 
-    public function assertRemoveProjectUser()
+    public function assertRemoveProjectUser(): void
     {
         $this->assertTrue($this->app->removeProjectUser($this->projectId, $this->userId));
 
@@ -65,13 +65,13 @@ class ProjectPermissionProcedureTest extends BaseProcedureTest
         $this->assertCount(0, $members);
     }
 
-    public function assertAddProjectGroup()
+    public function assertAddProjectGroup(): void
     {
         $this->assertTrue($this->app->addGroupMember($this->groupId1, $this->userId));
         $this->assertTrue($this->app->addProjectGroup($this->projectId, $this->groupId1));
     }
 
-    public function assertChangeProjectGroupRole()
+    public function assertChangeProjectGroupRole(): void
     {
         $this->assertTrue($this->app->changeProjectGroupRole($this->projectId, $this->groupId1, 'project-viewer'));
 
@@ -79,7 +79,7 @@ class ProjectPermissionProcedureTest extends BaseProcedureTest
         $this->assertCount(0, $members);
     }
 
-    public function assertRemoveProjectGroup()
+    public function assertRemoveProjectGroup(): void
     {
         $this->assertTrue($this->app->removeProjectGroup($this->projectId, $this->groupId1));
 

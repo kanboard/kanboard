@@ -13,7 +13,7 @@ use Kanboard\Action\TaskAssignCategoryLink;
 
 class TaskAssignCategoryLinkTest extends Base
 {
-    public function testAssignCategory()
+    public function testAssignCategory(): void
     {
         $taskCreationModel = new TaskCreationModel($this->container);
         $taskFinderModel = new TaskFinderModel($this->container);
@@ -42,7 +42,7 @@ class TaskAssignCategoryLinkTest extends Base
         $this->assertEquals(1, $task['category_id']);
     }
 
-    public function testWhenLinkDontMatch()
+    public function testWhenLinkDontMatch(): void
     {
         $taskCreationModel = new TaskCreationModel($this->container);
         $taskFinderModel = new TaskFinderModel($this->container);
@@ -71,7 +71,7 @@ class TaskAssignCategoryLinkTest extends Base
         $this->assertEquals(0, $task['category_id']);
     }
 
-    public function testThatExistingCategoryWillNotChange()
+    public function testThatExistingCategoryWillNotChange(): void
     {
         $taskCreationModel = new TaskCreationModel($this->container);
         $taskFinderModel = new TaskFinderModel($this->container);

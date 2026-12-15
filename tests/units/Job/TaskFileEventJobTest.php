@@ -10,7 +10,7 @@ use Kanboard\Model\TaskFileModel;
 
 class TaskFileEventJobTest extends Base
 {
-    public function testJobParams()
+    public function testJobParams(): void
     {
         $taskFileEventJob = new TaskFileEventJob($this->container);
         $taskFileEventJob->withParams(123, 'foobar');
@@ -18,7 +18,7 @@ class TaskFileEventJobTest extends Base
         $this->assertSame([123, 'foobar'], $taskFileEventJob->getJobParams());
     }
 
-    public function testWithMissingFile()
+    public function testWithMissingFile(): void
     {
         $this->container['dispatcher']->addListener(TaskFileModel::EVENT_CREATE, function (): void {
         });
@@ -30,7 +30,7 @@ class TaskFileEventJobTest extends Base
         $this->assertEmpty($called);
     }
 
-    public function testTriggerEvents()
+    public function testTriggerEvents(): void
     {
         $this->container['dispatcher']->addListener(TaskFileModel::EVENT_CREATE, function (): void {
         });

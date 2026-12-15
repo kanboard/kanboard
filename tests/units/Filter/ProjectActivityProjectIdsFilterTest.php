@@ -12,7 +12,7 @@ use Kanboard\Model\TaskModel;
 
 class ProjectActivityProjectIdsFilterTest extends Base
 {
-    public function testFilterByProjectIds()
+    public function testFilterByProjectIds(): void
     {
         $taskFinder = new TaskFinderModel($this->container);
         $taskCreation = new TaskCreationModel($this->container);
@@ -37,7 +37,7 @@ class ProjectActivityProjectIdsFilterTest extends Base
         $this->assertCount(2, $query->findAll());
     }
 
-    public function testWithEmptyArgument()
+    public function testWithEmptyArgument(): void
     {
         $taskFinder = new TaskFinderModel($this->container);
         $taskCreation = new TaskCreationModel($this->container);

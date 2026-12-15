@@ -8,7 +8,7 @@ use Kanboard\Model\UserModel;
 
 class UserNameFilterTest extends Base
 {
-    public function testFilterByUsernameOrName()
+    public function testFilterByUsernameOrName(): void
     {
         $userModel = new UserModel($this->container);
         $this->assertEquals(2, $userModel->create(['username' => 'jdoe', 'name' => 'John Doe']));
@@ -19,7 +19,7 @@ class UserNameFilterTest extends Base
         $this->assertSame([], $this->findUsernames('nobody'));
     }
 
-    public function testFilterByExactEmail()
+    public function testFilterByExactEmail(): void
     {
         $userModel = new UserModel($this->container);
         $this->assertEquals(2, $userModel->create(['username' => 'jdoe', 'email' => 'John.Doe@example.com']));
@@ -29,7 +29,7 @@ class UserNameFilterTest extends Base
         $this->assertSame(['msmith'], $this->findUsernames('MARY@example.com'));
     }
 
-    public function testFilterDoesNotMatchPartialEmail()
+    public function testFilterDoesNotMatchPartialEmail(): void
     {
         $userModel = new UserModel($this->container);
         $this->assertEquals(2, $userModel->create(['username' => 'jdoe', 'email' => 'john@example.com']));

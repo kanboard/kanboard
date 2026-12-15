@@ -33,7 +33,7 @@ class ApplicationAuthorizationMiddlewareTest extends Base
         $this->middleware->setNextMiddleware($this->nextMiddleware);
     }
 
-    public function testWithAccessDenied()
+    public function testWithAccessDenied(): void
     {
         $this->container['helper']->user
             ->expects($this->once())
@@ -48,7 +48,7 @@ class ApplicationAuthorizationMiddlewareTest extends Base
         $this->middleware->execute();
     }
 
-    public function testWithAccessGranted()
+    public function testWithAccessGranted(): void
     {
         $this->container['helper']->user
             ->expects($this->once())

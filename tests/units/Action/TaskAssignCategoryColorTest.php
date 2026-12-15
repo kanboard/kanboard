@@ -13,7 +13,7 @@ use Kanboard\Action\TaskAssignCategoryColor;
 
 class TaskAssignCategoryColorTest extends Base
 {
-    public function testChangeCategory()
+    public function testChangeCategory(): void
     {
         $categoryModel = new CategoryModel($this->container);
         $projectModel = new ProjectModel($this->container);
@@ -44,7 +44,7 @@ class TaskAssignCategoryColorTest extends Base
         $this->assertEquals(1, $task['category_id']);
     }
 
-    public function testWithWrongColor()
+    public function testWithWrongColor(): void
     {
         $categoryModel = new CategoryModel($this->container);
         $projectModel = new ProjectModel($this->container);

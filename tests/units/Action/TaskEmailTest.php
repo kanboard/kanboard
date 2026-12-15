@@ -25,7 +25,7 @@ class TaskEmailTest extends Base
             ->getMock();
     }
 
-    public function testSuccess()
+    public function testSuccess(): void
     {
         $userModel = new UserModel($this->container);
         $projectModel = new ProjectModel($this->container);
@@ -59,7 +59,7 @@ class TaskEmailTest extends Base
         $this->assertTrue($action->execute($event, TaskModel::EVENT_CLOSE));
     }
 
-    public function testWithWrongColumn()
+    public function testWithWrongColumn(): void
     {
         $projectModel = new ProjectModel($this->container);
 

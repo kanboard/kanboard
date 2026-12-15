@@ -12,7 +12,7 @@ use Kanboard\Model\TaskFinderModel;
 
 class TaskLinkFilterTest extends Base
 {
-    public function testMatchLabel()
+    public function testMatchLabel(): void
     {
         $taskFinder = new TaskFinderModel($this->container);
         $taskCreation = new TaskCreationModel($this->container);
@@ -40,7 +40,7 @@ class TaskLinkFilterTest extends Base
         $this->assertEquals(1, $result[0]["id"]);
     }
 
-    public function testMatchOppositeLabel()
+    public function testMatchOppositeLabel(): void
     {
         $taskFinder = new TaskFinderModel($this->container);
         $taskCreation = new TaskCreationModel($this->container);

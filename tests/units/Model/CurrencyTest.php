@@ -7,14 +7,14 @@ use Kanboard\Model\CurrencyModel;
 
 class CurrencyTest extends Base
 {
-    public function testGetCurrencies()
+    public function testGetCurrencies(): void
     {
         $currencyModel = new CurrencyModel($this->container);
         $currencies = $currencyModel->getCurrencies();
         $this->assertArrayHasKey('EUR', $currencies);
     }
 
-    public function testGetAll()
+    public function testGetAll(): void
     {
         $currencyModel = new CurrencyModel($this->container);
         $currencies = $currencyModel->getAll();
@@ -27,21 +27,21 @@ class CurrencyTest extends Base
         $this->assertEqualsWithDelta(9.9, $currencies[0]['rate'], 0.0001);
     }
 
-    public function testCreate()
+    public function testCreate(): void
     {
         $currencyModel = new CurrencyModel($this->container);
         $this->assertNotFalse($currencyModel->create('EUR', 1.2));
         $this->assertNotFalse($currencyModel->create('EUR', 1.5));
     }
 
-    public function testUpdate()
+    public function testUpdate(): void
     {
         $currencyModel = new CurrencyModel($this->container);
         $this->assertNotFalse($currencyModel->create('EUR', 1.1));
         $this->assertNotFalse($currencyModel->update('EUR', 2.2));
     }
 
-    public function testGetPrice()
+    public function testGetPrice(): void
     {
         $currencyModel = new CurrencyModel($this->container);
 

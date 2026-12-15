@@ -9,14 +9,14 @@ use Kanboard\Model\ProjectModel;
 
 class ProjectFileEventBuilderTest extends Base
 {
-    public function testWithMissingFile()
+    public function testWithMissingFile(): void
     {
         $projectFileEventBuilder = new ProjectFileEventBuilder($this->container);
         $projectFileEventBuilder->withFileId(42);
         $this->assertNull($projectFileEventBuilder->buildEvent());
     }
 
-    public function testBuild()
+    public function testBuild(): void
     {
         $projectModel = new ProjectModel($this->container);
         $projectFileModel = new ProjectFileModel($this->container);

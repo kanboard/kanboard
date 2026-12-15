@@ -12,7 +12,7 @@ use Kanboard\Model\TaskModel;
 
 class TaskAssignCreatorTest extends Base
 {
-    public function testChangeUser()
+    public function testChangeUser(): void
     {
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
@@ -41,7 +41,7 @@ class TaskAssignCreatorTest extends Base
         $this->assertEquals(1, $task['owner_id']);
     }
 
-    public function testWithoutCreator()
+    public function testWithoutCreator(): void
     {
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
@@ -64,7 +64,7 @@ class TaskAssignCreatorTest extends Base
         $this->assertFalse($action->execute($event, TaskModel::EVENT_MOVE_COLUMN));
     }
 
-    public function testWithWrongColumn()
+    public function testWithWrongColumn(): void
     {
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);

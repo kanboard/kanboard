@@ -10,7 +10,7 @@ use Kanboard\Model\TaskLinkModel;
 
 class TaskLinkEventJobTest extends Base
 {
-    public function testJobParams()
+    public function testJobParams(): void
     {
         $taskLinkEventJob = new TaskLinkEventJob($this->container);
         $taskLinkEventJob->withParams(123, 'foobar');
@@ -18,7 +18,7 @@ class TaskLinkEventJobTest extends Base
         $this->assertSame([123, 'foobar'], $taskLinkEventJob->getJobParams());
     }
 
-    public function testWithMissingLink()
+    public function testWithMissingLink(): void
     {
         $this->container['dispatcher']->addListener(TaskLinkModel::EVENT_CREATE_UPDATE, function (): void {
         });
@@ -30,7 +30,7 @@ class TaskLinkEventJobTest extends Base
         $this->assertEmpty($called);
     }
 
-    public function testTriggerCreationEvents()
+    public function testTriggerCreationEvents(): void
     {
         $this->container['dispatcher']->addListener(TaskLinkModel::EVENT_CREATE_UPDATE, function (): void {
         });
@@ -48,7 +48,7 @@ class TaskLinkEventJobTest extends Base
         $this->assertCount(2, $called);
     }
 
-    public function testTriggerDeleteEvents()
+    public function testTriggerDeleteEvents(): void
     {
         $this->container['dispatcher']->addListener(TaskLinkModel::EVENT_DELETE, function (): void {
         });

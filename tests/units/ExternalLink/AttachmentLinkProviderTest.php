@@ -7,25 +7,25 @@ use Kanboard\ExternalLink\AttachmentLinkProvider;
 
 class AttachmentLinkProviderTest extends Base
 {
-    public function testGetName()
+    public function testGetName(): void
     {
         $attachmentLinkProvider = new AttachmentLinkProvider($this->container);
         $this->assertEquals('Attachment', $attachmentLinkProvider->getName());
     }
 
-    public function testGetType()
+    public function testGetType(): void
     {
         $attachmentLinkProvider = new AttachmentLinkProvider($this->container);
         $this->assertEquals('attachment', $attachmentLinkProvider->getType());
     }
 
-    public function testGetDependencies()
+    public function testGetDependencies(): void
     {
         $attachmentLinkProvider = new AttachmentLinkProvider($this->container);
         $this->assertEquals(['related' => 'Related'], $attachmentLinkProvider->getDependencies());
     }
 
-    public function testMatch()
+    public function testMatch(): void
     {
         $attachmentLinkProvider = new AttachmentLinkProvider($this->container);
 
@@ -66,7 +66,7 @@ class AttachmentLinkProviderTest extends Base
         $this->assertFalse($attachmentLinkProvider->match());
     }
 
-    public function testGetLink()
+    public function testGetLink(): void
     {
         $attachmentLinkProvider = new AttachmentLinkProvider($this->container);
         $this->assertInstanceOf('\Kanboard\ExternalLink\AttachmentLink', $attachmentLinkProvider->getLink());

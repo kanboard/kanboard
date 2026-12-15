@@ -13,7 +13,7 @@ use Kanboard\Model\UserNotificationModel;
 
 class UserNotificationFilterTest extends Base
 {
-    public function testGetFilters()
+    public function testGetFilters(): void
     {
         $nf = new UserNotificationFilterModel($this->container);
         $filters = $nf->getFilters();
@@ -23,7 +23,7 @@ class UserNotificationFilterTest extends Base
         $this->assertArrayHasKey(UserNotificationFilterModel::FILTER_ASSIGNEE, $filters);
     }
 
-    public function testSaveProjectFilter()
+    public function testSaveProjectFilter(): void
     {
         $nf = new UserNotificationFilterModel($this->container);
         $p = new ProjectModel($this->container);
@@ -37,7 +37,7 @@ class UserNotificationFilterTest extends Base
         $this->assertEquals([1, 2, 3], $nf->getSelectedProjects(1));
     }
 
-    public function testSaveUserFilter()
+    public function testSaveUserFilter(): void
     {
         $nf = new UserNotificationFilterModel($this->container);
 
@@ -46,7 +46,7 @@ class UserNotificationFilterTest extends Base
         $this->assertEquals(UserNotificationFilterModel::FILTER_CREATOR, $nf->getSelectedFilter(1));
     }
 
-    public function testFilterNone()
+    public function testFilterNone(): void
     {
         $u = new UserModel($this->container);
         $n = new UserNotificationFilterModel($this->container);
@@ -58,7 +58,7 @@ class UserNotificationFilterTest extends Base
         $this->assertFalse($n->filterNone($u->getById(3)));
     }
 
-    public function testFilterCreator()
+    public function testFilterCreator(): void
     {
         $u = new UserModel($this->container);
         $n = new UserNotificationFilterModel($this->container);
@@ -73,7 +73,7 @@ class UserNotificationFilterTest extends Base
         $this->assertFalse($n->filterCreator($u->getById(4), ['task' => ['creator_id' => 2]]));
     }
 
-    public function testFilterAssignee()
+    public function testFilterAssignee(): void
     {
         $u = new UserModel($this->container);
         $n = new UserNotificationFilterModel($this->container);
@@ -91,7 +91,7 @@ class UserNotificationFilterTest extends Base
         $this->assertFalse($n->filterAssignee($u->getById(4), ['task' => ['owner_id' => 2]]));
     }
 
-    public function testFilterBoth()
+    public function testFilterBoth(): void
     {
         $u = new UserModel($this->container);
         $n = new UserNotificationFilterModel($this->container);
@@ -111,7 +111,7 @@ class UserNotificationFilterTest extends Base
         $this->assertFalse($n->filterBoth($u->getById(4), ['task' => ['owner_id' => 2, 'creator_id' => 1]]));
     }
 
-    public function testFilterProject()
+    public function testFilterProject(): void
     {
         $u = new UserModel($this->container);
         $n = new UserNotificationModel($this->container);
@@ -132,7 +132,7 @@ class UserNotificationFilterTest extends Base
         $this->assertTrue($nf->filterProject($u->getById(2), ['task' => ['project_id' => 2]]));
     }
 
-    public function testFilterUserWithNoFilter()
+    public function testFilterUserWithNoFilter(): void
     {
         $u = new UserModel($this->container);
         $n = new UserNotificationFilterModel($this->container);
@@ -142,7 +142,7 @@ class UserNotificationFilterTest extends Base
         $this->assertTrue($n->shouldReceiveNotification($u->getById(2), ['task' => ['project_id' => 1]]));
     }
 
-    public function testFilterUserWithAssigneeFilter()
+    public function testFilterUserWithAssigneeFilter(): void
     {
         $u = new UserModel($this->container);
         $n = new UserNotificationFilterModel($this->container);
@@ -153,7 +153,7 @@ class UserNotificationFilterTest extends Base
         $this->assertFalse($n->shouldReceiveNotification($u->getById(2), ['task' => ['project_id' => 1, 'owner_id' => 1]]));
     }
 
-    public function testFilterUserWithCreatorFilter()
+    public function testFilterUserWithCreatorFilter(): void
     {
         $u = new UserModel($this->container);
         $n = new UserNotificationFilterModel($this->container);
@@ -164,7 +164,7 @@ class UserNotificationFilterTest extends Base
         $this->assertFalse($n->shouldReceiveNotification($u->getById(2), ['task' => ['project_id' => 1, 'creator_id' => 1]]));
     }
 
-    public function testFilterUserWithBothFilter()
+    public function testFilterUserWithBothFilter(): void
     {
         $u = new UserModel($this->container);
         $n = new UserNotificationFilterModel($this->container);
@@ -177,7 +177,7 @@ class UserNotificationFilterTest extends Base
         $this->assertFalse($n->shouldReceiveNotification($u->getById(2), ['task' => ['project_id' => 1, 'creator_id' => 5, 'owner_id' => 0]]));
     }
 
-    public function testFilterUserWithBothFilterAndProjectSelected()
+    public function testFilterUserWithBothFilterAndProjectSelected(): void
     {
         $u = new UserModel($this->container);
         $n = new UserNotificationModel($this->container);
@@ -198,7 +198,7 @@ class UserNotificationFilterTest extends Base
         $this->assertTrue($nf->shouldReceiveNotification($u->getById(2), ['task' => ['project_id' => 2, 'creator_id' => 0, 'owner_id' => 2]]));
     }
 
-    public function testSubtaskAssigneeReceivesNotification()
+    public function testSubtaskAssigneeReceivesNotification(): void
     {
         $u = new UserModel($this->container);
         $nf = new UserNotificationFilterModel($this->container);

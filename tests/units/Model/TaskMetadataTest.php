@@ -9,7 +9,7 @@ use Kanboard\Model\TaskMetadataModel;
 
 class TaskMetadataTest extends Base
 {
-    public function testOperations()
+    public function testOperations(): void
     {
         $p = new ProjectModel($this->container);
         $tm = new TaskMetadataModel($this->container);

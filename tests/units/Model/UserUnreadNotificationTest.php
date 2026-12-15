@@ -11,7 +11,7 @@ use Kanboard\Model\UserUnreadNotificationModel;
 
 class UserUnreadNotificationTest extends Base
 {
-    public function testHasNotification()
+    public function testHasNotification(): void
     {
         $wn = new UserUnreadNotificationModel($this->container);
         $p = new ProjectModel($this->container);
@@ -28,7 +28,7 @@ class UserUnreadNotificationTest extends Base
         $this->assertTrue($wn->hasNotifications(1));
     }
 
-    public function testMarkAllAsRead()
+    public function testMarkAllAsRead(): void
     {
         $wn = new UserUnreadNotificationModel($this->container);
         $p = new ProjectModel($this->container);
@@ -47,7 +47,7 @@ class UserUnreadNotificationTest extends Base
         $this->assertFalse($wn->markAllAsRead(1));
     }
 
-    public function testMarkAsRead()
+    public function testMarkAsRead(): void
     {
         $wn = new UserUnreadNotificationModel($this->container);
         $p = new ProjectModel($this->container);
@@ -68,7 +68,7 @@ class UserUnreadNotificationTest extends Base
         $this->assertFalse($wn->markAsRead(1, 1));
     }
 
-    public function testGetAll()
+    public function testGetAll(): void
     {
         $wn = new UserUnreadNotificationModel($this->container);
         $p = new ProjectModel($this->container);
@@ -89,7 +89,7 @@ class UserUnreadNotificationTest extends Base
         $this->assertTrue(is_array($notifications[0]['event_data']));
     }
 
-    public function testGetOneByUser()
+    public function testGetOneByUser(): void
     {
         $wn = new UserUnreadNotificationModel($this->container);
         $p = new ProjectModel($this->container);

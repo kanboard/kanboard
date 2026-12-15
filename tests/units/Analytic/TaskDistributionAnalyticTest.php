@@ -9,7 +9,7 @@ use Kanboard\Analytic\TaskDistributionAnalytic;
 
 class TaskDistributionAnalyticTest extends Base
 {
-    public function testBuild()
+    public function testBuild(): void
     {
         $projectModel = new ProjectModel($this->container);
         $taskDistributionModel = new TaskDistributionAnalytic($this->container);

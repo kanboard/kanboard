@@ -8,7 +8,7 @@ use Kanboard\Core\DateParser;
 
 class DateParserTest extends Base
 {
-    public function testGetTimeFormats()
+    public function testGetTimeFormats(): void
     {
         $dateParser = new DateParser($this->container);
         $this->assertCount(2, $dateParser->getTimeFormats());
@@ -16,7 +16,7 @@ class DateParserTest extends Base
         $this->assertContains('g:i a', $dateParser->getTimeFormats());
     }
 
-    public function testGetDateFormats()
+    public function testGetDateFormats(): void
     {
         $dateParser = new DateParser($this->container);
         $this->assertCount(4, $dateParser->getDateFormats());
@@ -26,7 +26,7 @@ class DateParserTest extends Base
         $this->assertContains('Y-m-d', $dateParser->getDateFormats(true));
     }
 
-    public function testThatUserDateFormatIsReturnedFirst()
+    public function testThatUserDateFormatIsReturnedFirst(): void
     {
         $dateParser = new DateParser($this->container);
 
@@ -46,7 +46,7 @@ class DateParserTest extends Base
         $this->assertEquals('d/m/Y', $dates[0]);
     }
 
-    public function testGetDateTimeFormats()
+    public function testGetDateTimeFormats(): void
     {
         $dateParser = new DateParser($this->container);
         $this->assertCount(8, $dateParser->getDateTimeFormats());
@@ -56,7 +56,7 @@ class DateParserTest extends Base
         $this->assertContains('Y-m-d g:i a', $dateParser->getDateTimeFormats(true));
     }
 
-    public function testThatUserDateTimeFormatIsReturnedFirst()
+    public function testThatUserDateTimeFormatIsReturnedFirst(): void
     {
         $dateParser = new DateParser($this->container);
 
@@ -76,7 +76,7 @@ class DateParserTest extends Base
         $this->assertEquals('d/m/Y g:i a', $dates[0]);
     }
 
-    public function testGetAllDateFormats()
+    public function testGetAllDateFormats(): void
     {
         $dateParser = new DateParser($this->container);
         $this->assertCount(12, $dateParser->getAllDateFormats());
@@ -88,7 +88,7 @@ class DateParserTest extends Base
         $this->assertContains('Y-m-d', $dateParser->getAllDateFormats(true));
     }
 
-    public function testGetAllAvailableFormats()
+    public function testGetAllAvailableFormats(): void
     {
         $dateParser = new DateParser($this->container);
 
@@ -107,7 +107,7 @@ class DateParserTest extends Base
         $this->assertContains(date('d/m/Y H:i').' (d/m/Y H:i)', $formats);
     }
 
-    public function testGetTimestampFromDefaultFormats()
+    public function testGetTimestampFromDefaultFormats(): void
     {
         $dateParser = new DateParser($this->container);
 
@@ -119,7 +119,7 @@ class DateParserTest extends Base
         $this->assertEquals('2016-06-09 21:15', date('Y-m-d H:i', $dateParser->getTimestamp('06/09/2016 21:15')));
     }
 
-    public function testGetTimestampFromUserDateFormats()
+    public function testGetTimestampFromUserDateFormats(): void
     {
         $this->container['configModel']->save([
             'application_date_format' => 'd/m/Y',
@@ -136,7 +136,7 @@ class DateParserTest extends Base
         $this->assertEquals('2016-06-09 21:15', date('Y-m-d H:i', $dateParser->getTimestamp('09/06/2016 9:15 pm')));
     }
 
-    public function testGetTimestampFromAnotherUserDateFormats()
+    public function testGetTimestampFromAnotherUserDateFormats(): void
     {
         $this->container['configModel']->save([
             'application_date_format' => 'd.m.Y',
@@ -153,7 +153,7 @@ class DateParserTest extends Base
         $this->assertEquals('2016-06-09 21:15', date('Y-m-d H:i', $dateParser->getTimestamp('09.06.2016 21:15')));
     }
 
-    public function testDateRange()
+    public function testDateRange(): void
     {
         $dateParser = new DateParser($this->container);
 
@@ -161,7 +161,7 @@ class DateParserTest extends Base
         $this->assertFalse($dateParser->withinDateRange(new DateTime('2015-03-14 15:30:00'), new DateTime('2015-03-14 16:00:00'), new DateTime('2015-03-14 17:00:00')));
     }
 
-    public function testGetHours()
+    public function testGetHours(): void
     {
         $dateParser = new DateParser($this->container);
 
@@ -173,7 +173,7 @@ class DateParserTest extends Base
         $this->assertEquals(0, $dateParser->getHours(new DateTime('2015-03-14 14:57:00'), new DateTime('2015-03-14 14:57:10')));
     }
 
-    public function testGetIsoDate()
+    public function testGetIsoDate(): void
     {
         $dateParser = new DateParser($this->container);
 
@@ -186,20 +186,20 @@ class DateParserTest extends Base
         $this->assertEquals('2014-03-29', $dateParser->getIsoDate('2014-03-29 23:14'));
     }
 
-    public function testGetTimestampFromIsoFormat()
+    public function testGetTimestampFromIsoFormat(): void
     {
         $dateParser = new DateParser($this->container);
         $this->assertEquals('2014-03-05 00:00', date('Y-m-d H:i', $dateParser->getTimestampFromIsoFormat('2014-03-05')));
         $this->assertEquals(date('Y-m-d 00:00', strtotime('+2 days')), date('Y-m-d H:i', $dateParser->getTimestampFromIsoFormat(strtotime('+2 days'))));
     }
 
-    public function testRemoveTimeFromTimestamp()
+    public function testRemoveTimeFromTimestamp(): void
     {
         $dateParser = new DateParser($this->container);
         $this->assertEquals('2016-02-06 00:00', date('Y-m-d H:i', $dateParser->removeTimeFromTimestamp(1454786217)));
     }
 
-    public function testFormat()
+    public function testFormat(): void
     {
         $dateParser = new DateParser($this->container);
         $values['date'] = '1454787006';
@@ -208,7 +208,7 @@ class DateParserTest extends Base
         $this->assertEquals(['date' => '02/06/2016 7:30 pm'], $dateParser->format($values, ['date'], 'm/d/Y g:i a'));
     }
 
-    public function testConvert()
+    public function testConvert(): void
     {
         $dateParser = new DateParser($this->container);
         $values = [

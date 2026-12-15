@@ -16,7 +16,7 @@ use KanboardTests\units\Base;
 
 class TaskCreationControllerTest extends Base
 {
-    public function testSaveIgnoresFieldsOutsideTheForm()
+    public function testSaveIgnoresFieldsOutsideTheForm(): void
     {
         $this->createProjects();
         $this->buildRequest([
@@ -40,7 +40,7 @@ class TaskCreationControllerTest extends Base
         $this->assertEmpty($task['date_completed']);
     }
 
-    public function testSaveWithColumnFromAnotherProject()
+    public function testSaveWithColumnFromAnotherProject(): void
     {
         $this->createProjects();
         $this->buildRequest(['title' => 'New task', 'column_id' => 6, 'swimlane_id' => 2], 'redirect');
@@ -52,7 +52,7 @@ class TaskCreationControllerTest extends Base
         $this->assertEmpty($this->container['taskFinderModel']->getById(2));
     }
 
-    public function testSaveWithUnassignableOwner()
+    public function testSaveWithUnassignableOwner(): void
     {
         $this->createProjects();
         $this->buildRequest(['title' => 'New task', 'column_id' => 1, 'swimlane_id' => 1, 'owner_id' => 3], 'html');
@@ -63,7 +63,7 @@ class TaskCreationControllerTest extends Base
         $this->assertEmpty($this->container['taskFinderModel']->getById(2));
     }
 
-    public function testSaveWithAssignableOwner()
+    public function testSaveWithAssignableOwner(): void
     {
         $this->createProjects();
         $this->buildRequest(['title' => 'New task', 'column_id' => 1, 'swimlane_id' => 1, 'owner_id' => 2], 'redirect');
@@ -75,7 +75,7 @@ class TaskCreationControllerTest extends Base
         $this->assertEquals(2, $task['owner_id']);
     }
 
-    public function testDuplicateProjectsToProjectsWhereUserIsMember()
+    public function testDuplicateProjectsToProjectsWhereUserIsMember(): void
     {
         $this->createProjects();
         $this->assertTrue($this->container['projectUserRoleModel']->addUser(2, 2, Role::PROJECT_MEMBER));
@@ -87,7 +87,7 @@ class TaskCreationControllerTest extends Base
         $this->assertEquals(1, $this->container['taskFinderModel']->countByProjectId(2));
     }
 
-    public function testDuplicateProjectsWithProjectWhereUserIsViewer()
+    public function testDuplicateProjectsWithProjectWhereUserIsViewer(): void
     {
         $this->createProjects();
         $this->assertEquals(3, $this->container['projectModel']->create(['name' => 'Project C']));
@@ -107,7 +107,7 @@ class TaskCreationControllerTest extends Base
         }
     }
 
-    public function testDuplicateProjectsListExcludesProjectsWhereUserIsViewer()
+    public function testDuplicateProjectsListExcludesProjectsWhereUserIsViewer(): void
     {
         $this->createProjects();
         $this->assertEquals(3, $this->container['projectModel']->create(['name' => 'Project C']));

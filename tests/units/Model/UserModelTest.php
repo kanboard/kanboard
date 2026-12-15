@@ -13,7 +13,7 @@ use Kanboard\Core\Security\Role;
 
 class UserModelTest extends Base
 {
-    public function testRemovePrivateColumns()
+    public function testRemovePrivateColumns(): void
     {
         $userModel = new UserModel($this->container);
         $this->assertNotFalse($userModel->create(['username' => 'user1', 'password' => '123456']));
@@ -29,7 +29,7 @@ class UserModelTest extends Base
         $this->assertArrayNotHasKey('token', $user);
     }
 
-    public function testGetByEmail()
+    public function testGetByEmail(): void
     {
         $userModel = new UserModel($this->container);
         $this->assertNotFalse($userModel->create(['username' => 'user1', 'password' => '123456', 'email' => 'user1@localhost']));
@@ -39,7 +39,7 @@ class UserModelTest extends Base
         $this->assertEmpty($userModel->getByEmail(''));
     }
 
-    public function testGetByExternalId()
+    public function testGetByExternalId(): void
     {
         $userModel = new UserModel($this->container);
         $this->assertNotFalse($userModel->create(['username' => 'user1', 'password' => '123456', 'gitlab_id' => '1234']));
@@ -62,7 +62,7 @@ class UserModelTest extends Base
         $this->assertEmpty($userModel->getByExternalId('google_id', ''));
     }
 
-    public function testGetByExternalIdWithInvalidColumn()
+    public function testGetByExternalIdWithInvalidColumn(): void
     {
         $this->expectException('InvalidArgumentException');
 
@@ -70,7 +70,7 @@ class UserModelTest extends Base
         $userModel->getByExternalId('google_id;DROP TABLE users', '1234');
     }
 
-    public function testGetOrCreateExternalUserIdWithInvalidColumn()
+    public function testGetOrCreateExternalUserIdWithInvalidColumn(): void
     {
         $this->expectException('InvalidArgumentException');
 
@@ -78,7 +78,7 @@ class UserModelTest extends Base
         $userModel->getOrCreateExternalUserId('user1', 'User 1', 'google_id;DROP TABLE users', '1234');
     }
 
-    public function testGetOrCreateExternalUserIdDoesNotReturnLocalUserWithSameUsername()
+    public function testGetOrCreateExternalUserIdDoesNotReturnLocalUserWithSameUsername(): void
     {
         $userModel = new UserModel($this->container);
         $this->assertEquals(2, $userModel->create(['username' => 'jdoe']));
@@ -87,7 +87,7 @@ class UserModelTest extends Base
         $this->assertSame(2, $userModel->count());
     }
 
-    public function testGetOrCreateExternalUserIdReturnsRemoteUserWithSameUsername()
+    public function testGetOrCreateExternalUserIdReturnsRemoteUserWithSameUsername(): void
     {
         $userModel = new UserModel($this->container);
         $this->assertEquals(2, $userModel->create(['username' => 'jdoe', 'is_ldap_user' => 1]));
@@ -95,7 +95,7 @@ class UserModelTest extends Base
         $this->assertEquals(2, $userModel->getOrCreateExternalUserId('jdoe', 'John Doe', 'username', 'jdoe'));
     }
 
-    public function testGetOrCreateExternalUserIdReturnsLocalUserLinkedWithOtherColumn()
+    public function testGetOrCreateExternalUserIdReturnsLocalUserLinkedWithOtherColumn(): void
     {
         $userModel = new UserModel($this->container);
         $this->assertEquals(2, $userModel->create(['username' => 'jdoe', 'google_id' => '1234']));
@@ -104,7 +104,7 @@ class UserModelTest extends Base
         $this->assertSame(2, $userModel->count());
     }
 
-    public function testGetByToken()
+    public function testGetByToken(): void
     {
         $userModel = new UserModel($this->container);
         $this->assertNotFalse($userModel->create(['username' => 'user1', 'token' => 'random']));
@@ -116,7 +116,7 @@ class UserModelTest extends Base
         $this->assertEmpty($userModel->getByToken(''));
     }
 
-    public function testGetByUsername()
+    public function testGetByUsername(): void
     {
         $userModel = new UserModel($this->container);
         $this->assertNotFalse($userModel->create(['username' => 'user1']));
@@ -126,7 +126,7 @@ class UserModelTest extends Base
         $this->assertEmpty($userModel->getByUsername(''));
     }
 
-    public function testExists()
+    public function testExists(): void
     {
         $userModel = new UserModel($this->container);
         $this->assertNotFalse($userModel->create(['username' => 'user1']));
@@ -136,14 +136,14 @@ class UserModelTest extends Base
         $this->assertFalse($userModel->exists(3));
     }
 
-    public function testCount()
+    public function testCount(): void
     {
         $userModel = new UserModel($this->container);
         $this->assertNotFalse($userModel->create(['username' => 'user1']));
         $this->assertEquals(2, $userModel->count());
     }
 
-    public function testGetAll()
+    public function testGetAll(): void
     {
         $userModel = new UserModel($this->container);
         $this->assertEquals(2, $userModel->create(['username' => 'you']));
@@ -156,7 +156,7 @@ class UserModelTest extends Base
         $this->assertEquals('you', $users[2]['username']);
     }
 
-    public function testGetActiveUsersList()
+    public function testGetActiveUsersList(): void
     {
         $userModel = new UserModel($this->container);
         $this->assertEquals(2, $userModel->create(['username' => 'you']));
@@ -185,7 +185,7 @@ class UserModelTest extends Base
         $this->assertEquals($expected, $users);
     }
 
-    public function testIsAdmin()
+    public function testIsAdmin(): void
     {
         $userModel = new UserModel($this->container);
         $this->assertEquals(2, $userModel->create(['username' => 'user1']));
@@ -194,7 +194,7 @@ class UserModelTest extends Base
         $this->assertFalse($userModel->isAdmin(2));
     }
 
-    public function testPassword()
+    public function testPassword(): void
     {
         $password = 'test123';
         $hash = password_hash($password, PASSWORD_BCRYPT);
@@ -203,7 +203,7 @@ class UserModelTest extends Base
         $this->assertTrue(password_verify($password, $hash));
     }
 
-    public function testPrepare()
+    public function testPrepare(): void
     {
         $userModel = new UserModel($this->container);
 
@@ -280,7 +280,7 @@ class UserModelTest extends Base
         $this->assertEquals(['username' => 'something'], $input);
     }
 
-    public function testCreate()
+    public function testCreate(): void
     {
         $userModel = new UserModel($this->container);
         $this->assertEquals(2, $userModel->create(['username' => 'user #1', 'password' => '123456', 'name' => 'User']));
@@ -323,7 +323,7 @@ class UserModelTest extends Base
         $this->assertEquals(Role::APP_USER, $user['role']);
     }
 
-    public function testUpdate()
+    public function testUpdate(): void
     {
         $userModel = new UserModel($this->container);
         $this->assertEquals(2, $userModel->create(['username' => 'toto', 'password' => '123456', 'name' => 'Toto']));
@@ -343,7 +343,7 @@ class UserModelTest extends Base
         $this->assertEquals(null, $user['gitlab_id']);
     }
 
-    public function testRemove()
+    public function testRemove(): void
     {
         $userModel = new UserModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
@@ -398,7 +398,7 @@ class UserModelTest extends Base
         $this->assertEmpty($projectModel->getById(2));
     }
 
-    public function testEnableDisablePublicAccess()
+    public function testEnableDisablePublicAccess(): void
     {
         $userModel = new UserModel($this->container);
         $this->assertNotFalse($userModel->create(['username' => 'toto', 'password' => '123456']));
@@ -423,7 +423,7 @@ class UserModelTest extends Base
         $this->assertEmpty($user['token']);
     }
 
-    public function testEnableDisable()
+    public function testEnableDisable(): void
     {
         $userModel = new UserModel($this->container);
         $this->assertEquals(2, $userModel->create(['username' => 'toto']));
@@ -448,7 +448,7 @@ class UserModelTest extends Base
         $this->assertTrue($userModel->isActive(2));
     }
 
-    public function testDisablePrivateProjects()
+    public function testDisablePrivateProjects(): void
     {
         $userModel = new UserModel($this->container);
         $projectModel = new ProjectModel($this->container);
@@ -461,7 +461,7 @@ class UserModelTest extends Base
         $this->assertEquals(0, $project['is_active']);
     }
 
-    public function testTrimUsername()
+    public function testTrimUsername(): void
     {
         $userModel = new UserModel($this->container);
         $this->assertNotFalse($userModel->create(['username' => 'test ']));

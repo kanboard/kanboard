@@ -16,7 +16,7 @@ use KanboardTests\units\Base;
 
 class SubtaskConverterControllerTest extends Base
 {
-    public function testSaveWithoutCSRFToken()
+    public function testSaveWithoutCSRFToken(): void
     {
         $this->createProject();
         $this->buildRequest(['task_id' => 1, 'subtask_id' => 1], false);
@@ -30,7 +30,7 @@ class SubtaskConverterControllerTest extends Base
         }
     }
 
-    public function testSaveWithInvalidCSRFToken()
+    public function testSaveWithInvalidCSRFToken(): void
     {
         $this->createProject();
         $this->buildRequest(['task_id' => 1, 'subtask_id' => 1, 'csrf_token' => 'invalid'], false);
@@ -44,7 +44,7 @@ class SubtaskConverterControllerTest extends Base
         }
     }
 
-    public function testSaveWithCSRFToken()
+    public function testSaveWithCSRFToken(): void
     {
         $this->createProject();
         $this->buildRequest([

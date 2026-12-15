@@ -14,7 +14,7 @@ use KanboardTests\units\Base;
 
 class ExternalTaskCreationControllerTest extends Base
 {
-    public function testStep3UsesAuthorizedProject()
+    public function testStep3UsesAuthorizedProject(): void
     {
         $this->createProjects();
         $this->buildRequest([
@@ -39,7 +39,7 @@ class ExternalTaskCreationControllerTest extends Base
         $this->assertEquals(0, $this->container['taskFinderModel']->countByProjectId(2));
     }
 
-    public function testStep3WithColumnFromAnotherProject()
+    public function testStep3WithColumnFromAnotherProject(): void
     {
         $this->createProjects();
         $this->buildRequest([

@@ -17,21 +17,21 @@ use KanboardTests\units\Base;
 
 class UserViewControllerTest extends Base
 {
-    public function testProfileIsVisibleToAdmin()
+    public function testProfileIsVisibleToAdmin(): void
     {
         $this->createUsers();
 
         $this->assertStringContainsString('bob@example.org', $this->getProfile(1, 3));
     }
 
-    public function testProfileIsVisibleToItsOwner()
+    public function testProfileIsVisibleToItsOwner(): void
     {
         $this->createUsers();
 
         $this->assertStringContainsString('alice@example.org', $this->getProfile(2, 2));
     }
 
-    public function testProfileIsVisibleToDirectProjectMember()
+    public function testProfileIsVisibleToDirectProjectMember(): void
     {
         $this->createUsers();
 
@@ -45,7 +45,7 @@ class UserViewControllerTest extends Base
         $this->assertStringContainsString('bob@example.org', $this->getProfile(2, 3));
     }
 
-    public function testProfileIsVisibleToGroupProjectMember()
+    public function testProfileIsVisibleToGroupProjectMember(): void
     {
         $this->createUsers();
 
@@ -64,7 +64,7 @@ class UserViewControllerTest extends Base
         $this->assertStringContainsString('bob@example.org', $this->getProfile(2, 3));
     }
 
-    public function testProfileIsHiddenWithoutSharedProject()
+    public function testProfileIsHiddenWithoutSharedProject(): void
     {
         $this->createUsers();
 
@@ -80,7 +80,7 @@ class UserViewControllerTest extends Base
         $this->getProfile(2, 3, false);
     }
 
-    public function testAdminProfileIsHiddenFromRegularUser()
+    public function testAdminProfileIsHiddenFromRegularUser(): void
     {
         $this->createUsers();
 

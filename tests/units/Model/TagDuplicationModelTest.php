@@ -9,7 +9,7 @@ use Kanboard\Model\TagModel;
 
 class TagDuplicationModelTest extends Base
 {
-    public function testProjectDuplication()
+    public function testProjectDuplication(): void
     {
         $tagModel = new TagModel($this->container);
         $tagDuplicationModel = new TagDuplicationModel($this->container);

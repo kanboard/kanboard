@@ -15,7 +15,7 @@ class SqliteLikeTest extends Base
         }
     }
 
-    public function testUnicodeCaseInsensitivity()
+    public function testUnicodeCaseInsensitivity(): void
     {
         $this->assertSame(1, $this->query("SELECT 'Änderung' LIKE 'änderung%'"));
         $this->assertSame(1, $this->query("SELECT 'änderung' LIKE 'ÄNDERUNG'"));
@@ -25,7 +25,7 @@ class SqliteLikeTest extends Base
         $this->assertSame(0, $this->query("SELECT 'x' NOT LIKE 'X'"));
     }
 
-    public function testWildcards()
+    public function testWildcards(): void
     {
         $this->assertSame(1, $this->query("SELECT 'ä' LIKE '_'"));
         $this->assertSame(0, $this->query("SELECT 'äb' LIKE '_'"));
@@ -35,13 +35,13 @@ class SqliteLikeTest extends Base
         $this->assertSame(1, $this->query("SELECT CAST(123 AS CHAR(8)) LIKE '12%'"));
     }
 
-    public function testEscape()
+    public function testEscape(): void
     {
         $this->assertSame(1, $this->query("SELECT '50%' LIKE '50!%' ESCAPE '!'"));
         $this->assertSame(0, $this->query("SELECT '50x' LIKE '50!%' ESCAPE '!'"));
     }
 
-    public function testNull()
+    public function testNull(): void
     {
         $this->assertNull($this->query("SELECT NULL LIKE 'x'"));
         $this->assertNull($this->query("SELECT 'x' LIKE NULL"));

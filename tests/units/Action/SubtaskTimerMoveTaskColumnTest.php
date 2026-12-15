@@ -11,7 +11,7 @@ use KanboardTests\units\Base;
 
 class SubtaskTimerMoveTaskColumnTest extends Base
 {
-    public function testCreateSubtaskWithoutChangingTaskEstimate()
+    public function testCreateSubtaskWithoutChangingTaskEstimate(): void
     {
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);

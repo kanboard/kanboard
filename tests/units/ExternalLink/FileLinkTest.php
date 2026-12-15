@@ -7,7 +7,7 @@ use Kanboard\ExternalLink\FileLink;
 
 class FileLinkTest extends Base
 {
-    public function testGetTitleFromUrlWithUnixPath()
+    public function testGetTitleFromUrlWithUnixPath(): void
     {
         $url = 'file:///tmp/test.txt';
 
@@ -17,7 +17,7 @@ class FileLinkTest extends Base
         $this->assertEquals('test.txt', $link->getTitle());
     }
 
-    public function testGetTitleFromUrlWithWindowsPath()
+    public function testGetTitleFromUrlWithWindowsPath(): void
     {
         $url = 'file:///c:\temp\test.txt';
 

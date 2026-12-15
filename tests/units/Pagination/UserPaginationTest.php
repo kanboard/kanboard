@@ -8,7 +8,7 @@ use Kanboard\Pagination\UserPagination;
 
 class UserPaginationTest extends Base
 {
-    public function testListingPagination()
+    public function testListingPagination(): void
     {
         $userModel = new UserModel($this->container);
         $userPagination = new UserPagination($this->container);

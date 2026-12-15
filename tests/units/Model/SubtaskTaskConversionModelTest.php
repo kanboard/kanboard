@@ -11,7 +11,7 @@ use Kanboard\Model\TaskFinderModel;
 
 class SubtaskTaskConversionModelTest extends Base
 {
-    public function testConvertToTask()
+    public function testConvertToTask(): void
     {
         $taskCreationModel = new TaskCreationModel($this->container);
         $taskFinderModel = new TaskFinderModel($this->container);

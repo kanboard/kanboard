@@ -14,7 +14,7 @@ use Kanboard\Core\Security\Role;
 
 class ProjectPermissionModelTest extends Base
 {
-    public function testFindByUsernames()
+    public function testFindByUsernames(): void
     {
         $userModel = new UserModel($this->container);
         $projectModel = new ProjectModel($this->container);
@@ -58,7 +58,7 @@ class ProjectPermissionModelTest extends Base
         $this->assertEmpty($projectPermissionModel->findUsernames(2, 'user'));
     }
 
-    public function testGetQueryByRole()
+    public function testGetQueryByRole(): void
     {
         $userModel = new UserModel($this->container);
         $projectModel = new ProjectModel($this->container);
@@ -121,7 +121,7 @@ class ProjectPermissionModelTest extends Base
         $this->assertEquals('Project 3', $users[0]['project_name']);
     }
 
-    public function testIsUserAllowed()
+    public function testIsUserAllowed(): void
     {
         $userModel = new UserModel($this->container);
         $projectModel = new ProjectModel($this->container);
@@ -158,7 +158,7 @@ class ProjectPermissionModelTest extends Base
         $this->assertFalse($projectPermission->isUserAllowed(2, 5));
     }
 
-    public function testIsAssignable()
+    public function testIsAssignable(): void
     {
         $userModel = new UserModel($this->container);
         $projectModel = new ProjectModel($this->container);
@@ -195,7 +195,7 @@ class ProjectPermissionModelTest extends Base
         $this->assertFalse($projectPermission->isAssignable(2, 5));
     }
 
-    public function testIsAssignableWhenUserIsDisabled()
+    public function testIsAssignableWhenUserIsDisabled(): void
     {
         $userModel = new UserModel($this->container);
         $projectModel = new ProjectModel($this->container);
@@ -214,7 +214,7 @@ class ProjectPermissionModelTest extends Base
         $this->assertFalse($projectPermission->isAssignable(1, 3));
     }
 
-    public function testIsMember()
+    public function testIsMember(): void
     {
         $userModel = new UserModel($this->container);
         $projectModel = new ProjectModel($this->container);
@@ -251,7 +251,7 @@ class ProjectPermissionModelTest extends Base
         $this->assertFalse($projectPermission->isMember(2, 5));
     }
 
-    public function testGetActiveProjectIds()
+    public function testGetActiveProjectIds(): void
     {
         $userModel = new UserModel($this->container);
         $projectModel = new ProjectModel($this->container);
@@ -273,7 +273,7 @@ class ProjectPermissionModelTest extends Base
         $this->assertEquals([1], $projectPermission->getActiveProjectIds(3));
     }
 
-    public function testGetProjectIds()
+    public function testGetProjectIds(): void
     {
         $userModel = new UserModel($this->container);
         $projectModel = new ProjectModel($this->container);
@@ -296,7 +296,7 @@ class ProjectPermissionModelTest extends Base
         $this->assertEquals([1, 2], $projectPermission->getProjectIds(3));
     }
 
-    public function testDuplicate()
+    public function testDuplicate(): void
     {
         $userModel = new UserModel($this->container);
         $projectModel = new ProjectModel($this->container);

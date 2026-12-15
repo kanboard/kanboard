@@ -21,13 +21,13 @@ class ReverseProxyAuthTest extends Base
             ->getMock();
     }
 
-    public function testGetName()
+    public function testGetName(): void
     {
         $provider = new ReverseProxyAuth($this->container);
         $this->assertEquals('ReverseProxy', $provider->getName());
     }
 
-    public function testAuthenticateSuccess()
+    public function testAuthenticateSuccess(): void
     {
         $this->container['request']
             ->expects($this->once())
@@ -38,7 +38,7 @@ class ReverseProxyAuthTest extends Base
         $this->assertTrue($provider->authenticate());
     }
 
-    public function testAuthenticateFailure()
+    public function testAuthenticateFailure(): void
     {
         $this->container['request']
             ->expects($this->once())
@@ -49,7 +49,7 @@ class ReverseProxyAuthTest extends Base
         $this->assertFalse($provider->authenticate());
     }
 
-    public function testValidSession()
+    public function testValidSession(): void
     {
         $this->container['request']
             ->expects($this->once())
@@ -64,7 +64,7 @@ class ReverseProxyAuthTest extends Base
         $this->assertTrue($provider->isValidSession());
     }
 
-    public function testInvalidSession()
+    public function testInvalidSession(): void
     {
         $this->container['request']
             ->expects($this->once())
@@ -79,7 +79,7 @@ class ReverseProxyAuthTest extends Base
         $this->assertFalse($provider->isValidSession());
     }
 
-    public function testRoleForNewUser()
+    public function testRoleForNewUser(): void
     {
         $this->container['request']
             ->expects($this->once())
@@ -93,7 +93,7 @@ class ReverseProxyAuthTest extends Base
         $this->assertEquals(Role::APP_USER, $user->getRole());
     }
 
-    public function testRoleIsPreservedForExistingUser()
+    public function testRoleIsPreservedForExistingUser(): void
     {
         $this->container['request']
             ->expects($this->once())

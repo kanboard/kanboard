@@ -19,7 +19,7 @@ use KanboardTests\units\Base;
 
 class TaskBulkChangePropertyControllerTest extends Base
 {
-    public function testChangeAssigneeWithAssigneeRestriction()
+    public function testChangeAssigneeWithAssigneeRestriction(): void
     {
         $this->createProjectWithCustomRole(ProjectRoleRestrictionModel::RULE_TASK_CHANGE_ASSIGNEE);
         $this->buildRequest([
@@ -36,7 +36,7 @@ class TaskBulkChangePropertyControllerTest extends Base
         }
     }
 
-    public function testKeepSameAssigneeWithAssigneeRestriction()
+    public function testKeepSameAssigneeWithAssigneeRestriction(): void
     {
         $this->createProjectWithCustomRole(ProjectRoleRestrictionModel::RULE_TASK_CHANGE_ASSIGNEE);
         $this->buildRequest([
@@ -54,7 +54,7 @@ class TaskBulkChangePropertyControllerTest extends Base
         $this->assertEquals('red', $task['color_id']);
     }
 
-    public function testUpdateTaskAssignedToSomeoneElseWithUpdateRestriction()
+    public function testUpdateTaskAssignedToSomeoneElseWithUpdateRestriction(): void
     {
         $this->createProjectWithCustomRole(ProjectRoleRestrictionModel::RULE_TASK_UPDATE_ASSIGNED);
         $this->buildRequest([
@@ -71,7 +71,7 @@ class TaskBulkChangePropertyControllerTest extends Base
         }
     }
 
-    public function testUpdateOwnTaskWithUpdateRestriction()
+    public function testUpdateOwnTaskWithUpdateRestriction(): void
     {
         $this->createProjectWithCustomRole(ProjectRoleRestrictionModel::RULE_TASK_UPDATE_ASSIGNED);
         $this->buildRequest([
@@ -85,7 +85,7 @@ class TaskBulkChangePropertyControllerTest extends Base
         $this->assertEquals(3, $this->container['taskFinderModel']->getById(2)['priority']);
     }
 
-    public function testNoPartialUpdateWhenOneTaskIsForbidden()
+    public function testNoPartialUpdateWhenOneTaskIsForbidden(): void
     {
         $this->createProjectWithCustomRole(ProjectRoleRestrictionModel::RULE_TASK_UPDATE_ASSIGNED);
         $this->buildRequest([
@@ -103,7 +103,7 @@ class TaskBulkChangePropertyControllerTest extends Base
         }
     }
 
-    public function testNoPartialUpdateWhenOneTaskBelongsToAnotherProject()
+    public function testNoPartialUpdateWhenOneTaskBelongsToAnotherProject(): void
     {
         $this->createProjects();
         $this->buildRequest([
@@ -121,7 +121,7 @@ class TaskBulkChangePropertyControllerTest extends Base
         }
     }
 
-    public function testAddInternalLinkToTaskInSameProject()
+    public function testAddInternalLinkToTaskInSameProject(): void
     {
         $this->createProjects();
         $this->buildRequest([
@@ -140,7 +140,7 @@ class TaskBulkChangePropertyControllerTest extends Base
         $this->assertEquals(2, $links[0]['task_id']);
     }
 
-    public function testAddInternalLinkToTaskInInaccessibleProject()
+    public function testAddInternalLinkToTaskInInaccessibleProject(): void
     {
         $this->createProjects();
         $this->buildRequest([
@@ -168,7 +168,7 @@ class TaskBulkChangePropertyControllerTest extends Base
         $this->assertNotEquals('red', $task['color_id']);
     }
 
-    public function testAddInternalLinkToNonExistentTask()
+    public function testAddInternalLinkToNonExistentTask(): void
     {
         $this->createProjects();
         $this->buildRequest([
@@ -184,7 +184,7 @@ class TaskBulkChangePropertyControllerTest extends Base
         $controller->save();
     }
 
-    public function testChangeAssigneeToUserWithoutProjectAccess()
+    public function testChangeAssigneeToUserWithoutProjectAccess(): void
     {
         $this->createProjects();
         $userModel = new UserModel($this->container);
@@ -211,7 +211,7 @@ class TaskBulkChangePropertyControllerTest extends Base
         $this->assertNotEquals('red', $task['color_id']);
     }
 
-    public function testChangeCategoryFromAnotherProject()
+    public function testChangeCategoryFromAnotherProject(): void
     {
         $this->createProjects();
         $categoryModel = new CategoryModel($this->container);
@@ -235,7 +235,7 @@ class TaskBulkChangePropertyControllerTest extends Base
         $this->assertEquals(0, $task['category_id']);
     }
 
-    public function testChangeAssigneeAndCategory()
+    public function testChangeAssigneeAndCategory(): void
     {
         $this->createProjects();
         $categoryModel = new CategoryModel($this->container);

@@ -49,7 +49,7 @@ class AuthenticationMiddlewareTest extends Base
         $this->middleware->setNextMiddleware($this->nextMiddleware);
     }
 
-    public function testWithBadSession()
+    public function testWithBadSession(): void
     {
         $this->container['authenticationManager']
             ->expects($this->once())
@@ -63,7 +63,7 @@ class AuthenticationMiddlewareTest extends Base
         $this->middleware->execute();
     }
 
-    public function testWithPublicAction()
+    public function testWithPublicAction(): void
     {
         $this->container['authenticationManager']
             ->expects($this->once())
@@ -82,7 +82,7 @@ class AuthenticationMiddlewareTest extends Base
         $this->middleware->execute();
     }
 
-    public function testWithNotAuthenticatedUser()
+    public function testWithNotAuthenticatedUser(): void
     {
         $this->container['authenticationManager']
             ->expects($this->once())
@@ -110,7 +110,7 @@ class AuthenticationMiddlewareTest extends Base
         $this->middleware->execute();
     }
 
-    public function testWithAuthenticatedUser()
+    public function testWithAuthenticatedUser(): void
     {
         $this->container['authenticationManager']
             ->expects($this->once())

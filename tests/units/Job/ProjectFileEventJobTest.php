@@ -9,7 +9,7 @@ use Kanboard\Model\ProjectModel;
 
 class ProjectFileEventJobTest extends Base
 {
-    public function testJobParams()
+    public function testJobParams(): void
     {
         $projectFileEventJob = new ProjectFileEventJob($this->container);
         $projectFileEventJob->withParams(123, 'foobar');
@@ -17,7 +17,7 @@ class ProjectFileEventJobTest extends Base
         $this->assertSame([123, 'foobar'], $projectFileEventJob->getJobParams());
     }
 
-    public function testWithMissingFile()
+    public function testWithMissingFile(): void
     {
         $this->container['dispatcher']->addListener(ProjectFileModel::EVENT_CREATE, function (): void {
         });
@@ -29,7 +29,7 @@ class ProjectFileEventJobTest extends Base
         $this->assertEmpty($called);
     }
 
-    public function testTriggerEvents()
+    public function testTriggerEvents(): void
     {
         $this->container['dispatcher']->addListener(ProjectFileModel::EVENT_CREATE, function (): void {
         });

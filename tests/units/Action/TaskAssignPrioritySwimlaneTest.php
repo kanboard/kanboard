@@ -12,7 +12,7 @@ use Kanboard\Action\TaskAssignPrioritySwimlane;
 
 class TaskAssignPrioritySwimlaneTest extends Base
 {
-    public function testChangeSwimlane()
+    public function testChangeSwimlane(): void
     {
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);

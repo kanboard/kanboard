@@ -12,7 +12,7 @@ use Kanboard\Action\TaskAssignSpecificUser;
 
 class TaskAssignSpecificUserTest extends Base
 {
-    public function testChangeUser()
+    public function testChangeUser(): void
     {
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
@@ -41,7 +41,7 @@ class TaskAssignSpecificUserTest extends Base
         $this->assertEquals(1, $task['owner_id']);
     }
 
-    public function testWithWrongColumn()
+    public function testWithWrongColumn(): void
     {
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);

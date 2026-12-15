@@ -10,7 +10,7 @@ use Kanboard\Analytic\AverageLeadCycleTimeAnalytic;
 
 class AverageLeadCycleTimeAnalyticTest extends Base
 {
-    public function testBuild()
+    public function testBuild(): void
     {
         $taskCreationModel = new TaskCreationModel($this->container);
         $projectModel = new ProjectModel($this->container);
@@ -50,7 +50,7 @@ class AverageLeadCycleTimeAnalyticTest extends Base
         $this->assertEqualsWithDelta((1800 + 900) / 5, $stats['avg_cycle_time'], 5, '');
     }
 
-    public function testBuildWithNoTasks()
+    public function testBuildWithNoTasks(): void
     {
         $projectModel = new ProjectModel($this->container);
         $averageLeadCycleTimeAnalytic = new AverageLeadCycleTimeAnalytic($this->container);

@@ -13,7 +13,7 @@ use Kanboard\Model\TaskTagModel;
 
 class TaskRecurrenceModelTest extends Base
 {
-    public function testRecurrenceSettings()
+    public function testRecurrenceSettings(): void
     {
         $taskRecurrenceModel = new TaskRecurrenceModel($this->container);
 
@@ -41,7 +41,7 @@ class TaskRecurrenceModelTest extends Base
         $this->assertArrayHasKey(TaskModel::RECURRING_TIMEFRAME_YEARS, $timeframes);
     }
 
-    public function testCalculateRecurringTaskDueDate()
+    public function testCalculateRecurringTaskDueDate(): void
     {
         $taskRecurrenceModel = new TaskRecurrenceModel($this->container);
 
@@ -78,7 +78,7 @@ class TaskRecurrenceModelTest extends Base
         $this->assertEqualsWithDelta(1494449776, $values['date_due'], 1, '');
     }
 
-    public function testCalculateRecurringTaskDueDateAtEndOfMonth()
+    public function testCalculateRecurringTaskDueDateAtEndOfMonth(): void
     {
         $taskRecurrenceModel = new TaskRecurrenceModel($this->container);
 
@@ -99,7 +99,7 @@ class TaskRecurrenceModelTest extends Base
         }
     }
 
-    public function testDuplicateRecurringTask()
+    public function testDuplicateRecurringTask(): void
     {
         $taskRecurrenceModel = new TaskRecurrenceModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);

@@ -10,7 +10,7 @@ use Kanboard\Model\TaskCreationModel;
 
 class SubtaskEventJobTest extends Base
 {
-    public function testJobParams()
+    public function testJobParams(): void
     {
         $subtaskEventJob = new SubtaskEventJob($this->container);
         $subtaskEventJob->withParams(123, ['foobar'], ['k' => 'v']);
@@ -18,7 +18,7 @@ class SubtaskEventJobTest extends Base
         $this->assertSame([123, ['foobar'], ['k' => 'v']], $subtaskEventJob->getJobParams());
     }
 
-    public function testWithMissingSubtask()
+    public function testWithMissingSubtask(): void
     {
         $this->container['dispatcher']->addListener(SubtaskModel::EVENT_CREATE, function (): void {
         });
@@ -30,7 +30,7 @@ class SubtaskEventJobTest extends Base
         $this->assertEmpty($called);
     }
 
-    public function testTriggerEvents()
+    public function testTriggerEvents(): void
     {
         $this->container['dispatcher']->addListener(SubtaskModel::EVENT_CREATE, function (): void {
         });

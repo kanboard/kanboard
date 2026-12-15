@@ -8,7 +8,7 @@ use Kanboard\Helper\HookHelper;
 #[\PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations]
 class HookHelperTest extends Base
 {
-    public function testAttachCallable()
+    public function testAttachCallable(): void
     {
         $this->container['template'] = $this
             ->getMockBuilder('\Kanboard\Core\Template')
@@ -35,7 +35,7 @@ class HookHelperTest extends Base
         $this->assertEquals('tpl1_content', $hookHelper->render('test', ['k0' => 'v0']));
     }
 
-    public function testAttachCallableWithNoResult()
+    public function testAttachCallableWithNoResult(): void
     {
         $this->container['template'] = $this
             ->getMockBuilder('\Kanboard\Core\Template')
@@ -59,7 +59,7 @@ class HookHelperTest extends Base
         $this->assertEquals('tpl1_content', $hookHelper->render('test', ['k0' => 'v0']));
     }
 
-    public function testAttachLocalVariables()
+    public function testAttachLocalVariables(): void
     {
         $this->container['template'] = $this
             ->getMockBuilder('\Kanboard\Core\Template')
@@ -81,7 +81,7 @@ class HookHelperTest extends Base
         $this->assertEquals('tpl1_content', $hookHelper->render('test', ['k0' => 'v0']));
     }
 
-    public function testMultipleHooks()
+    public function testMultipleHooks(): void
     {
         $this->container['template'] = $this
             ->getMockBuilder('\Kanboard\Core\Template')
@@ -102,7 +102,7 @@ class HookHelperTest extends Base
         $this->assertEquals('tpl1_contenttpl2_content', $hookHelper->render('test'));
     }
 
-    public function testAssetHooks()
+    public function testAssetHooks(): void
     {
         $this->container['helper']->asset = $this
             ->getMockBuilder('\Kanboard\Helper\AssetHelper')

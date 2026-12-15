@@ -18,7 +18,7 @@ use KanboardTests\units\Base;
 
 class TaskViewControllerTest extends Base
 {
-    public function testShowDoesNotExposeLinksToInaccessibleProjects()
+    public function testShowDoesNotExposeLinksToInaccessibleProjects(): void
     {
         $projectModel = new ProjectModel($this->container);
         $projectUserRoleModel = new ProjectUserRoleModel($this->container);
@@ -58,7 +58,7 @@ class TaskViewControllerTest extends Base
         $this->assertStringNotContainsString('Private project', $html);
     }
 
-    public function testPublicTaskDoesNotExposeLinksToOtherProjects()
+    public function testPublicTaskDoesNotExposeLinksToOtherProjects(): void
     {
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
@@ -78,7 +78,7 @@ class TaskViewControllerTest extends Base
         $this->assertStringNotContainsString('Private project', $html);
     }
 
-    public function testPublicTaskDoesNotExposeLinksToClosedTasks()
+    public function testPublicTaskDoesNotExposeLinksToClosedTasks(): void
     {
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
@@ -100,7 +100,7 @@ class TaskViewControllerTest extends Base
         $this->assertStringNotContainsString('Linked closed task', $html);
     }
 
-    public function testPublicTaskRejectsClosedTask()
+    public function testPublicTaskRejectsClosedTask(): void
     {
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
@@ -115,7 +115,7 @@ class TaskViewControllerTest extends Base
         $this->renderPublicTask(1, $projectModel->getById(1)['token'], false);
     }
 
-    public function testPublicTaskRejectsTaskFromAnotherProject()
+    public function testPublicTaskRejectsTaskFromAnotherProject(): void
     {
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
@@ -129,7 +129,7 @@ class TaskViewControllerTest extends Base
         $this->renderPublicTask(1, $projectModel->getById(1)['token'], false);
     }
 
-    public function testPublicTaskRejectsUnknownTask()
+    public function testPublicTaskRejectsUnknownTask(): void
     {
         $projectModel = new ProjectModel($this->container);
 
@@ -140,7 +140,7 @@ class TaskViewControllerTest extends Base
         $this->renderPublicTask(42, $projectModel->getById(1)['token'], false);
     }
 
-    public function testPublicTaskRejectsInvalidToken()
+    public function testPublicTaskRejectsInvalidToken(): void
     {
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);

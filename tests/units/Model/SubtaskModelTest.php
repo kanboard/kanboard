@@ -10,7 +10,7 @@ use Kanboard\Model\TaskFinderModel;
 
 class SubtaskModelTest extends Base
 {
-    public function testCreation()
+    public function testCreation(): void
     {
         $taskCreationModel = new TaskCreationModel($this->container);
         $subtaskModel = new SubtaskModel($this->container);
@@ -32,7 +32,7 @@ class SubtaskModelTest extends Base
         $this->assertEquals(1, $subtask['position']);
     }
 
-    public function testCreationUpdateTaskTimeTracking()
+    public function testCreationUpdateTaskTimeTracking(): void
     {
         $taskCreationModel = new TaskCreationModel($this->container);
         $subtaskModel = new SubtaskModel($this->container);
@@ -50,7 +50,7 @@ class SubtaskModelTest extends Base
         $this->assertEquals(6, $task['time_spent']);
     }
 
-    public function testModification()
+    public function testModification(): void
     {
         $taskCreationModel = new TaskCreationModel($this->container);
         $subtaskModel = new SubtaskModel($this->container);
@@ -74,7 +74,7 @@ class SubtaskModelTest extends Base
         $this->assertEquals(1, $subtask['position']);
     }
 
-    public function testModificationUpdateTaskTimeTracking()
+    public function testModificationUpdateTaskTimeTracking(): void
     {
         $taskCreationModel = new TaskCreationModel($this->container);
         $subtaskModel = new SubtaskModel($this->container);
@@ -95,7 +95,7 @@ class SubtaskModelTest extends Base
         $this->assertEquals(6, $task['time_spent']);
     }
 
-    public function testRemove()
+    public function testRemove(): void
     {
         $taskCreationModel = new TaskCreationModel($this->container);
         $subtaskModel = new SubtaskModel($this->container);
@@ -114,7 +114,7 @@ class SubtaskModelTest extends Base
         $this->assertEmpty($subtask);
     }
 
-    public function testRemoveUpdateTaskTimeTracking()
+    public function testRemoveUpdateTaskTimeTracking(): void
     {
         $taskCreationModel = new TaskCreationModel($this->container);
         $subtaskModel = new SubtaskModel($this->container);
@@ -144,7 +144,7 @@ class SubtaskModelTest extends Base
         $this->assertEquals(0, $task['time_spent']);
     }
 
-    public function testDuplicate()
+    public function testDuplicate(): void
     {
         $taskCreationModel = new TaskCreationModel($this->container);
         $subtaskModel = new SubtaskModel($this->container);
@@ -190,7 +190,7 @@ class SubtaskModelTest extends Base
         $this->assertEquals(2, $subtasks[1]['position']);
     }
 
-    public function testGetProjectId()
+    public function testGetProjectId(): void
     {
         $taskCreationModel = new TaskCreationModel($this->container);
         $subtaskModel = new SubtaskModel($this->container);
@@ -204,7 +204,7 @@ class SubtaskModelTest extends Base
         $this->assertEquals(0, $subtaskModel->getProjectId(2));
     }
 
-    public function testGetAllByTaskIds()
+    public function testGetAllByTaskIds(): void
     {
         $taskCreationModel = new TaskCreationModel($this->container);
         $subtaskModel = new SubtaskModel($this->container);
@@ -218,7 +218,7 @@ class SubtaskModelTest extends Base
         $this->assertCount(1, $subtaskModel->getAllByTaskIds([1]));
     }
 
-    public function testGetAllByTaskIdsAndAssignee()
+    public function testGetAllByTaskIdsAndAssignee(): void
     {
         $taskCreationModel = new TaskCreationModel($this->container);
         $subtaskModel = new SubtaskModel($this->container);

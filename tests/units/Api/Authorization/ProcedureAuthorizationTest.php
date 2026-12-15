@@ -12,7 +12,7 @@ use KanboardTests\units\Base;
 
 class ProcedureAuthorizationTest extends Base
 {
-    public function testUserSpecificProceduresAreDeniedWithApiCredentialsWhateverTheCase()
+    public function testUserSpecificProceduresAreDeniedWithApiCredentialsWhateverTheCase(): void
     {
         $procedureAuthorization = new ProcedureAuthorization($this->container);
 
@@ -26,13 +26,13 @@ class ProcedureAuthorizationTest extends Base
         }
     }
 
-    public function testOtherProceduresAreAllowedWithApiCredentials()
+    public function testOtherProceduresAreAllowedWithApiCredentials(): void
     {
         $this->expectNotToPerformAssertions();
         (new ProcedureAuthorization($this->container))->check('getAllProjects');
     }
 
-    public function testUserSpecificProceduresAreAllowedForUsers()
+    public function testUserSpecificProceduresAreAllowedForUsers(): void
     {
         $_SESSION['user'] = (new UserModel($this->container))->getById(1);
 
@@ -40,7 +40,7 @@ class ProcedureAuthorizationTest extends Base
         (new ProcedureAuthorization($this->container))->check('getme');
     }
 
-    public function testServerDeniesUserSpecificProcedureCalledWithAnotherCase()
+    public function testServerDeniesUserSpecificProcedureCalledWithAnotherCase(): void
     {
         $server = new Server('{"jsonrpc": "2.0", "method": "createmyprivateproject", "params": ["My project"], "id": 1}');
         $server->getProcedureHandler()

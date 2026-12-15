@@ -7,7 +7,7 @@ use Kanboard\Validator\GroupValidator;
 
 class GroupValidatorTest extends Base
 {
-    public function testValidateCreation()
+    public function testValidateCreation(): void
     {
         $groupValidator = new GroupValidator($this->container);
 
@@ -18,7 +18,7 @@ class GroupValidatorTest extends Base
         $this->assertFalse($result[0]);
     }
 
-    public function testValidateModification()
+    public function testValidateModification(): void
     {
         $validator = new GroupValidator($this->container);
 

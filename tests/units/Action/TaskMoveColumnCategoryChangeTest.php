@@ -13,7 +13,7 @@ use Kanboard\Action\TaskMoveColumnCategoryChange;
 
 class TaskMoveColumnCategoryChangeTest extends Base
 {
-    public function testSuccess()
+    public function testSuccess(): void
     {
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
@@ -49,7 +49,7 @@ class TaskMoveColumnCategoryChangeTest extends Base
         $this->assertEquals(2, $task['column_id']);
     }
 
-    public function testWithWrongColumn()
+    public function testWithWrongColumn(): void
     {
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
@@ -77,7 +77,7 @@ class TaskMoveColumnCategoryChangeTest extends Base
         $this->assertFalse($action->execute($event, TaskModel::EVENT_UPDATE));
     }
 
-    public function testWithWrongCategory()
+    public function testWithWrongCategory(): void
     {
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);

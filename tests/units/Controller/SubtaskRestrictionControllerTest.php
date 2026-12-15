@@ -15,7 +15,7 @@ use KanboardTests\units\Base;
 
 class SubtaskRestrictionControllerTest extends Base
 {
-    public function testSaveIgnoresForgedSubtaskId()
+    public function testSaveIgnoresForgedSubtaskId(): void
     {
         $this->createProjects();
         $this->buildRequest(['id' => 3, 'status' => SubtaskModel::STATUS_DONE]);
@@ -28,7 +28,7 @@ class SubtaskRestrictionControllerTest extends Base
         $this->assertSubtaskStatus(3, SubtaskModel::STATUS_TODO);
     }
 
-    public function testSaveWithInvalidStatus()
+    public function testSaveWithInvalidStatus(): void
     {
         $this->createProjects();
         $this->buildRequest(['id' => 1, 'status' => SubtaskModel::STATUS_INPROGRESS]);

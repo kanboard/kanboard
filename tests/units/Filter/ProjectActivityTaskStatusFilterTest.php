@@ -13,7 +13,7 @@ use Kanboard\Model\TaskStatusModel;
 
 class ProjectActivityTaskStatusFilterTest extends Base
 {
-    public function testFilterByTaskStatus()
+    public function testFilterByTaskStatus(): void
     {
         $taskFinder = new TaskFinderModel($this->container);
         $taskCreation = new TaskCreationModel($this->container);

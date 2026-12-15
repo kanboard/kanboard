@@ -12,7 +12,7 @@ use KanboardTests\units\Base;
 
 class ProjectNotificationTest extends Base
 {
-    public function testSendNotificationsWithCommentVisibility()
+    public function testSendNotificationsWithCommentVisibility(): void
     {
         $projectModel = new ProjectModel($this->container);
         $projectNotificationModel = new ProjectNotificationModel($this->container);
@@ -70,7 +70,7 @@ class ProjectNotificationTest extends Base
                     {
                     }
 
-                    public function notifyProject(array $project, $eventName, array $eventData)
+                    public function notifyProject(array $project, $eventName, array $eventData): void
                     {
                         $this->notified[] = $this->type;
                     }

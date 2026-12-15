@@ -8,7 +8,7 @@ use Kanboard\Model\PasswordResetModel;
 
 class PasswordResetTest extends Base
 {
-    public function testCreate()
+    public function testCreate(): void
     {
         $userModel = new UserModel($this->container);
         $passwordResetModel = new PasswordResetModel($this->container);
@@ -21,7 +21,7 @@ class PasswordResetTest extends Base
         $this->assertNotFalse($passwordResetModel->create('user2'));
     }
 
-    public function testGetUserIdByToken()
+    public function testGetUserIdByToken(): void
     {
         $userModel = new UserModel($this->container);
         $passwordResetModel = new PasswordResetModel($this->container);
@@ -32,7 +32,7 @@ class PasswordResetTest extends Base
         $this->assertEquals(2, $passwordResetModel->getUserIdByToken($token));
     }
 
-    public function testGetUserIdByTokenWhenExpired()
+    public function testGetUserIdByTokenWhenExpired(): void
     {
         $userModel = new UserModel($this->container);
         $passwordResetModel = new PasswordResetModel($this->container);
@@ -43,7 +43,7 @@ class PasswordResetTest extends Base
         $this->assertFalse($passwordResetModel->getUserIdByToken($token));
     }
 
-    public function testDisableTokens()
+    public function testDisableTokens(): void
     {
         $userModel = new UserModel($this->container);
         $passwordResetModel = new PasswordResetModel($this->container);
@@ -62,7 +62,7 @@ class PasswordResetTest extends Base
         $this->assertFalse($passwordResetModel->getUserIdByToken($token2));
     }
 
-    public function testGetAll()
+    public function testGetAll(): void
     {
         $userModel = new UserModel($this->container);
         $passwordResetModel = new PasswordResetModel($this->container);

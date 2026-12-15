@@ -45,19 +45,19 @@ class RememberMeCookieTest extends Base
         self::$functions = null;
     }
 
-    public function testEncode()
+    public function testEncode(): void
     {
         $cookie = new RememberMeCookie($this->container);
         $this->assertEquals('a|b', $cookie->encode('a', 'b'));
     }
 
-    public function testDecode()
+    public function testDecode(): void
     {
         $cookie = new RememberMeCookie($this->container);
         $this->assertEquals(['token' => 'a', 'sequence' => 'b'], $cookie->decode('a|b'));
     }
 
-    public function testHasCookie()
+    public function testHasCookie(): void
     {
         $this->container['request'] = new Request($this->container, [], [], [], [], []);
 
@@ -68,7 +68,7 @@ class RememberMeCookieTest extends Base
         $this->assertTrue($cookie->hasCookie());
     }
 
-    public function testWrite()
+    public function testWrite(): void
     {
         self::$functions
             ->expects($this->once())
@@ -88,7 +88,7 @@ class RememberMeCookieTest extends Base
         $this->assertTrue($cookie->write('myToken', 'mySequence', 1234));
     }
 
-    public function testRead()
+    public function testRead(): void
     {
         $this->container['request'] = new Request($this->container, [], [], [], [], []);
 
@@ -100,7 +100,7 @@ class RememberMeCookieTest extends Base
         $this->assertEquals(['token' => 'T', 'sequence' => 'S'], $cookie->read());
     }
 
-    public function testRemove()
+    public function testRemove(): void
     {
         self::$functions
             ->expects($this->once())

@@ -12,7 +12,7 @@ use KanboardTests\units\Base;
 
 class SubtaskValidatorTest extends Base
 {
-    public function testValidateCreation()
+    public function testValidateCreation(): void
     {
         $subtaskValidator = new SubtaskValidator($this->container);
         $this->createProject();
@@ -24,7 +24,7 @@ class SubtaskValidatorTest extends Base
         $this->assertFalse($subtaskValidator->validateCreation($values)[0]);
     }
 
-    public function testValidateCreationWithAssignee()
+    public function testValidateCreationWithAssignee(): void
     {
         $subtaskValidator = new SubtaskValidator($this->container);
         $this->createProject();
@@ -45,7 +45,7 @@ class SubtaskValidatorTest extends Base
         $this->assertFalse($subtaskValidator->validateCreation(['task_id' => 42, 'title' => 'test', 'user_id' => 2])[0]);
     }
 
-    public function testValidateModificationWithAssignee()
+    public function testValidateModificationWithAssignee(): void
     {
         $subtaskValidator = new SubtaskValidator($this->container);
         $this->createProject();
@@ -54,7 +54,7 @@ class SubtaskValidatorTest extends Base
         $this->assertFalse($subtaskValidator->validateModification(['id' => 1, 'task_id' => 1, 'title' => 'test', 'user_id' => 3])[0]);
     }
 
-    public function testValidateApiModificationWithAssignee()
+    public function testValidateApiModificationWithAssignee(): void
     {
         $subtaskValidator = new SubtaskValidator($this->container);
         $this->createProject();

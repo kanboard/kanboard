@@ -12,7 +12,7 @@ use Kanboard\Model\TaskModel;
 
 class ProjectActivityProjectIdFilterTest extends Base
 {
-    public function testFilterByProjectId()
+    public function testFilterByProjectId(): void
     {
         $taskFinder = new TaskFinderModel($this->container);
         $taskCreation = new TaskCreationModel($this->container);

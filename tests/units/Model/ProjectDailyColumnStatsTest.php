@@ -11,7 +11,7 @@ use Kanboard\Model\TaskCreationModel;
 
 class ProjectDailyColumnStatsTest extends Base
 {
-    public function testUpdateTotalsWithScoreAtNull()
+    public function testUpdateTotalsWithScoreAtNull(): void
     {
         $projectModel = new ProjectModel($this->container);
         $projectDailyColumnStats = new ProjectDailyColumnStatsModel($this->container);
@@ -44,7 +44,7 @@ class ProjectDailyColumnStatsTest extends Base
         $this->assertEquals($expected, $stats);
     }
 
-    public function testUpdateTotals()
+    public function testUpdateTotals(): void
     {
         $projectModel = new ProjectModel($this->container);
         $projectDailyColumnStats = new ProjectDailyColumnStatsModel($this->container);
@@ -116,7 +116,7 @@ class ProjectDailyColumnStatsTest extends Base
         $this->assertEquals($expected, $stats);
     }
 
-    public function testUpdateTotalsWithOnlyOpenTasks()
+    public function testUpdateTotalsWithOnlyOpenTasks(): void
     {
         $configModel = new ConfigModel($this->container);
         $projectModel = new ProjectModel($this->container);
@@ -192,7 +192,7 @@ class ProjectDailyColumnStatsTest extends Base
         $this->assertEquals($expected, $stats);
     }
 
-    public function testCountDays()
+    public function testCountDays(): void
     {
         $projectModel = new ProjectModel($this->container);
         $projectDailyColumnStats = new ProjectDailyColumnStatsModel($this->container);
@@ -207,7 +207,7 @@ class ProjectDailyColumnStatsTest extends Base
         $this->assertEquals(2, $projectDailyColumnStats->countDays(1, '2016-01-16', '2016-01-17'));
     }
 
-    public function testGetAggregatedMetrics()
+    public function testGetAggregatedMetrics(): void
     {
         $projectModel = new ProjectModel($this->container);
         $projectDailyColumnStats = new ProjectDailyColumnStatsModel($this->container);

@@ -14,7 +14,7 @@ use Kanboard\Core\Security\Role;
 
 class CommentCreationTest extends Base
 {
-    public function testSuccess()
+    public function testSuccess(): void
     {
         $userModel = new UserModel($this->container);
         $projectModel = new ProjectModel($this->container);
@@ -43,7 +43,7 @@ class CommentCreationTest extends Base
         $this->assertEquals(2, $comment['user_id']);
     }
 
-    public function testWithUserNotAssignable()
+    public function testWithUserNotAssignable(): void
     {
         $userModel = new UserModel($this->container);
         $projectModel = new ProjectModel($this->container);
@@ -70,7 +70,7 @@ class CommentCreationTest extends Base
         $this->assertEquals(0, $comment['user_id']);
     }
 
-    public function testWithNoComment()
+    public function testWithNoComment(): void
     {
         $userModel = new UserModel($this->container);
         $projectModel = new ProjectModel($this->container);
