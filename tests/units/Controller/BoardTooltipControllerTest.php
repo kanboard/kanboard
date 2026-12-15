@@ -17,7 +17,7 @@ use KanboardTests\units\Base;
 
 class BoardTooltipControllerTest extends Base
 {
-    public function testTaskLinksDoNotExposeTasksOfInaccessibleProjects()
+    public function testTaskLinksDoNotExposeTasksOfInaccessibleProjects(): void
     {
         $this->createProjects();
         $projectUserRoleModel = new ProjectUserRoleModel($this->container);
@@ -55,7 +55,7 @@ class BoardTooltipControllerTest extends Base
         $this->assertStringNotContainsString('Project B', $html);
     }
 
-    public function testSwimlaneFromAnotherProjectIsForbidden()
+    public function testSwimlaneFromAnotherProjectIsForbidden(): void
     {
         $this->createProjects();
         $swimlaneModel = new SwimlaneModel($this->container);

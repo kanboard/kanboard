@@ -6,7 +6,7 @@ class TagProcedureTest extends BaseProcedureTest
 {
     protected $projectName = 'My project with tags';
 
-    public function testAll()
+    public function testAll(): void
     {
         $this->assertCreateTeamProject();
         $this->assertCreateTag();
@@ -16,26 +16,26 @@ class TagProcedureTest extends BaseProcedureTest
         $this->assertRemoveTag();
     }
 
-    public function assertCreateTag()
+    public function assertCreateTag(): void
     {
         $this->assertNotFalse($this->app->createTag($this->projectId, 'some tag'));
     }
 
-    public function assertGetProjectTags()
+    public function assertGetProjectTags(): void
     {
         $tags = $this->app->getTagsByProject($this->projectId);
         $this->assertCount(1, $tags);
         $this->assertEquals('some tag', $tags[0]['name']);
     }
 
-    public function assertGetAllTags()
+    public function assertGetAllTags(): void
     {
         $tags = $this->app->getAllTags();
         $this->assertCount(1, $tags);
         $this->assertEquals('some tag', $tags[0]['name']);
     }
 
-    public function assertUpdateTag()
+    public function assertUpdateTag(): void
     {
         $tags = $this->app->getAllTags();
         $this->assertCount(1, $tags);
@@ -46,7 +46,7 @@ class TagProcedureTest extends BaseProcedureTest
         $this->assertEquals('another tag', $tags[0]['name']);
     }
 
-    public function assertRemoveTag()
+    public function assertRemoveTag(): void
     {
         $tags = $this->app->getAllTags();
         $this->assertCount(1, $tags);

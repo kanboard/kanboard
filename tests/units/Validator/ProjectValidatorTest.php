@@ -8,7 +8,7 @@ use Kanboard\Model\ProjectModel;
 
 class ProjectValidatorTest extends Base
 {
-    public function testValidateCreation()
+    public function testValidateCreation(): void
     {
         $projectValidator = new ProjectValidator($this->container);
         $projectModel = new ProjectModel($this->container);
@@ -37,7 +37,7 @@ class ProjectValidatorTest extends Base
         $this->assertFalse($r[0]);
     }
 
-    public function testValidateModification()
+    public function testValidateModification(): void
     {
         $projectValidator = new ProjectValidator($this->container);
         $projectModel = new ProjectModel($this->container);

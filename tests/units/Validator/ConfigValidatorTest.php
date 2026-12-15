@@ -7,7 +7,7 @@ use Kanboard\Validator\ConfigValidator;
 
 class ConfigValidatorTest extends Base
 {
-    public function testValidatePasswordModification()
+    public function testValidatePasswordModification(): void
     {
         $configValidator = new ConfigValidator($this->container);
 

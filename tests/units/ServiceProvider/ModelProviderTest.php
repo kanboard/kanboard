@@ -8,7 +8,7 @@ use Pimple\Container;
 
 class ModelProviderTest extends Base
 {
-    public function testServiceInstance()
+    public function testServiceInstance(): void
     {
         $container = new Container();
         $serviceProvider = new ClassProvider($container);

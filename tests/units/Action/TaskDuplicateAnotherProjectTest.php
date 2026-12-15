@@ -12,7 +12,7 @@ use Kanboard\Action\TaskDuplicateAnotherProject;
 
 class TaskDuplicateAnotherProjectTest extends Base
 {
-    public function testSuccess()
+    public function testSuccess(): void
     {
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
@@ -43,7 +43,7 @@ class TaskDuplicateAnotherProjectTest extends Base
         $this->assertEquals(2, $task['project_id']);
     }
 
-    public function testWithWrongColumn()
+    public function testWithWrongColumn(): void
     {
         $projectModel = new ProjectModel($this->container);
 

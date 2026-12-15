@@ -12,7 +12,7 @@ use Kanboard\Model\TaskModel;
 
 class ProjectActivityTaskTitleFilterTest extends Base
 {
-    public function testWithFullTitle()
+    public function testWithFullTitle(): void
     {
         $taskFinder = new TaskFinderModel($this->container);
         $taskCreation = new TaskCreationModel($this->container);
@@ -33,7 +33,7 @@ class ProjectActivityTaskTitleFilterTest extends Base
         $this->assertCount(1, $query->findAll());
     }
 
-    public function testWithPartialTitle()
+    public function testWithPartialTitle(): void
     {
         $taskFinder = new TaskFinderModel($this->container);
         $taskCreation = new TaskCreationModel($this->container);
@@ -54,7 +54,7 @@ class ProjectActivityTaskTitleFilterTest extends Base
         $this->assertCount(2, $query->findAll());
     }
 
-    public function testWithId()
+    public function testWithId(): void
     {
         $taskFinder = new TaskFinderModel($this->container);
         $taskCreation = new TaskCreationModel($this->container);

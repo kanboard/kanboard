@@ -12,7 +12,7 @@ use Kanboard\Action\TaskCloseColumn;
 
 class TaskCloseColumnTest extends Base
 {
-    public function testClose()
+    public function testClose(): void
     {
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
@@ -40,7 +40,7 @@ class TaskCloseColumnTest extends Base
         $this->assertEquals(0, $task['is_active']);
     }
 
-    public function testWithWrongColumn()
+    public function testWithWrongColumn(): void
     {
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);

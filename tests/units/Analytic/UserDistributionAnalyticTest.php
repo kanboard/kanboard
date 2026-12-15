@@ -12,7 +12,7 @@ use Kanboard\Core\Security\Role;
 
 class UserDistributionAnalyticTest extends Base
 {
-    public function testBuild()
+    public function testBuild(): void
     {
         $projectModel = new ProjectModel($this->container);
         $projectUserRoleModel = new ProjectUserRoleModel($this->container);

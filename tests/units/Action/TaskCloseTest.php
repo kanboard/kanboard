@@ -11,7 +11,7 @@ use Kanboard\Action\TaskClose;
 
 class TaskCloseTest extends Base
 {
-    public function testClose()
+    public function testClose(): void
     {
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
@@ -38,7 +38,7 @@ class TaskCloseTest extends Base
         $this->assertEquals(0, $task['is_active']);
     }
 
-    public function testWithNoTaskId()
+    public function testWithNoTaskId(): void
     {
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);

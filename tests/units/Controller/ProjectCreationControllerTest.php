@@ -11,7 +11,7 @@ use KanboardTests\units\Base;
 
 class ProjectCreationControllerTest extends Base
 {
-    public function testSaveRejectsTeamProjectForRegularUser()
+    public function testSaveRejectsTeamProjectForRegularUser(): void
     {
         $this->buildSaveRequest(Role::APP_USER, 0);
 
@@ -23,7 +23,7 @@ class ProjectCreationControllerTest extends Base
         }
     }
 
-    public function testSaveAllowsTeamProjectForManager()
+    public function testSaveAllowsTeamProjectForManager(): void
     {
         $this->buildSaveRequest(Role::APP_MANAGER, 0);
         $this->expectRedirect();
@@ -35,7 +35,7 @@ class ProjectCreationControllerTest extends Base
         $this->assertEquals(0, $project['is_private']);
     }
 
-    public function testSaveAllowsPersonalProjectForRegularUser()
+    public function testSaveAllowsPersonalProjectForRegularUser(): void
     {
         $this->buildSaveRequest(Role::APP_USER, 1);
         $this->expectRedirect();
@@ -47,7 +47,7 @@ class ProjectCreationControllerTest extends Base
         $this->assertEquals(1, $project['is_private']);
     }
 
-    public function testSaveRejectsPersonalProjectWhenDisabled()
+    public function testSaveRejectsPersonalProjectWhenDisabled(): void
     {
         $this->container['configModel']->save(['disable_private_project' => 1]);
         $this->buildSaveRequest(Role::APP_USER, 1);
@@ -60,7 +60,7 @@ class ProjectCreationControllerTest extends Base
         }
     }
 
-    public function testCreatePrivateRejectedWhenPersonalProjectsDisabled()
+    public function testCreatePrivateRejectedWhenPersonalProjectsDisabled(): void
     {
         $this->container['configModel']->save(['disable_private_project' => 1]);
         $this->buildSaveRequest(Role::APP_USER, 1);
@@ -70,7 +70,7 @@ class ProjectCreationControllerTest extends Base
         (new ProjectCreationController($this->container))->createPrivate();
     }
 
-    public function testSaveNeverDuplicatesATeamProjectForARegularUser()
+    public function testSaveNeverDuplicatesATeamProjectForARegularUser(): void
     {
         $this->createSourceProject(0);
         $this->buildSaveRequest(Role::APP_USER, 2, ['src_project_id' => 1]);
@@ -84,7 +84,7 @@ class ProjectCreationControllerTest extends Base
         $this->assertEquals(1, $project['is_private'], 'An unexpected is_private value must not produce a team project');
     }
 
-    public function testSaveRejectsPrivateDuplicationWhenPersonalProjectsDisabled()
+    public function testSaveRejectsPrivateDuplicationWhenPersonalProjectsDisabled(): void
     {
         $this->container['configModel']->save(['disable_private_project' => 1]);
         $this->createSourceProject(1);
@@ -99,7 +99,7 @@ class ProjectCreationControllerTest extends Base
         }
     }
 
-    public function testSaveRejectsInaccessibleSourceProjectBeforeReadingItsVisibility()
+    public function testSaveRejectsInaccessibleSourceProjectBeforeReadingItsVisibility(): void
     {
         $this->createSourceProject(1);
         $this->buildSaveRequest(Role::APP_USER, 0, ['src_project_id' => 1, 'name' => '']);
@@ -109,7 +109,7 @@ class ProjectCreationControllerTest extends Base
         (new ProjectCreationController($this->container))->save();
     }
 
-    public function testSaveRejectsInaccessibleSourceProjectForManager()
+    public function testSaveRejectsInaccessibleSourceProjectForManager(): void
     {
         $this->createSourceProject(0);
         $this->buildSaveRequest(Role::APP_MANAGER, 0, ['src_project_id' => 1]);
@@ -119,7 +119,7 @@ class ProjectCreationControllerTest extends Base
         (new ProjectCreationController($this->container))->save();
     }
 
-    public function testSaveAllowsPersonalProjectDuplicationForRegularUser()
+    public function testSaveAllowsPersonalProjectDuplicationForRegularUser(): void
     {
         $this->createSourceProject(1);
         $this->buildSaveRequest(Role::APP_USER, 1, ['src_project_id' => 1]);

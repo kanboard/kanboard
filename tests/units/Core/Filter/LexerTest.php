@@ -7,13 +7,13 @@ use Kanboard\Core\Filter\Lexer;
 
 class LexerTest extends Base
 {
-    public function testTokenizeWithNoDefaultToken()
+    public function testTokenizeWithNoDefaultToken(): void
     {
         $lexer = new Lexer();
         $this->assertSame([], $lexer->tokenize('This is Kanboard'));
     }
 
-    public function testTokenizeWithDefaultToken()
+    public function testTokenizeWithDefaultToken(): void
     {
         $lexer = new Lexer();
         $lexer->setDefaultToken('myDefaultToken');
@@ -25,7 +25,7 @@ class LexerTest extends Base
         $this->assertSame($expected, $lexer->tokenize('This is Kanboard'));
     }
 
-    public function testTokenizeWithCustomToken()
+    public function testTokenizeWithCustomToken(): void
     {
         $lexer = new Lexer();
         $lexer->addToken("/^(assignee:)/", 'T_USER');
@@ -37,7 +37,7 @@ class LexerTest extends Base
         $this->assertSame($expected, $lexer->tokenize('assignee:admin something else'));
     }
 
-    public function testTokenizeWithCustomTokenAndDefaultToken()
+    public function testTokenizeWithCustomTokenAndDefaultToken(): void
     {
         $lexer = new Lexer();
         $lexer->setDefaultToken('myDefaultToken');
@@ -51,7 +51,7 @@ class LexerTest extends Base
         $this->assertSame($expected, $lexer->tokenize('assignee:admin something else'));
     }
 
-    public function testTokenizeWithQuotedString()
+    public function testTokenizeWithQuotedString(): void
     {
         $lexer = new Lexer();
         $lexer->addToken("/^(assignee:)/", 'T_USER');
@@ -63,7 +63,7 @@ class LexerTest extends Base
         $this->assertSame($expected, $lexer->tokenize('assignee:"Foo Bar" something else'));
     }
 
-    public function testTokenizeWithNumber()
+    public function testTokenizeWithNumber(): void
     {
         $lexer = new Lexer();
         $lexer->setDefaultToken('myDefaultToken');
@@ -75,7 +75,7 @@ class LexerTest extends Base
         $this->assertSame($expected, $lexer->tokenize('#123'));
     }
 
-    public function testTokenizeWithStringDate()
+    public function testTokenizeWithStringDate(): void
     {
         $lexer = new Lexer();
         $lexer->addToken("/^(date:)/", 'T_MY_DATE');
@@ -87,7 +87,7 @@ class LexerTest extends Base
         $this->assertSame($expected, $lexer->tokenize('date:today something else'));
     }
 
-    public function testTokenizeWithStringDateWithSpaces()
+    public function testTokenizeWithStringDateWithSpaces(): void
     {
         $lexer = new Lexer();
         $lexer->addToken("/^(date:)/", 'T_MY_DATE');
@@ -99,7 +99,7 @@ class LexerTest extends Base
         $this->assertSame($expected, $lexer->tokenize('date:"last month" something else'));
     }
 
-    public function testTokenizeWithStringDateWithSpacesAndOperator()
+    public function testTokenizeWithStringDateWithSpacesAndOperator(): void
     {
         $lexer = new Lexer();
         $lexer->addToken("/^(date:)/", 'T_MY_DATE');
@@ -138,7 +138,7 @@ class LexerTest extends Base
         $this->assertSame($expected, $lexer->tokenize('date:<"-1 hour" something else'));
     }
 
-    public function testTokenizeWithStringDateAndOperator()
+    public function testTokenizeWithStringDateAndOperator(): void
     {
         $lexer = new Lexer();
         $lexer->addToken("/^(date:)/", 'T_MY_DATE');
@@ -168,7 +168,7 @@ class LexerTest extends Base
         $this->assertSame($expected, $lexer->tokenize('date:>=now something else'));
     }
 
-    public function testTokenizeWithIsoDate()
+    public function testTokenizeWithIsoDate(): void
     {
         $lexer = new Lexer();
         $lexer->addToken("/^(date:)/", 'T_MY_DATE');
@@ -180,7 +180,7 @@ class LexerTest extends Base
         $this->assertSame($expected, $lexer->tokenize('date:<=2016-01-01 something else'));
     }
 
-    public function testTokenizeWithUtf8Letters()
+    public function testTokenizeWithUtf8Letters(): void
     {
         $lexer = new Lexer();
         $lexer->setDefaultToken('myDefaultToken');
@@ -192,7 +192,7 @@ class LexerTest extends Base
         $this->assertSame($expected, $lexer->tokenize('àa éçùe'));
     }
 
-    public function testTokenizeWithUtf8Numbers()
+    public function testTokenizeWithUtf8Numbers(): void
     {
         $lexer = new Lexer();
         $lexer->setDefaultToken('myDefaultToken');
@@ -204,7 +204,7 @@ class LexerTest extends Base
         $this->assertSame($expected, $lexer->tokenize('६Δↈ五一'));
     }
 
-    public function testTokenizeWithMultipleValues()
+    public function testTokenizeWithMultipleValues(): void
     {
         $lexer = new Lexer();
         $lexer->addToken("/^(tag:)/", 'T_TAG');
@@ -216,7 +216,7 @@ class LexerTest extends Base
         $this->assertSame($expected, $lexer->tokenize('tag:"tag 1" tag:tag2'));
     }
 
-    public function testTokenizeWithDash()
+    public function testTokenizeWithDash(): void
     {
         $lexer = new Lexer();
         $lexer->addToken("/^(test:)/", 'T_TEST');
@@ -237,7 +237,7 @@ class LexerTest extends Base
         $this->assertSame($expected, $lexer->tokenize('PO-123'));
     }
 
-    public function testTokenizeWithUnderscore()
+    public function testTokenizeWithUnderscore(): void
     {
         $lexer = new Lexer();
         $lexer->addToken("/^(test:)/", 'T_TEST');

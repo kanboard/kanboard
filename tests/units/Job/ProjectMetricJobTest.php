@@ -7,7 +7,7 @@ use Kanboard\Job\ProjectMetricJob;
 
 class ProjectMetricJobTest extends Base
 {
-    public function testJobParams()
+    public function testJobParams(): void
     {
         $projectMetricJob = new ProjectMetricJob($this->container);
         $projectMetricJob->withParams(123);
@@ -18,7 +18,7 @@ class ProjectMetricJobTest extends Base
         );
     }
 
-    public function testJob()
+    public function testJob(): void
     {
         $this->container['projectDailyColumnStatsModel'] = $this
             ->getMockBuilder('\Kanboard\Model\ProjectDailyColumnStatsModel')

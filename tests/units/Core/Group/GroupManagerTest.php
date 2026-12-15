@@ -9,7 +9,7 @@ use Kanboard\Group\DatabaseBackendGroupProvider;
 
 class GroupManagerTest extends Base
 {
-    public function testFind()
+    public function testFind(): void
     {
         $groupModel = new GroupModel($this->container);
         $groupManager = new GroupManager;

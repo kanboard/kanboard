@@ -12,7 +12,7 @@ use Kanboard\Action\TaskMoveColumnAssigned;
 
 class TaskMoveColumnAssignedTest extends Base
 {
-    public function testSuccess()
+    public function testSuccess(): void
     {
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
@@ -40,7 +40,7 @@ class TaskMoveColumnAssignedTest extends Base
         $this->assertEquals(2, $task['column_id']);
     }
 
-    public function testWithWrongColumn()
+    public function testWithWrongColumn(): void
     {
         $projectModel = new ProjectModel($this->container);
 

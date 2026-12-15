@@ -15,7 +15,7 @@ use KanboardTests\units\Base;
 
 class SubtaskControllerTest extends Base
 {
-    public function testSaveWithAssigneeNotMemberOfTheProject()
+    public function testSaveWithAssigneeNotMemberOfTheProject(): void
     {
         $this->createProject();
         $this->buildRequest([
@@ -30,7 +30,7 @@ class SubtaskControllerTest extends Base
         $this->assertEmpty($this->container['subtaskModel']->getAll(1));
     }
 
-    public function testSaveWithAssigneeMemberOfTheProject()
+    public function testSaveWithAssigneeMemberOfTheProject(): void
     {
         $this->createProject();
         $this->buildRequest([
@@ -47,7 +47,7 @@ class SubtaskControllerTest extends Base
         $this->assertEquals(2, $subtasks[0]['user_id']);
     }
 
-    public function testUpdateWithAssigneeNotMemberOfTheProject()
+    public function testUpdateWithAssigneeNotMemberOfTheProject(): void
     {
         $this->createProject();
         $subtaskModel = new SubtaskModel($this->container);

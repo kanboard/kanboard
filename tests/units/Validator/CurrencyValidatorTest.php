@@ -7,7 +7,7 @@ use Kanboard\Validator\CurrencyValidator;
 
 class CurrencyValidatorTest extends Base
 {
-    public function testValidation()
+    public function testValidation(): void
     {
         $currencyValidator = new CurrencyValidator($this->container);
         $result = $currencyValidator->validateCreation([]);

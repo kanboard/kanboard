@@ -10,7 +10,7 @@ use Kanboard\Model\TaskFinderModel;
 
 class TaskReferenceFilterTest extends Base
 {
-    public function testWithoutMatch()
+    public function testWithoutMatch(): void
     {
         $taskFinder = new TaskFinderModel($this->container);
         $taskCreation = new TaskCreationModel($this->container);
@@ -28,7 +28,7 @@ class TaskReferenceFilterTest extends Base
         $this->assertCount(0, $query->findAll());
     }
 
-    public function testWithExactMatch()
+    public function testWithExactMatch(): void
     {
         $taskFinder = new TaskFinderModel($this->container);
         $taskCreation = new TaskCreationModel($this->container);
@@ -46,7 +46,7 @@ class TaskReferenceFilterTest extends Base
         $this->assertCount(1, $query->findAll());
     }
 
-    public function testWithWildCard()
+    public function testWithWildCard(): void
     {
         $taskFinder = new TaskFinderModel($this->container);
         $taskCreation = new TaskCreationModel($this->container);
@@ -64,7 +64,7 @@ class TaskReferenceFilterTest extends Base
         $this->assertCount(1, $query->findAll());
     }
 
-    public function testWithSqlWildcardsMatchedLiterally()
+    public function testWithSqlWildcardsMatchedLiterally(): void
     {
         $taskFinder = new TaskFinderModel($this->container);
         $taskCreation = new TaskCreationModel($this->container);
@@ -97,7 +97,7 @@ class TaskReferenceFilterTest extends Base
         return $query->asc(\Kanboard\Model\TaskModel::TABLE.'.id')->findAllByColumn(\Kanboard\Model\TaskModel::TABLE.'.reference');
     }
 
-    public function testWithNone()
+    public function testWithNone(): void
     {
         $taskFinder = new TaskFinderModel($this->container);
         $taskCreation = new TaskCreationModel($this->container);

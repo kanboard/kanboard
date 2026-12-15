@@ -9,7 +9,7 @@ use Kanboard\Model\ProjectRoleModel;
 
 class ColumnMoveRestrictionModelTest extends Base
 {
-    public function testCreation()
+    public function testCreation(): void
     {
         $projectModel = new ProjectModel($this->container);
         $projectRoleModel = new ProjectRoleModel($this->container);
@@ -21,7 +21,7 @@ class ColumnMoveRestrictionModelTest extends Base
         $this->assertFalse($columnMoveRestrictionModel->create(1, 1, 2, 3));
     }
 
-    public function testRemove()
+    public function testRemove(): void
     {
         $projectModel = new ProjectModel($this->container);
         $projectRoleModel = new ProjectRoleModel($this->container);
@@ -33,7 +33,7 @@ class ColumnMoveRestrictionModelTest extends Base
         $this->assertTrue($columnMoveRestrictionModel->remove(1, 1));
     }
 
-    public function testRemoveFromAnotherProject()
+    public function testRemoveFromAnotherProject(): void
     {
         $projectModel = new ProjectModel($this->container);
         $projectRoleModel = new ProjectRoleModel($this->container);
@@ -52,7 +52,7 @@ class ColumnMoveRestrictionModelTest extends Base
         $this->assertTrue($columnMoveRestrictionModel->remove(1, 1));
     }
 
-    public function testGetById()
+    public function testGetById(): void
     {
         $projectModel = new ProjectModel($this->container);
         $projectRoleModel = new ProjectRoleModel($this->container);
@@ -74,7 +74,7 @@ class ColumnMoveRestrictionModelTest extends Base
         $this->assertEquals(3, $restriction['dst_column_id']);
     }
 
-    public function testGetAll()
+    public function testGetAll(): void
     {
         $projectModel = new ProjectModel($this->container);
         $projectRoleModel = new ProjectRoleModel($this->container);

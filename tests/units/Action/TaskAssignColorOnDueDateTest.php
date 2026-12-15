@@ -12,7 +12,7 @@ use Kanboard\Model\TaskModel;
 
 class TaskAssignColorOnDueDateTest extends Base
 {
-    public function testChangeColor()
+    public function testChangeColor(): void
     {
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
@@ -36,7 +36,7 @@ class TaskAssignColorOnDueDateTest extends Base
         $this->assertEquals('yellow', $tasks[1]['color_id']);
     }
 
-    public function testChangeColorOnlyWhenNecessary()
+    public function testChangeColorOnlyWhenNecessary(): void
     {
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);

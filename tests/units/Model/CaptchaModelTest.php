@@ -7,7 +7,7 @@ use Kanboard\Model\CaptchaModel;
 
 class CaptchaModelTest extends Base
 {
-    public function testLockAfterFailedLogins()
+    public function testLockAfterFailedLogins(): void
     {
         $captchaModel = new CaptchaModel($this->container);
 
@@ -22,7 +22,7 @@ class CaptchaModelTest extends Base
         $this->assertFalse($captchaModel->isLocked('192.0.2.2'));
     }
 
-    public function testLockLastsLockdownDuration()
+    public function testLockLastsLockdownDuration(): void
     {
         $captchaModel = new CaptchaModel($this->container);
 
@@ -34,7 +34,7 @@ class CaptchaModelTest extends Base
         $this->assertGreaterThanOrEqual(time() + BRUTEFORCE_LOCKDOWN_DURATION * 60 - 5, $data['192.0.2.1']['lock_expiration_date']);
     }
 
-    public function testResetFailedLogin()
+    public function testResetFailedLogin(): void
     {
         $captchaModel = new CaptchaModel($this->container);
 
@@ -48,7 +48,7 @@ class CaptchaModelTest extends Base
         $this->assertFalse($captchaModel->isLocked('192.0.2.1'));
     }
 
-    public function testExpiredEntriesAreRemoved()
+    public function testExpiredEntriesAreRemoved(): void
     {
         $this->setCaptchaData([
             '192.0.2.10' => ['failed_login' => 5, 'expiration_date' => time() - 1, 'lock_expiration_date' => time() - 1],
@@ -61,7 +61,7 @@ class CaptchaModelTest extends Base
         $this->assertSame(['192.0.2.1'], array_keys($this->getCaptchaData()));
     }
 
-    public function testExpiredFailuresAreNotCounted()
+    public function testExpiredFailuresAreNotCounted(): void
     {
         $this->setCaptchaData([
             '192.0.2.1' => ['failed_login' => BRUTEFORCE_CAPTCHA, 'expiration_date' => time() - 1, 'lock_expiration_date' => time() - 1],
@@ -74,7 +74,7 @@ class CaptchaModelTest extends Base
         $this->assertSame(1, $this->getCaptchaData()['192.0.2.1']['failed_login']);
     }
 
-    public function testNumberOfEntriesIsCapped()
+    public function testNumberOfEntriesIsCapped(): void
     {
         $data = [];
         for ($i = 0; $i < 500; $i++) {
@@ -93,7 +93,7 @@ class CaptchaModelTest extends Base
         $this->assertArrayNotHasKey('10.0.0.0', $data);
     }
 
-    public function testIpv6AddressesAreGroupedBySlash64()
+    public function testIpv6AddressesAreGroupedBySlash64(): void
     {
         $captchaModel = new CaptchaModel($this->container);
 
@@ -106,7 +106,7 @@ class CaptchaModelTest extends Base
         $this->assertSame(['2001:db8::/64'], array_keys($this->getCaptchaData()));
     }
 
-    public function testIpv4MappedAddressesAreNotGrouped()
+    public function testIpv4MappedAddressesAreNotGrouped(): void
     {
         $captchaModel = new CaptchaModel($this->container);
 

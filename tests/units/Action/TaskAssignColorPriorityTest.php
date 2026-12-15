@@ -13,7 +13,7 @@ use Kanboard\Action\TaskAssignColorPriority;
 
 class TaskAssignColorPriorityTest extends Base
 {
-    public function testChangeColor()
+    public function testChangeColor(): void
     {
         $categoryModel = new CategoryModel($this->container);
         $projectModel = new ProjectModel($this->container);
@@ -44,7 +44,7 @@ class TaskAssignColorPriorityTest extends Base
         $this->assertEquals('red', $task['color_id']);
     }
 
-    public function testWithWrongPriority()
+    public function testWithWrongPriority(): void
     {
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);

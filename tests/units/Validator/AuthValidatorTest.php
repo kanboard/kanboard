@@ -7,7 +7,7 @@ use Kanboard\Validator\AuthValidator;
 
 class AuthValidatorTest extends Base
 {
-    public function testValidateFormWithValidCaptchaRemovesCaptcha()
+    public function testValidateFormWithValidCaptchaRemovesCaptcha(): void
     {
         $this->container['userLockingModel']->incrementFailedLogin('admin');
         $this->container['userLockingModel']->incrementFailedLogin('admin');
@@ -25,7 +25,7 @@ class AuthValidatorTest extends Base
         $this->assertArrayNotHasKey('captcha', $_SESSION);
     }
 
-    public function testValidateFormWithInvalidCaptchaRemovesCaptcha()
+    public function testValidateFormWithInvalidCaptchaRemovesCaptcha(): void
     {
         $this->container['userLockingModel']->incrementFailedLogin('admin');
         $this->container['userLockingModel']->incrementFailedLogin('admin');

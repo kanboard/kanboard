@@ -8,7 +8,7 @@ use Kanboard\Model\ConfigModel;
 
 class ColorModelTest extends Base
 {
-    public function testFind()
+    public function testFind(): void
     {
         $colorModel = new ColorModel($this->container);
         $this->assertEquals('yellow', $colorModel->find('yellow'));
@@ -17,7 +17,7 @@ class ColorModelTest extends Base
         $this->assertEquals('dark_grey', $colorModel->find('dark_grey'));
     }
 
-    public function testGetColorProperties()
+    public function testGetColorProperties(): void
     {
         $colorModel = new ColorModel($this->container);
         $expected = [
@@ -37,7 +37,7 @@ class ColorModelTest extends Base
         $this->assertEquals($expected, $colorModel->getColorProperties('foobar'));
     }
 
-    public function testGetList()
+    public function testGetList(): void
     {
         $colorModel = new ColorModel($this->container);
 
@@ -51,7 +51,7 @@ class ColorModelTest extends Base
         $this->assertEquals('Yellow', $colors['yellow']);
     }
 
-    public function testGetDefaultColor()
+    public function testGetDefaultColor(): void
     {
         $colorModel = new ColorModel($this->container);
         $configModel = new ConfigModel($this->container);
@@ -63,7 +63,7 @@ class ColorModelTest extends Base
         $this->assertEquals('red', $colorModel->getDefaultColor());
     }
 
-    public function testGetDefaultColors()
+    public function testGetDefaultColors(): void
     {
         $colorModel = new ColorModel($this->container);
 
@@ -71,19 +71,19 @@ class ColorModelTest extends Base
         $this->assertCount(16, $colors);
     }
 
-    public function testGetBorderColor()
+    public function testGetBorderColor(): void
     {
         $colorModel = new ColorModel($this->container);
         $this->assertEquals('rgb(74, 227, 113)', $colorModel->getBorderColor('green'));
     }
 
-    public function testGetBackgroundColor()
+    public function testGetBackgroundColor(): void
     {
         $colorModel = new ColorModel($this->container);
         $this->assertEquals('rgb(189, 244, 203)', $colorModel->getBackgroundColor('green'));
     }
 
-    public function testGetCss()
+    public function testGetCss(): void
     {
         $colorModel = new ColorModel($this->container);
         $css = $colorModel->getCss();

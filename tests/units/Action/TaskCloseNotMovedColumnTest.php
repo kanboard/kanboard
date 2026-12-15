@@ -12,7 +12,7 @@ use Kanboard\Model\TaskModel;
 
 class TaskCloseNotMovedColumnTest extends Base
 {
-    public function testClose()
+    public function testClose(): void
     {
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);

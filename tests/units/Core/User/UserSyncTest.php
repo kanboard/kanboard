@@ -12,7 +12,7 @@ use Kanboard\User\ReverseProxyUserProvider;
 
 class UserSyncTest extends Base
 {
-    public function testSynchronizeNewUserEnablesNotifications()
+    public function testSynchronizeNewUserEnablesNotifications(): void
     {
         $configModel = new ConfigModel($this->container);
         $configModel->save(['notifications_enabled' => 1]);
@@ -24,7 +24,7 @@ class UserSyncTest extends Base
         $this->assertEquals(1, $result['notifications_enabled']);
     }
 
-    public function testSynchronizeNewUser()
+    public function testSynchronizeNewUser(): void
     {
         $user = new LdapUserProvider('ldapId', 'bob', 'Bob', '', Role::APP_MANAGER, []);
         $userSync = new UserSync($this->container);
@@ -43,7 +43,7 @@ class UserSyncTest extends Base
         }
     }
 
-    public function testSynchronizeExistingUser()
+    public function testSynchronizeExistingUser(): void
     {
         $this->assertTrue($this->container['userModel']->update(['id' => 1, 'is_ldap_user' => 1]));
 
@@ -79,7 +79,7 @@ class UserSyncTest extends Base
         }
     }
 
-    public function testSynchronizeLdapUserDoesNotTakeOverLocalUserWithSameUsername()
+    public function testSynchronizeLdapUserDoesNotTakeOverLocalUserWithSameUsername(): void
     {
         $userModel = new UserModel($this->container);
         $this->assertEquals(2, $userModel->create(['username' => 'jdoe', 'email' => 'local@example.org']));
@@ -92,7 +92,7 @@ class UserSyncTest extends Base
         $this->assertSame(2, $userModel->count());
     }
 
-    public function testSynchronizeReverseProxyUserDoesNotTakeOverLocalUserWithSameUsername()
+    public function testSynchronizeReverseProxyUserDoesNotTakeOverLocalUserWithSameUsername(): void
     {
         $userModel = new UserModel($this->container);
         $this->assertEquals(2, $userModel->create(['username' => 'jdoe', 'email' => 'local@example.org']));

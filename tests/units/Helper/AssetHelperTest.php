@@ -8,7 +8,7 @@ use Kanboard\Model\ConfigModel;
 
 class AssetHelperTest extends Base
 {
-    public function testCustomCss()
+    public function testCustomCss(): void
     {
         $h = new AssetHelper($this->container);
         $c = new ConfigModel($this->container);

@@ -8,7 +8,7 @@ use Kanboard\Model\UserMetadataModel;
 
 class UserMetadataTest extends Base
 {
-    public function testOperations()
+    public function testOperations(): void
     {
         $m = new UserMetadataModel($this->container);
         $u = new UserModel($this->container);
@@ -37,7 +37,7 @@ class UserMetadataTest extends Base
         $this->assertEquals(['key2' => 'value2'], $m->getAll(2));
     }
 
-    public function testSaveTaskSearchAllFieldsPreference()
+    public function testSaveTaskSearchAllFieldsPreference(): void
     {
         $m = new UserMetadataModel($this->container);
 

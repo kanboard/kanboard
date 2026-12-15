@@ -28,7 +28,7 @@ class HttpAsyncJobTest extends Base
             ->willReturn($this->container['blockedHttpClient']);
     }
 
-    public function testJobParams()
+    public function testJobParams(): void
     {
         $this->container['httpClient']
             ->expects($this->never())
@@ -44,7 +44,7 @@ class HttpAsyncJobTest extends Base
         $this->assertSame(['POST', 'https://example.org/', '{}', ['X-Test: 1'], true, true], $job->getJobParams());
     }
 
-    public function testExecuteWithPrivateNetworksBlocked()
+    public function testExecuteWithPrivateNetworksBlocked(): void
     {
         $this->container['httpClient']
             ->expects($this->never())
@@ -59,7 +59,7 @@ class HttpAsyncJobTest extends Base
         $job->execute('POST', 'https://example.org/', '{}', ['X-Test: 1'], false, true);
     }
 
-    public function testExecuteWithoutBlockingFlag()
+    public function testExecuteWithoutBlockingFlag(): void
     {
         $this->container['httpClient']
             ->expects($this->once())

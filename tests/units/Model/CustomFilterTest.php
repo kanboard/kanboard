@@ -9,7 +9,7 @@ use Kanboard\Model\CustomFilterModel;
 
 class CustomFilterTest extends Base
 {
-    public function testCreation()
+    public function testCreation(): void
     {
         $p = new ProjectModel($this->container);
         $cf = new CustomFilterModel($this->container);
@@ -47,7 +47,7 @@ class CustomFilterTest extends Base
         $this->assertEquals(1, $filter['append']);
     }
 
-    public function testModification()
+    public function testModification(): void
     {
         $p = new ProjectModel($this->container);
         $cf = new CustomFilterModel($this->container);
@@ -65,7 +65,7 @@ class CustomFilterTest extends Base
         $this->assertEquals(1, $filter['is_shared']);
     }
 
-    public function testGetAll()
+    public function testGetAll(): void
     {
         $u = new UserModel($this->container);
         $p = new ProjectModel($this->container);
@@ -139,7 +139,7 @@ class CustomFilterTest extends Base
         $this->assertEquals(0, $filters[0]['is_shared']);
     }
 
-    public function testRemove()
+    public function testRemove(): void
     {
         $p = new ProjectModel($this->container);
         $cf = new CustomFilterModel($this->container);

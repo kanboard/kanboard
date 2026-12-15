@@ -11,7 +11,7 @@ use Kanboard\User\LdapUserProvider;
 
 class UserProcedureTest extends Base
 {
-    public function testCreateLdapUserSynchronizesGroups()
+    public function testCreateLdapUserSynchronizesGroups(): void
     {
         $groupModel = new GroupModel($this->container);
         $groupMemberModel = new GroupMemberModel($this->container);

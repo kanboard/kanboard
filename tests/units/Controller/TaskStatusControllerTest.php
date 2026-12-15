@@ -18,7 +18,7 @@ use KanboardTests\units\Base;
 
 class TaskStatusControllerTest extends Base
 {
-    public function testCloseTaskAsProjectMember()
+    public function testCloseTaskAsProjectMember(): void
     {
         $this->createProject(Role::PROJECT_MEMBER);
         $this->buildRequest(true, 'redirect');
@@ -28,7 +28,7 @@ class TaskStatusControllerTest extends Base
         $this->assertEquals(0, $this->container['taskFinderModel']->getById(1)['is_active']);
     }
 
-    public function testCloseTaskWithProjectRestriction()
+    public function testCloseTaskWithProjectRestriction(): void
     {
         $this->createProject('Custom Role');
         $this->assertEquals(1, (new ProjectRoleRestrictionModel($this->container))->create(1, 1, ProjectRoleRestrictionModel::RULE_TASK_OPEN_CLOSE));
@@ -42,7 +42,7 @@ class TaskStatusControllerTest extends Base
         }
     }
 
-    public function testOpenTaskWithProjectRestriction()
+    public function testOpenTaskWithProjectRestriction(): void
     {
         $this->createProject('Custom Role');
         $this->assertTrue($this->container['taskStatusModel']->close(1));
@@ -57,7 +57,7 @@ class TaskStatusControllerTest extends Base
         }
     }
 
-    public function testCloseConfirmationWithProjectRestriction()
+    public function testCloseConfirmationWithProjectRestriction(): void
     {
         $this->createProject('Custom Role');
         $this->assertEquals(1, (new ProjectRoleRestrictionModel($this->container))->create(1, 1, ProjectRoleRestrictionModel::RULE_TASK_OPEN_CLOSE));
@@ -67,7 +67,7 @@ class TaskStatusControllerTest extends Base
         (new TaskStatusController($this->container))->close();
     }
 
-    public function testCloseTaskWithColumnRestriction()
+    public function testCloseTaskWithColumnRestriction(): void
     {
         $this->createProject('Custom Role');
         $this->assertEquals(1, (new ColumnRestrictionModel($this->container))->create(1, 1, 1, ColumnRestrictionModel::RULE_BLOCK_TASK_OPEN_CLOSE));
@@ -81,7 +81,7 @@ class TaskStatusControllerTest extends Base
         }
     }
 
-    public function testCloseTaskWhenColumnRuleOverridesProjectRestriction()
+    public function testCloseTaskWhenColumnRuleOverridesProjectRestriction(): void
     {
         $this->createProject('Custom Role');
         $this->assertEquals(1, (new ProjectRoleRestrictionModel($this->container))->create(1, 1, ProjectRoleRestrictionModel::RULE_TASK_OPEN_CLOSE));

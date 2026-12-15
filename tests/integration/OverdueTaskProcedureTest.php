@@ -6,7 +6,7 @@ class OverdueTaskProcedureTest extends BaseProcedureTest
 {
     protected $projectName = 'My project to test overdue tasks';
 
-    public function testAll()
+    public function testAll(): void
     {
         $this->assertCreateTeamProject();
         $this->assertCreateOverdueTask();
@@ -14,7 +14,7 @@ class OverdueTaskProcedureTest extends BaseProcedureTest
         $this->assertGetOverdueTasks();
     }
 
-    public function assertCreateOverdueTask()
+    public function assertCreateOverdueTask(): void
     {
         $this->assertNotFalse($this->app->createTask([
             'title' => 'overdue task',
@@ -23,7 +23,7 @@ class OverdueTaskProcedureTest extends BaseProcedureTest
         ]));
     }
 
-    public function assertGetOverdueTasksByProject()
+    public function assertGetOverdueTasksByProject(): void
     {
         $tasks = $this->app->getOverdueTasksByProject($this->projectId);
         $this->assertNotEmpty($tasks);
@@ -32,7 +32,7 @@ class OverdueTaskProcedureTest extends BaseProcedureTest
         $this->assertEquals($this->projectName, $tasks[0]['project_name']);
     }
 
-    public function assertGetOverdueTasks()
+    public function assertGetOverdueTasks(): void
     {
         $tasks = $this->app->getOverdueTasks();
         $this->assertNotEmpty($tasks);

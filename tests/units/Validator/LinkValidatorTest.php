@@ -7,7 +7,7 @@ use Kanboard\Validator\LinkValidator;
 
 class LinkValidatorTest extends Base
 {
-    public function testValidateCreation()
+    public function testValidateCreation(): void
     {
         $linkValidator = new LinkValidator($this->container);
 
@@ -27,7 +27,7 @@ class LinkValidatorTest extends Base
         $this->assertFalse($r[0]);
     }
 
-    public function testValidateModification()
+    public function testValidateModification(): void
     {
         $validator = new LinkValidator($this->container);
 

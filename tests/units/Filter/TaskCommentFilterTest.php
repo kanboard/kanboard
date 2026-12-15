@@ -12,7 +12,7 @@ use Kanboard\Model\TaskFinderModel;
 
 class TaskCommentFilterTest extends Base
 {
-    public function testMatch()
+    public function testMatch(): void
     {
         $taskFinder = new TaskFinderModel($this->container);
         $taskCreation = new TaskCreationModel($this->container);
@@ -34,7 +34,7 @@ class TaskCommentFilterTest extends Base
         $this->assertCount(1, $query->findAll());
     }
 
-    public function testNoMatch()
+    public function testNoMatch(): void
     {
         $taskFinder = new TaskFinderModel($this->container);
         $taskCreation = new TaskCreationModel($this->container);
@@ -55,7 +55,7 @@ class TaskCommentFilterTest extends Base
         $this->assertCount(0, $query->findAll());
     }
 
-    public function testMatchOnlyCommentsVisibleToRole()
+    public function testMatchOnlyCommentsVisibleToRole(): void
     {
         $this->createCommentsWithEachVisibility();
 
@@ -66,7 +66,7 @@ class TaskCommentFilterTest extends Base
         $this->assertSame([1, 2, 3], $this->search('needle', Role::APP_ADMIN));
     }
 
-    public function testTaskLexerUsesSessionRole()
+    public function testTaskLexerUsesSessionRole(): void
     {
         $this->createCommentsWithEachVisibility();
 

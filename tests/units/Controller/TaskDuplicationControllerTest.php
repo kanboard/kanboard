@@ -20,7 +20,7 @@ use KanboardTests\units\Base;
 
 class TaskDuplicationControllerTest extends Base
 {
-    public function testCopyToProjectWhereUserIsMember()
+    public function testCopyToProjectWhereUserIsMember(): void
     {
         $this->createProjects(Role::PROJECT_MEMBER);
         $this->buildRequest(5, true);
@@ -31,7 +31,7 @@ class TaskDuplicationControllerTest extends Base
         $this->assertEquals(1, $this->container['taskFinderModel']->countByProjectId(2));
     }
 
-    public function testCopyToProjectWhereUserIsViewer()
+    public function testCopyToProjectWhereUserIsViewer(): void
     {
         $this->createProjects(Role::PROJECT_VIEWER);
         $this->buildRequest(5, false);
@@ -46,7 +46,7 @@ class TaskDuplicationControllerTest extends Base
         }
     }
 
-    public function testMoveToProjectWhereUserIsViewer()
+    public function testMoveToProjectWhereUserIsViewer(): void
     {
         $this->createProjects(Role::PROJECT_VIEWER);
         $this->buildRequest(5, false);
@@ -61,7 +61,7 @@ class TaskDuplicationControllerTest extends Base
         }
     }
 
-    public function testMoveToProjectWithTaskCreationRestriction()
+    public function testMoveToProjectWithTaskCreationRestriction(): void
     {
         $this->createProjects('Custom Role');
         $projectRoleRestrictionModel = new ProjectRoleRestrictionModel($this->container);
@@ -78,7 +78,7 @@ class TaskDuplicationControllerTest extends Base
         }
     }
 
-    public function testMoveToProjectWithSourceCustomRole()
+    public function testMoveToProjectWithSourceCustomRole(): void
     {
         $this->createProjects(Role::PROJECT_MEMBER, 'Custom Role');
         $this->buildRequest(5, true);
@@ -89,7 +89,7 @@ class TaskDuplicationControllerTest extends Base
         $this->assertEquals(2, $this->container['taskFinderModel']->getProjectId(1));
     }
 
-    public function testMoveToProjectWithSourceTaskMoveRestriction()
+    public function testMoveToProjectWithSourceTaskMoveRestriction(): void
     {
         $this->createProjects(Role::PROJECT_MEMBER, 'Custom Role');
         $projectRoleRestrictionModel = new ProjectRoleRestrictionModel($this->container);
@@ -106,7 +106,7 @@ class TaskDuplicationControllerTest extends Base
         }
     }
 
-    public function testMoveToProjectWithSourceColumnMoveRestriction()
+    public function testMoveToProjectWithSourceColumnMoveRestriction(): void
     {
         $this->createProjects(Role::PROJECT_MEMBER, 'Custom Role');
         $columnMoveRestrictionModel = new ColumnMoveRestrictionModel($this->container);
@@ -123,7 +123,7 @@ class TaskDuplicationControllerTest extends Base
         }
     }
 
-    public function testMoveFormWithSourceTaskMoveRestriction()
+    public function testMoveFormWithSourceTaskMoveRestriction(): void
     {
         $this->createProjects(Role::PROJECT_MEMBER, 'Custom Role');
         $projectRoleRestrictionModel = new ProjectRoleRestrictionModel($this->container);
@@ -136,7 +136,7 @@ class TaskDuplicationControllerTest extends Base
         $controller->move();
     }
 
-    public function testCopyWithColumnRestrictionOnColumnMatchedByTitle()
+    public function testCopyWithColumnRestrictionOnColumnMatchedByTitle(): void
     {
         $this->createProjects('Custom Role');
         $columnRestrictionModel = new ColumnRestrictionModel($this->container);
@@ -155,7 +155,7 @@ class TaskDuplicationControllerTest extends Base
         }
     }
 
-    public function testDestinationListExcludesProjectsWhereUserIsViewer()
+    public function testDestinationListExcludesProjectsWhereUserIsViewer(): void
     {
         $this->createProjects(Role::PROJECT_MEMBER);
         $this->assertEquals(3, $this->container['projectModel']->create(['name' => 'Read only']));
@@ -169,7 +169,7 @@ class TaskDuplicationControllerTest extends Base
         $this->assertSame([2 => 'Destination'], $params['task_duplication/copy']['projects_list']);
     }
 
-    public function testDestinationListExcludesProjectsWithoutAllowedColumn()
+    public function testDestinationListExcludesProjectsWithoutAllowedColumn(): void
     {
         $this->createProjects('Custom Role');
         $projectRoleRestrictionModel = new ProjectRoleRestrictionModel($this->container);
@@ -183,7 +183,7 @@ class TaskDuplicationControllerTest extends Base
         $this->assertSame([], $params['task_duplication/move']['projects_list']);
     }
 
-    public function testDestinationColumnsExcludeColumnsWithTaskCreationBlocked()
+    public function testDestinationColumnsExcludeColumnsWithTaskCreationBlocked(): void
     {
         $this->createProjects('Custom Role');
         $columnRestrictionModel = new ColumnRestrictionModel($this->container);
@@ -198,7 +198,7 @@ class TaskDuplicationControllerTest extends Base
         $this->assertSame([6, 7, 8], array_keys($params['task_duplication/copy']['columns_list']));
     }
 
-    public function testDuplicateAsMember()
+    public function testDuplicateAsMember(): void
     {
         $this->createProject(Role::PROJECT_MEMBER);
         $this->buildDuplicateRequest(true);
@@ -209,7 +209,7 @@ class TaskDuplicationControllerTest extends Base
         $this->assertEquals(2, $this->container['taskFinderModel']->countByProjectId(1));
     }
 
-    public function testDuplicateWithTaskCreationRestriction()
+    public function testDuplicateWithTaskCreationRestriction(): void
     {
         $this->createProject('Custom Role');
         $projectRoleRestrictionModel = new ProjectRoleRestrictionModel($this->container);
@@ -226,7 +226,7 @@ class TaskDuplicationControllerTest extends Base
         }
     }
 
-    public function testDuplicateWithColumnRestriction()
+    public function testDuplicateWithColumnRestriction(): void
     {
         $this->createProject('Custom Role');
         $columnRestrictionModel = new ColumnRestrictionModel($this->container);

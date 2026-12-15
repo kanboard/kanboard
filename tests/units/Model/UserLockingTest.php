@@ -7,7 +7,7 @@ use Kanboard\Model\UserLockingModel;
 
 class UserLockingTest extends Base
 {
-    public function testFailedLogin()
+    public function testFailedLogin(): void
     {
         $u = new UserLockingModel($this->container);
 
@@ -22,7 +22,7 @@ class UserLockingTest extends Base
         $this->assertEquals(0, $u->getFailedLogin('admin'));
     }
 
-    public function testLocking()
+    public function testLocking(): void
     {
         $u = new UserLockingModel($this->container);
 
@@ -32,7 +32,7 @@ class UserLockingTest extends Base
         $this->assertTrue($u->isLocked('admin'));
     }
 
-    public function testCaptcha()
+    public function testCaptcha(): void
     {
         $u = new UserLockingModel($this->container);
         $this->assertTrue($u->incrementFailedLogin('admin'));

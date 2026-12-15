@@ -16,7 +16,7 @@ use Kanboard\Model\UserModel;
 
 class TaskLinkModelTest extends Base
 {
-    public function testGeyById()
+    public function testGeyById(): void
     {
         $taskLinkModel = new TaskLinkModel($this->container);
         $projectModel = new ProjectModel($this->container);
@@ -45,7 +45,7 @@ class TaskLinkModelTest extends Base
     }
 
     // Check postgres issue: "Cardinality violation: 7 ERROR:  more than one row returned by a subquery used as an expression"
-    public function testGetTaskWithMultipleMilestoneLink()
+    public function testGetTaskWithMultipleMilestoneLink(): void
     {
         $taskFinderModel = new TaskFinderModel($this->container);
         $taskLinkModel = new TaskLinkModel($this->container);
@@ -64,7 +64,7 @@ class TaskLinkModelTest extends Base
         $this->assertNotEmpty($task);
     }
 
-    public function testCreateTaskLinkWithNoOpposite()
+    public function testCreateTaskLinkWithNoOpposite(): void
     {
         $taskLinkModel = new TaskLinkModel($this->container);
         $projectModel = new ProjectModel($this->container);
@@ -106,7 +106,7 @@ class TaskLinkModelTest extends Base
         $this->assertEquals(1, $opposite_task_link['link_id']);
     }
 
-    public function testCreateTaskLinkWithOpposite()
+    public function testCreateTaskLinkWithOpposite(): void
     {
         $taskLinkModel = new TaskLinkModel($this->container);
         $projectModel = new ProjectModel($this->container);
@@ -148,7 +148,7 @@ class TaskLinkModelTest extends Base
         $this->assertEquals(3, $opposite_task_link['link_id']);
     }
 
-    public function testGroupByLabel()
+    public function testGroupByLabel(): void
     {
         $taskLinkModel = new TaskLinkModel($this->container);
         $projectModel = new ProjectModel($this->container);
@@ -172,7 +172,7 @@ class TaskLinkModelTest extends Base
         $this->assertEquals('blocks', $links['blocks'][0]['label']);
     }
 
-    public function testGetAllOnlyReturnsLinksToProjectsTheUserCanAccess()
+    public function testGetAllOnlyReturnsLinksToProjectsTheUserCanAccess(): void
     {
         $taskLinkModel = new TaskLinkModel($this->container);
         $projectModel = new ProjectModel($this->container);
@@ -217,7 +217,7 @@ class TaskLinkModelTest extends Base
         $this->assertEquals('A2', $links['relates to'][0]['title']);
     }
 
-    public function testUpdate()
+    public function testUpdate(): void
     {
         $taskLinkModel = new TaskLinkModel($this->container);
         $projectModel = new ProjectModel($this->container);
@@ -250,7 +250,7 @@ class TaskLinkModelTest extends Base
         $this->assertEquals(1, $links[0]['task_id']);
     }
 
-    public function testRemove()
+    public function testRemove(): void
     {
         $taskLinkModel = new TaskLinkModel($this->container);
         $projectModel = new ProjectModel($this->container);
@@ -274,7 +274,7 @@ class TaskLinkModelTest extends Base
         $this->assertEmpty($links);
     }
 
-    public function testGetProjectId()
+    public function testGetProjectId(): void
     {
         $taskLinkModel = new TaskLinkModel($this->container);
         $projectModel = new ProjectModel($this->container);

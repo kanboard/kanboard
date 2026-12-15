@@ -10,7 +10,7 @@ use Kanboard\Model\TaskStatusModel;
 
 class ProjectDailyStatsTest extends Base
 {
-    public function testUpdateTotals()
+    public function testUpdateTotals(): void
     {
         $p = new ProjectModel($this->container);
         $pds = new ProjectDailyStatsModel($this->container);

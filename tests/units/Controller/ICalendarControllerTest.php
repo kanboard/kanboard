@@ -14,7 +14,7 @@ class ICalendarControllerTest extends Base
 {
     private $calendar = '';
 
-    public function testProjectCalendarIgnoresUnknownStartColumn()
+    public function testProjectCalendarIgnoresUnknownStartColumn(): void
     {
         $this->container['configModel']->save(['calendar_project_tasks' => '1 OR 1=1 OR 1']);
         $this->createFixtures();
@@ -27,7 +27,7 @@ class ICalendarControllerTest extends Base
         $this->assertStringContainsString('task-#1-date_started-date_due', $this->calendar);
     }
 
-    public function testUserCalendarIgnoresUnknownStartColumn()
+    public function testUserCalendarIgnoresUnknownStartColumn(): void
     {
         $this->container['configModel']->save(['calendar_user_tasks' => '1 OR 1=1 OR 1']);
         $this->createFixtures();
@@ -39,7 +39,7 @@ class ICalendarControllerTest extends Base
         $this->assertStringContainsString('Public task', $this->calendar);
     }
 
-    public function testProjectCalendarUsesCreationDateWhenConfigured()
+    public function testProjectCalendarUsesCreationDateWhenConfigured(): void
     {
         $this->container['configModel']->save(['calendar_project_tasks' => 'date_creation']);
         $this->createFixtures();
@@ -50,7 +50,7 @@ class ICalendarControllerTest extends Base
         $this->assertStringContainsString('task-#1-date_creation-date_due', $this->calendar);
     }
 
-    public function testProjectCalendarDoesNotDuplicateDueDateTasksWhenCreationDateIsConfigured()
+    public function testProjectCalendarDoesNotDuplicateDueDateTasksWhenCreationDateIsConfigured(): void
     {
         $this->container['configModel']->save(['calendar_project_tasks' => 'date_creation']);
         $this->createFixtures();
@@ -68,7 +68,7 @@ class ICalendarControllerTest extends Base
         $this->assertStringNotContainsString('task-#3-date_due', $this->calendar);
     }
 
-    public function testProjectAndUserCalendarsDoNotExposeUserEmailAddresses()
+    public function testProjectAndUserCalendarsDoNotExposeUserEmailAddresses(): void
     {
         $this->createFixtures();
         $this->assertTrue($this->container['userModel']->update(['id' => 1, 'email' => 'admin@example.org']));
@@ -98,7 +98,7 @@ class ICalendarControllerTest extends Base
         $this->assertStringNotContainsString('user1@example.org', $this->calendar);
     }
 
-    public function testUserCalendarExcludesTasksFromRevokedProjects()
+    public function testUserCalendarExcludesTasksFromRevokedProjects(): void
     {
         $this->createFixtures();
         $user = $this->container['userModel']->getById(2);
@@ -112,7 +112,7 @@ class ICalendarControllerTest extends Base
         $this->assertStringNotContainsString('Public task', $this->calendar);
     }
 
-    public function testProjectCalendarHasNoTodoByDefault()
+    public function testProjectCalendarHasNoTodoByDefault(): void
     {
         $this->createFixtures();
         $this->assertEquals(3, $this->createTaskWithoutDates(1, 'Undated task', 2));
@@ -125,7 +125,7 @@ class ICalendarControllerTest extends Base
         $this->assertStringContainsString('Public task', $this->calendar);
     }
 
-    public function testProjectCalendarAddsTasksWithoutDatesAsTodoOnRequest()
+    public function testProjectCalendarAddsTasksWithoutDatesAsTodoOnRequest(): void
     {
         $this->createFixtures();
         $this->assertEquals(3, $this->createTaskWithoutDates(1, 'Undated task', 2));
@@ -149,7 +149,7 @@ class ICalendarControllerTest extends Base
         $this->assertStringNotContainsString('task-#1-todo', $this->calendar);
     }
 
-    public function testProjectCalendarKeepsTasksWithOneDateOutOfTodos()
+    public function testProjectCalendarKeepsTasksWithOneDateOutOfTodos(): void
     {
         $this->createFixtures();
         $this->assertEquals(3, $this->container['taskCreationModel']->create([
@@ -171,7 +171,7 @@ class ICalendarControllerTest extends Base
         $this->assertStringContainsString('task-#4-date_started-date_due', $this->calendar);
     }
 
-    public function testProjectCalendarHasNoTodoWhenCreationDateIsTheStartDate()
+    public function testProjectCalendarHasNoTodoWhenCreationDateIsTheStartDate(): void
     {
         $this->container['configModel']->save(['calendar_project_tasks' => 'date_creation']);
         $this->createFixtures();
@@ -184,7 +184,7 @@ class ICalendarControllerTest extends Base
         $this->assertStringContainsString('task-#3-date_creation-date_due', $this->calendar);
     }
 
-    public function testUserCalendarAddsAssignedTasksWithoutDatesAsTodoOnRequest()
+    public function testUserCalendarAddsAssignedTasksWithoutDatesAsTodoOnRequest(): void
     {
         $this->createFixtures();
         $this->assertEquals(3, $this->createTaskWithoutDates(1, 'My undated task', 2));
@@ -210,7 +210,7 @@ class ICalendarControllerTest extends Base
         $this->assertStringNotContainsString('VTODO', $this->calendar);
     }
 
-    public function testProjectCalendarDoesNotEndEventsBeforeTheirStart()
+    public function testProjectCalendarDoesNotEndEventsBeforeTheirStart(): void
     {
         $this->createFixtures();
         $futureStart = strtotime('+3 days');
@@ -242,7 +242,7 @@ class ICalendarControllerTest extends Base
         $this->assertStringContainsString('DTEND:', $event);
     }
 
-    public function testProjectCalendarEndsStartedTasksWithoutDueDateNow()
+    public function testProjectCalendarEndsStartedTasksWithoutDueDateNow(): void
     {
         $this->createFixtures();
         $start = strtotime('-3 days');
@@ -262,7 +262,7 @@ class ICalendarControllerTest extends Base
         $this->assertGreaterThanOrEqual(gmdate('Ymd\THis\Z', $before), $matches[1]);
     }
 
-    public function testProjectCalendarHasNoEndForDueDateWithTime()
+    public function testProjectCalendarHasNoEndForDueDateWithTime(): void
     {
         $this->createFixtures();
         $due = strtotime('tomorrow 14:30');
@@ -280,7 +280,7 @@ class ICalendarControllerTest extends Base
         $this->assertStringNotContainsString('DTEND', $event);
     }
 
-    public function testProjectCalendarWritesStartAndDueDatesWithoutTimeAsAllDayEvent()
+    public function testProjectCalendarWritesStartAndDueDatesWithoutTimeAsAllDayEvent(): void
     {
         $this->createFixtures();
         $day = strtotime('tomorrow');
@@ -318,7 +318,7 @@ class ICalendarControllerTest extends Base
         $this->assertStringNotContainsString('DTEND', $event);
     }
 
-    public function testUserCalendarUsesTheUserTimezone()
+    public function testUserCalendarUsesTheUserTimezone(): void
     {
         $this->createFixtures();
         $this->assertTrue($this->container['userModel']->update(['id' => 2, 'timezone' => 'Asia/Tokyo']));
@@ -339,7 +339,7 @@ class ICalendarControllerTest extends Base
         $this->assertStringContainsString('DTEND;VALUE=DATE:'.$due->modify('+1 day')->format('Ymd')."\r\n", $event);
     }
 
-    public function testUserCalendarFallsBackToTheApplicationTimezone()
+    public function testUserCalendarFallsBackToTheApplicationTimezone(): void
     {
         $this->container['configModel']->save(['application_timezone' => 'America/New_York']);
         $this->createFixtures();
@@ -362,7 +362,7 @@ class ICalendarControllerTest extends Base
         $this->assertStringContainsString('DTSTART;VALUE=DATE:'.$due->format('Ymd')."\r\n", $this->getComponent('task-#3-date_due'));
     }
 
-    public function testProjectCalendarDoesNotDependOnTheCurrentTimezone()
+    public function testProjectCalendarDoesNotDependOnTheCurrentTimezone(): void
     {
         $this->container['configModel']->save(['application_timezone' => 'Europe/Paris']);
         $this->createFixtures();
@@ -388,7 +388,7 @@ class ICalendarControllerTest extends Base
         date_default_timezone_set('UTC');
     }
 
-    public function testCalendarsLinkToTheTaskWithTheApplicationUrl()
+    public function testCalendarsLinkToTheTaskWithTheApplicationUrl(): void
     {
         $this->container['configModel']->save(['application_url' => 'https://example.org/kanboard/']);
         $this->createFixtures();
@@ -404,7 +404,7 @@ class ICalendarControllerTest extends Base
         $this->assertStringContainsString($url, $this->getComponent('task-#1-date_started-date_due'));
     }
 
-    public function testProjectCalendarRendersDescriptionsLikeThePublicTaskView()
+    public function testProjectCalendarRendersDescriptionsLikeThePublicTaskView(): void
     {
         $this->createFixtures();
         $this->assertTrue($this->container['userModel']->update(['id' => 2, 'name' => 'John Doe']));
@@ -429,7 +429,7 @@ class ICalendarControllerTest extends Base
         $this->assertStringContainsString('<a href="http://localhost/?controller=TaskViewController&amp\;action=readonly&amp\;token='.$project['token'].'&amp\;task_id=1">#1</a>', $event);
     }
 
-    public function testAdminUserCalendarExcludesTasksFromClosedProjects()
+    public function testAdminUserCalendarExcludesTasksFromClosedProjects(): void
     {
         $this->createFixtures();
         $this->assertTrue($this->container['userModel']->enablePublicAccess(1));
@@ -449,7 +449,7 @@ class ICalendarControllerTest extends Base
         $this->assertSame(1, substr_count($this->calendar, 'BEGIN:VEVENT'));
     }
 
-    public function testProjectCalendarExcludesTasksWithoutDueDateStartedBeforeTheTimeRange()
+    public function testProjectCalendarExcludesTasksWithoutDueDateStartedBeforeTheTimeRange(): void
     {
         $this->createFixtures();
         $this->assertEquals(3, $this->container['taskCreationModel']->create([
@@ -478,7 +478,7 @@ class ICalendarControllerTest extends Base
         $this->assertSame(3, substr_count($this->calendar, 'BEGIN:VEVENT'));
     }
 
-    public function testProjectCalendarExcludesOldTasksWithoutDueDateWhenCreationDateIsTheStartDate()
+    public function testProjectCalendarExcludesOldTasksWithoutDueDateWhenCreationDateIsTheStartDate(): void
     {
         $this->container['configModel']->save(['calendar_project_tasks' => 'date_creation']);
         $this->createFixtures();
@@ -493,7 +493,7 @@ class ICalendarControllerTest extends Base
         $this->assertStringContainsString('task-#4-date_creation-date_due', $this->calendar);
     }
 
-    public function testCalendarUidsContainTheApplicationHost()
+    public function testCalendarUidsContainTheApplicationHost(): void
     {
         $this->container['configModel']->save(['application_url' => 'https://example.org/kanboard/']);
         $this->createFixtures();
@@ -506,7 +506,7 @@ class ICalendarControllerTest extends Base
         $this->assertStringContainsString("\r\nUID:task-#3-todo@example.org\r\n", $this->calendar);
     }
 
-    public function testCalendarStampIsTheTaskModificationDate()
+    public function testCalendarStampIsTheTaskModificationDate(): void
     {
         $this->createFixtures();
         $modified = strtotime('-10 days');

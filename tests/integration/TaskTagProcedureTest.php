@@ -6,7 +6,7 @@ class TaskTagProcedureTest extends BaseProcedureTest
 {
     protected $projectName = 'My project with tasks and tags';
 
-    public function testAll()
+    public function testAll(): void
     {
         $this->assertCreateTeamProject();
         $this->assertCreateTask();
@@ -16,18 +16,18 @@ class TaskTagProcedureTest extends BaseProcedureTest
         $this->assertUpdateTaskWithTags();
     }
 
-    public function assertSetTaskTags()
+    public function assertSetTaskTags(): void
     {
         $this->assertTrue($this->app->setTaskTags($this->projectId, $this->taskId, ['tag1', 'tag2']));
     }
 
-    public function assertGetTaskTags()
+    public function assertGetTaskTags(): void
     {
         $tags = $this->app->getTaskTags($this->taskId);
         $this->assertEquals(['tag1', 'tag2'], array_values($tags));
     }
 
-    public function assertCreateTaskWithTags()
+    public function assertCreateTaskWithTags(): void
     {
         $this->taskId = $this->app->createTask([
             'title' => $this->taskTitle,
@@ -41,7 +41,7 @@ class TaskTagProcedureTest extends BaseProcedureTest
         $this->assertEquals(['tag A', 'tag B'], array_values($tags));
     }
 
-    public function assertUpdateTaskWithTags()
+    public function assertUpdateTaskWithTags(): void
     {
         $this->assertTrue($this->app->updateTask([
             'id' => $this->taskId,
@@ -52,7 +52,7 @@ class TaskTagProcedureTest extends BaseProcedureTest
         $this->assertEquals(['tag C'], array_values($tags));
     }
 
-    public function testSetTaskTagsCannotModifyTaskFromAnotherProjectWithForgedProjectId()
+    public function testSetTaskTagsCannotModifyTaskFromAnotherProjectWithForgedProjectId(): void
     {
         $projectIdA = $this->manager->createProject([
             'name' => 'Project A',

@@ -8,25 +8,25 @@ use Kanboard\Helper\AppHelper;
 
 class AppHelperTest extends Base
 {
-    public function testJsLang()
+    public function testJsLang(): void
     {
         $h = new AppHelper($this->container);
         $this->assertEquals('en', $h->jsLang());
     }
 
-    public function testIsRtlLanguage()
+    public function testIsRtlLanguage(): void
     {
         $h = new AppHelper($this->container);
         $this->assertFalse($h->isRtlLanguage());
     }
 
-    public function testTimezone()
+    public function testTimezone(): void
     {
         $h = new AppHelper($this->container);
         $this->assertEquals('UTC', $h->getTimezone());
     }
 
-    public function testFlashMessage()
+    public function testFlashMessage(): void
     {
         $h = new AppHelper($this->container);
         $f = new FlashMessage($this->container);

@@ -40,13 +40,13 @@ class FileStorageTest extends Base
         rmdir($dir);
     }
 
-    public function testConstructorWithInvalidDirectory()
+    public function testConstructorWithInvalidDirectory(): void
     {
         $this->expectException(ObjectStorageException::class);
         new FileStorage('/path/that/does/not/exist');
     }
 
-    public function testPutAndGet()
+    public function testPutAndGet(): void
     {
         $key = 'test.txt';
         $content = 'Hello World';
@@ -57,7 +57,7 @@ class FileStorageTest extends Base
         $this->assertEquals($content, $this->storage->get($key));
     }
 
-    public function testPutAndGetWithSubdirectory()
+    public function testPutAndGetWithSubdirectory(): void
     {
         $key = 'subdir/test.txt';
         $content = 'Hello World';
@@ -68,13 +68,13 @@ class FileStorageTest extends Base
         $this->assertEquals($content, $this->storage->get($key));
     }
 
-    public function testGetNonExistentFile()
+    public function testGetNonExistentFile(): void
     {
         $this->expectException(ObjectStorageException::class);
         $this->storage->get('nonexistent.txt');
     }
 
-    public function testMoveFile()
+    public function testMoveFile(): void
     {
         $sourceFile = $this->tempDir . DIRECTORY_SEPARATOR . 'source.txt';
         $key = 'destination.txt';
@@ -88,7 +88,7 @@ class FileStorageTest extends Base
         $this->assertEquals('Test Content', file_get_contents($this->tempDir . DIRECTORY_SEPARATOR . $key));
     }
 
-    public function testRemoveFile()
+    public function testRemoveFile(): void
     {
         $key = 'test.txt';
         $content = 'Hello World';
@@ -98,7 +98,7 @@ class FileStorageTest extends Base
         $this->assertFileDoesNotExist($this->tempDir . DIRECTORY_SEPARATOR . $key);
     }
 
-    public function testRemoveFileWithEmptyDirectory()
+    public function testRemoveFileWithEmptyDirectory(): void
     {
         $key = 'subdir/test.txt';
         $content = 'Hello World';
@@ -111,7 +111,7 @@ class FileStorageTest extends Base
         $this->assertDirectoryDoesNotExist($this->tempDir . DIRECTORY_SEPARATOR . 'subdir');
     }
 
-    public function testOutput()
+    public function testOutput(): void
     {
         $key = 'test.txt';
         $content = 'Hello World';
@@ -125,13 +125,13 @@ class FileStorageTest extends Base
         $this->assertEquals($content, $output);
     }
 
-    public function testPathTraversal()
+    public function testPathTraversal(): void
     {
         $this->expectException(ObjectStorageException::class);
         $this->storage->get('../outside.txt');
     }
 
-    public function testGetRejectsSiblingFolderWithSamePrefix()
+    public function testGetRejectsSiblingFolderWithSamePrefix(): void
     {
         mkdir($this->tempDir . '_sibling');
         file_put_contents($this->tempDir . '_sibling' . DIRECTORY_SEPARATOR . 'file.txt', 'secret');
@@ -140,19 +140,19 @@ class FileStorageTest extends Base
         $this->storage->get('../' . basename($this->tempDir) . '_sibling/file.txt');
     }
 
-    public function testSanitizePathRejectsSiblingFolderWithSamePrefix()
+    public function testSanitizePathRejectsSiblingFolderWithSamePrefix(): void
     {
         $this->expectException(ObjectStorageException::class);
         $this->storage->getSanitizedFilePath('../' . basename($this->tempDir) . '_sibling/file.txt');
     }
 
-    public function testSanitizePathOutsideBaseDir()
+    public function testSanitizePathOutsideBaseDir(): void
     {
         $this->expectException(ObjectStorageException::class);
         $this->assertEquals($this->tempDir . DIRECTORY_SEPARATOR . 'outside.txt', $this->storage->getSanitizedFilePath('../outside.txt'));
     }
 
-    public function testGetSanitizedFilePath()
+    public function testGetSanitizedFilePath(): void
     {
         $this->assertEquals($this->tempDir . DIRECTORY_SEPARATOR . 'subdir' . DIRECTORY_SEPARATOR . 'file.txt', $this->storage->getSanitizedFilePath('subdir/file.txt'));
         $this->assertEquals($this->tempDir . DIRECTORY_SEPARATOR . 'file.txt', $this->storage->getSanitizedFilePath('file.txt'));

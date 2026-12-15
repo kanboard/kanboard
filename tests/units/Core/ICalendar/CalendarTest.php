@@ -21,14 +21,14 @@ class CalendarTest extends TestCase
         $this->timezone = new DateTimeZone('Europe/Paris');
     }
 
-    public function testEmptyCalendar()
+    public function testEmptyCalendar(): void
     {
         $calendar = new Calendar('Kanboard');
 
         $this->assertSame("BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:Kanboard\r\nEND:VCALENDAR\r\n", $calendar->render($this->stamp));
     }
 
-    public function testRender()
+    public function testRender(): void
     {
         $created = new DateTimeImmutable('2026-11-01 10:00:00', $this->timezone);
         $allDay = new DateTimeImmutable('2026-11-20 00:00:00', $this->timezone);
@@ -96,7 +96,7 @@ class CalendarTest extends TestCase
         $this->assertSame(implode("\r\n", $expected)."\r\n", $calendar->render($this->stamp));
     }
 
-    public function testRenderTodo()
+    public function testRenderTodo(): void
     {
         $created = new DateTimeImmutable('2026-11-01 10:00:00', $this->timezone);
 
@@ -133,7 +133,7 @@ class CalendarTest extends TestCase
         $this->assertSame(implode("\r\n", $expected)."\r\n", $calendar->render($this->stamp));
     }
 
-    public function testTodoWithoutOptionalProperties()
+    public function testTodoWithoutOptionalProperties(): void
     {
         $output = (new Calendar('Kanboard'))->addTodo(new Todo('uid'))->render($this->stamp);
 
@@ -143,7 +143,7 @@ class CalendarTest extends TestCase
         );
     }
 
-    public function testEventsAndTodosAreRenderedInInsertionOrder()
+    public function testEventsAndTodosAreRenderedInInsertionOrder(): void
     {
         $output = (new Calendar('Kanboard'))
             ->addTodo(new Todo('first'))
@@ -155,7 +155,7 @@ class CalendarTest extends TestCase
         $this->assertSame(1, substr_count($output, 'BEGIN:VTODO'));
     }
 
-    public function testLongLinesAreFolded()
+    public function testLongLinesAreFolded(): void
     {
         $summary = str_repeat('é', 100);
         $calendar = (new Calendar('Kanboard'))
@@ -170,7 +170,7 @@ class CalendarTest extends TestCase
         $this->assertStringContainsString('SUMMARY:'.$summary."\r\n", str_replace("\r\n ", '', $output));
     }
 
-    public function testEventWithoutOptionalProperties()
+    public function testEventWithoutOptionalProperties(): void
     {
         $calendar = (new Calendar('Kanboard'))
             ->addEvent((new Event('uid'))->setStart($this->stamp));
@@ -184,7 +184,7 @@ class CalendarTest extends TestCase
         $this->assertStringContainsString("\r\nDTSTAMP:20261113T185055Z\r\n", $output);
     }
 
-    public function testStampIsTheModificationDate()
+    public function testStampIsTheModificationDate(): void
     {
         $modified = new DateTimeImmutable('2026-11-02 10:00:00', $this->timezone);
 
@@ -197,7 +197,7 @@ class CalendarTest extends TestCase
         $this->assertStringNotContainsString('DTSTAMP:20261113T185055Z', $output);
     }
 
-    public function testTimedEventHasNoEndWhenItDoesNotEndAfterItsStart()
+    public function testTimedEventHasNoEndWhenItDoesNotEndAfterItsStart(): void
     {
         $start = new DateTimeImmutable('2026-11-14 10:00:00', $this->timezone);
 
@@ -217,7 +217,7 @@ class CalendarTest extends TestCase
         $this->assertStringContainsString("DTEND:20261114T090001Z\r\n", $output);
     }
 
-    public function testAllDayEventHasNoEndWhenItEndsBeforeItsStart()
+    public function testAllDayEventHasNoEndWhenItEndsBeforeItsStart(): void
     {
         $start = new DateTimeImmutable('2026-11-20 00:00:00', $this->timezone);
 
@@ -229,7 +229,7 @@ class CalendarTest extends TestCase
         $this->assertStringNotContainsString('DTEND', $output);
     }
 
-    public function testAllDayEventEndIsInclusive()
+    public function testAllDayEventEndIsInclusive(): void
     {
         $start = new DateTimeImmutable('2026-11-20 00:00:00', $this->timezone);
 
@@ -241,13 +241,13 @@ class CalendarTest extends TestCase
         $this->assertStringContainsString("DTEND;VALUE=DATE:20261124\r\n", $output);
     }
 
-    public function testEventRequiresStartDate()
+    public function testEventRequiresStartDate(): void
     {
         $this->expectException(LogicException::class);
         (new Calendar('Kanboard'))->addEvent(new Event('uid'))->render($this->stamp);
     }
 
-    public function testEventDoesNotModifyGivenDates()
+    public function testEventDoesNotModifyGivenDates(): void
     {
         $date = new \DateTime('2026-11-20 00:00:00', $this->timezone);
         $event = (new Event('uid'))->setStart($date)->setEnd($date)->setAllDay();

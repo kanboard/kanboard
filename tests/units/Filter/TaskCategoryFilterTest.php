@@ -12,7 +12,7 @@ use Kanboard\Model\TaskModel;
 
 class TaskCategoryFilterTest extends Base
 {
-    public function testFilterByCategoryName()
+    public function testFilterByCategoryName(): void
     {
         $taskFinderModel = new TaskFinderModel($this->container);
         $projectModel = new ProjectModel($this->container);
@@ -35,7 +35,7 @@ class TaskCategoryFilterTest extends Base
         $this->assertEquals('test2', $tasks[0]['title']);
     }
 
-    public function testFilterByCategoryID()
+    public function testFilterByCategoryID(): void
     {
         $taskFinderModel = new TaskFinderModel($this->container);
         $projectModel = new ProjectModel($this->container);
@@ -58,7 +58,7 @@ class TaskCategoryFilterTest extends Base
         $this->assertEquals('test2', $tasks[0]['title']);
     }
 
-    public function testFilterByNoCategory()
+    public function testFilterByNoCategory(): void
     {
         $taskFinderModel = new TaskFinderModel($this->container);
         $projectModel = new ProjectModel($this->container);
@@ -81,7 +81,7 @@ class TaskCategoryFilterTest extends Base
         $this->assertEquals('test1', $tasks[0]['title']);
     }
 
-    public function testFilterByNumericCategoryName()
+    public function testFilterByNumericCategoryName(): void
     {
         $taskFinderModel = new TaskFinderModel($this->container);
         $projectModel = new ProjectModel($this->container);

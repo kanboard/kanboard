@@ -7,7 +7,7 @@ use Kanboard\Helper\MailHelper;
 
 class MailHelperTest extends Base
 {
-    public function testFilterSubject()
+    public function testFilterSubject(): void
     {
         $helper = new MailHelper($this->container);
         $this->assertEquals('Test', $helper->filterSubject('Test'));
@@ -16,7 +16,7 @@ class MailHelperTest extends Base
         $this->assertEquals('Test', $helper->filterSubject('Fwd: Test'));
     }
 
-    public function testGetSenderAddress()
+    public function testGetSenderAddress(): void
     {
         $helper = new MailHelper($this->container);
         $this->assertEquals('notifications@kanboard.local', $helper->getMailSenderAddress());
@@ -27,7 +27,7 @@ class MailHelperTest extends Base
         $this->assertEquals('me@here', $helper->getMailSenderAddress());
     }
 
-    public function testGetTransport()
+    public function testGetTransport(): void
     {
         $helper = new MailHelper($this->container);
         $this->assertEquals(MAIL_TRANSPORT, $helper->getMailTransport());

@@ -9,7 +9,7 @@ use Kanboard\Model\SwimlaneModel;
 
 class SwimlaneModelTest extends Base
 {
-    public function testCreation()
+    public function testCreation(): void
     {
         $projectModel = new ProjectModel($this->container);
         $swimlaneModel = new SwimlaneModel($this->container);
@@ -33,7 +33,7 @@ class SwimlaneModelTest extends Base
         $this->assertEquals('', $swimlaneModel->getNameById(23));
     }
 
-    public function testGetFirstActiveSwimlane()
+    public function testGetFirstActiveSwimlane(): void
     {
         $projectModel = new ProjectModel($this->container);
         $swimlaneModel = new SwimlaneModel($this->container);
@@ -61,7 +61,7 @@ class SwimlaneModelTest extends Base
         $this->assertSame(0, $swimlaneModel->getFirstActiveSwimlaneId(1));
     }
 
-    public function testGetList()
+    public function testGetList(): void
     {
         $projectModel = new ProjectModel($this->container);
         $swimlaneModel = new SwimlaneModel($this->container);
@@ -80,7 +80,7 @@ class SwimlaneModelTest extends Base
         $this->assertEquals($expected, $swimlanes);
     }
 
-    public function testUpdate()
+    public function testUpdate(): void
     {
         $projectModel = new ProjectModel($this->container);
         $swimlaneModel = new SwimlaneModel($this->container);
@@ -95,7 +95,7 @@ class SwimlaneModelTest extends Base
         $this->assertEquals(1, $swimlane['task_limit']);
     }
 
-    public function testDisableEnable()
+    public function testDisableEnable(): void
     {
         $projectModel = new ProjectModel($this->container);
         $swimlaneModel = new SwimlaneModel($this->container);
@@ -135,7 +135,7 @@ class SwimlaneModelTest extends Base
         $this->assertEquals(3, $swimlane['position']);
     }
 
-    public function testRemove()
+    public function testRemove(): void
     {
         $projectModel = new ProjectModel($this->container);
         $swimlaneModel = new SwimlaneModel($this->container);
@@ -151,7 +151,7 @@ class SwimlaneModelTest extends Base
         $this->assertEmpty($swimlaneModel->getById(1));
     }
 
-    public function testUpdatePositions()
+    public function testUpdatePositions(): void
     {
         $projectModel = new ProjectModel($this->container);
         $swimlaneModel = new SwimlaneModel($this->container);
@@ -211,7 +211,7 @@ class SwimlaneModelTest extends Base
         $this->assertEquals(1, $swimlane['position']);
     }
 
-    public function testDuplicateSwimlane()
+    public function testDuplicateSwimlane(): void
     {
         $projectModel = new ProjectModel($this->container);
         $swimlaneModel = new SwimlaneModel($this->container);
@@ -237,7 +237,7 @@ class SwimlaneModelTest extends Base
         $this->assertEquals('S3', $swimlanes[3]['name']);
     }
 
-    public function testChangePosition()
+    public function testChangePosition(): void
     {
         $projectModel = new ProjectModel($this->container);
         $swimlaneModel = new SwimlaneModel($this->container);
@@ -300,7 +300,7 @@ class SwimlaneModelTest extends Base
         $this->assertFalse($swimlaneModel->changePosition(1, 2, 8));
     }
 
-    public function testChangePositionWithInactiveSwimlane()
+    public function testChangePositionWithInactiveSwimlane(): void
     {
         $projectModel = new ProjectModel($this->container);
         $swimlaneModel = new SwimlaneModel($this->container);
@@ -329,7 +329,7 @@ class SwimlaneModelTest extends Base
         $this->assertEquals(1, $swimlanes[1]['id']);
     }
 
-    public function testGetAllWithTaskCount()
+    public function testGetAllWithTaskCount(): void
     {
         $projectModel = new ProjectModel($this->container);
         $swimlaneModel = new SwimlaneModel($this->container);
@@ -365,7 +365,7 @@ class SwimlaneModelTest extends Base
         $this->assertEquals(0, $swimlanes['inactive'][0]['nb_closed_tasks']);
     }
 
-    public function testGetProjectId()
+    public function testGetProjectId(): void
     {
         $projectModel = new ProjectModel($this->container);
         $swimlaneModel = new SwimlaneModel($this->container);

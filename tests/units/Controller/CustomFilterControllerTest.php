@@ -11,7 +11,7 @@ use KanboardTests\units\Base;
 
 class CustomFilterControllerTest extends Base
 {
-    public function testEditRejectsFilterFromAnotherProject()
+    public function testEditRejectsFilterFromAnotherProject(): void
     {
         $this->createProjectsAndFilter();
         $this->buildRequest('GET', 2, 1);
@@ -21,7 +21,7 @@ class CustomFilterControllerTest extends Base
         (new CustomFilterController($this->container))->edit();
     }
 
-    public function testUpdateRejectsAndPreservesFilterFromAnotherProject()
+    public function testUpdateRejectsAndPreservesFilterFromAnotherProject(): void
     {
         $this->createProjectsAndFilter();
         $this->buildRequest('POST', 2, 1, [
@@ -43,7 +43,7 @@ class CustomFilterControllerTest extends Base
         }
     }
 
-    public function testUpdateAllowsProjectManagerForFilterInSameProject()
+    public function testUpdateAllowsProjectManagerForFilterInSameProject(): void
     {
         $this->createProjectsAndFilter();
         $this->assertTrue($this->container['projectUserRoleModel']->addUser(1, 3, Role::PROJECT_MANAGER));
@@ -75,7 +75,7 @@ class CustomFilterControllerTest extends Base
         $this->assertEquals(1, $filter['is_shared']);
     }
 
-    public function testUpdateKeepsOwnerAndSharingForPlainMember()
+    public function testUpdateKeepsOwnerAndSharingForPlainMember(): void
     {
         $this->createProjectsAndFilter();
         $this->assertTrue($this->container['projectUserRoleModel']->addUser(1, 3, Role::PROJECT_MEMBER));
@@ -115,7 +115,7 @@ class CustomFilterControllerTest extends Base
         $this->assertEquals('Updated filter', $filter['name']);
     }
 
-    public function testUpdateKeepsSharedFlagWhenPlainMemberUnshares()
+    public function testUpdateKeepsSharedFlagWhenPlainMemberUnshares(): void
     {
         $this->createProjectsAndFilter();
         $this->assertTrue($this->container['projectUserRoleModel']->addUser(1, 3, Role::PROJECT_MEMBER));
@@ -150,7 +150,7 @@ class CustomFilterControllerTest extends Base
         $this->assertEquals('Updated filter', $filter['name']);
     }
 
-    public function testConfirmRejectsPrivateFilterOfAnotherUserForPlainMember()
+    public function testConfirmRejectsPrivateFilterOfAnotherUserForPlainMember(): void
     {
         $this->createProjectsAndFilter();
         $this->assertTrue($this->container['projectUserRoleModel']->addUser(1, 3, Role::PROJECT_MEMBER));
@@ -162,7 +162,7 @@ class CustomFilterControllerTest extends Base
         (new CustomFilterController($this->container))->confirm();
     }
 
-    public function testConfirmAllowsProjectManagerForFilterOfAnotherUser()
+    public function testConfirmAllowsProjectManagerForFilterOfAnotherUser(): void
     {
         $this->createProjectsAndFilter();
         $this->assertTrue($this->container['projectUserRoleModel']->addUser(1, 3, Role::PROJECT_MANAGER));
@@ -174,7 +174,7 @@ class CustomFilterControllerTest extends Base
         $this->assertStringContainsString('Victim filter', $html->value);
     }
 
-    public function testConfirmAllowsFilterOwner()
+    public function testConfirmAllowsFilterOwner(): void
     {
         $this->createProjectsAndFilter();
         $this->container['userSession']->initialize($this->container['userModel']->getById(2));
@@ -186,7 +186,7 @@ class CustomFilterControllerTest extends Base
         $this->assertStringContainsString('Victim filter', $html->value);
     }
 
-    public function testSaveIgnoresSharingRequestedByPlainMember()
+    public function testSaveIgnoresSharingRequestedByPlainMember(): void
     {
         $this->createProjectsAndFilter();
         $this->assertTrue($this->container['projectUserRoleModel']->addUser(1, 3, Role::PROJECT_MEMBER));

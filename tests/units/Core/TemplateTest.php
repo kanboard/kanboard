@@ -9,7 +9,7 @@ use Kanboard\Core\Template;
 
 class TemplateTest extends Base
 {
-    public function testGetTemplateFile()
+    public function testGetTemplateFile(): void
     {
         $template = new Template($this->container['helper']);
 
@@ -24,7 +24,7 @@ class TemplateTest extends Base
         );
     }
 
-    public function testGetPluginTemplateFile()
+    public function testGetPluginTemplateFile(): void
     {
         $template = new Template($this->container['helper']);
         $this->assertStringEndsWith(
@@ -33,7 +33,7 @@ class TemplateTest extends Base
         );
     }
 
-    public function testGetOverridedTemplateFile()
+    public function testGetOverridedTemplateFile(): void
     {
         $template = new Template($this->container['helper']);
         $template->setTemplateOverride('a'.DIRECTORY_SEPARATOR.'b', 'myplugin:c');
@@ -49,7 +49,7 @@ class TemplateTest extends Base
         );
     }
 
-    public function testCommentReplyEscapesTemplateClosingTags()
+    public function testCommentReplyEscapesTemplateClosingTags(): void
     {
         $_SESSION['user'] = [
             'id' => 2,
@@ -84,7 +84,7 @@ class TemplateTest extends Base
         );
     }
 
-    public function testAnalyticAjaxLayoutEscapesProjectNameInTitle()
+    public function testAnalyticAjaxLayoutEscapesProjectNameInTitle(): void
     {
         $this->container['request'] = new Request($this->container, [
             'HTTP_X_REQUESTED_WITH' => 'XMLHttpRequest',

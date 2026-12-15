@@ -10,7 +10,7 @@ use Kanboard\Model\TaskTagModel;
 
 class TaskTagModelTest extends Base
 {
-    public function testAssociationAndDissociation()
+    public function testAssociationAndDissociation(): void
     {
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
@@ -66,7 +66,7 @@ class TaskTagModelTest extends Base
         $this->assertEquals(1, $tags[3]['project_id']);
     }
 
-    public function testSaveWithDifferentLetterCase()
+    public function testSaveWithDifferentLetterCase(): void
     {
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
@@ -94,7 +94,7 @@ class TaskTagModelTest extends Base
         $this->assertCount(3, $tagModel->getAll());
     }
 
-    public function testSaveWithLikeWildcards()
+    public function testSaveWithLikeWildcards(): void
     {
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
@@ -110,7 +110,7 @@ class TaskTagModelTest extends Base
         $this->assertCount(3, $tagModel->getAll());
     }
 
-    public function testGetTagsForTasks()
+    public function testGetTagsForTasks(): void
     {
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
@@ -160,7 +160,7 @@ class TaskTagModelTest extends Base
         $this->assertEquals($expected, $tags);
     }
 
-    public function testGetTagsForTasksWithEmptyList()
+    public function testGetTagsForTasksWithEmptyList(): void
     {
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
@@ -174,7 +174,7 @@ class TaskTagModelTest extends Base
         $this->assertEquals([], $tags);
     }
 
-    public function testGetTagsNotAvailableInDestinationProject()
+    public function testGetTagsNotAvailableInDestinationProject(): void
     {
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);

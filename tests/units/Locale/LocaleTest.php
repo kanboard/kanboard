@@ -6,7 +6,7 @@ use KanboardTests\units\Base;
 
 class LocaleTest extends Base
 {
-    public function testLocales()
+    public function testLocales(): void
     {
         foreach (glob('app/Locale/*') as $file) {
             $locale = require($file . '/translations.php');

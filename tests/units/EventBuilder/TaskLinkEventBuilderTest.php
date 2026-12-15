@@ -10,14 +10,14 @@ use Kanboard\Model\TaskLinkModel;
 
 class TaskLinkEventBuilderTest extends Base
 {
-    public function testWithMissingLink()
+    public function testWithMissingLink(): void
     {
         $taskLinkEventBuilder = new TaskLinkEventBuilder($this->container);
         $taskLinkEventBuilder->withTaskLinkId(42);
         $this->assertNull($taskLinkEventBuilder->buildEvent());
     }
 
-    public function testBuild()
+    public function testBuild(): void
     {
         $taskLinkModel = new TaskLinkModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
@@ -38,7 +38,7 @@ class TaskLinkEventBuilderTest extends Base
         $this->assertEquals(1, $event->getProjectId());
     }
 
-    public function testBuildTitle()
+    public function testBuildTitle(): void
     {
         $taskLinkModel = new TaskLinkModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);

@@ -24,7 +24,7 @@ class LdapUserPhotoSubscriberTest extends Base
             ->getMock();
     }
 
-    public function testWhenTheProviderIsNotLdap()
+    public function testWhenTheProviderIsNotLdap(): void
     {
         $userProvider = new DatabaseUserProvider([]);
         $subscriber = new LdapUserPhotoSubscriber($this->container);
@@ -39,7 +39,7 @@ class LdapUserPhotoSubscriberTest extends Base
         $this->assertEquals('my avatar', $user['avatar_path']);
     }
 
-    public function testWhenTheUserHaveLdapPhoto()
+    public function testWhenTheUserHaveLdapPhoto(): void
     {
         $userProvider = new LdapUserProvider('dn', 'admin', 'Admin', 'admin@localhost', Role::APP_ADMIN, [], 'my photo');
         $subscriber = new LdapUserPhotoSubscriber($this->container);
@@ -58,7 +58,7 @@ class LdapUserPhotoSubscriberTest extends Base
         $this->assertStringStartsWith('avatars', $user['avatar_path']);
     }
 
-    public function testWhenTheUserDoNotHaveLdapPhoto()
+    public function testWhenTheUserDoNotHaveLdapPhoto(): void
     {
         $userProvider = new LdapUserProvider('dn', 'admin', 'Admin', 'admin@localhost', Role::APP_ADMIN, []);
         $subscriber = new LdapUserPhotoSubscriber($this->container);
@@ -75,7 +75,7 @@ class LdapUserPhotoSubscriberTest extends Base
         $this->assertEmpty($user['avatar_path']);
     }
 
-    public function testWhenTheUserAlreadyHaveAvatar()
+    public function testWhenTheUserAlreadyHaveAvatar(): void
     {
         $userProvider = new LdapUserProvider('dn', 'admin', 'Admin', 'admin@localhost', Role::APP_ADMIN, [], 'my photo');
         $subscriber = new LdapUserPhotoSubscriber($this->container);

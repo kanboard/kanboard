@@ -7,14 +7,14 @@ use Kanboard\Model\GroupModel;
 
 class GroupModelTest extends Base
 {
-    public function testCreation()
+    public function testCreation(): void
     {
         $groupModel = new GroupModel($this->container);
         $this->assertEquals(1, $groupModel->create('Test'));
         $this->assertFalse($groupModel->create('Test'));
     }
 
-    public function testGetById()
+    public function testGetById(): void
     {
         $groupModel = new GroupModel($this->container);
         $this->assertEquals(1, $groupModel->create('Test'));
@@ -26,7 +26,7 @@ class GroupModelTest extends Base
         $this->assertEmpty($groupModel->getById(2));
     }
 
-    public function testGetAll()
+    public function testGetAll(): void
     {
         $groupModel = new GroupModel($this->container);
         $this->assertEquals(1, $groupModel->create('B'));
@@ -41,7 +41,7 @@ class GroupModelTest extends Base
         $this->assertEquals(0, $groups[1]['nb_users']);
     }
 
-    public function testUpdate()
+    public function testUpdate(): void
     {
         $groupModel = new GroupModel($this->container);
         $this->assertEquals(1, $groupModel->create('Test'));
@@ -52,7 +52,7 @@ class GroupModelTest extends Base
         $this->assertEquals('test', $group['external_id']);
     }
 
-    public function testRemove()
+    public function testRemove(): void
     {
         $groupModel = new GroupModel($this->container);
         $this->assertEquals(1, $groupModel->create('Test'));
@@ -60,7 +60,7 @@ class GroupModelTest extends Base
         $this->assertEmpty($groupModel->getById(1));
     }
 
-    public function testGetOrCreateExternalGroupId()
+    public function testGetOrCreateExternalGroupId(): void
     {
         $groupModel = new GroupModel($this->container);
         $this->assertEquals(1, $groupModel->create('Group 1', 'ExternalId1'));

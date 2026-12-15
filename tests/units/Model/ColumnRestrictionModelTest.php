@@ -9,7 +9,7 @@ use Kanboard\Model\ProjectRoleModel;
 
 class ColumnRestrictionModelTest extends Base
 {
-    public function testCreation()
+    public function testCreation(): void
     {
         $projectModel = new ProjectModel($this->container);
         $projectRoleModel = new ProjectRoleModel($this->container);
@@ -20,7 +20,7 @@ class ColumnRestrictionModelTest extends Base
         $this->assertEquals(1, $columnRestrictionModel->create(1, 1, 2, ColumnRestrictionModel::RULE_BLOCK_TASK_CREATION));
     }
 
-    public function testRemove()
+    public function testRemove(): void
     {
         $projectModel = new ProjectModel($this->container);
         $projectRoleModel = new ProjectRoleModel($this->container);
@@ -33,7 +33,7 @@ class ColumnRestrictionModelTest extends Base
         $this->assertFalse($projectRoleRestrictionModel->remove(1, 1));
     }
 
-    public function testRemoveFromAnotherProject()
+    public function testRemoveFromAnotherProject(): void
     {
         $projectModel = new ProjectModel($this->container);
         $projectRoleModel = new ProjectRoleModel($this->container);
@@ -52,7 +52,7 @@ class ColumnRestrictionModelTest extends Base
         $this->assertTrue($columnRestrictionModel->remove(1, 1));
     }
 
-    public function testGetById()
+    public function testGetById(): void
     {
         $projectModel = new ProjectModel($this->container);
         $projectRoleModel = new ProjectRoleModel($this->container);
@@ -69,7 +69,7 @@ class ColumnRestrictionModelTest extends Base
         $this->assertEquals('Ready', $restriction['column_title']);
     }
 
-    public function testGetAll()
+    public function testGetAll(): void
     {
         $projectModel = new ProjectModel($this->container);
         $projectRoleModel = new ProjectRoleModel($this->container);
@@ -89,7 +89,7 @@ class ColumnRestrictionModelTest extends Base
         $this->assertEquals('Ready', $restrictions[0]['column_title']);
     }
 
-    public function testGetByRole()
+    public function testGetByRole(): void
     {
         $projectModel = new ProjectModel($this->container);
         $projectRoleModel = new ProjectRoleModel($this->container);
@@ -109,7 +109,7 @@ class ColumnRestrictionModelTest extends Base
         $this->assertEquals('my-custom-role', $restrictions[0]['role']);
     }
 
-    public function testGetRules()
+    public function testGetRules(): void
     {
         $columnRestrictionModel = new ColumnRestrictionModel($this->container);
         $rules = $columnRestrictionModel->getRules();

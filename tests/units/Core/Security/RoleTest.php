@@ -7,7 +7,7 @@ use Kanboard\Core\Security\Role;
 
 class RoleTest extends Base
 {
-    public function testIsCustomRole()
+    public function testIsCustomRole(): void
     {
         $role = new Role();
         $this->assertFalse($role->isCustomProjectRole(Role::PROJECT_MANAGER));
@@ -17,7 +17,7 @@ class RoleTest extends Base
         $this->assertTrue($role->isCustomProjectRole('Custom Role'));
     }
 
-    public function testGetRoleName()
+    public function testGetRoleName(): void
     {
         $role = new Role();
         $this->assertEquals('Project Manager', $role->getRoleName(Role::PROJECT_MANAGER));
@@ -29,7 +29,7 @@ class RoleTest extends Base
         $this->assertEquals('Unknown', $role->getRoleName('Foobar'));
     }
 
-    public function testGetters()
+    public function testGetters(): void
     {
         $role = new Role();
         $this->assertCount(3, $role->getApplicationRoles());

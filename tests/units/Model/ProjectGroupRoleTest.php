@@ -12,7 +12,7 @@ use Kanboard\Core\Security\Role;
 
 class ProjectGroupRoleTest extends Base
 {
-    public function testGetUserRole()
+    public function testGetUserRole(): void
     {
         $projectModel = new ProjectModel($this->container);
         $groupModel = new GroupModel($this->container);
@@ -29,7 +29,7 @@ class ProjectGroupRoleTest extends Base
         $this->assertEquals('', $groupRoleModel->getUserRole(1, 2));
     }
 
-    public function testAddGroup()
+    public function testAddGroup(): void
     {
         $projectModel = new ProjectModel($this->container);
         $groupModel = new GroupModel($this->container);
@@ -48,7 +48,7 @@ class ProjectGroupRoleTest extends Base
         $this->assertEquals(Role::PROJECT_VIEWER, $groups[0]['role']);
     }
 
-    public function testRemoveGroup()
+    public function testRemoveGroup(): void
     {
         $projectModel = new ProjectModel($this->container);
         $groupModel = new GroupModel($this->container);
@@ -64,7 +64,7 @@ class ProjectGroupRoleTest extends Base
         $this->assertEmpty($groupRoleModel->getGroups(1));
     }
 
-    public function testChangeRole()
+    public function testChangeRole(): void
     {
         $projectModel = new ProjectModel($this->container);
         $groupModel = new GroupModel($this->container);
@@ -83,7 +83,7 @@ class ProjectGroupRoleTest extends Base
         $this->assertEquals(Role::PROJECT_MANAGER, $groups[0]['role']);
     }
 
-    public function testGetGroups()
+    public function testGetGroups(): void
     {
         $projectModel = new ProjectModel($this->container);
         $groupModel = new GroupModel($this->container);
@@ -114,7 +114,7 @@ class ProjectGroupRoleTest extends Base
         $this->assertEquals(Role::PROJECT_VIEWER, $groups[2]['role']);
     }
 
-    public function testGetUsers()
+    public function testGetUsers(): void
     {
         $userModel = new UserModel($this->container);
         $projectModel = new ProjectModel($this->container);
@@ -163,7 +163,7 @@ class ProjectGroupRoleTest extends Base
         $this->assertEquals(Role::PROJECT_VIEWER, $users[2]['role']);
     }
 
-    public function testGetAssignableUsers()
+    public function testGetAssignableUsers(): void
     {
         $userModel = new UserModel($this->container);
         $projectModel = new ProjectModel($this->container);
@@ -205,7 +205,7 @@ class ProjectGroupRoleTest extends Base
         $this->assertEquals('', $users[1]['name']);
     }
 
-    public function testGetAssignableUsersWithDisabledUsers()
+    public function testGetAssignableUsersWithDisabledUsers(): void
     {
         $userModel = new UserModel($this->container);
         $projectModel = new ProjectModel($this->container);
@@ -243,7 +243,7 @@ class ProjectGroupRoleTest extends Base
         $this->assertEquals('User #1', $users[0]['name']);
     }
 
-    public function testGetProjectsByUser()
+    public function testGetProjectsByUser(): void
     {
         $userModel = new UserModel($this->container);
         $projectModel = new ProjectModel($this->container);
@@ -289,7 +289,7 @@ class ProjectGroupRoleTest extends Base
         $this->assertEquals('Project 2', $projects[2]);
     }
 
-    public function testGetActiveProjectsByUser()
+    public function testGetActiveProjectsByUser(): void
     {
         $userModel = new UserModel($this->container);
         $projectModel = new ProjectModel($this->container);
@@ -332,7 +332,7 @@ class ProjectGroupRoleTest extends Base
         $this->assertEquals('Project 2', $projects[2]);
     }
 
-    public function testGetInactiveProjectsByUser()
+    public function testGetInactiveProjectsByUser(): void
     {
         $userModel = new UserModel($this->container);
         $projectModel = new ProjectModel($this->container);
@@ -377,7 +377,7 @@ class ProjectGroupRoleTest extends Base
         $this->assertCount(0, $projects);
     }
 
-    public function testUserInMultipleGroupsShouldReturnHighestRole()
+    public function testUserInMultipleGroupsShouldReturnHighestRole(): void
     {
         $userModel = new UserModel($this->container);
         $projectModel = new ProjectModel($this->container);

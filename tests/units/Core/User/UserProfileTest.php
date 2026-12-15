@@ -10,7 +10,7 @@ use Kanboard\User\DatabaseUserProvider;
 
 class UserProfileTest extends Base
 {
-    public function testInitializeLocalUser()
+    public function testInitializeLocalUser(): void
     {
         $userProfile = new UserProfile($this->container);
         $user = new DatabaseUserProvider(['id' => 1]);
@@ -20,7 +20,7 @@ class UserProfileTest extends Base
         $this->assertEquals('admin', $_SESSION['user']['username']);
     }
 
-    public function testInitializeLocalUserNotFound()
+    public function testInitializeLocalUserNotFound(): void
     {
         $userProfile = new UserProfile($this->container);
         $user = new DatabaseUserProvider(['id' => 2]);
@@ -29,7 +29,7 @@ class UserProfileTest extends Base
         $this->assertFalse(isset($_SESSION['user']));
     }
 
-    public function testInitializeRemoteUser()
+    public function testInitializeRemoteUser(): void
     {
         $userProfile = new UserProfile($this->container);
         $user = new LdapUserProvider('ldapId', 'bob', 'Bob', '', Role::APP_MANAGER, []);
@@ -48,7 +48,7 @@ class UserProfileTest extends Base
         $this->assertEquals('bob', $_SESSION['user']['username']);
     }
 
-    public function testInitializeRemoteUserDoesNotTakeOverLocalUser()
+    public function testInitializeRemoteUserDoesNotTakeOverLocalUser(): void
     {
         $this->assertEquals(2, $this->container['userModel']->create(['username' => 'bob']));
 
@@ -59,7 +59,7 @@ class UserProfileTest extends Base
         $this->assertFalse(isset($_SESSION['user']));
     }
 
-    public function testAssignRemoteUser()
+    public function testAssignRemoteUser(): void
     {
         $userProfile = new UserProfile($this->container);
         $user = new LdapUserProvider('ldapId', 'bob', 'Bob', '', Role::APP_MANAGER, []);

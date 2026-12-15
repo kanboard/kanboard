@@ -66,7 +66,7 @@ class QueryTest extends Base
         self::$functions = null;
     }
 
-    public function testExecuteQuerySuccessfully()
+    public function testExecuteQuerySuccessfully(): void
     {
         $entries = [
             'count' => 1,
@@ -123,7 +123,7 @@ class QueryTest extends Base
         $this->assertEquals('', $query->getEntries()->getFirstEntry()->getFirstValue('missing'));
     }
 
-    public function testExecuteQueryNotFound()
+    public function testExecuteQueryNotFound(): void
     {
         $this->client
             ->method('getConnection')
@@ -154,7 +154,7 @@ class QueryTest extends Base
         $this->assertFalse($query->hasResult());
     }
 
-    public function testExecuteQueryFailed()
+    public function testExecuteQueryFailed(): void
     {
         $this->client
             ->expects($this->once())

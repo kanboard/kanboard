@@ -7,7 +7,7 @@ use Kanboard\Core\Security\AccessMap;
 
 class AccessMapTest extends Base
 {
-    public function testRoleHierarchy()
+    public function testRoleHierarchy(): void
     {
         $acl = new AccessMap;
         $acl->setRoleHierarchy('admin', ['manager', 'user']);
@@ -18,7 +18,7 @@ class AccessMapTest extends Base
         $this->assertEquals(['user', 'admin', 'manager'], $acl->getRoleHierarchy('user'));
     }
 
-    public function testGetHighestRole()
+    public function testGetHighestRole(): void
     {
         $acl = new AccessMap;
         $acl->setRoleHierarchy('manager', ['member', 'viewer']);
@@ -32,7 +32,7 @@ class AccessMapTest extends Base
         $this->assertEquals('viewer', $acl->getHighestRole(['viewer']));
     }
 
-    public function testAddRulesAndGetRoles()
+    public function testAddRulesAndGetRoles(): void
     {
         $acl = new AccessMap;
         $acl->setDefaultRole('role3');

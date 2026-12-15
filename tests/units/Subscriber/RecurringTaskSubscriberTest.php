@@ -12,7 +12,7 @@ use Kanboard\Subscriber\RecurringTaskSubscriber;
 
 class RecurringTaskSubscriberTest extends Base
 {
-    public function testWithNoRecurrence()
+    public function testWithNoRecurrence(): void
     {
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
@@ -32,7 +32,7 @@ class RecurringTaskSubscriberTest extends Base
         $this->assertEquals(1, $taskFinderModel->countByProjectId(1));
     }
 
-    public function testWithRecurrenceFirstColumn()
+    public function testWithRecurrenceFirstColumn(): void
     {
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
@@ -58,7 +58,7 @@ class RecurringTaskSubscriberTest extends Base
         $this->assertEquals(2, $taskFinderModel->countByProjectId(1));
     }
 
-    public function testWithRecurrenceFirstColumnWithWrongColumn()
+    public function testWithRecurrenceFirstColumnWithWrongColumn(): void
     {
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
@@ -85,7 +85,7 @@ class RecurringTaskSubscriberTest extends Base
         $this->assertEquals(1, $taskFinderModel->countByProjectId(1));
     }
 
-    public function testWithRecurrenceLastColumn()
+    public function testWithRecurrenceLastColumn(): void
     {
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
@@ -111,7 +111,7 @@ class RecurringTaskSubscriberTest extends Base
         $this->assertEquals(2, $taskFinderModel->countByProjectId(1));
     }
 
-    public function testWithRecurrenceLastColumnWithWrongColumn()
+    public function testWithRecurrenceLastColumnWithWrongColumn(): void
     {
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
@@ -137,7 +137,7 @@ class RecurringTaskSubscriberTest extends Base
         $this->assertEquals(1, $taskFinderModel->countByProjectId(1));
     }
 
-    public function testWithRecurrenceOnClose()
+    public function testWithRecurrenceOnClose(): void
     {
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);

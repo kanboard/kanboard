@@ -33,7 +33,7 @@ class UserNotificationTest extends Base
             ->getMock();
     }
 
-    public function testEnableDisableNotification()
+    public function testEnableDisableNotification(): void
     {
         $u = new UserModel($this->container);
         $p = new ProjectModel($this->container);
@@ -51,7 +51,7 @@ class UserNotificationTest extends Base
         $this->assertEmpty($n->getUsersWithNotificationEnabled(1));
     }
 
-    public function testReadWriteSettings()
+    public function testReadWriteSettings(): void
     {
         $n = new UserNotificationModel($this->container);
         $p = new ProjectModel($this->container);
@@ -104,7 +104,7 @@ class UserNotificationTest extends Base
         $this->assertEquals([1], $settings['notification_projects']);
     }
 
-    public function testGetGroupMembersWithNotificationEnabled()
+    public function testGetGroupMembersWithNotificationEnabled(): void
     {
         $userModel = new UserModel($this->container);
         $groupModel = new GroupModel($this->container);
@@ -142,7 +142,7 @@ class UserNotificationTest extends Base
         $this->assertEquals('user2', $users[1]['username']);
     }
 
-    public function testGetProjectMembersWithNotifications()
+    public function testGetProjectMembersWithNotifications(): void
     {
         $u = new UserModel($this->container);
         $p = new ProjectModel($this->container);
@@ -187,7 +187,7 @@ class UserNotificationTest extends Base
         $this->assertEquals('user3@here', $users[2]['email']);
     }
 
-    public function testSendNotifications()
+    public function testSendNotifications(): void
     {
         $userModel = new UserModel($this->container);
         $userNotificationModel = new UserNotificationModel($this->container);
@@ -210,7 +210,7 @@ class UserNotificationTest extends Base
         $notifier = new class {
             public $calls = 0;
 
-            public function notifyUser()
+            public function notifyUser(): void
             {
                 $this->calls++;
             }
@@ -236,7 +236,7 @@ class UserNotificationTest extends Base
         $this->assertEquals(2, $notifier->calls);
     }
 
-    public function testSendNotificationsWithCommentVisibility()
+    public function testSendNotificationsWithCommentVisibility(): void
     {
         $userModel = new UserModel($this->container);
         $groupModel = new GroupModel($this->container);
@@ -289,7 +289,7 @@ class UserNotificationTest extends Base
         }
     }
 
-    public function testSendUserNotificationWithRestrictedComment()
+    public function testSendUserNotificationWithRestrictedComment(): void
     {
         $userModel = new UserModel($this->container);
         $userNotificationModel = new UserNotificationModel($this->container);
@@ -319,7 +319,7 @@ class UserNotificationTest extends Base
         $notifier = new class {
             public $userIds = [];
 
-            public function notifyUser(array $user, $eventName, array $eventData)
+            public function notifyUser(array $user, $eventName, array $eventData): void
             {
                 $this->userIds[] = (int) $user['id'];
             }

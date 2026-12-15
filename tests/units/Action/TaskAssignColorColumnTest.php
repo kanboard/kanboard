@@ -12,7 +12,7 @@ use Kanboard\Action\TaskAssignColorColumn;
 
 class TaskAssignColorColumnTest extends Base
 {
-    public function testChangeColumn()
+    public function testChangeColumn(): void
     {
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
@@ -41,7 +41,7 @@ class TaskAssignColorColumnTest extends Base
         $this->assertEquals('red', $task['color_id']);
     }
 
-    public function testWithWrongCategory()
+    public function testWithWrongCategory(): void
     {
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);

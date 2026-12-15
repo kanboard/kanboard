@@ -7,7 +7,7 @@ use Kanboard\Core\Helper;
 
 class HelperTest extends Base
 {
-    public function testRegister()
+    public function testRegister(): void
     {
         $helper = new Helper($this->container);
         $helper->register('foobar', '\Stdclass');

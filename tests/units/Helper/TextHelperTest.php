@@ -10,14 +10,14 @@ use Kanboard\Model\UserModel;
 
 class TextHelperTest extends Base
 {
-    public function testImplode()
+    public function testImplode(): void
     {
         $textHelper = new TextHelper($this->container);
         $html = '&lt;img src=x onerror=alert(0)&gt;';
         $this->assertEquals($html, $textHelper->implode(', ', ['<img src=x onerror=alert(0)>']));
     }
 
-    public function testMarkdownTaskLink()
+    public function testMarkdownTaskLink(): void
     {
         $textHelper = new TextHelper($this->container);
         $projectModel = new ProjectModel($this->container);
@@ -80,7 +80,7 @@ class TextHelperTest extends Base
         );
     }
 
-    public function testMarkdownPublicTaskLinkFromAnotherProject()
+    public function testMarkdownPublicTaskLinkFromAnotherProject(): void
     {
         $textHelper = new TextHelper($this->container);
         $projectModel = new ProjectModel($this->container);
@@ -102,7 +102,7 @@ class TextHelperTest extends Base
         );
     }
 
-    public function testMarkdownUserLink()
+    public function testMarkdownUserLink(): void
     {
         $textHelper = new TextHelper($this->container);
         $userModel = new UserModel($this->container);
@@ -159,7 +159,7 @@ class TextHelperTest extends Base
         );
     }
 
-    public function testMarkdownRejectsJavascriptScheme()
+    public function testMarkdownRejectsJavascriptScheme(): void
     {
         $textHelper = new TextHelper($this->container);
 
@@ -169,7 +169,7 @@ class TextHelperTest extends Base
         );
     }
 
-    public function testFormatBytes()
+    public function testFormatBytes(): void
     {
         $textHelper = new TextHelper($this->container);
 
@@ -178,7 +178,7 @@ class TextHelperTest extends Base
         $this->assertEquals('33.71k', $textHelper->bytes(34520));
     }
 
-    public function testContains()
+    public function testContains(): void
     {
         $textHelper = new TextHelper($this->container);
 
@@ -186,7 +186,7 @@ class TextHelperTest extends Base
         $this->assertFalse($textHelper->contains('abc', 'd'));
     }
 
-    public function testInList()
+    public function testInList(): void
     {
         $textHelper = new TextHelper($this->container);
         $this->assertEquals('?', $textHelper->in('a', ['b' => 'c']));
@@ -195,7 +195,7 @@ class TextHelperTest extends Base
         $this->assertEquals('?', $textHelper->in(null, ['b' => 'c']));
     }
 
-    public function testFormatReply()
+    public function testFormatReply(): void
     {
         $textHelper = new TextHelper($this->container);
         $this->assertEquals(

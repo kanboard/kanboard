@@ -11,7 +11,7 @@ use Kanboard\Model\TaskFinderModel;
 
 class TaskMovedDateFilterTest extends Base
 {
-    public function test()
+    public function test(): void
     {
         $taskFinder = new TaskFinderModel($this->container);
         $taskCreation = new TaskCreationModel($this->container);

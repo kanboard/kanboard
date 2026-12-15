@@ -12,7 +12,7 @@ use Kanboard\Analytic\AverageTimeSpentColumnAnalytic;
 
 class AverageTimeSpentColumnAnalyticTest extends Base
 {
-    public function testAverageWithNoTransitions()
+    public function testAverageWithNoTransitions(): void
     {
         $taskCreationModel = new TaskCreationModel($this->container);
         $projectModel = new ProjectModel($this->container);
@@ -51,7 +51,7 @@ class AverageTimeSpentColumnAnalyticTest extends Base
         $this->assertEquals('Done', $stats[4]['title']);
     }
 
-    public function testAverageWithTransitions()
+    public function testAverageWithTransitions(): void
     {
         $transitionModel = new TransitionModel($this->container);
         $taskFinderModel = new TaskFinderModel($this->container);

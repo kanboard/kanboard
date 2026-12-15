@@ -7,7 +7,7 @@ use Kanboard\Core\Plugin\Hook;
 
 class HookTest extends Base
 {
-    public function testGetListeners()
+    public function testGetListeners(): void
     {
         $hook = new Hook;
         $this->assertEmpty($hook->getListeners('myhook'));
@@ -18,7 +18,7 @@ class HookTest extends Base
         $this->assertEquals(['A', 'B'], $hook->getListeners('myhook'));
     }
 
-    public function testExists()
+    public function testExists(): void
     {
         $hook = new Hook;
         $this->assertFalse($hook->exists('myhook'));
@@ -28,7 +28,7 @@ class HookTest extends Base
         $this->assertTrue($hook->exists('myhook'));
     }
 
-    public function testMergeWithNoBinding()
+    public function testMergeWithNoBinding(): void
     {
         $hook = new Hook;
         $values = ['A', 'B'];
@@ -37,7 +37,7 @@ class HookTest extends Base
         $this->assertEquals($values, $result);
     }
 
-    public function testMergeWithBindings()
+    public function testMergeWithBindings(): void
     {
         $hook = new Hook;
         $values = ['A', 'B'];
@@ -56,7 +56,7 @@ class HookTest extends Base
         $this->assertEquals($expected, $values);
     }
 
-    public function testMergeWithBindingButReturningBadData()
+    public function testMergeWithBindingButReturningBadData(): void
     {
         $hook = new Hook;
         $values = ['A', 'B'];
@@ -71,7 +71,7 @@ class HookTest extends Base
         $this->assertEquals($expected, $values);
     }
 
-    public function testFirstWithNoBinding()
+    public function testFirstWithNoBinding(): void
     {
         $hook = new Hook;
 
@@ -79,7 +79,7 @@ class HookTest extends Base
         $this->assertEquals(null, $result);
     }
 
-    public function testFirstWithMultipleBindings()
+    public function testFirstWithMultipleBindings(): void
     {
         $hook = new Hook;
 
@@ -95,7 +95,7 @@ class HookTest extends Base
         $this->assertEquals(4, $result);
     }
 
-    public function testHookWithReference()
+    public function testHookWithReference(): void
     {
         $hook = new Hook();
 

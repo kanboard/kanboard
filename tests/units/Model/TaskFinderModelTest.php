@@ -18,7 +18,7 @@ use Kanboard\Model\UserModel;
 
 class TaskFinderModelTest extends Base
 {
-    public function testGetDetails()
+    public function testGetDetails(): void
     {
         $taskCreationModel = new TaskCreationModel($this->container);
         $taskFinderModel = new TaskFinderModel($this->container);
@@ -77,7 +77,7 @@ class TaskFinderModelTest extends Base
         $this->assertEquals('', $task['creator_name']);
     }
 
-    public function testGetTasksForDashboardWithHiddenColumn()
+    public function testGetTasksForDashboardWithHiddenColumn(): void
     {
         $taskCreationModel = new TaskCreationModel($this->container);
         $taskFinderModel = new TaskFinderModel($this->container);
@@ -104,7 +104,7 @@ class TaskFinderModelTest extends Base
         $this->assertCount(2, $tasks);
     }
 
-    public function testGetOverdueTasks()
+    public function testGetOverdueTasks(): void
     {
         $taskCreationModel = new TaskCreationModel($this->container);
         $taskFinderModel = new TaskFinderModel($this->container);
@@ -123,7 +123,7 @@ class TaskFinderModelTest extends Base
         $this->assertEquals('Task #1', $tasks[0]['title']);
     }
 
-    public function testGetOverdueTasksByProject()
+    public function testGetOverdueTasksByProject(): void
     {
         $taskCreationModel = new TaskCreationModel($this->container);
         $taskFinderModel = new TaskFinderModel($this->container);
@@ -144,7 +144,7 @@ class TaskFinderModelTest extends Base
         $this->assertEquals('Task #1', $tasks[0]['title']);
     }
 
-    public function testGetOverdueTasksByUser()
+    public function testGetOverdueTasksByUser(): void
     {
         $taskCreationModel = new TaskCreationModel($this->container);
         $taskFinderModel = new TaskFinderModel($this->container);
@@ -174,7 +174,7 @@ class TaskFinderModelTest extends Base
         $this->assertEquals('Task #2', $tasks[1]['title']);
     }
 
-    public function testUserTaskQueriesExcludeTasksFromRevokedProjects()
+    public function testUserTaskQueriesExcludeTasksFromRevokedProjects(): void
     {
         $taskCreationModel = new TaskCreationModel($this->container);
         $taskFinderModel = new TaskFinderModel($this->container);
@@ -211,7 +211,7 @@ class TaskFinderModelTest extends Base
         $this->assertEmpty($taskFinderModel->getOverdueTasksByUser(2));
     }
 
-    public function testCountByProject()
+    public function testCountByProject(): void
     {
         $taskCreationModel = new TaskCreationModel($this->container);
         $taskFinderModel = new TaskFinderModel($this->container);
@@ -227,7 +227,7 @@ class TaskFinderModelTest extends Base
         $this->assertEquals(2, $taskFinderModel->countByProjectId(2));
     }
 
-    public function testTaskLexerDefaultSearchMatchesTitleOnlyByDefault()
+    public function testTaskLexerDefaultSearchMatchesTitleOnlyByDefault(): void
     {
         $taskCreationModel = new TaskCreationModel($this->container);
         $commentModel = new CommentModel($this->container);
@@ -247,7 +247,7 @@ class TaskFinderModelTest extends Base
         $this->assertSame([1], $taskIds);
     }
 
-    public function testTaskLexerDefaultSearchMatchesTitleDescriptionAndCommentsWhenEnabled()
+    public function testTaskLexerDefaultSearchMatchesTitleDescriptionAndCommentsWhenEnabled(): void
     {
         $taskCreationModel = new TaskCreationModel($this->container);
         $commentModel = new CommentModel($this->container);
@@ -269,7 +269,7 @@ class TaskFinderModelTest extends Base
         $this->assertSame([1, 2, 3], $taskIds);
     }
 
-    public function testTaskLexerDefaultSearchIgnoresOtherUsersPreference()
+    public function testTaskLexerDefaultSearchIgnoresOtherUsersPreference(): void
     {
         $taskCreationModel = new TaskCreationModel($this->container);
         $commentModel = new CommentModel($this->container);
@@ -293,7 +293,7 @@ class TaskFinderModelTest extends Base
         $this->assertSame([1], $taskIds);
     }
 
-    public function testGetProjectToken()
+    public function testGetProjectToken(): void
     {
         $taskCreationModel = new TaskCreationModel($this->container);
         $taskFinderModel = new TaskFinderModel($this->container);

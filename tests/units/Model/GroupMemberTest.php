@@ -9,7 +9,7 @@ use Kanboard\Model\GroupMemberModel;
 
 class GroupMemberTest extends Base
 {
-    public function testAddRemove()
+    public function testAddRemove(): void
     {
         $groupModel = new GroupModel($this->container);
         $groupMemberModel = new GroupMemberModel($this->container);
@@ -31,7 +31,7 @@ class GroupMemberTest extends Base
         $this->assertEmpty($groupMemberModel->getMembers(1));
     }
 
-    public function testMembers()
+    public function testMembers(): void
     {
         $userModel = new UserModel($this->container);
         $groupModel = new GroupModel($this->container);

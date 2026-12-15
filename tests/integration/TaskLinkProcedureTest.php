@@ -9,7 +9,7 @@ class TaskLinkProcedureTest extends BaseProcedureTest
     protected $taskId1;
     protected $taskId2;
 
-    public function testAll()
+    public function testAll(): void
     {
         $this->assertCreateTeamProject();
 
@@ -26,13 +26,13 @@ class TaskLinkProcedureTest extends BaseProcedureTest
         $this->assertRemoveTaskLink();
     }
 
-    public function assertCreateTaskLink()
+    public function assertCreateTaskLink(): void
     {
         $this->taskLinkId = $this->app->createTaskLink($this->taskId1, $this->taskId2, 1);
         $this->assertNotFalse($this->taskLinkId);
     }
 
-    public function assertGetTaskLink()
+    public function assertGetTaskLink(): void
     {
         $link = $this->app->getTaskLinkById($this->taskLinkId);
         $this->assertNotNull($link);
@@ -41,13 +41,13 @@ class TaskLinkProcedureTest extends BaseProcedureTest
         $this->assertEquals(1, $link['link_id']);
     }
 
-    public function assertGetAllTaskLinks()
+    public function assertGetAllTaskLinks(): void
     {
         $links = $this->app->getAllTaskLinks($this->taskId2);
         $this->assertCount(1, $links);
     }
 
-    public function assertUpdateTaskLink()
+    public function assertUpdateTaskLink(): void
     {
         $this->assertTrue($this->app->updateTaskLink($this->taskLinkId, $this->taskId1, $this->taskId2, 3));
 
@@ -58,7 +58,7 @@ class TaskLinkProcedureTest extends BaseProcedureTest
         $this->assertEquals(3, $link['link_id']);
     }
 
-    public function assertRemoveTaskLink()
+    public function assertRemoveTaskLink(): void
     {
         $this->assertTrue($this->app->removeTaskLink($this->taskLinkId));
 
@@ -66,7 +66,7 @@ class TaskLinkProcedureTest extends BaseProcedureTest
         $this->assertCount(0, $links);
     }
 
-    public function testUpdateTaskLinkCannotModifyLinkFromAnotherProjectWithForgedTaskId()
+    public function testUpdateTaskLinkCannotModifyLinkFromAnotherProjectWithForgedTaskId(): void
     {
         $projectIdA = $this->manager->createProject([
             'name' => 'Project A',

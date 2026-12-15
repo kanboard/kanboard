@@ -13,7 +13,7 @@ use Kanboard\Model\TaskTagModel;
 
 class BoardFormatterTest extends Base
 {
-    public function testFormatWithSwimlanes()
+    public function testFormatWithSwimlanes(): void
     {
         $projectModel = new ProjectModel($this->container);
         $swimlaneModel = new SwimlaneModel($this->container);
@@ -127,7 +127,7 @@ class BoardFormatterTest extends Base
         $this->assertArrayHasKey('is_draggable', $board[2]['columns'][2]['tasks'][0]);
     }
 
-    public function testFormatWithSwimlanesAndTaskLimitAcrossSwimlane()
+    public function testFormatWithSwimlanesAndTaskLimitAcrossSwimlane(): void
     {
         $projectModel = new ProjectModel($this->container);
         $swimlaneModel = new SwimlaneModel($this->container);
@@ -216,7 +216,7 @@ class BoardFormatterTest extends Base
         $this->assertEquals(0, $board[1]['columns'][3]['column_nb_open_tasks']);
     }
 
-    public function testFormatWithSwimlanesAndTaskLimitPerSwimlane()
+    public function testFormatWithSwimlanesAndTaskLimitPerSwimlane(): void
     {
         $projectModel = new ProjectModel($this->container);
         $swimlaneModel = new SwimlaneModel($this->container);
@@ -305,7 +305,7 @@ class BoardFormatterTest extends Base
         $this->assertEquals(0, $board[1]['columns'][3]['column_nb_open_tasks']);
     }
 
-    public function testFormatWithoutDefaultSwimlane()
+    public function testFormatWithoutDefaultSwimlane(): void
     {
         $projectModel = new ProjectModel($this->container);
         $swimlaneModel = new SwimlaneModel($this->container);
@@ -380,7 +380,7 @@ class BoardFormatterTest extends Base
         $this->assertEquals('Task 2', $board[1]['columns'][1]['tasks'][0]['title']);
     }
 
-    public function testFormatWithoutSwimlane()
+    public function testFormatWithoutSwimlane(): void
     {
         $projectModel = new ProjectModel($this->container);
         $taskFinderModel = new TaskFinderModel($this->container);
@@ -397,7 +397,7 @@ class BoardFormatterTest extends Base
         $this->assertCount(0, $board);
     }
 
-    public function testFormatWithoutColumn()
+    public function testFormatWithoutColumn(): void
     {
         $projectModel = new ProjectModel($this->container);
         $taskFinderModel = new TaskFinderModel($this->container);
@@ -417,7 +417,7 @@ class BoardFormatterTest extends Base
         $this->assertCount(0, $board);
     }
 
-    public function testFormatWithoutTask()
+    public function testFormatWithoutTask(): void
     {
         $projectModel = new ProjectModel($this->container);
         $swimlaneModel = new SwimlaneModel($this->container);
@@ -496,7 +496,7 @@ class BoardFormatterTest extends Base
         $this->assertSame(0, $board[2]['columns'][3]['nb_tasks']);
     }
 
-    public function testFormatWithTags()
+    public function testFormatWithTags(): void
     {
         $projectModel = new ProjectModel($this->container);
         $taskFinderModel = new TaskFinderModel($this->container);

@@ -4,17 +4,17 @@ namespace KanboardTests\integration;
 
 class AppProcedureTest extends BaseProcedureTest
 {
-    public function testGetTimezone()
+    public function testGetTimezone(): void
     {
         $this->assertEquals('UTC', $this->app->getTimezone());
     }
 
-    public function testGetVersion()
+    public function testGetVersion(): void
     {
         $this->assertEquals('main.unknown_revision', $this->app->getVersion());
     }
 
-    public function testGetApplicationRoles()
+    public function testGetApplicationRoles(): void
     {
         $roles = $this->app->getApplicationRoles();
         $this->assertCount(3, $roles);
@@ -23,7 +23,7 @@ class AppProcedureTest extends BaseProcedureTest
         $this->assertEquals('User', $roles['app-user']);
     }
 
-    public function testGetProjectRoles()
+    public function testGetProjectRoles(): void
     {
         $roles = $this->app->getProjectRoles();
         $this->assertCount(3, $roles);
@@ -32,19 +32,19 @@ class AppProcedureTest extends BaseProcedureTest
         $this->assertEquals('Project Viewer', $roles['project-viewer']);
     }
 
-    public function testGetDefaultColor()
+    public function testGetDefaultColor(): void
     {
         $this->assertEquals('yellow', $this->user->getDefaultTaskColor());
     }
 
-    public function testGetDefaultColors()
+    public function testGetDefaultColors(): void
     {
         $colors = $this->user->getDefaultTaskColors();
         $this->assertNotEmpty($colors);
         $this->assertArrayHasKey('red', $colors);
     }
 
-    public function testGetColorList()
+    public function testGetColorList(): void
     {
         $colors = $this->user->getColorList();
         $this->assertNotEmpty($colors);

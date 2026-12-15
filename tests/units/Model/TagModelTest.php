@@ -8,7 +8,7 @@ use Kanboard\Model\TagModel;
 
 class TagModelTest extends Base
 {
-    public function testCreation()
+    public function testCreation(): void
     {
         $tagModel = new TagModel($this->container);
         $projectModel = new ProjectModel($this->container);
@@ -21,7 +21,7 @@ class TagModelTest extends Base
         $this->assertFalse($tagModel->create(1, 'Tag 2'));
     }
 
-    public function testGetById()
+    public function testGetById(): void
     {
         $tagModel = new TagModel($this->container);
         $this->assertEquals(1, $tagModel->create(0, 'Tag 1'));
@@ -34,7 +34,7 @@ class TagModelTest extends Base
         $this->assertEmpty($tag);
     }
 
-    public function testGetAll()
+    public function testGetAll(): void
     {
         $tagModel = new TagModel($this->container);
         $projectModel = new ProjectModel($this->container);
@@ -52,7 +52,7 @@ class TagModelTest extends Base
         $this->assertEquals('Tag 2', $tags[1]['name']);
     }
 
-    public function testGetAllByProjectId()
+    public function testGetAllByProjectId(): void
     {
         $tagModel = new TagModel($this->container);
         $projectModel = new ProjectModel($this->container);
@@ -71,7 +71,7 @@ class TagModelTest extends Base
         $this->assertEquals('B', $tags[1]['name']);
     }
 
-    public function testGetIdByName()
+    public function testGetIdByName(): void
     {
         $tagModel = new TagModel($this->container);
         $projectModel = new ProjectModel($this->container);
@@ -86,7 +86,7 @@ class TagModelTest extends Base
         $this->assertEquals(3, $tagModel->getIdByName(1, 'TaG 3'));
     }
 
-    public function testGetIdByNameWithLikeWildcards()
+    public function testGetIdByNameWithLikeWildcards(): void
     {
         $tagModel = new TagModel($this->container);
         $projectModel = new ProjectModel($this->container);
@@ -114,7 +114,7 @@ class TagModelTest extends Base
         $this->assertFalse($tagModel->getIdByName(1, 'b'));
     }
 
-    public function testExistsWithLikeWildcards()
+    public function testExistsWithLikeWildcards(): void
     {
         $tagModel = new TagModel($this->container);
         $projectModel = new ProjectModel($this->container);
@@ -128,7 +128,7 @@ class TagModelTest extends Base
         $this->assertFalse($tagModel->exists(1, 'abc', 1));
     }
 
-    public function testFindOrCreateTag()
+    public function testFindOrCreateTag(): void
     {
         $tagModel = new TagModel($this->container);
         $projectModel = new ProjectModel($this->container);
@@ -141,7 +141,7 @@ class TagModelTest extends Base
         $this->assertEquals(1, $tagModel->findOrCreateTag(1, 'Tag 1'));
     }
 
-    public function testRemove()
+    public function testRemove(): void
     {
         $tagModel = new TagModel($this->container);
         $this->assertEquals(1, $tagModel->create(0, 'Tag 1'));
@@ -150,7 +150,7 @@ class TagModelTest extends Base
         $this->assertFalse($tagModel->remove(1));
     }
 
-    public function testUpdate()
+    public function testUpdate(): void
     {
         $tagModel = new TagModel($this->container);
         $this->assertEquals(1, $tagModel->create(0, 'Tag 1'));

@@ -13,7 +13,7 @@ use Kanboard\Model\UserModel;
 
 class SubtaskTimeTrackingModelTest extends Base
 {
-    public function testToggleTimer()
+    public function testToggleTimer(): void
     {
         $taskCreationModel = new TaskCreationModel($this->container);
         $subtaskModel = new SubtaskModel($this->container);
@@ -29,7 +29,7 @@ class SubtaskTimeTrackingModelTest extends Base
         $this->assertTrue($subtaskTimeTrackingModel->toggleTimer(1, 1, SubtaskModel::STATUS_DONE));
     }
 
-    public function testToggleTimerWhenFeatureDisabled()
+    public function testToggleTimerWhenFeatureDisabled(): void
     {
         $configModel = new ConfigModel($this->container);
         $configModel->save(['subtask_time_tracking' => '0']);
@@ -49,7 +49,7 @@ class SubtaskTimeTrackingModelTest extends Base
         $this->assertFalse($subtaskTimeTrackingModel->toggleTimer(1, 1, SubtaskModel::STATUS_DONE));
     }
 
-    public function testHasTimer()
+    public function testHasTimer(): void
     {
         $taskCreationModel = new TaskCreationModel($this->container);
         $subtaskModel = new SubtaskModel($this->container);
@@ -68,7 +68,7 @@ class SubtaskTimeTrackingModelTest extends Base
         $this->assertFalse($subtaskTimeTrackingModel->hasTimer(1, 1));
     }
 
-    public function testGetTimerStatus()
+    public function testGetTimerStatus(): void
     {
         $taskCreationModel = new TaskCreationModel($this->container);
         $subtaskModel = new SubtaskModel($this->container);
@@ -118,7 +118,7 @@ class SubtaskTimeTrackingModelTest extends Base
         $this->assertFalse($subtask['is_timer_started']);
     }
 
-    public function testLogStartTime()
+    public function testLogStartTime(): void
     {
         $taskCreationModel = new TaskCreationModel($this->container);
         $subtaskModel = new SubtaskModel($this->container);
@@ -140,7 +140,7 @@ class SubtaskTimeTrackingModelTest extends Base
         $this->assertEquals(1, $timesheet[0]['subtask_id']);
     }
 
-    public function testLogStartEnd()
+    public function testLogStartEnd(): void
     {
         $taskCreationModel = new TaskCreationModel($this->container);
         $subtaskModel = new SubtaskModel($this->container);
@@ -171,7 +171,7 @@ class SubtaskTimeTrackingModelTest extends Base
         $this->assertNotEquals($timesheet[0]['start'], $timesheet[0]['end']);
     }
 
-    public function testCalculateSubtaskTime()
+    public function testCalculateSubtaskTime(): void
     {
         $taskCreationModel = new TaskCreationModel($this->container);
         $subtaskModel = new SubtaskModel($this->container);
@@ -189,7 +189,7 @@ class SubtaskTimeTrackingModelTest extends Base
         $this->assertEqualsWithDelta(7.7, $time['time_estimated'], 0.01, 'Total estimated');
     }
 
-    public function testUpdateSubtaskTimeSpent()
+    public function testUpdateSubtaskTimeSpent(): void
     {
         $taskCreationModel = new TaskCreationModel($this->container);
         $subtaskModel = new SubtaskModel($this->container);
@@ -225,7 +225,7 @@ class SubtaskTimeTrackingModelTest extends Base
         $this->assertEqualsWithDelta(0, $time['time_estimated'], 0.01, 'Total estimated');
     }
 
-    public function testUpdateTaskTimeTracking()
+    public function testUpdateTaskTimeTracking(): void
     {
         $taskFinderModel = new TaskFinderModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
@@ -277,7 +277,7 @@ class SubtaskTimeTrackingModelTest extends Base
         $this->assertEquals(0, $task['time_spent']);
     }
 
-    public function testUserTaskQueries()
+    public function testUserTaskQueries(): void
     {
         $projectModel = new ProjectModel($this->container);
         $subtaskModel = new SubtaskModel($this->container);

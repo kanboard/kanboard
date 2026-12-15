@@ -17,7 +17,7 @@ use KanboardTests\units\Base;
 
 class BoardAjaxControllerTest extends Base
 {
-    public function testSaveMovesTask()
+    public function testSaveMovesTask(): void
     {
         $this->createProjects(Role::PROJECT_MEMBER, 1);
         $this->buildRequest(['task_id' => 1, 'src_column_id' => 1, 'dst_column_id' => 2, 'swimlane_id' => 1, 'position' => 1], 'html');
@@ -29,7 +29,7 @@ class BoardAjaxControllerTest extends Base
         $this->assertEquals(2, $task['column_id']);
     }
 
-    public function testSaveWithColumnFromAnotherProject()
+    public function testSaveWithColumnFromAnotherProject(): void
     {
         $this->createProjects(Role::PROJECT_MEMBER, 1);
         $this->buildRequest(['task_id' => 1, 'src_column_id' => 1, 'dst_column_id' => 6, 'swimlane_id' => 2, 'position' => 1], 'status');
@@ -42,7 +42,7 @@ class BoardAjaxControllerTest extends Base
         $this->assertEquals(1, $task['swimlane_id']);
     }
 
-    public function testSaveChecksMoveRestrictionsWithCurrentTaskColumn()
+    public function testSaveChecksMoveRestrictionsWithCurrentTaskColumn(): void
     {
         $projectRoleModel = new ProjectRoleModel($this->container);
         $columnMoveRestrictionModel = new ColumnMoveRestrictionModel($this->container);

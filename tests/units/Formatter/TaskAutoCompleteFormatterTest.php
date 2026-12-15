@@ -10,7 +10,7 @@ use Kanboard\Model\TaskFinderModel;
 
 class TaskAutoCompleteFormatterTest extends Base
 {
-    public function testFormat()
+    public function testFormat(): void
     {
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);

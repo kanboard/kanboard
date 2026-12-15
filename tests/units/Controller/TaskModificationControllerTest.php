@@ -15,7 +15,7 @@ use KanboardTests\units\Base;
 
 class TaskModificationControllerTest extends Base
 {
-    public function testUpdateIgnoresFieldsOutsideTheForm()
+    public function testUpdateIgnoresFieldsOutsideTheForm(): void
     {
         $this->createProjects();
         $this->buildRequest([
@@ -43,7 +43,7 @@ class TaskModificationControllerTest extends Base
         $this->assertEmpty($task['date_completed']);
     }
 
-    public function testUpdateWithCategoryFromAnotherProject()
+    public function testUpdateWithCategoryFromAnotherProject(): void
     {
         $this->createProjects();
         $this->buildRequest(['title' => 'Changed', 'category_id' => 2], 'html');
@@ -56,7 +56,7 @@ class TaskModificationControllerTest extends Base
         $this->assertEquals(0, $task['category_id']);
     }
 
-    public function testUpdateWithCategoryFromSameProject()
+    public function testUpdateWithCategoryFromSameProject(): void
     {
         $this->createProjects();
         $this->buildRequest(['title' => 'Changed', 'category_id' => 1], 'redirect');
@@ -68,7 +68,7 @@ class TaskModificationControllerTest extends Base
         $this->assertEquals(1, $task['category_id']);
     }
 
-    public function testUpdateWithUnassignableOwner()
+    public function testUpdateWithUnassignableOwner(): void
     {
         $this->createProjects();
         $this->buildRequest(['title' => 'Changed', 'owner_id' => 3], 'html');
@@ -81,7 +81,7 @@ class TaskModificationControllerTest extends Base
         $this->assertEquals(0, $task['owner_id']);
     }
 
-    public function testUpdateWithAssignableOwner()
+    public function testUpdateWithAssignableOwner(): void
     {
         $this->createProjects();
         $this->buildRequest(['title' => 'Changed', 'owner_id' => 2], 'redirect');

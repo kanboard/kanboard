@@ -12,7 +12,7 @@ use Kanboard\Model\TaskFinderModel;
 
 class TaskSearchFilterTest extends Base
 {
-    public function testMatchTitleDescriptionAndComment()
+    public function testMatchTitleDescriptionAndComment(): void
     {
         $taskFinder = new TaskFinderModel($this->container);
         $taskCreation = new TaskCreationModel($this->container);
@@ -38,7 +38,7 @@ class TaskSearchFilterTest extends Base
         $this->assertSame([1, 2, 3], $taskIds);
     }
 
-    public function testMatchTaskId()
+    public function testMatchTaskId(): void
     {
         $taskFinder = new TaskFinderModel($this->container);
         $taskCreation = new TaskCreationModel($this->container);
@@ -61,7 +61,7 @@ class TaskSearchFilterTest extends Base
         $this->assertEquals(2, $tasks[0]['id']);
     }
 
-    public function testMatchIsCaseInsensitiveForUnicode()
+    public function testMatchIsCaseInsensitiveForUnicode(): void
     {
         $taskCreation = new TaskCreationModel($this->container);
         $projectModel = new ProjectModel($this->container);
@@ -78,7 +78,7 @@ class TaskSearchFilterTest extends Base
         $this->assertSame([2], $this->search('МИР'));
     }
 
-    public function testMatchOnlyCommentsVisibleToRole()
+    public function testMatchOnlyCommentsVisibleToRole(): void
     {
         $taskCreation = new TaskCreationModel($this->container);
         $commentModel = new CommentModel($this->container);

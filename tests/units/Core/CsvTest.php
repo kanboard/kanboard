@@ -7,7 +7,7 @@ use Kanboard\Core\Csv;
 
 class CsvTest extends Base
 {
-    public function testGetBooleanValue()
+    public function testGetBooleanValue(): void
     {
         $this->assertEquals(1, Csv::getBooleanValue('1'));
         $this->assertEquals(1, Csv::getBooleanValue('True'));
@@ -25,13 +25,13 @@ class CsvTest extends Base
         $this->assertEquals(0, Csv::getBooleanValue('anything'));
     }
 
-    public function testGetEnclosures()
+    public function testGetEnclosures(): void
     {
         $this->assertCount(3, Csv::getEnclosures());
         $this->assertCount(4, Csv::getDelimiters());
     }
 
-    public function testReadWrite()
+    public function testReadWrite(): void
     {
         $filename = tempnam(sys_get_temp_dir(), 'UT');
         $rows = [
@@ -49,7 +49,7 @@ class CsvTest extends Base
         $this->expectOutputString('"Column A","Column B"'."\n".'"value a","value b"'."\n", $csv->output($rows));
     }
 
-    public function testWriteNeutralizesFormulaInjection()
+    public function testWriteNeutralizesFormulaInjection(): void
     {
         $filename = tempnam(sys_get_temp_dir(), 'UT');
         $rows = [[
@@ -81,7 +81,7 @@ class CsvTest extends Base
         ], $row);
     }
 
-    public function testWritePreservesSafeValues()
+    public function testWritePreservesSafeValues(): void
     {
         $filename = tempnam(sys_get_temp_dir(), 'UT');
         $rows = [[
@@ -112,7 +112,7 @@ class CsvTest extends Base
         );
     }
 
-    public function readRow(array $row, $line)
+    public function readRow(array $row, $line): void
     {
         $this->assertEquals(['value a', 'value b', ''], $row);
         $this->assertEquals(1, $line);

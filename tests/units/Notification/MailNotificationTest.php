@@ -17,7 +17,7 @@ use Kanboard\Subscriber\NotificationSubscriber;
 
 class MailNotificationTest extends Base
 {
-    public function testGetMailContent()
+    public function testGetMailContent(): void
     {
         $mailNotification = new MailNotification($this->container);
         $projectModel = new ProjectModel($this->container);
@@ -66,7 +66,7 @@ class MailNotificationTest extends Base
         ]));
     }
 
-    public function testSendWithEmailAddress()
+    public function testSendWithEmailAddress(): void
     {
         $mailNotification = new MailNotification($this->container);
         $projectModel = new ProjectModel($this->container);
@@ -97,7 +97,7 @@ class MailNotificationTest extends Base
         $mailNotification->notifyUser($userModel->getById(1), TaskModel::EVENT_CREATE, ['task' => $taskFinderModel->getDetails(1)]);
     }
 
-    public function testSendWithoutEmailAddress()
+    public function testSendWithoutEmailAddress(): void
     {
         $mailNotification = new MailNotification($this->container);
         $projectModel = new ProjectModel($this->container);

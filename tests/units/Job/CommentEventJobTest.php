@@ -11,7 +11,7 @@ use Kanboard\Model\TaskCreationModel;
 #[\PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations]
 class CommentEventJobTest extends Base
 {
-    public function testJobParams()
+    public function testJobParams(): void
     {
         $commentEventJob = new CommentEventJob($this->container);
         $commentEventJob->withParams(123, 'foobar');
@@ -19,7 +19,7 @@ class CommentEventJobTest extends Base
         $this->assertSame([123, 'foobar'], $commentEventJob->getJobParams());
     }
 
-    public function testWithMissingComment()
+    public function testWithMissingComment(): void
     {
         $this->container['dispatcher']->addListener(CommentModel::EVENT_CREATE, function (): void {
         });
@@ -31,7 +31,7 @@ class CommentEventJobTest extends Base
         $this->assertEmpty($called);
     }
 
-    public function testTriggerEvents()
+    public function testTriggerEvents(): void
     {
         $this->container['dispatcher']->addListener(CommentModel::EVENT_CREATE, function (): void {
         });
@@ -57,7 +57,7 @@ class CommentEventJobTest extends Base
         $this->assertEquals(CommentModel::EVENT_DELETE, $called[2]['event']);
     }
 
-    public function testThatUserMentionJobIsCalled()
+    public function testThatUserMentionJobIsCalled(): void
     {
         $comment = 'some comment';
 

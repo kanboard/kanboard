@@ -14,7 +14,7 @@ use Kanboard\Pagination\DashboardPagination;
 
 class DashboardPaginationTest extends Base
 {
-    public function testDashboardPagination()
+    public function testDashboardPagination(): void
     {
         $projectModel = new ProjectModel($this->container);
         $projectUserRoleModel = new ProjectUserRoleModel($this->container);
@@ -46,7 +46,7 @@ class DashboardPaginationTest extends Base
         $this->assertEquals('subtask B', $tasks[0]['subtasks'][0]['title']);
     }
 
-    public function testWhenUserIsNotAssignedToTask()
+    public function testWhenUserIsNotAssignedToTask(): void
     {
         $userModel = new UserModel($this->container);
         $projectModel = new ProjectModel($this->container);
@@ -99,7 +99,7 @@ class DashboardPaginationTest extends Base
         $this->assertEquals('subtask A', $tasks[0]['subtasks'][0]['title']);
     }
 
-    public function testWhenColumnIsHidden()
+    public function testWhenColumnIsHidden(): void
     {
         $projectModel = new ProjectModel($this->container);
         $projectUserRoleModel = new ProjectUserRoleModel($this->container);

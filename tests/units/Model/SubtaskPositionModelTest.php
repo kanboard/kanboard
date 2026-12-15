@@ -10,7 +10,7 @@ use Kanboard\Model\ProjectModel;
 
 class SubtaskPositionModelTest extends Base
 {
-    public function testChangePosition()
+    public function testChangePosition(): void
     {
         $taskCreationModel = new TaskCreationModel($this->container);
         $subtaskModel = new SubtaskModel($this->container);

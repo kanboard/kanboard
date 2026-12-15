@@ -23,14 +23,14 @@ use Kanboard\Core\Security\Role;
 
 class ProjectDuplicationModelTest extends Base
 {
-    public function testGetSelections()
+    public function testGetSelections(): void
     {
         $projectDuplicationModel = new ProjectDuplicationModel($this->container);
         $this->assertCount(8, $projectDuplicationModel->getOptionalSelection());
         $this->assertCount(11, $projectDuplicationModel->getPossibleSelection());
     }
 
-    public function testGetClonedProjectName()
+    public function testGetClonedProjectName(): void
     {
         $projectDuplicationModel = new ProjectDuplicationModel($this->container);
 
@@ -43,7 +43,7 @@ class ProjectDuplicationModelTest extends Base
         $this->assertEquals(str_repeat('a', 42).' (Clone)', $projectDuplicationModel->getClonedProjectName(str_repeat('a', 60)));
     }
 
-    public function testClonePublicProject()
+    public function testClonePublicProject(): void
     {
         $projectModel = new ProjectModel($this->container);
         $projectDuplicationModel = new ProjectDuplicationModel($this->container);
@@ -61,7 +61,7 @@ class ProjectDuplicationModelTest extends Base
         $this->assertEmpty($project['token']);
     }
 
-    public function testClonePrivateProject()
+    public function testClonePrivateProject(): void
     {
         $projectModel = new ProjectModel($this->container);
         $projectDuplicationModel = new ProjectDuplicationModel($this->container);
@@ -82,7 +82,7 @@ class ProjectDuplicationModelTest extends Base
         $this->assertEquals(Role::PROJECT_MANAGER, $projectUserRoleModel->getUserRole(2, 1));
     }
 
-    public function testCloneSharedProject()
+    public function testCloneSharedProject(): void
     {
         $projectModel = new ProjectModel($this->container);
         $projectDuplicationModel = new ProjectDuplicationModel($this->container);
@@ -103,7 +103,7 @@ class ProjectDuplicationModelTest extends Base
         $this->assertEquals(0, $project['is_public']);
     }
 
-    public function testCloneInactiveProject()
+    public function testCloneInactiveProject(): void
     {
         $projectModel = new ProjectModel($this->container);
         $projectDuplicationModel = new ProjectDuplicationModel($this->container);
@@ -122,7 +122,7 @@ class ProjectDuplicationModelTest extends Base
         $this->assertEquals(1, $project['is_active']);
     }
 
-    public function testCloneProjectWithOwner()
+    public function testCloneProjectWithOwner(): void
     {
         $projectModel = new ProjectModel($this->container);
         $projectDuplicationModel = new ProjectDuplicationModel($this->container);
@@ -143,7 +143,7 @@ class ProjectDuplicationModelTest extends Base
         $this->assertEquals(Role::PROJECT_MANAGER, $projectUserRoleModel->getUserRole(2, 1));
     }
 
-    public function testCloneProjectWithDifferentPriorities()
+    public function testCloneProjectWithDifferentPriorities(): void
     {
         $projectModel = new ProjectModel($this->container);
         $projectDuplicationModel = new ProjectDuplicationModel($this->container);
@@ -165,7 +165,7 @@ class ProjectDuplicationModelTest extends Base
         $this->assertEquals(8, $project['priority_end']);
     }
 
-    public function testCloneProjectWithDifferentName()
+    public function testCloneProjectWithDifferentName(): void
     {
         $projectModel = new ProjectModel($this->container);
         $projectDuplicationModel = new ProjectDuplicationModel($this->container);
@@ -183,7 +183,7 @@ class ProjectDuplicationModelTest extends Base
         $this->assertEquals(1, $project['owner_id']);
     }
 
-    public function testCloneProjectAndForceItToBePrivate()
+    public function testCloneProjectAndForceItToBePrivate(): void
     {
         $projectModel = new ProjectModel($this->container);
         $projectDuplicationModel = new ProjectDuplicationModel($this->container);
@@ -203,7 +203,7 @@ class ProjectDuplicationModelTest extends Base
         $this->assertEquals(1, $project['is_private']);
     }
 
-    public function testCloneProjectWithCategories()
+    public function testCloneProjectWithCategories(): void
     {
         $projectModel = new ProjectModel($this->container);
         $categoryModel = new CategoryModel($this->container);
@@ -228,7 +228,7 @@ class ProjectDuplicationModelTest extends Base
         $this->assertEquals('C3', $categories[2]['name']);
     }
 
-    public function testCloneProjectWithUsers()
+    public function testCloneProjectWithUsers(): void
     {
         $projectModel = new ProjectModel($this->container);
         $projectUserRoleModel = new ProjectUserRoleModel($this->container);
@@ -253,7 +253,7 @@ class ProjectDuplicationModelTest extends Base
         $this->assertEquals(Role::PROJECT_VIEWER, $projectUserRoleModel->getUserRole(2, 4));
     }
 
-    public function testCloneProjectWithUsersAndOverrideOwner()
+    public function testCloneProjectWithUsersAndOverrideOwner(): void
     {
         $projectModel = new ProjectModel($this->container);
         $projectUserRoleModel = new ProjectUserRoleModel($this->container);
@@ -279,7 +279,7 @@ class ProjectDuplicationModelTest extends Base
         $this->assertEquals(1, $project['owner_id']);
     }
 
-    public function testCloneTeamProjectToPrivatProject()
+    public function testCloneTeamProjectToPrivatProject(): void
     {
         $projectModel = new ProjectModel($this->container);
         $projectUserRoleModel = new ProjectUserRoleModel($this->container);
@@ -307,7 +307,7 @@ class ProjectDuplicationModelTest extends Base
         $this->assertEquals(1, $project['is_private']);
     }
 
-    public function testCloneProjectWithGroups()
+    public function testCloneProjectWithGroups(): void
     {
         $projectModel = new ProjectModel($this->container);
         $projectDuplicationModel = new ProjectDuplicationModel($this->container);
@@ -343,7 +343,7 @@ class ProjectDuplicationModelTest extends Base
         $this->assertEquals(Role::PROJECT_VIEWER, $projectUserRoleModel->getUserRole(2, 4));
     }
 
-    public function testCloneProjectWithActionTaskAssignCurrentUser()
+    public function testCloneProjectWithActionTaskAssignCurrentUser(): void
     {
         $projectModel = new ProjectModel($this->container);
         $actionModel = new ActionModel($this->container);
@@ -368,7 +368,7 @@ class ProjectDuplicationModelTest extends Base
         $this->assertEquals(6, $actions[0]['params']['column_id']);
     }
 
-    public function testCloneProjectWithActionTaskAssignColorCategory()
+    public function testCloneProjectWithActionTaskAssignColorCategory(): void
     {
         $projectModel = new ProjectModel($this->container);
         $actionModel = new ActionModel($this->container);
@@ -411,7 +411,7 @@ class ProjectDuplicationModelTest extends Base
         $this->assertEquals(0, $actions[1]['params']['category_id']);
     }
 
-    public function testCloneProjectWithActionTaskAssignSpecificUser()
+    public function testCloneProjectWithActionTaskAssignSpecificUser(): void
     {
         $projectModel = new ProjectModel($this->container);
         $actionModel = new ActionModel($this->container);
@@ -459,7 +459,7 @@ class ProjectDuplicationModelTest extends Base
         $this->assertEquals(0, $actions[1]['params']['user_id']);
     }
 
-    public function testCloneProjectWithSwimlanes()
+    public function testCloneProjectWithSwimlanes(): void
     {
         $projectModel = new ProjectModel($this->container);
         $projectDuplicationModel = new ProjectDuplicationModel($this->container);
@@ -497,7 +497,7 @@ class ProjectDuplicationModelTest extends Base
         $this->assertCount(0, $taskFinderModel->getAll(2));
     }
 
-    public function testCloneProjectWithTasks()
+    public function testCloneProjectWithTasks(): void
     {
         $projectModel = new ProjectModel($this->container);
         $projectDuplicationModel = new ProjectDuplicationModel($this->container);
@@ -521,7 +521,7 @@ class ProjectDuplicationModelTest extends Base
         $this->assertEquals('T3', $tasks[2]['title']);
     }
 
-    public function testCloneProjectWithSwimlanesAndTasks()
+    public function testCloneProjectWithSwimlanesAndTasks(): void
     {
         $projectModel = new ProjectModel($this->container);
         $projectDuplicationModel = new ProjectDuplicationModel($this->container);
@@ -571,7 +571,7 @@ class ProjectDuplicationModelTest extends Base
         $this->assertEquals('T3', $tasks[2]['title']);
     }
 
-    public function testCloneProjectWithTags()
+    public function testCloneProjectWithTags(): void
     {
         $projectModel = new ProjectModel($this->container);
         $projectDuplicationModel = new ProjectDuplicationModel($this->container);
@@ -613,7 +613,7 @@ class ProjectDuplicationModelTest extends Base
         $this->assertEquals('C', $tags[6]);
     }
 
-    public function testCloneProjectWithCustomFilters()
+    public function testCloneProjectWithCustomFilters(): void
     {
         $projectModel = new ProjectModel($this->container);
         $customFilterModel = new CustomFilterModel($this->container);
@@ -645,7 +645,7 @@ class ProjectDuplicationModelTest extends Base
         $this->assertEquals(0, $filter['append']);
     }
 
-    public function testCloneProjectWithPerSwimlaneTaskLimits()
+    public function testCloneProjectWithPerSwimlaneTaskLimits(): void
     {
         $projectModel = new ProjectModel($this->container);
         $projectDuplicationModel = new ProjectDuplicationModel($this->container);

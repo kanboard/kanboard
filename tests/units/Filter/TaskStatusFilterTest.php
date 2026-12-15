@@ -11,7 +11,7 @@ use Kanboard\Model\TaskModel;
 
 class TaskStatusFilterTest extends Base
 {
-    public function testWithOpenValue()
+    public function testWithOpenValue(): void
     {
         $taskFinderModel = new TaskFinderModel($this->container);
         $projectModel = new ProjectModel($this->container);
@@ -32,7 +32,7 @@ class TaskStatusFilterTest extends Base
         $this->assertEquals('test1', $tasks[0]['title']);
     }
 
-    public function testWithOpenNumericValue()
+    public function testWithOpenNumericValue(): void
     {
         $taskFinderModel = new TaskFinderModel($this->container);
         $projectModel = new ProjectModel($this->container);
@@ -53,7 +53,7 @@ class TaskStatusFilterTest extends Base
         $this->assertEquals('test1', $tasks[0]['title']);
     }
 
-    public function testWithClosedValue()
+    public function testWithClosedValue(): void
     {
         $taskFinderModel = new TaskFinderModel($this->container);
         $projectModel = new ProjectModel($this->container);
@@ -74,7 +74,7 @@ class TaskStatusFilterTest extends Base
         $this->assertEquals('test2', $tasks[0]['title']);
     }
 
-    public function testWithClosedNumericValue()
+    public function testWithClosedNumericValue(): void
     {
         $taskFinderModel = new TaskFinderModel($this->container);
         $projectModel = new ProjectModel($this->container);
@@ -95,7 +95,7 @@ class TaskStatusFilterTest extends Base
         $this->assertEquals('test2', $tasks[0]['title']);
     }
 
-    public function testWithAllValue()
+    public function testWithAllValue(): void
     {
         $taskFinderModel = new TaskFinderModel($this->container);
         $projectModel = new ProjectModel($this->container);

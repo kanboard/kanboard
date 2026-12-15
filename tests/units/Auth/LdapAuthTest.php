@@ -7,13 +7,13 @@ use Kanboard\Auth\LdapAuth;
 
 class LdapAuthTest extends Base
 {
-    public function testGetName()
+    public function testGetName(): void
     {
         $provider = new LdapAuth($this->container);
         $this->assertEquals('LDAP', $provider->getName());
     }
 
-    public function testAuthenticateRejectsEmptyPasswordWithoutBinding()
+    public function testAuthenticateRejectsEmptyPasswordWithoutBinding(): void
     {
         $provider = $this
             ->getMockBuilder(LdapAuth::class)

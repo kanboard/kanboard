@@ -13,7 +13,7 @@ use Kanboard\Model\TaskTagModel;
 
 class TaskDuplicationModelTest extends Base
 {
-    public function testThatDuplicateDefineCreator()
+    public function testThatDuplicateDefineCreator(): void
     {
         $taskDuplicationModel = new TaskDuplicationModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
@@ -40,7 +40,7 @@ class TaskDuplicationModelTest extends Base
         $this->assertEquals(1, $task['creator_id']);
     }
 
-    public function testDuplicateSameProject()
+    public function testDuplicateSameProject(): void
     {
         $taskDuplicationModel = new TaskDuplicationModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
@@ -99,7 +99,7 @@ class TaskDuplicationModelTest extends Base
         $this->assertEquals(0, $task['time_spent']);
     }
 
-    public function testDuplicateSameProjectWithTags()
+    public function testDuplicateSameProjectWithTags(): void
     {
         $taskDuplicationModel = new TaskDuplicationModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
@@ -121,7 +121,7 @@ class TaskDuplicationModelTest extends Base
         $this->assertArrayHasKey(2, $tags);
     }
 
-    public function testDuplicateSameProjectWithPriority()
+    public function testDuplicateSameProjectWithPriority(): void
     {
         $taskDuplicationModel = new TaskDuplicationModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);

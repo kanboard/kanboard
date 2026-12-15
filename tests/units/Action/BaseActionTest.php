@@ -40,37 +40,37 @@ class DummyAction extends \Kanboard\Action\Base
 
 class BaseActionTest extends Base
 {
-    public function testGetName()
+    public function testGetName(): void
     {
         $dummyAction = new DummyAction($this->container);
         $this->assertEquals('\\' . __NAMESPACE__ . '\\DummyAction', $dummyAction->getName());
     }
 
-    public function testGetDescription()
+    public function testGetDescription(): void
     {
         $dummyAction = new DummyAction($this->container);
         $this->assertEquals('Dummy Action', $dummyAction->getDescription());
     }
 
-    public function testGetActionRequiredParameters()
+    public function testGetActionRequiredParameters(): void
     {
         $dummyAction = new DummyAction($this->container);
         $this->assertEquals(['p1' => 'Param 1'], $dummyAction->getActionRequiredParameters());
     }
 
-    public function testGetEventRequiredParameters()
+    public function testGetEventRequiredParameters(): void
     {
         $dummyAction = new DummyAction($this->container);
         $this->assertEquals(['p1', 'p2', 'p3' => ['p4']], $dummyAction->getEventRequiredParameters());
     }
 
-    public function testGetCompatibleEvents()
+    public function testGetCompatibleEvents(): void
     {
         $dummyAction = new DummyAction($this->container);
         $this->assertEquals(['my.event'], $dummyAction->getCompatibleEvents());
     }
 
-    public function testHasRequiredCondition()
+    public function testHasRequiredCondition(): void
     {
         $dummyAction = new DummyAction($this->container);
         $dummyAction->setParam('p1', 123);
@@ -78,28 +78,28 @@ class BaseActionTest extends Base
         $this->assertFalse($dummyAction->hasRequiredCondition(['p1' => 456]));
     }
 
-    public function testProjectId()
+    public function testProjectId(): void
     {
         $dummyAction = new DummyAction($this->container);
         $this->assertInstanceOf(__NAMESPACE__ . '\\DummyAction', $dummyAction->setProjectId(123));
         $this->assertEquals(123, $dummyAction->getProjectId());
     }
 
-    public function testParam()
+    public function testParam(): void
     {
         $dummyAction = new DummyAction($this->container);
         $this->assertInstanceOf(__NAMESPACE__ . '\\DummyAction', $dummyAction->setParam('p1', 123));
         $this->assertEquals(123, $dummyAction->getParam('p1'));
     }
 
-    public function testHasCompatibleEvents()
+    public function testHasCompatibleEvents(): void
     {
         $dummyAction = new DummyAction($this->container);
         $this->assertTrue($dummyAction->hasCompatibleEvent('my.event'));
         $this->assertFalse($dummyAction->hasCompatibleEvent('foobar'));
     }
 
-    public function testHasRequiredProject()
+    public function testHasRequiredProject(): void
     {
         $dummyAction = new DummyAction($this->container);
         $dummyAction->setProjectId(1234);
@@ -109,7 +109,7 @@ class BaseActionTest extends Base
         $this->assertFalse($dummyAction->hasRequiredProject([]));
     }
 
-    public function testHasRequiredParameters()
+    public function testHasRequiredParameters(): void
     {
         $dummyAction = new DummyAction($this->container);
         $dummyAction->setProjectId(1234);
@@ -119,7 +119,7 @@ class BaseActionTest extends Base
         $this->assertFalse($dummyAction->hasRequiredParameters([]));
     }
 
-    public function testAddEvent()
+    public function testAddEvent(): void
     {
         $dummyAction = new DummyAction($this->container);
         $dummyAction->addEvent('foobar', 'FooBar');
@@ -130,7 +130,7 @@ class BaseActionTest extends Base
         $this->assertEquals(['my.event', 'foobar'], $events);
     }
 
-    public function testExecuteOnlyOnce()
+    public function testExecuteOnlyOnce(): void
     {
         $dummyAction = new DummyAction($this->container);
         $dummyAction->setProjectId(1234);
@@ -143,7 +143,7 @@ class BaseActionTest extends Base
         $this->assertFalse($dummyAction->execute($event, 'foobar'));
     }
 
-    public function testExecuteSameActionSeveralTimesWithDifferentEvents()
+    public function testExecuteSameActionSeveralTimesWithDifferentEvents(): void
     {
         $dummyAction = new DummyAction($this->container);
         $dummyAction->setProjectId(1234);

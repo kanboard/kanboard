@@ -12,7 +12,7 @@ use Kanboard\Action\TaskCloseNoActivity;
 
 class TaskCloseNoActivityTest extends Base
 {
-    public function testClose()
+    public function testClose(): void
     {
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);

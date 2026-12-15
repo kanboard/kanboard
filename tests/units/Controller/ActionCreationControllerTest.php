@@ -13,7 +13,7 @@ use KanboardTests\units\Base;
 
 class ActionCreationControllerTest extends Base
 {
-    public function testSaveWithDestinationProjectNotAccessible()
+    public function testSaveWithDestinationProjectNotAccessible(): void
     {
         $this->createProjects();
         $this->buildSaveRequest(3);
@@ -28,7 +28,7 @@ class ActionCreationControllerTest extends Base
         }
     }
 
-    public function testSaveWithDestinationProjectAsViewer()
+    public function testSaveWithDestinationProjectAsViewer(): void
     {
         $this->createProjects(Role::PROJECT_VIEWER);
         $this->buildSaveRequest(2);
@@ -43,7 +43,7 @@ class ActionCreationControllerTest extends Base
         }
     }
 
-    public function testParamsListsOnlyDestinationProjectsAllowingTaskCreation()
+    public function testParamsListsOnlyDestinationProjectsAllowingTaskCreation(): void
     {
         $this->createProjects(Role::PROJECT_MANAGER);
         $this->assertEquals(4, $this->container['projectModel']->create(['name' => 'Project D']));
@@ -86,7 +86,7 @@ class ActionCreationControllerTest extends Base
         $this->assertSame([2 => 'Project B'], $params['action_creation/params']['projects_list']);
     }
 
-    public function testSaveWithDestinationProjectAccessible()
+    public function testSaveWithDestinationProjectAccessible(): void
     {
         $this->createProjects(Role::PROJECT_MANAGER);
         $this->buildSaveRequest(2);

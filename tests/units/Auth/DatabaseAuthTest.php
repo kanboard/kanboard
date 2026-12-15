@@ -9,13 +9,13 @@ use Kanboard\Model\UserModel;
 
 class DatabaseAuthTest extends Base
 {
-    public function testGetName()
+    public function testGetName(): void
     {
         $provider = new DatabaseAuth($this->container);
         $this->assertEquals('Database', $provider->getName());
     }
 
-    public function testAuthenticate()
+    public function testAuthenticate(): void
     {
         $provider = new DatabaseAuth($this->container);
 
@@ -28,7 +28,7 @@ class DatabaseAuthTest extends Base
         $this->assertFalse($provider->authenticate());
     }
 
-    public function testGetUser()
+    public function testGetUser(): void
     {
         $provider = new DatabaseAuth($this->container);
         $this->assertEquals(null, $provider->getUser());
@@ -41,7 +41,7 @@ class DatabaseAuthTest extends Base
         $this->assertInstanceOf('Kanboard\User\DatabaseUserProvider', $provider->getUser());
     }
 
-    public function testIsvalidSession()
+    public function testIsvalidSession(): void
     {
         $userModel = new UserModel($this->container);
         $provider = new DatabaseAuth($this->container);
@@ -71,7 +71,7 @@ class DatabaseAuthTest extends Base
         $this->assertFalse($provider->isValidSession());
     }
 
-    public function testIsValidSessionAfterPasswordChange()
+    public function testIsValidSessionAfterPasswordChange(): void
     {
         $userModel = new UserModel($this->container);
         $userSession = new UserSession($this->container);
@@ -92,7 +92,7 @@ class DatabaseAuthTest extends Base
         $this->assertFalse($provider->isValidSession());
     }
 
-    public function testIsValidSessionAfterTwoFactorChange()
+    public function testIsValidSessionAfterTwoFactorChange(): void
     {
         $userModel = new UserModel($this->container);
         $userSession = new UserSession($this->container);
@@ -128,7 +128,7 @@ class DatabaseAuthTest extends Base
         $this->assertFalse($provider->isValidSession());
     }
 
-    public function testIsValidSessionAfterOrdinaryUpdate()
+    public function testIsValidSessionAfterOrdinaryUpdate(): void
     {
         $userModel = new UserModel($this->container);
         $userSession = new UserSession($this->container);
@@ -150,7 +150,7 @@ class DatabaseAuthTest extends Base
         $this->assertFalse($provider->isValidSession());
     }
 
-    public function testIsValidSessionWithoutFingerprint()
+    public function testIsValidSessionWithoutFingerprint(): void
     {
         $userModel = new UserModel($this->container);
         $provider = new DatabaseAuth($this->container);

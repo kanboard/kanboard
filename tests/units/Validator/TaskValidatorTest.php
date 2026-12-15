@@ -11,7 +11,7 @@ use Kanboard\Validator\TaskValidator;
 
 class TaskValidatorTest extends Base
 {
-    public function testValidationEmailCreation()
+    public function testValidationEmailCreation(): void
     {
         $taskValidator = new TaskValidator($this->container);
 
@@ -25,7 +25,7 @@ class TaskValidatorTest extends Base
         $this->assertFalse($result[0]);
     }
 
-    public function testRequiredFields()
+    public function testRequiredFields(): void
     {
         $taskValidator = new TaskValidator($this->container);
 
@@ -39,7 +39,7 @@ class TaskValidatorTest extends Base
         $this->assertFalse($result[0]);
     }
 
-    public function testRangeFields()
+    public function testRangeFields(): void
     {
         $taskValidator = new TaskValidator($this->container);
 
@@ -59,7 +59,7 @@ class TaskValidatorTest extends Base
         $this->assertFalse($result[0]);
     }
 
-    public function testSwimlaneIdField()
+    public function testSwimlaneIdField(): void
     {
         $taskValidator = new TaskValidator($this->container);
 
@@ -70,7 +70,7 @@ class TaskValidatorTest extends Base
         $this->assertFalse($result[0]);
     }
 
-    public function testStartAndDueDateFields()
+    public function testStartAndDueDateFields(): void
     {
         $taskValidator = new TaskValidator($this->container);
 
@@ -130,7 +130,7 @@ class TaskValidatorTest extends Base
         $this->assertFalse($result[0]);
     }
 
-    public function testValidateAssignee()
+    public function testValidateAssignee(): void
     {
         $taskValidator = new TaskValidator($this->container);
         $projectModel = new ProjectModel($this->container);

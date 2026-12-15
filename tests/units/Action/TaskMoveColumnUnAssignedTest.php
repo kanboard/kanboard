@@ -12,7 +12,7 @@ use Kanboard\Action\TaskMoveColumnUnAssigned;
 
 class TaskMoveColumnUnAssignedTest extends Base
 {
-    public function testSuccess()
+    public function testSuccess(): void
     {
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
@@ -46,7 +46,7 @@ class TaskMoveColumnUnAssignedTest extends Base
         $this->assertEquals(2, $task['column_id']);
     }
 
-    public function testWithWrongColumn()
+    public function testWithWrongColumn(): void
     {
         $projectModel = new ProjectModel($this->container);
 
@@ -70,7 +70,7 @@ class TaskMoveColumnUnAssignedTest extends Base
         $this->assertFalse($action->execute($event, TaskModel::EVENT_ASSIGNEE_CHANGE));
     }
 
-    public function testWithWrongUser()
+    public function testWithWrongUser(): void
     {
         $projectModel = new ProjectModel($this->container);
 

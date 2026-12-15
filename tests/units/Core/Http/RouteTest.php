@@ -8,7 +8,7 @@ use Kanboard\Core\Http\Router;
 
 class RouteTest extends Base
 {
-    public function testFindParams()
+    public function testFindParams(): void
     {
         $route = new Route($this->container);
         $route->enable();
@@ -18,7 +18,7 @@ class RouteTest extends Base
         $this->assertEquals(['p1' => true], $route->findParams(['something', ':p1', 'something else']));
     }
 
-    public function testFindRoute()
+    public function testFindRoute(): void
     {
         $route = new Route($this->container);
         $route->enable();
@@ -66,7 +66,7 @@ class RouteTest extends Base
         $this->assertEquals('modified:">=2023-04-01"', $this->container['request']->getStringParam('query'));
     }
 
-    public function testFindUrl()
+    public function testFindUrl(): void
     {
         $route = new Route($this->container);
         $route->enable();

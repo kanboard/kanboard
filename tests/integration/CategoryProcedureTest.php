@@ -7,7 +7,7 @@ class CategoryProcedureTest extends BaseProcedureTest
     protected $projectName = 'My project to test categories';
     private $categoryId = 0;
 
-    public function testAll()
+    public function testAll(): void
     {
         $this->assertCreateTeamProject();
         $this->assertCreateCategory();
@@ -18,7 +18,7 @@ class CategoryProcedureTest extends BaseProcedureTest
         $this->assertRemoveCategory();
     }
 
-    public function assertCreateCategory()
+    public function assertCreateCategory(): void
     {
         $this->categoryId = $this->app->createCategory([
             'name' => 'Category',
@@ -28,7 +28,7 @@ class CategoryProcedureTest extends BaseProcedureTest
         $this->assertNotFalse($this->categoryId);
     }
 
-    public function assertThatCategoriesAreUnique()
+    public function assertThatCategoriesAreUnique(): void
     {
         $this->assertFalse($this->app->execute('createCategory', [
             'name' => 'Category',
@@ -36,7 +36,7 @@ class CategoryProcedureTest extends BaseProcedureTest
         ]));
     }
 
-    public function assertGetCategory()
+    public function assertGetCategory(): void
     {
         $category = $this->app->getCategory($this->categoryId);
 
@@ -46,7 +46,7 @@ class CategoryProcedureTest extends BaseProcedureTest
         $this->assertEquals($this->projectId, $category['project_id']);
     }
 
-    public function assertGetAllCategories()
+    public function assertGetAllCategories(): void
     {
         $categories = $this->app->getAllCategories($this->projectId);
 
@@ -56,7 +56,7 @@ class CategoryProcedureTest extends BaseProcedureTest
         $this->assertEquals($this->projectId, $categories[0]['project_id']);
     }
 
-    public function assertCategoryUpdate()
+    public function assertCategoryUpdate(): void
     {
         $this->assertTrue($this->app->execute('updateCategory', [
             'id' => $this->categoryId,
@@ -67,7 +67,7 @@ class CategoryProcedureTest extends BaseProcedureTest
         $this->assertEquals('Renamed category', $category['name']);
     }
 
-    public function assertRemoveCategory()
+    public function assertRemoveCategory(): void
     {
         $this->assertTrue($this->app->removeCategory($this->categoryId));
         $this->assertFalse($this->app->removeCategory($this->categoryId));

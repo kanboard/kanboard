@@ -7,7 +7,7 @@ use Kanboard\Core\Session\FlashMessage;
 
 class FlashMessageTest extends Base
 {
-    public function testMessage()
+    public function testMessage(): void
     {
         $flash = new FlashMessage($this->container);
 

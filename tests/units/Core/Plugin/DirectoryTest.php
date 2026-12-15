@@ -19,7 +19,7 @@ class DirectoryTest extends Base
             ->getMock();
     }
 
-    public function testIsCompatible()
+    public function testIsCompatible(): void
     {
         $pluginDirectory = new Directory($this->container);
         $this->assertFalse($pluginDirectory->isCompatible(['compatible_version' => '1.0.29'], '1.0.28'));
@@ -32,7 +32,7 @@ class DirectoryTest extends Base
         $this->assertFalse($pluginDirectory->isCompatible(['compatible_version' => '>1.0.32'], '1.0.32'));
     }
 
-    public function testGetAvailablePlugins()
+    public function testGetAvailablePlugins(): void
     {
         $plugins = [
             [
@@ -60,7 +60,7 @@ class DirectoryTest extends Base
         $this->assertEquals('Plugin A', $availablePlugins[0]['title']);
     }
 
-    public function testIsAvailableArchiveUrl()
+    public function testIsAvailableArchiveUrl(): void
     {
         $plugins = [
             'PluginA' => [

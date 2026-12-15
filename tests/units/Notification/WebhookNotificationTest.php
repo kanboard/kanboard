@@ -37,7 +37,7 @@ class WebhookNotificationTest extends Base
             ->method('postJson');
     }
 
-    public function testTaskCreation()
+    public function testTaskCreation(): void
     {
         $configModel = new ConfigModel($this->container);
         $projectModel = new ProjectModel($this->container);
@@ -56,7 +56,7 @@ class WebhookNotificationTest extends Base
         $this->assertNotFalse($taskCreationModel->create(['project_id' => $projectId, 'title' => 'test']));
     }
 
-    public function testWebhookBlockedForPrivateNetwork()
+    public function testWebhookBlockedForPrivateNetwork(): void
     {
         $configModel = new ConfigModel($this->container);
         $projectModel = new ProjectModel($this->container);
@@ -86,7 +86,7 @@ class WebhookNotificationTest extends Base
         $this->assertNotFalse($taskCreationModel->create(['project_id' => $projectId, 'title' => 'test']));
     }
 
-    public function testWebhookDisablesRedirects()
+    public function testWebhookDisablesRedirects(): void
     {
         $configModel = new ConfigModel($this->container);
         $projectModel = new ProjectModel($this->container);

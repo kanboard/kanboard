@@ -16,7 +16,7 @@ use Kanboard\Subscriber\NotificationSubscriber;
 
 class NotificationModelTest extends Base
 {
-    public function testGetTitle()
+    public function testGetTitle(): void
     {
         $notificationModel = new NotificationModel($this->container);
         $projectModel = new ProjectModel($this->container);
@@ -59,7 +59,7 @@ class NotificationModelTest extends Base
         $this->assertNotEmpty($notificationModel->getTitleWithoutAuthor('unknown', []));
     }
 
-    public function testGetTaskIdFromEvent()
+    public function testGetTaskIdFromEvent(): void
     {
         $notificationModel = new NotificationModel($this->container);
         $projectModel = new ProjectModel($this->container);

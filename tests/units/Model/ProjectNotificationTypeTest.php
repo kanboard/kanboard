@@ -8,7 +8,7 @@ use Kanboard\Model\ProjectNotificationTypeModel;
 
 class ProjectNotificationTypeTest extends Base
 {
-    public function testGetTypes()
+    public function testGetTypes(): void
     {
         $nt = new ProjectNotificationTypeModel($this->container);
         $this->assertEmpty($nt->getTypes());
@@ -21,7 +21,7 @@ class ProjectNotificationTypeTest extends Base
         $this->assertEquals(['baz'], $nt->getHiddenTypes());
     }
 
-    public function testGetSelectedTypes()
+    public function testGetSelectedTypes(): void
     {
         $nt = new ProjectNotificationTypeModel($this->container);
         $p = new ProjectModel($this->container);

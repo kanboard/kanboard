@@ -13,14 +13,14 @@ use KanboardTests\units\Base;
 
 class UserAjaxControllerTest extends Base
 {
-    public function testMentionWithProjectId()
+    public function testMentionWithProjectId(): void
     {
         $this->createProject();
 
         $this->assertSame(['alice'], $this->getMentionedUsernames('1'));
     }
 
-    public function testMentionWithNonCanonicalProjectId()
+    public function testMentionWithNonCanonicalProjectId(): void
     {
         $this->createProject();
 

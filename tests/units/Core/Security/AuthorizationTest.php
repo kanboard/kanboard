@@ -9,7 +9,7 @@ use Kanboard\Core\Security\Authorization;
 
 class AuthorizationTest extends Base
 {
-    public function testIsAllowed()
+    public function testIsAllowed(): void
     {
         $acl = new AccessMap;
         $acl->setDefaultRole(Role::APP_USER);

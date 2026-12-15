@@ -7,14 +7,14 @@ use Kanboard\Helper\TaskHelper;
 
 class TaskHelperTest extends Base
 {
-    public function testSelectPriority()
+    public function testSelectPriority(): void
     {
         $helper = new TaskHelper($this->container);
         $this->assertNotEmpty($helper->renderPriorityField(['priority_end' => '1', 'priority_start' => '5', 'priority_default' => '2'], []));
         $this->assertNotEmpty($helper->renderPriorityField(['priority_end' => '3', 'priority_start' => '1', 'priority_default' => '2'], []));
     }
 
-    public function testFormatPriority()
+    public function testFormatPriority(): void
     {
         $helper = new TaskHelper($this->container);
 
@@ -29,7 +29,7 @@ class TaskHelperTest extends Base
         );
     }
 
-    public function testRenderReference()
+    public function testRenderReference(): void
     {
         $helper = new TaskHelper($this->container);
 

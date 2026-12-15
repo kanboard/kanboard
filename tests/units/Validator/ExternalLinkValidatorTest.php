@@ -7,7 +7,7 @@ use Kanboard\Validator\ExternalLinkValidator;
 
 class ExternalLinkValidatorTest extends Base
 {
-    public function testValidateCreation()
+    public function testValidateCreation(): void
     {
         $externalLinkValidator = new ExternalLinkValidator($this->container);
 
@@ -48,7 +48,7 @@ class ExternalLinkValidatorTest extends Base
         $this->assertTrue($result[0]);
     }
 
-    public function testValidateModification()
+    public function testValidateModification(): void
     {
         $validator = new ExternalLinkValidator($this->container);
 

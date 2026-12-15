@@ -7,7 +7,7 @@ use Kanboard\Core\Event\EventManager;
 
 class EventManagerTest extends Base
 {
-    public function testAddEvent()
+    public function testAddEvent(): void
     {
         $eventManager = new EventManager;
         $eventManager->register('my.event', 'My Event');

@@ -7,7 +7,7 @@ use Kanboard\Core\Security\Captcha;
 
 class CaptchaTest extends Base
 {
-    public function testGeneratePhrase()
+    public function testGeneratePhrase(): void
     {
         $captcha = new Captcha;
 
@@ -19,7 +19,7 @@ class CaptchaTest extends Base
         $this->assertNotSame($captcha->generatePhrase(32), $captcha->generatePhrase(32));
     }
 
-    public function testComparePhrases()
+    public function testComparePhrases(): void
     {
         $captcha = new Captcha;
 
@@ -35,7 +35,7 @@ class CaptchaTest extends Base
         $this->assertFalse($captcha->comparePhrases('', ''));
     }
 
-    public function testRender()
+    public function testRender(): void
     {
         $captcha = new Captcha;
         $data = $captcha->render($captcha->generatePhrase());
@@ -48,7 +48,7 @@ class CaptchaTest extends Base
         $this->assertSame('image/jpeg', $info['mime']);
     }
 
-    public function testRenderWithCustomSize()
+    public function testRenderWithCustomSize(): void
     {
         $captcha = new Captcha(200, 60);
         $info = getimagesizefromstring($captcha->render('abcde'));
@@ -57,7 +57,7 @@ class CaptchaTest extends Base
         $this->assertSame(60, $info[1]);
     }
 
-    public function testRenderWithEmptyPhrase()
+    public function testRenderWithEmptyPhrase(): void
     {
         $info = getimagesizefromstring((new Captcha)->render(''));
 

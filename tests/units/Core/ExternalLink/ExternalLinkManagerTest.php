@@ -9,7 +9,7 @@ use Kanboard\ExternalLink\AttachmentLinkProvider;
 
 class ExternalLinkManagerTest extends Base
 {
-    public function testRegister()
+    public function testRegister(): void
     {
         $externalLinkManager = new ExternalLinkManager($this->container);
         $webLinkProvider = new WebLinkProvider($this->container);
@@ -22,7 +22,7 @@ class ExternalLinkManagerTest extends Base
         $this->assertInstanceOf($attachmentLinkProvider::class, $externalLinkManager->getProvider($attachmentLinkProvider->getType()));
     }
 
-    public function testGetProviderNotFound()
+    public function testGetProviderNotFound(): void
     {
         $externalLinkManager = new ExternalLinkManager($this->container);
 
@@ -30,7 +30,7 @@ class ExternalLinkManagerTest extends Base
         $externalLinkManager->getProvider('not found');
     }
 
-    public function testGetTypes()
+    public function testGetTypes(): void
     {
         $externalLinkManager = new ExternalLinkManager($this->container);
         $webLinkProvider = new WebLinkProvider($this->container);
@@ -47,7 +47,7 @@ class ExternalLinkManagerTest extends Base
         );
     }
 
-    public function testGetDependencyLabel()
+    public function testGetDependencyLabel(): void
     {
         $externalLinkManager = new ExternalLinkManager($this->container);
         $webLinkProvider = new WebLinkProvider($this->container);
@@ -60,7 +60,7 @@ class ExternalLinkManagerTest extends Base
         $this->assertSame('custom', $externalLinkManager->getDependencyLabel($webLinkProvider->getType(), 'custom'));
     }
 
-    public function testFindProviderNotFound()
+    public function testFindProviderNotFound(): void
     {
         $externalLinkManager = new ExternalLinkManager($this->container);
         $webLinkProvider = new WebLinkProvider($this->container);
@@ -73,7 +73,7 @@ class ExternalLinkManagerTest extends Base
         $externalLinkManager->find();
     }
 
-    public function testFindProvider()
+    public function testFindProvider(): void
     {
         $externalLinkManager = new ExternalLinkManager($this->container);
         $webLinkProvider = new WebLinkProvider($this->container);
@@ -89,7 +89,7 @@ class ExternalLinkManagerTest extends Base
         $this->assertSame($attachmentLinkProvider, $externalLinkManager->find());
     }
 
-    public function testFindProviderWithSelectedType()
+    public function testFindProviderWithSelectedType(): void
     {
         $externalLinkManager = new ExternalLinkManager($this->container);
         $webLinkProvider = new WebLinkProvider($this->container);
@@ -105,7 +105,7 @@ class ExternalLinkManagerTest extends Base
         $this->assertSame($attachmentLinkProvider, $externalLinkManager->find());
     }
 
-    public function testFindProviderWithSelectedTypeNotFound()
+    public function testFindProviderWithSelectedTypeNotFound(): void
     {
         $externalLinkManager = new ExternalLinkManager($this->container);
         $webLinkProvider = new WebLinkProvider($this->container);

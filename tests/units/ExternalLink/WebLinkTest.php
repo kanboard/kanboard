@@ -34,7 +34,7 @@ class WebLinkTest extends Base
             ->method('get');
     }
 
-    public function testGetTitleFromHtml()
+    public function testGetTitleFromHtml(): void
     {
         $url = 'https://kanboard.org/something';
         $title = 'My title';
@@ -53,7 +53,7 @@ class WebLinkTest extends Base
         $this->assertEquals($title, $webLink->getTitle());
     }
 
-    public function testGetTitleFromUrl()
+    public function testGetTitleFromUrl(): void
     {
         $url = 'https://kanboard.org/something';
         $html = '<!DOCTYPE html><html><head></head><body>Test</body></html>';
@@ -71,7 +71,7 @@ class WebLinkTest extends Base
         $this->assertEquals('kanboard.org/something', $webLink->getTitle());
     }
 
-    public function testGetTitleFromPrivateNetworkUrl()
+    public function testGetTitleFromPrivateNetworkUrl(): void
     {
         $this->container['blockedHttpClient']
             ->expects($this->never())

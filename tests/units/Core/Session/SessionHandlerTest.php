@@ -7,7 +7,7 @@ use Kanboard\Core\Session\SessionHandler;
 
 class SessionHandlerTest extends Base
 {
-    public function testWriteCreatesSession()
+    public function testWriteCreatesSession(): void
     {
         $handler = new SessionHandler($this->container['db']);
         $data = serialize(['SomeKey' => 'SomeValue']);
@@ -18,7 +18,7 @@ class SessionHandlerTest extends Base
         $this->assertEquals(1, $this->container['db']->table(SessionHandler::TABLE)->count());
     }
 
-    public function testWriteUpdatesSession()
+    public function testWriteUpdatesSession(): void
     {
         $handler = new SessionHandler($this->container['db']);
         $this->assertTrue($handler->write('SecondSessionId', serialize(['SomeKey' => 'SomeValue'])));
@@ -34,7 +34,7 @@ class SessionHandlerTest extends Base
         $this->assertEquals(1, $this->container['db']->table(SessionHandler::TABLE)->count());
     }
 
-    public function testWriteLeavesOtherSessionsAlone()
+    public function testWriteLeavesOtherSessionsAlone(): void
     {
         $handler = new SessionHandler($this->container['db']);
         $first = serialize(['testkey' => '1']);
@@ -47,7 +47,7 @@ class SessionHandlerTest extends Base
         $this->assertSame($second, $handler->read('s2'));
     }
 
-    public function testCreateSidReturnsRandomIds()
+    public function testCreateSidReturnsRandomIds(): void
     {
         $handler = new SessionHandler($this->container['db']);
         $first = $handler->create_sid();
@@ -56,7 +56,7 @@ class SessionHandlerTest extends Base
         $this->assertNotSame($first, $handler->create_sid());
     }
 
-    public function testValidateId()
+    public function testValidateId(): void
     {
         $handler = new SessionHandler($this->container['db']);
         $this->assertFalse($handler->validateId('UnknownSessionId'));
@@ -68,7 +68,7 @@ class SessionHandlerTest extends Base
         $this->assertFalse($handler->validateId('ValidSessionId'));
     }
 
-    public function testUpdateTimestampExtendsSession()
+    public function testUpdateTimestampExtendsSession(): void
     {
         $handler = new SessionHandler($this->container['db']);
         $data = serialize(['SomeKey' => 'SomeValue']);

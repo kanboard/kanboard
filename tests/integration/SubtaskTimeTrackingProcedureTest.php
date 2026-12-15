@@ -6,7 +6,7 @@ class SubtaskTimeTrackingProcedureTest extends BaseProcedureTest
 {
     protected $projectName = 'My project to test subtask time tracking';
 
-    public function testAll()
+    public function testAll(): void
     {
         $this->assertCreateTeamProject();
         $this->assertCreateTask();
@@ -19,27 +19,27 @@ class SubtaskTimeTrackingProcedureTest extends BaseProcedureTest
         $this->assertGetSubtaskTimeSpent();
     }
 
-    public function assertHasNoTimer()
+    public function assertHasNoTimer(): void
     {
         $this->assertFalse($this->app->hasSubtaskTimer($this->subtaskId, $this->userUserId));
     }
 
-    public function assertHasTimer()
+    public function assertHasTimer(): void
     {
         $this->assertTrue($this->app->hasSubtaskTimer($this->subtaskId, $this->userUserId));
     }
 
-    public function assertStartTimer()
+    public function assertStartTimer(): void
     {
         $this->assertTrue($this->app->setSubtaskStartTime($this->subtaskId, $this->userUserId));
     }
 
-    public function assertStopTimer()
+    public function assertStopTimer(): void
     {
         $this->assertTrue($this->app->setSubtaskEndTime($this->subtaskId, $this->userUserId));
     }
 
-    public function assertGetSubtaskTimeSpent()
+    public function assertGetSubtaskTimeSpent(): void
     {
         $this->assertEquals(0, $this->app->getSubtaskTimeSpent($this->subtaskId, $this->userUserId));
     }

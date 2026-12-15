@@ -11,7 +11,7 @@ use Kanboard\Pagination\TaskPagination;
 
 class TaskPaginationTest extends Base
 {
-    public function testDashboardPagination()
+    public function testDashboardPagination(): void
     {
         $taskCreationModel = new TaskCreationModel($this->container);
         $projectModel = new ProjectModel($this->container);
@@ -30,7 +30,7 @@ class TaskPaginationTest extends Base
         $this->assertCount(1, $taskPagination->getDashboardPaginator(1, 'tasks', 5)->setOrder(TaskModel::TABLE.'.date_due')->getCollection());
     }
 
-    public function testTaskPaginationTotal()
+    public function testTaskPaginationTotal(): void
     {
 
         $taskCreationModel = new TaskCreationModel($this->container);
@@ -46,7 +46,7 @@ class TaskPaginationTest extends Base
         $this->assertEquals($numTasks, $taskPaginationTotal->getDashboardPaginator(0, 'tasks', 5)->getTotal());
     }
 
-    public function testTaskPaginationPaging()
+    public function testTaskPaginationPaging(): void
     {
 
         $taskCreationModel = new TaskCreationModel($this->container);

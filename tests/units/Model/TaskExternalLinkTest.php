@@ -11,7 +11,7 @@ use Kanboard\ExternalLink\WebLinkProvider;
 
 class TaskExternalLinkTest extends Base
 {
-    public function testCreate()
+    public function testCreate(): void
     {
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
@@ -32,7 +32,7 @@ class TaskExternalLinkTest extends Base
         $this->assertEqualsWithDelta(time(), $link['date_creation'], 2, '');
     }
 
-    public function testCreateWithUserSession()
+    public function testCreateWithUserSession(): void
     {
         $_SESSION['user'] = ['id' => 1];
 
@@ -55,7 +55,7 @@ class TaskExternalLinkTest extends Base
         $this->assertEqualsWithDelta(time(), $link['date_creation'], 2, '');
     }
 
-    public function testModification()
+    public function testModification(): void
     {
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
@@ -75,7 +75,7 @@ class TaskExternalLinkTest extends Base
         $this->assertEqualsWithDelta(time(), $link['date_modification'], 2, '');
     }
 
-    public function testRemove()
+    public function testRemove(): void
     {
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
@@ -91,7 +91,7 @@ class TaskExternalLinkTest extends Base
         $this->assertEmpty($taskExternalLinkModel->getById(1));
     }
 
-    public function testGetAll()
+    public function testGetAll(): void
     {
         $_SESSION['user'] = ['id' => 1];
         $this->container['externalLinkManager'] = new ExternalLinkManager($this->container);

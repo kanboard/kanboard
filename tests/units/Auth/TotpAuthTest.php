@@ -7,13 +7,13 @@ use Kanboard\Auth\TotpAuth;
 
 class TotpAuthTest extends Base
 {
-    public function testGetName()
+    public function testGetName(): void
     {
         $provider = new TotpAuth($this->container);
         $this->assertEquals('Time-based One-time Password Algorithm', $provider->getName());
     }
 
-    public function testGetSecret()
+    public function testGetSecret(): void
     {
         $provider = new TotpAuth($this->container);
         $this->assertEmpty($provider->getSecret());
@@ -26,14 +26,14 @@ class TotpAuthTest extends Base
         $this->assertEquals($secret, $provider->getSecret());
     }
 
-    public function testSetSecret()
+    public function testSetSecret(): void
     {
         $provider = new TotpAuth($this->container);
         $provider->setSecret('mySecret');
         $this->assertEquals('mySecret', $provider->getSecret());
     }
 
-    public function testGetUrl()
+    public function testGetUrl(): void
     {
         $provider = new TotpAuth($this->container);
 
@@ -43,7 +43,7 @@ class TotpAuthTest extends Base
         $this->assertEquals('otpauth://totp/me?secret=mySecret&issuer=Kanboard', $provider->getKeyUrl('me'));
     }
 
-    public function testAuthentication()
+    public function testAuthentication(): void
     {
         $provider = new TotpAuth($this->container);
 

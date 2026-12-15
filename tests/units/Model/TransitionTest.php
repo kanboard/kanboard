@@ -9,7 +9,7 @@ use Kanboard\Model\ProjectModel;
 
 class TransitionTest extends Base
 {
-    public function testSave()
+    public function testSave(): void
     {
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
@@ -39,7 +39,7 @@ class TransitionTest extends Base
         $this->assertEquals(3600, $transitions[0]['time_spent']);
     }
 
-    public function testGetTimeSpentByTask()
+    public function testGetTimeSpentByTask(): void
     {
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
@@ -76,7 +76,7 @@ class TransitionTest extends Base
         $this->assertEquals($expected, $transitionModel->getTimeSpentByTask(1));
     }
 
-    public function testGetAllByProject()
+    public function testGetAllByProject(): void
     {
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);

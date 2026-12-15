@@ -11,7 +11,7 @@ use Kanboard\Pagination\ProjectPagination;
 
 class ProjectPaginationTest extends Base
 {
-    public function testDashboardPagination()
+    public function testDashboardPagination(): void
     {
         $projectModel = new ProjectModel($this->container);
         $projectUserRoleModel = new ProjectUserRoleModel($this->container);

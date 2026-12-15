@@ -10,14 +10,14 @@ use Kanboard\Model\TaskCreationModel;
 
 class CommentEventBuilderTest extends Base
 {
-    public function testWithMissingComment()
+    public function testWithMissingComment(): void
     {
         $commentEventBuilder = new CommentEventBuilder($this->container);
         $commentEventBuilder->withCommentId(42);
         $this->assertNull($commentEventBuilder->buildEvent());
     }
 
-    public function testBuild()
+    public function testBuild(): void
     {
         $commentModel = new CommentModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);

@@ -24,7 +24,7 @@ class AuthSubscriberTest extends Base
         );
     }
 
-    public function testAfterLoginResetsFailedLoginWithoutTwoFactor()
+    public function testAfterLoginResetsFailedLoginWithoutTwoFactor(): void
     {
         $this->container['userLockingModel']->incrementFailedLogin('admin');
         $this->container['userLockingModel']->lock('admin');
@@ -37,7 +37,7 @@ class AuthSubscriberTest extends Base
         $this->assertFalse($this->container['userLockingModel']->isLocked('admin'));
     }
 
-    public function testAfterLoginKeepsFailedLoginWhileTwoFactorIsPending()
+    public function testAfterLoginKeepsFailedLoginWhileTwoFactorIsPending(): void
     {
         $this->enableTwoFactor();
         $this->container['userLockingModel']->incrementFailedLogin('admin');
@@ -53,7 +53,7 @@ class AuthSubscriberTest extends Base
         $this->assertFalse($this->container['userSession']->isPostAuthenticationValidated());
     }
 
-    public function testAfterLoginResetsFailedLoginWithRememberMe()
+    public function testAfterLoginResetsFailedLoginWithRememberMe(): void
     {
         $this->enableTwoFactor();
         $this->container['userLockingModel']->incrementFailedLogin('admin');
@@ -66,7 +66,7 @@ class AuthSubscriberTest extends Base
         $this->assertTrue($this->container['userSession']->isPostAuthenticationValidated());
     }
 
-    public function testOnLoginFailureLocksAccountAfterTooManyAttempts()
+    public function testOnLoginFailureLocksAccountAfterTooManyAttempts(): void
     {
         $subscriber = new AuthSubscriber($this->container);
 

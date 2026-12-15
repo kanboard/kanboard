@@ -10,7 +10,7 @@ use Kanboard\Model\ProjectModel;
 
 class TaskModelTest extends Base
 {
-    public function testRemove()
+    public function testRemove(): void
     {
         $taskModel = new TaskModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
@@ -23,14 +23,14 @@ class TaskModelTest extends Base
         $this->assertFalse($taskModel->remove(1234));
     }
 
-    public function testGetTaskIdFromText()
+    public function testGetTaskIdFromText(): void
     {
         $taskModel = new TaskModel($this->container);
         $this->assertEquals(123, $taskModel->getTaskIdFromText('My task #123'));
         $this->assertEquals(0, $taskModel->getTaskIdFromText('My task 123'));
     }
 
-    public function testHasValidProjectReferences()
+    public function testHasValidProjectReferences(): void
     {
         $taskModel = new TaskModel($this->container);
         $projectModel = new ProjectModel($this->container);

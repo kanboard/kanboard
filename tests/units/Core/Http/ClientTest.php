@@ -35,7 +35,7 @@ class ClientTest extends Base
         return (new ReflectionMethod($client, $name))->invokeArgs($client, $arguments);
     }
 
-    public function testGetCanDisableRedirects()
+    public function testGetCanDisableRedirects(): void
     {
         $client = $this
             ->getMockBuilder('\Kanboard\Core\Http\Client')
@@ -55,7 +55,7 @@ class ClientTest extends Base
         );
     }
 
-    public function testIsPrivateIpAddressWithPrivateIPv4()
+    public function testIsPrivateIpAddressWithPrivateIPv4(): void
     {
         $client = new Client($this->container);
 
@@ -65,7 +65,7 @@ class ClientTest extends Base
         $this->assertTrue($client->isPrivateIpAddress('127.0.0.1'));
     }
 
-    public function testIsPrivateIpAddressWithPrivateIPv6()
+    public function testIsPrivateIpAddressWithPrivateIPv6(): void
     {
         $client = new Client($this->container);
 
@@ -73,7 +73,7 @@ class ClientTest extends Base
         $this->assertTrue($client->isPrivateIpAddress('fd12:3456:789a:1::1'));
     }
 
-    public function testIsPrivateIpAddressWithPublicAndInvalidValues()
+    public function testIsPrivateIpAddressWithPublicAndInvalidValues(): void
     {
         $client = new Client($this->container);
 
@@ -83,7 +83,7 @@ class ClientTest extends Base
         $this->assertFalse($client->isPrivateIpAddress(''));
     }
 
-    public function testIsPublicIpAddressWithNonPublicAddresses()
+    public function testIsPublicIpAddressWithNonPublicAddresses(): void
     {
         $client = new Client($this->container);
 
@@ -108,7 +108,7 @@ class ClientTest extends Base
         }
     }
 
-    public function testIsPublicIpAddressWithPublicAddresses()
+    public function testIsPublicIpAddressWithPublicAddresses(): void
     {
         $client = new Client($this->container);
 
@@ -124,7 +124,7 @@ class ClientTest extends Base
         }
     }
 
-    public function testResolvePublicIpAddressRejectsNonPublicHosts()
+    public function testResolvePublicIpAddressRejectsNonPublicHosts(): void
     {
         $client = new Client($this->container);
 
@@ -146,7 +146,7 @@ class ClientTest extends Base
         }
     }
 
-    public function testResolvePublicIpAddressRejectsAlternativeNotationsWithoutResolving()
+    public function testResolvePublicIpAddressRejectsAlternativeNotationsWithoutResolving(): void
     {
         $client = $this
             ->getMockBuilder('\Kanboard\Core\Http\Client')
@@ -169,7 +169,7 @@ class ClientTest extends Base
         }
     }
 
-    public function testResolvePublicIpAddressRejectsUnsupportedUrls()
+    public function testResolvePublicIpAddressRejectsUnsupportedUrls(): void
     {
         $client = new Client($this->container);
 
@@ -180,7 +180,7 @@ class ClientTest extends Base
         }
     }
 
-    public function testResolvePublicIpAddressWithPublicIpLiterals()
+    public function testResolvePublicIpAddressWithPublicIpLiterals(): void
     {
         $client = new Client($this->container);
 
@@ -188,25 +188,25 @@ class ClientTest extends Base
         $this->assertSame('2606:4700::1111', $client->resolvePublicIpAddress('https://[2606:4700::1111]:8443/'));
     }
 
-    public function testResolvePublicIpAddressWithHostname()
+    public function testResolvePublicIpAddressWithHostname(): void
     {
         $client = $this->getClientWithResolver(['93.184.215.14', '2606:2800:21f:cb07:6820:80da:af6b:8b2c'], 'example.org');
 
         $this->assertSame('93.184.215.14', $client->resolvePublicIpAddress('https://Example.ORG./path'));
     }
 
-    public function testResolvePublicIpAddressRejectsHostnameWithAnyNonPublicAddress()
+    public function testResolvePublicIpAddressRejectsHostnameWithAnyNonPublicAddress(): void
     {
         $this->assertNull($this->getClientWithResolver(['93.184.215.14', '10.0.0.1'])->resolvePublicIpAddress('https://example.org/'));
         $this->assertNull($this->getClientWithResolver(['2606:4700::1111', '::ffff:127.0.0.1'])->resolvePublicIpAddress('https://example.org/'));
     }
 
-    public function testResolvePublicIpAddressRejectsUnresolvableHostname()
+    public function testResolvePublicIpAddressRejectsUnresolvableHostname(): void
     {
         $this->assertNull($this->getClientWithResolver([])->resolvePublicIpAddress('https://example.invalid/'));
     }
 
-    public function testIsPrivateUrlWithPrivateHostnames()
+    public function testIsPrivateUrlWithPrivateHostnames(): void
     {
         $client = new Client($this->container);
 
@@ -218,7 +218,7 @@ class ClientTest extends Base
         $this->assertTrue($client->isPrivateURL('http://127.0.0.1.:9000/'));
     }
 
-    public function testIsPrivateUrlWithPublicAddresses()
+    public function testIsPrivateUrlWithPublicAddresses(): void
     {
         $client = new Client($this->container);
         $this->assertFalse($client->isPrivateURL('http://8.8.8.8/data'));
@@ -227,7 +227,7 @@ class ClientTest extends Base
         $this->assertFalse($client->isPrivateURL('https://ipv6.google.com/test'));
     }
 
-    public function testIsPrivateUrlWithUnsupportedScheme()
+    public function testIsPrivateUrlWithUnsupportedScheme(): void
     {
         $client = new Client($this->container);
 
@@ -235,7 +235,7 @@ class ClientTest extends Base
         $this->assertFalse($client->isPrivateURL('mailto:test@example.com'));
     }
 
-    public function testWithPrivateNetworksBlockedReturnsNewInstance()
+    public function testWithPrivateNetworksBlockedReturnsNewInstance(): void
     {
         $client = new Client($this->container);
         $blockedClient = $client->withPrivateNetworksBlocked();
@@ -244,7 +244,7 @@ class ClientTest extends Base
         $this->assertNotSame($client, $blockedClient);
     }
 
-    public function testBlockedClientRefusesNonPublicAddresses()
+    public function testBlockedClientRefusesNonPublicAddresses(): void
     {
         $this->container['logger'] = new NullLogger();
         $client = (new Client($this->container))->withPrivateNetworksBlocked();
@@ -257,7 +257,7 @@ class ClientTest extends Base
         $client->get('http://[::1]:9/', [], true);
     }
 
-    public function testBlockedClientRefusesUnresolvableHostname()
+    public function testBlockedClientRefusesUnresolvableHostname(): void
     {
         $this->container['logger'] = new NullLogger();
         $client = $this->getClientWithResolver([])->withPrivateNetworksBlocked();
@@ -267,7 +267,7 @@ class ClientTest extends Base
         $client->get('https://example.invalid/', [], true);
     }
 
-    public function testBlockedClientKeepsFlagForAsyncRequests()
+    public function testBlockedClientKeepsFlagForAsyncRequests(): void
     {
         $this->container['queueManager'] = $this
             ->getMockBuilder('\Kanboard\Core\Queue\QueueManager')
@@ -288,14 +288,14 @@ class ClientTest extends Base
         $client->postFormAsync('https://example.org/', ['key' => 'value']);
     }
 
-    public function testBackendMatchesEnvironment()
+    public function testBackendMatchesEnvironment(): void
     {
         $expected = function_exists('curl_version') && HTTP_CLIENT_BACKEND !== 'socket' ? 'cURL' : 'socket';
 
         $this->assertSame($expected, Client::backend());
     }
 
-    public function testSelectBackend()
+    public function testSelectBackend(): void
     {
         $client = new Client($this->container);
 
@@ -314,7 +314,7 @@ class ClientTest extends Base
         $this->assertSame('cURL', $this->invokePrivateMethod($client, 'selectBackend', ['', true]));
     }
 
-    public function testCurlConnectToPinsIpAddress()
+    public function testCurlConnectToPinsIpAddress(): void
     {
         $client = new Client($this->container);
 
@@ -322,7 +322,7 @@ class ClientTest extends Base
         $this->assertSame('::[2606:4700::1111]:', $this->invokePrivateMethod($client, 'getCurlConnectTo', ['2606:4700::1111']));
     }
 
-    public function testPinnedSocketRequestKeepsOriginalHost()
+    public function testPinnedSocketRequestKeepsOriginalHost(): void
     {
         $client = new Client($this->container);
 

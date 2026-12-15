@@ -10,7 +10,7 @@ use Kanboard\Model\ProjectModel;
 
 class TransitionExportTest extends Base
 {
-    public function testExport()
+    public function testExport(): void
     {
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);

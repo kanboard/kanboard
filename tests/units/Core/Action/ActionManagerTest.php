@@ -16,7 +16,7 @@ use Kanboard\Core\Security\Role;
 
 class ActionManagerTest extends Base
 {
-    public function testRegister()
+    public function testRegister(): void
     {
         $actionManager = new ActionManager($this->container);
         $actionTaskClose = new TaskClose($this->container);
@@ -25,14 +25,14 @@ class ActionManagerTest extends Base
         $this->assertInstanceOf($actionTaskClose::class, $actionManager->getAction($actionTaskClose->getName()));
     }
 
-    public function testGetActionNotFound()
+    public function testGetActionNotFound(): void
     {
         $this->expectException('RuntimeException', 'Automatic Action Not Found: foobar');
         $actionManager = new ActionManager($this->container);
         $actionManager->getAction('foobar');
     }
 
-    public function testGetAvailableActions()
+    public function testGetAvailableActions(): void
     {
         $actionManager = new ActionManager($this->container);
         $actionTaskClose1 = new TaskCloseColumn($this->container);
@@ -52,7 +52,7 @@ class ActionManagerTest extends Base
         $this->assertNotEmpty($actions[$actionTaskUpdateStartDate->getName()]);
     }
 
-    public function testGetAvailableParameters()
+    public function testGetAvailableParameters(): void
     {
         $actionManager = new ActionManager($this->container);
 
@@ -72,7 +72,7 @@ class ActionManagerTest extends Base
         $this->assertNotEmpty($params['\Kanboard\Action\TaskUpdateStartDate']['column_id']);
     }
 
-    public function testGetCompatibleEvents()
+    public function testGetCompatibleEvents(): void
     {
         $actionTaskAssignColorColumn = new TaskAssignColorColumn($this->container);
         $actionManager = new ActionManager($this->container);
@@ -86,7 +86,7 @@ class ActionManagerTest extends Base
         $this->assertNotEmpty($events[TaskModel::EVENT_MOVE_COLUMN]);
     }
 
-    public function testAttachEventsWithoutUserSession()
+    public function testAttachEventsWithoutUserSession(): void
     {
         $projectModel = new ProjectModel($this->container);
         $actionModel = new ActionModel($this->container);
@@ -115,7 +115,7 @@ class ActionManagerTest extends Base
         $this->assertEquals(1, $listeners[0][0]->getProjectId());
     }
 
-    public function testAttachEventsWithLoggedUser()
+    public function testAttachEventsWithLoggedUser(): void
     {
         $_SESSION['user'] = ['id' => 1];
 
@@ -156,7 +156,7 @@ class ActionManagerTest extends Base
         $this->assertEquals(2, $listeners[0][0]->getProjectId());
     }
 
-    public function testThatEachListenerAreDifferentInstance()
+    public function testThatEachListenerAreDifferentInstance(): void
     {
         $projectModel = new ProjectModel($this->container);
         $actionModel = new ActionModel($this->container);
@@ -194,7 +194,7 @@ class ActionManagerTest extends Base
         $this->assertEquals('red', $listeners[1][0]->getParam('color_id'));
     }
 
-    public function testRemoveEvents()
+    public function testRemoveEvents(): void
     {
         $projectModel = new ProjectModel($this->container);
         $actionModel = new ActionModel($this->container);

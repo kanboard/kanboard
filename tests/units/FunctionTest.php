@@ -4,14 +4,14 @@ namespace KanboardTests\units;
 
 class FunctionTest extends Base
 {
-    public function testConvertPHPSizeToBytes()
+    public function testConvertPHPSizeToBytes(): void
     {
         $this->assertEquals(2097152, convert_php_size_to_bytes('2M'));
         $this->assertEquals(2048, convert_php_size_to_bytes('2 k'));
         $this->assertEquals(0, convert_php_size_to_bytes('0'));
     }
 
-    public function testArrayColumnSum()
+    public function testArrayColumnSum(): void
     {
         $input = [
             [
@@ -26,7 +26,7 @@ class FunctionTest extends Base
         $this->assertSame(579.7, array_column_sum($input, 'my_column'));
     }
 
-    public function testArrayColumnIndex()
+    public function testArrayColumnIndex(): void
     {
         $input = [
             [
@@ -66,7 +66,7 @@ class FunctionTest extends Base
         $this->assertSame($expected, array_column_index($input, 'k1'));
     }
 
-    public function testArrayColumnIndexUnique()
+    public function testArrayColumnIndexUnique(): void
     {
         $input = [
             [
@@ -98,7 +98,7 @@ class FunctionTest extends Base
         $this->assertSame($expected, array_column_index_unique($input, 'k1'));
     }
 
-    public function testArrayMergeRelation()
+    public function testArrayMergeRelation(): void
     {
         $relations = [
             88 => [
@@ -160,7 +160,7 @@ class FunctionTest extends Base
         $this->assertSame($expected, $input);
     }
 
-    public function testSanitizePath()
+    public function testSanitizePath(): void
     {
         // Test empty path
         $this->assertFalse(sanitize_path(''));

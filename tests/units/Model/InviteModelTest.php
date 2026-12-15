@@ -19,7 +19,7 @@ class InviteModelTest extends Base
             ->getMock();
     }
 
-    public function testCreation()
+    public function testCreation(): void
     {
         $inviteModel = new InviteModel($this->container);
 
@@ -30,7 +30,7 @@ class InviteModelTest extends Base
         $inviteModel->createInvites(['user@domain1.tld', '', 'user@domain2.tld'], 1);
     }
 
-    public function testGetByToken()
+    public function testGetByToken(): void
     {
         $inviteModel = new InviteModel($this->container);
         $inviteModel->createInvites(['user@domain1.tld'], 1);
@@ -44,7 +44,7 @@ class InviteModelTest extends Base
         $this->assertEqualsWithDelta(time() + InviteModel::DURATION, $invite['date_expiration'], 5);
     }
 
-    public function testGetByTokenWhenExpired()
+    public function testGetByTokenWhenExpired(): void
     {
         $inviteModel = new InviteModel($this->container);
         $inviteModel->createInvites(['user@domain1.tld'], 1);
@@ -55,7 +55,7 @@ class InviteModelTest extends Base
         $this->assertEmpty($inviteModel->getByToken($token));
     }
 
-    public function testGetByTokenWithUnknownToken()
+    public function testGetByTokenWithUnknownToken(): void
     {
         $inviteModel = new InviteModel($this->container);
         $inviteModel->createInvites(['user@domain1.tld'], 1);
@@ -63,7 +63,7 @@ class InviteModelTest extends Base
         $this->assertEmpty($inviteModel->getByToken('foobar'));
     }
 
-    public function testRemove()
+    public function testRemove(): void
     {
         $inviteModel = new InviteModel($this->container);
         $inviteModel->createInvites(['user@domain1.tld', 'user@domain2.tld'], 0);

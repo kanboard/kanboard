@@ -7,7 +7,7 @@ use Kanboard\Formatter\UserMentionFormatter;
 
 class UserMentionFormatterTest extends Base
 {
-    public function testFormat()
+    public function testFormat(): void
     {
         $userMentionFormatter = new UserMentionFormatter($this->container);
         $users = [

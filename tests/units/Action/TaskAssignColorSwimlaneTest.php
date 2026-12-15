@@ -12,7 +12,7 @@ use Kanboard\Action\TaskAssignColorSwimlane;
 
 class TaskAssignColorSwimlaneTest extends Base
 {
-    public function testChangeSwimlane()
+    public function testChangeSwimlane(): void
     {
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
@@ -45,7 +45,7 @@ class TaskAssignColorSwimlaneTest extends Base
         $this->assertEquals('red', $task['color_id']);
     }
 
-    public function testWithWrongSwimlane()
+    public function testWithWrongSwimlane(): void
     {
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);

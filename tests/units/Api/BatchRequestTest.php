@@ -9,7 +9,7 @@ use PHPUnit\Framework\TestCase;
 
 class BatchRequestTest extends TestCase
 {
-    public function testForbiddenProcedureOnlyFailsItsOwnRequest()
+    public function testForbiddenProcedureOnlyFailsItsOwnRequest(): void
     {
         $server = new Server('[
             {"jsonrpc": "2.0", "method": "getVersion", "id": 1},
@@ -35,7 +35,7 @@ class BatchRequestTest extends TestCase
         );
     }
 
-    public function testWrongCredentialsStillFailTheWholeBatch()
+    public function testWrongCredentialsStillFailTheWholeBatch(): void
     {
         $server = new Server('[
             {"jsonrpc": "2.0", "method": "getVersion", "id": 1},

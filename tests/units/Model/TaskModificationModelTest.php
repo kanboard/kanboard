@@ -13,7 +13,7 @@ use Kanboard\Model\TaskTagModel;
 
 class TaskModificationModelTest extends Base
 {
-    public function onCreateUpdate($event)
+    public function onCreateUpdate($event): void
     {
         $this->assertInstanceOf('Kanboard\Event\TaskEvent', $event);
 
@@ -24,7 +24,7 @@ class TaskModificationModelTest extends Base
         $this->assertEquals('After', $event_data['changes']['title']);
     }
 
-    public function onUpdate($event)
+    public function onUpdate($event): void
     {
         $this->assertInstanceOf('Kanboard\Event\TaskEvent', $event);
 
@@ -34,7 +34,7 @@ class TaskModificationModelTest extends Base
         $this->assertEquals('After', $event_data['task']['title']);
     }
 
-    public function onAssigneeChange($event)
+    public function onAssigneeChange($event): void
     {
         $this->assertInstanceOf('Kanboard\Event\TaskEvent', $event);
 
@@ -44,7 +44,7 @@ class TaskModificationModelTest extends Base
         $this->assertEquals(1, $event_data['changes']['owner_id']);
     }
 
-    public function testThatNoEventAreFiredWhenNoChanges()
+    public function testThatNoEventAreFiredWhenNoChanges(): void
     {
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
@@ -61,7 +61,7 @@ class TaskModificationModelTest extends Base
         $this->assertEmpty($this->container['dispatcher']->getCalledListeners());
     }
 
-    public function testChangeTitle()
+    public function testChangeTitle(): void
     {
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
@@ -83,7 +83,7 @@ class TaskModificationModelTest extends Base
         $this->assertEquals('After', $task['title']);
     }
 
-    public function testChangeAssignee()
+    public function testChangeAssignee(): void
     {
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
@@ -107,7 +107,7 @@ class TaskModificationModelTest extends Base
         $this->assertEquals(1, $task['owner_id']);
     }
 
-    public function testChangeDescription()
+    public function testChangeDescription(): void
     {
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
@@ -126,7 +126,7 @@ class TaskModificationModelTest extends Base
         $this->assertEquals('test', $task['description']);
     }
 
-    public function testChangeCategory()
+    public function testChangeCategory(): void
     {
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
@@ -148,7 +148,7 @@ class TaskModificationModelTest extends Base
         $this->assertEquals(1, $task['category_id']);
     }
 
-    public function testChangeColor()
+    public function testChangeColor(): void
     {
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
@@ -167,7 +167,7 @@ class TaskModificationModelTest extends Base
         $this->assertEquals('blue', $task['color_id']);
     }
 
-    public function testChangeScore()
+    public function testChangeScore(): void
     {
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
@@ -186,7 +186,7 @@ class TaskModificationModelTest extends Base
         $this->assertEquals(13, $task['score']);
     }
 
-    public function testChangeDueDate()
+    public function testChangeDueDate(): void
     {
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
@@ -210,7 +210,7 @@ class TaskModificationModelTest extends Base
         $this->assertEquals(date('Y-m-d H:i'), date('Y-m-d H:i', $task['date_due']));
     }
 
-    public function testChangeStartedDate()
+    public function testChangeStartedDate(): void
     {
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
@@ -248,7 +248,7 @@ class TaskModificationModelTest extends Base
         $this->assertEqualsWithDelta(time(), $task['date_started'], 1, '');
     }
 
-    public function testChangeTimeEstimated()
+    public function testChangeTimeEstimated(): void
     {
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
@@ -267,7 +267,7 @@ class TaskModificationModelTest extends Base
         $this->assertEquals(13.3, $task['time_estimated']);
     }
 
-    public function testChangeTimeSpent()
+    public function testChangeTimeSpent(): void
     {
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
@@ -286,7 +286,7 @@ class TaskModificationModelTest extends Base
         $this->assertEquals(13.3, $task['time_spent']);
     }
 
-    public function testChangeTags()
+    public function testChangeTags(): void
     {
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
@@ -301,7 +301,7 @@ class TaskModificationModelTest extends Base
         $this->assertEquals([2 => 'tag2'], $tags);
     }
 
-    public function testRemoveAllTags()
+    public function testRemoveAllTags(): void
     {
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
@@ -325,7 +325,7 @@ class TaskModificationModelTest extends Base
         $this->assertEquals([], $tags);
     }
 
-    public function testRejectReferencesFromAnotherProject()
+    public function testRejectReferencesFromAnotherProject(): void
     {
         $projectModel = new ProjectModel($this->container);
         $categoryModel = new CategoryModel($this->container);

@@ -10,7 +10,7 @@ use KanboardTests\units\Base;
 
 class WebNotificationControllerTest extends Base
 {
-    public function testRedirectRejectsNotificationFromAnotherUser()
+    public function testRedirectRejectsNotificationFromAnotherUser(): void
     {
         $this->createFixture();
         $this->buildRequest(3, 3);
@@ -31,7 +31,7 @@ class WebNotificationControllerTest extends Base
         $this->assertCount(1, $this->container['userUnreadNotificationModel']->getAll(2));
     }
 
-    public function testRedirectAllowsNotificationOwner()
+    public function testRedirectAllowsNotificationOwner(): void
     {
         $this->createFixture();
         $this->buildRequest(2, 2);
@@ -42,7 +42,7 @@ class WebNotificationControllerTest extends Base
         $this->assertEmpty($this->container['userUnreadNotificationModel']->getAll(2));
     }
 
-    public function testRedirectAllowsAdministratorForRequestedUser()
+    public function testRedirectAllowsAdministratorForRequestedUser(): void
     {
         $this->createFixture();
         $this->buildRequest(1, 2);

@@ -12,7 +12,7 @@ use Kanboard\Model\TaskModel;
 
 class TaskMoveColumnClosedTest extends Base
 {
-    public function testSuccess()
+    public function testSuccess(): void
     {
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
@@ -38,7 +38,7 @@ class TaskMoveColumnClosedTest extends Base
         $this->assertEquals(2, $task['column_id']);
     }
 
-    public function testWhenTaskIsOpen()
+    public function testWhenTaskIsOpen(): void
     {
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
@@ -64,7 +64,7 @@ class TaskMoveColumnClosedTest extends Base
         $this->assertEquals(1, $task['column_id']);
     }
 
-    public function testWhenTaskIsAlreadyInDestinationColumn()
+    public function testWhenTaskIsAlreadyInDestinationColumn(): void
     {
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);

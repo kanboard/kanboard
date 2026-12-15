@@ -14,7 +14,7 @@ use Kanboard\Core\Security\Role;
 
 class ActionModelTest extends Base
 {
-    public function testCreate()
+    public function testCreate(): void
     {
         $projectModel = new ProjectModel($this->container);
         $actionModel = new ActionModel($this->container);
@@ -29,7 +29,7 @@ class ActionModelTest extends Base
         ]));
     }
 
-    public function testRemove()
+    public function testRemove(): void
     {
         $projectModel = new ProjectModel($this->container);
         $actionModel = new ActionModel($this->container);
@@ -48,7 +48,7 @@ class ActionModelTest extends Base
         $this->assertEmpty($actionModel->getById(1));
     }
 
-    public function testGetById()
+    public function testGetById(): void
     {
         $projectModel = new ProjectModel($this->container);
         $actionModel = new ActionModel($this->container);
@@ -70,7 +70,7 @@ class ActionModelTest extends Base
         $this->assertEquals(['column_id' => 1, 'color_id' => 'red'], $action['params']);
     }
 
-    public function testGetProjectId()
+    public function testGetProjectId(): void
     {
         $projectModel = new ProjectModel($this->container);
         $actionModel = new ActionModel($this->container);
@@ -88,7 +88,7 @@ class ActionModelTest extends Base
         $this->assertSame(0, $actionModel->getProjectId(42));
     }
 
-    public function testGetAll()
+    public function testGetAll(): void
     {
         $projectModel = new ProjectModel($this->container);
         $actionModel = new ActionModel($this->container);
@@ -124,7 +124,7 @@ class ActionModelTest extends Base
         $this->assertEquals(['column_id' => 6, 'color_id' => 'blue'], $actions[1]['params']);
     }
 
-    public function testGetAllByProject()
+    public function testGetAllByProject(): void
     {
         $projectModel = new ProjectModel($this->container);
         $actionModel = new ActionModel($this->container);
@@ -164,7 +164,7 @@ class ActionModelTest extends Base
         $this->assertEquals(['column_id' => 6, 'color_id' => 'blue'], $actions[0]['params']);
     }
 
-    public function testGetAllByUser()
+    public function testGetAllByUser(): void
     {
         $projectModel = new ProjectModel($this->container);
         $projectUserRoleModel = new ProjectUserRoleModel($this->container);
@@ -223,7 +223,7 @@ class ActionModelTest extends Base
         $this->assertEquals(['column_id' => 6, 'color_id' => 'blue'], $actions[0]['params']);
     }
 
-    public function testDuplicateWithColumnAndColorParameter()
+    public function testDuplicateWithColumnAndColorParameter(): void
     {
         $projectModel = new ProjectModel($this->container);
         $actionModel = new ActionModel($this->container);
@@ -249,7 +249,7 @@ class ActionModelTest extends Base
         $this->assertEquals(['column_id' => 5, 'color_id' => 'red'], $actions[0]['params']);
     }
 
-    public function testDuplicateWithColumnsParameter()
+    public function testDuplicateWithColumnsParameter(): void
     {
         $projectModel = new ProjectModel($this->container);
         $actionModel = new ActionModel($this->container);
@@ -275,7 +275,7 @@ class ActionModelTest extends Base
         $this->assertEquals(['src_column_id' => 5, 'dst_column_id' => 6, 'dest_column_id' => 7], $actions[0]['params']);
     }
 
-    public function testDuplicateWithColumnParameterNotfound()
+    public function testDuplicateWithColumnParameterNotfound(): void
     {
         $projectModel = new ProjectModel($this->container);
         $actionModel = new ActionModel($this->container);
@@ -311,7 +311,7 @@ class ActionModelTest extends Base
         $this->assertEquals(['column_id' => 5, 'color_id' => 'red'], $actions[0]['params']);
     }
 
-    public function testDuplicateWithProjectParameter()
+    public function testDuplicateWithProjectParameter(): void
     {
         $projectModel = new ProjectModel($this->container);
         $actionModel = new ActionModel($this->container);
@@ -338,7 +338,7 @@ class ActionModelTest extends Base
         $this->assertEquals(['column_id' => 5, 'project_id' => 3], $actions[0]['params']);
     }
 
-    public function testDuplicateSkipsActionsWithDestinationProjectWhereUserCannotCreateTasks()
+    public function testDuplicateSkipsActionsWithDestinationProjectWhereUserCannotCreateTasks(): void
     {
         $projectModel = new ProjectModel($this->container);
         $projectUserRoleModel = new ProjectUserRoleModel($this->container);
@@ -380,7 +380,7 @@ class ActionModelTest extends Base
         $this->assertEquals(['column_id' => 5, 'project_id' => 4], $actions[0]['params']);
     }
 
-    public function testDuplicateWithProjectParameterIdenticalToDestination()
+    public function testDuplicateWithProjectParameterIdenticalToDestination(): void
     {
         $projectModel = new ProjectModel($this->container);
         $actionModel = new ActionModel($this->container);
@@ -401,7 +401,7 @@ class ActionModelTest extends Base
         $this->assertCount(0, $actions);
     }
 
-    public function testDuplicateWithUserParameter()
+    public function testDuplicateWithUserParameter(): void
     {
         $projectUserRoleModel = new ProjectUserRoleModel($this->container);
         $userModel = new UserModel($this->container);
@@ -434,7 +434,7 @@ class ActionModelTest extends Base
         $this->assertEquals(['column_id' => 5, 'user_id' => 2], $actions[0]['params']);
     }
 
-    public function testDuplicateWithUserParameterButNotAssignable()
+    public function testDuplicateWithUserParameterButNotAssignable(): void
     {
         $projectUserRoleModel = new ProjectUserRoleModel($this->container);
         $userModel = new UserModel($this->container);
@@ -462,7 +462,7 @@ class ActionModelTest extends Base
         $this->assertCount(0, $actions);
     }
 
-    public function testDuplicateWithUserParameterButNotAvailable()
+    public function testDuplicateWithUserParameterButNotAvailable(): void
     {
         $projectUserRoleModel = new ProjectUserRoleModel($this->container);
         $userModel = new UserModel($this->container);
@@ -489,7 +489,7 @@ class ActionModelTest extends Base
         $this->assertCount(0, $actions);
     }
 
-    public function testDuplicateWithCategoryParameter()
+    public function testDuplicateWithCategoryParameter(): void
     {
         $projectModel = new ProjectModel($this->container);
         $actionModel = new ActionModel($this->container);
@@ -519,7 +519,7 @@ class ActionModelTest extends Base
         $this->assertEquals(['column_id' => 5, 'category_id' => 2], $actions[0]['params']);
     }
 
-    public function testDuplicateWithCategoryParameterButDifferentName()
+    public function testDuplicateWithCategoryParameterButDifferentName(): void
     {
         $projectModel = new ProjectModel($this->container);
         $actionModel = new ActionModel($this->container);
@@ -544,7 +544,7 @@ class ActionModelTest extends Base
         $this->assertCount(0, $actions);
     }
 
-    public function testDuplicateWithCategoryParameterButNotFound()
+    public function testDuplicateWithCategoryParameterButNotFound(): void
     {
         $projectModel = new ProjectModel($this->container);
         $actionModel = new ActionModel($this->container);

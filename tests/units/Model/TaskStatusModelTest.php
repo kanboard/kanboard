@@ -13,7 +13,7 @@ use Kanboard\Model\ProjectModel;
 
 class TaskStatusModelTest extends Base
 {
-    public function testCloseBySwimlaneAndColumn()
+    public function testCloseBySwimlaneAndColumn(): void
     {
         $taskCreationModel = new TaskCreationModel($this->container);
         $taskFinderModel = new TaskFinderModel($this->container);
@@ -55,7 +55,7 @@ class TaskStatusModelTest extends Base
         $this->assertEquals($taskBefore['date_modification'], $taskAfter['date_modification']);
     }
 
-    public function testStatus()
+    public function testStatus(): void
     {
         $taskCreationModel = new TaskCreationModel($this->container);
         $taskFinderModel = new TaskFinderModel($this->container);
@@ -104,21 +104,21 @@ class TaskStatusModelTest extends Base
         $this->assertCount(2, $called);
     }
 
-    public function onTaskOpen($event)
+    public function onTaskOpen($event): void
     {
         $this->assertInstanceOf('Kanboard\Event\TaskEvent', $event);
         $this->assertArrayHasKey('task_id', $event);
         $this->assertNotEmpty($event['task_id']);
     }
 
-    public function onTaskClose($event)
+    public function onTaskClose($event): void
     {
         $this->assertInstanceOf('Kanboard\Event\TaskEvent', $event);
         $this->assertArrayHasKey('task_id', $event);
         $this->assertNotEmpty($event['task_id']);
     }
 
-    public function testThatAllSubtasksAreClosed()
+    public function testThatAllSubtasksAreClosed(): void
     {
         $taskStatusModel = new TaskStatusModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);

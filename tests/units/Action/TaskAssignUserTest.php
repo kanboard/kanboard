@@ -14,7 +14,7 @@ use Kanboard\Core\Security\Role;
 
 class TaskAssignUserTest extends Base
 {
-    public function testChangeUser()
+    public function testChangeUser(): void
     {
         $userModel = new UserModel($this->container);
         $projectModel = new ProjectModel($this->container);
@@ -40,7 +40,7 @@ class TaskAssignUserTest extends Base
         $this->assertEquals(2, $task['owner_id']);
     }
 
-    public function testWithNotAssignableUser()
+    public function testWithNotAssignableUser(): void
     {
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);

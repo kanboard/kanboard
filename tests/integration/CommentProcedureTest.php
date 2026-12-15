@@ -9,7 +9,7 @@ class CommentProcedureTest extends BaseProcedureTest
     protected $projectName = 'My project to test comments';
     private $commentId = 0;
 
-    public function testAll()
+    public function testAll(): void
     {
         $this->assertCreateTeamProject();
         $this->assertCreateTask();
@@ -19,7 +19,7 @@ class CommentProcedureTest extends BaseProcedureTest
         $this->assertRemoveComment();
     }
 
-    public function assertCreateComment()
+    public function assertCreateComment(): void
     {
         $this->commentId = $this->app->execute('createComment', [
             'task_id' => $this->taskId,
@@ -31,7 +31,7 @@ class CommentProcedureTest extends BaseProcedureTest
         $this->assertNotFalse($this->commentId);
     }
 
-    public function assertGetComment()
+    public function assertGetComment(): void
     {
         $comment = $this->app->getComment($this->commentId);
         $this->assertNotFalse($comment);
@@ -42,7 +42,7 @@ class CommentProcedureTest extends BaseProcedureTest
         $this->assertEquals(Role::APP_USER, $comment['role']);
     }
 
-    public function assertUpdateComment()
+    public function assertUpdateComment(): void
     {
         sleep(1); // Integration test fails because its too fast
         $this->assertTrue($this->app->execute('updateComment', [
@@ -55,14 +55,14 @@ class CommentProcedureTest extends BaseProcedureTest
         $this->assertNotEquals($comment['date_creation'], $comment['date_modification']);
     }
 
-    public function assertGetAllComments()
+    public function assertGetAllComments(): void
     {
         $comments = $this->app->getAllComments($this->taskId);
         $this->assertCount(1, $comments);
         $this->assertEquals('test', $comments[0]['comment']);
     }
 
-    public function assertRemoveComment()
+    public function assertRemoveComment(): void
     {
         $this->assertTrue($this->app->removeComment($this->commentId));
         $this->assertFalse($this->app->removeComment($this->commentId));

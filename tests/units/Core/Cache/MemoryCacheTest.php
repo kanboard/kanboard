@@ -7,20 +7,20 @@ use Kanboard\Core\Cache\MemoryCache;
 
 class MemoryCacheTest extends Base
 {
-    public function testKeyNotFound()
+    public function testKeyNotFound(): void
     {
         $c = new MemoryCache;
         $this->assertEquals(null, $c->get('mykey'));
     }
 
-    public function testSetValue()
+    public function testSetValue(): void
     {
         $c = new MemoryCache;
         $c->set('mykey', 'myvalue');
         $this->assertEquals('myvalue', $c->get('mykey'));
     }
 
-    public function testRemoveValue()
+    public function testRemoveValue(): void
     {
         $c = new MemoryCache;
         $c->set('mykey', 'myvalue');
@@ -28,7 +28,7 @@ class MemoryCacheTest extends Base
         $this->assertEquals(null, $c->get('mykey'));
     }
 
-    public function testFlushAll()
+    public function testFlushAll(): void
     {
         $c = new MemoryCache;
         $c->set('mykey', 'myvalue');
@@ -36,7 +36,7 @@ class MemoryCacheTest extends Base
         $this->assertEquals(null, $c->get('mykey'));
     }
 
-    public function testProxy()
+    public function testProxy(): void
     {
         $c = new MemoryCache;
 

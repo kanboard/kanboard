@@ -11,7 +11,7 @@ use KanboardTests\units\Base;
 
 class TaskImportTest extends Base
 {
-    public function testImportOnlyAssignsProjectMembers()
+    public function testImportOnlyAssignsProjectMembers(): void
     {
         $projectModel = new ProjectModel($this->container);
         $projectUserRoleModel = new ProjectUserRoleModel($this->container);

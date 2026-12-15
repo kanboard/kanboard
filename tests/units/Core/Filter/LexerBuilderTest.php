@@ -13,7 +13,7 @@ use Kanboard\Model\UserModel;
 
 class LexerBuilderTest extends Base
 {
-    public function testBuilderThatReturnResult()
+    public function testBuilderThatReturnResult(): void
     {
         $project = new ProjectModel($this->container);
         $taskCreation = new TaskCreationModel($this->container);
@@ -33,7 +33,7 @@ class LexerBuilderTest extends Base
         $this->assertEquals('Test', $tasks[0]['title']);
     }
 
-    public function testBuilderThatReturnNothing()
+    public function testBuilderThatReturnNothing(): void
     {
         $project = new ProjectModel($this->container);
         $taskCreation = new TaskCreationModel($this->container);
@@ -52,7 +52,7 @@ class LexerBuilderTest extends Base
         $this->assertCount(0, $tasks);
     }
 
-    public function testBuilderWithEmptyInput()
+    public function testBuilderWithEmptyInput(): void
     {
         $project = new ProjectModel($this->container);
         $taskCreation = new TaskCreationModel($this->container);
@@ -71,7 +71,7 @@ class LexerBuilderTest extends Base
         $this->assertCount(1, $tasks);
     }
 
-    public function testBuilderWithMultipleMatches()
+    public function testBuilderWithMultipleMatches(): void
     {
         $project = new ProjectModel($this->container);
         $taskCreation = new TaskCreationModel($this->container);
@@ -91,7 +91,7 @@ class LexerBuilderTest extends Base
         $this->assertCount(2, $tasks);
     }
 
-    public function testClone()
+    public function testClone(): void
     {
         $taskFinder = new TaskFinderModel($this->container);
         $query = $taskFinder->getExtendedQuery();
@@ -106,7 +106,7 @@ class LexerBuilderTest extends Base
         $this->assertFalse($builder->build('test')->getQuery() === $clone->build('test')->getQuery());
     }
 
-    public function testBuilderWithMixedCaseSearchAttribute()
+    public function testBuilderWithMixedCaseSearchAttribute(): void
     {
         $project = new ProjectModel($this->container);
         $taskCreation = new TaskCreationModel($this->container);
@@ -126,7 +126,7 @@ class LexerBuilderTest extends Base
         $this->assertEquals('Test', $tasks[0]['title']);
     }
 
-    public function testWithOrCriteria()
+    public function testWithOrCriteria(): void
     {
         $taskFinder = new TaskFinderModel($this->container);
         $taskCreation = new TaskCreationModel($this->container);
@@ -151,7 +151,7 @@ class LexerBuilderTest extends Base
         $this->assertEquals('Test 2', $tasks[1]['title']);
     }
 
-    public function testWithMultipleExpressionsWithQuotes()
+    public function testWithMultipleExpressionsWithQuotes(): void
     {
         $taskFinder = new TaskFinderModel($this->container);
         $taskCreation = new TaskCreationModel($this->container);

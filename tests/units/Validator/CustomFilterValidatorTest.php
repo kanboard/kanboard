@@ -7,7 +7,7 @@ use Kanboard\Validator\CustomFilterValidator;
 
 class CustomFilterValidatorTest extends Base
 {
-    public function testValidateCreation()
+    public function testValidateCreation(): void
     {
         $customFilterValidator = new CustomFilterValidator($this->container);
 
@@ -22,7 +22,7 @@ class CustomFilterValidatorTest extends Base
         $this->assertFalse($r[0]);
     }
 
-    public function testValidateModification()
+    public function testValidateModification(): void
     {
         $validator = new CustomFilterValidator($this->container);
 

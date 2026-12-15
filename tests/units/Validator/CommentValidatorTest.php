@@ -8,7 +8,7 @@ use Kanboard\Core\Security\Role;
 
 class CommentValidatorTest extends Base
 {
-    public function testValidateMailCreation()
+    public function testValidateMailCreation(): void
     {
         $commentValidator = new CommentValidator($this->container);
 
@@ -55,7 +55,7 @@ class CommentValidatorTest extends Base
         $this->assertFalse($result[0]);
     }
 
-    public function testValidateCreation()
+    public function testValidateCreation(): void
     {
         $commentValidator = new CommentValidator($this->container);
 
@@ -93,7 +93,7 @@ class CommentValidatorTest extends Base
         $this->assertFalse($result[0]);
     }
 
-    public function testValidateModification()
+    public function testValidateModification(): void
     {
         $commentValidator = new CommentValidator($this->container);
 

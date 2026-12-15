@@ -9,7 +9,7 @@ use Kanboard\Core\Http\Request;
 
 class UrlHelperTest extends Base
 {
-    public function testPluginLink()
+    public function testPluginLink(): void
     {
         $h = new UrlHelper($this->container);
         $this->assertEquals(
@@ -18,7 +18,7 @@ class UrlHelperTest extends Base
         );
     }
 
-    public function testPluginLinkWithRouteDefined()
+    public function testPluginLinkWithRouteDefined(): void
     {
         $this->container['route']->enable();
         $this->container['route']->addRoute('/myplugin/something/:d', 'a', 'b', 'something');
@@ -30,7 +30,7 @@ class UrlHelperTest extends Base
         );
     }
 
-    public function testAppLink()
+    public function testAppLink(): void
     {
         $h = new UrlHelper($this->container);
         $this->assertEquals(
@@ -39,7 +39,7 @@ class UrlHelperTest extends Base
         );
     }
 
-    public function testHref()
+    public function testHref(): void
     {
         $h = new UrlHelper($this->container);
         $this->assertEquals(
@@ -48,7 +48,7 @@ class UrlHelperTest extends Base
         );
     }
 
-    public function testTo()
+    public function testTo(): void
     {
         $h = new UrlHelper($this->container);
         $this->assertEquals(
@@ -57,7 +57,7 @@ class UrlHelperTest extends Base
         );
     }
 
-    public function testDir()
+    public function testDir(): void
     {
         $this->container['request'] = new Request(
             $this->container,
@@ -82,7 +82,7 @@ class UrlHelperTest extends Base
         $this->assertEquals('/', $h->dir());
     }
 
-    public function testBase()
+    public function testBase(): void
     {
         $h = new UrlHelper($this->container);
         $this->assertEquals('http://localhost/', $h->base());

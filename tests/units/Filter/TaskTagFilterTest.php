@@ -12,7 +12,7 @@ use Kanboard\Model\TaskTagModel;
 
 class TaskTagFilterTest extends Base
 {
-    public function testWithMultipleMatches()
+    public function testWithMultipleMatches(): void
     {
         $taskFinderModel = new TaskFinderModel($this->container);
         $projectModel = new ProjectModel($this->container);
@@ -40,7 +40,7 @@ class TaskTagFilterTest extends Base
         $this->assertEquals('test2', $tasks[1]['title']);
     }
 
-    public function testWithSingleMatch()
+    public function testWithSingleMatch(): void
     {
         $taskFinderModel = new TaskFinderModel($this->container);
         $projectModel = new ProjectModel($this->container);
@@ -67,7 +67,7 @@ class TaskTagFilterTest extends Base
         $this->assertEquals('test1', $tasks[0]['title']);
     }
 
-    public function testWithNoMatch()
+    public function testWithNoMatch(): void
     {
         $taskFinderModel = new TaskFinderModel($this->container);
         $projectModel = new ProjectModel($this->container);
@@ -93,7 +93,7 @@ class TaskTagFilterTest extends Base
         $this->assertCount(0, $tasks);
     }
 
-    public function testWithSameTagInMultipleProjects()
+    public function testWithSameTagInMultipleProjects(): void
     {
         $taskFinderModel = new TaskFinderModel($this->container);
         $projectModel = new ProjectModel($this->container);
@@ -121,7 +121,7 @@ class TaskTagFilterTest extends Base
         $this->assertEquals('test2', $tasks[1]['title']);
     }
 
-    public function testWithNone()
+    public function testWithNone(): void
     {
         $taskFinderModel = new TaskFinderModel($this->container);
         $projectModel = new ProjectModel($this->container);

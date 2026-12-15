@@ -16,7 +16,7 @@ use KanboardTests\units\Base;
 
 class TaskInternalLinkControllerTest extends Base
 {
-    public function testEditLinkToAccessibleTask()
+    public function testEditLinkToAccessibleTask(): void
     {
         $this->createLinkedTasks();
 
@@ -34,7 +34,7 @@ class TaskInternalLinkControllerTest extends Base
         $this->assertStringContainsString('#2 - Task A2', $html);
     }
 
-    public function testEditLinkToTaskOfInaccessibleProjectIsForbidden()
+    public function testEditLinkToTaskOfInaccessibleProjectIsForbidden(): void
     {
         $this->createLinkedTasks();
 

@@ -10,7 +10,7 @@ use Kanboard\Model\TaskCreationModel;
 
 class SubtaskStatusModelTest extends Base
 {
-    public function testToggleStatusWithoutSession()
+    public function testToggleStatusWithoutSession(): void
     {
         $taskCreationModel = new TaskCreationModel($this->container);
         $subtaskModel = new SubtaskModel($this->container);
@@ -53,7 +53,7 @@ class SubtaskStatusModelTest extends Base
         $this->assertEquals(1, $subtask['task_id']);
     }
 
-    public function testToggleStatusWithSession()
+    public function testToggleStatusWithSession(): void
     {
         $taskCreationModel = new TaskCreationModel($this->container);
         $subtaskModel = new SubtaskModel($this->container);
@@ -99,7 +99,7 @@ class SubtaskStatusModelTest extends Base
         $this->assertEquals(1, $subtask['task_id']);
     }
 
-    public function testCloseAll()
+    public function testCloseAll(): void
     {
         $taskCreationModel = new TaskCreationModel($this->container);
         $subtaskModel = new SubtaskModel($this->container);

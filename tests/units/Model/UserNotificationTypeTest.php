@@ -7,7 +7,7 @@ use Kanboard\Model\UserNotificationTypeModel;
 
 class UserNotificationTypeTest extends Base
 {
-    public function testGetTypes()
+    public function testGetTypes(): void
     {
         $nt = new UserNotificationTypeModel($this->container);
         $this->assertEmpty($nt->getTypes());
@@ -17,7 +17,7 @@ class UserNotificationTypeTest extends Base
         $this->assertEquals(['email' => 'Email', 'web' => 'Web'], $nt->getTypes());
     }
 
-    public function testGetSelectedTypes()
+    public function testGetSelectedTypes(): void
     {
         $nt = new UserNotificationTypeModel($this->container);
 

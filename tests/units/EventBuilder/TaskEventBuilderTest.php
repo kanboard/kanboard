@@ -9,14 +9,14 @@ use Kanboard\Model\TaskCreationModel;
 
 class TaskEventBuilderTest extends Base
 {
-    public function testWithMissingTask()
+    public function testWithMissingTask(): void
     {
         $taskEventBuilder = new TaskEventBuilder($this->container);
         $taskEventBuilder->withTaskId(42);
         $this->assertNull($taskEventBuilder->buildEvent());
     }
 
-    public function testBuildWithTask()
+    public function testBuildWithTask(): void
     {
         $taskCreationModel = new TaskCreationModel($this->container);
         $projectModel = new ProjectModel($this->container);
@@ -39,7 +39,7 @@ class TaskEventBuilderTest extends Base
         $this->assertEquals(['title' => 'after'], $event['changes']);
     }
 
-    public function testBuildWithoutChanges()
+    public function testBuildWithoutChanges(): void
     {
         $taskCreationModel = new TaskCreationModel($this->container);
         $projectModel = new ProjectModel($this->container);
@@ -56,7 +56,7 @@ class TaskEventBuilderTest extends Base
         $this->assertArrayNotHasKey('changes', $event);
     }
 
-    public function testBuildWithChanges()
+    public function testBuildWithChanges(): void
     {
         $taskCreationModel = new TaskCreationModel($this->container);
         $projectModel = new ProjectModel($this->container);
@@ -76,7 +76,7 @@ class TaskEventBuilderTest extends Base
         $this->assertEquals('new title', $event['changes']['title']);
     }
 
-    public function testBuildWithChangesAndValues()
+    public function testBuildWithChangesAndValues(): void
     {
         $taskCreationModel = new TaskCreationModel($this->container);
         $projectModel = new ProjectModel($this->container);

@@ -8,7 +8,7 @@ use Kanboard\Model\ProjectTaskPriorityModel;
 
 class ProjectTaskPriorityModelTest extends Base
 {
-    public function testPriority()
+    public function testPriority(): void
     {
         $projectModel = new ProjectModel($this->container);
         $projectTaskPriorityModel = new ProjectTaskPriorityModel($this->container);
@@ -43,7 +43,7 @@ class ProjectTaskPriorityModelTest extends Base
         $this->assertEquals(4, $projectTaskPriorityModel->getDefaultPriority(1));
     }
 
-    public function testGetPrioritySettings()
+    public function testGetPrioritySettings(): void
     {
         $projectModel = new ProjectModel($this->container);
         $projectTaskPriorityModel = new ProjectTaskPriorityModel($this->container);
@@ -60,7 +60,7 @@ class ProjectTaskPriorityModelTest extends Base
         $this->assertNull($projectTaskPriorityModel->getPrioritySettings(2));
     }
 
-    public function testGetPriorityForProject()
+    public function testGetPriorityForProject(): void
     {
         $projectModel = new ProjectModel($this->container);
         $projectTaskPriorityModel = new ProjectTaskPriorityModel($this->container);

@@ -12,7 +12,7 @@ use Kanboard\Model\TaskTagModel;
 
 class TaskListFormatterTest extends Base
 {
-    public function testFormatWithTags()
+    public function testFormatWithTags(): void
     {
         $projectModel = new ProjectModel($this->container);
         $taskFinderModel = new TaskFinderModel($this->container);

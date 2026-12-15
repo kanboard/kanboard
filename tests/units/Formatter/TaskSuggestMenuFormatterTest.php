@@ -9,7 +9,7 @@ use Kanboard\Model\TaskCreationModel;
 
 class TaskSuggestMenuFormatterTest extends Base
 {
-    public function testFormat()
+    public function testFormat(): void
     {
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);

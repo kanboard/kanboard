@@ -9,7 +9,7 @@ use KanboardTests\units\Base;
 
 class AuthenticationMiddlewareTest extends Base
 {
-    public function testAppAuthenticationWithValidToken()
+    public function testAppAuthenticationWithValidToken(): void
     {
         $configModel = new ConfigModel($this->container);
         $middleware = new AuthenticationMiddleware($this->container);
@@ -18,7 +18,7 @@ class AuthenticationMiddlewareTest extends Base
         $this->addToAssertionCount(1);
     }
 
-    public function testAppAuthenticationWithWrongToken()
+    public function testAppAuthenticationWithWrongToken(): void
     {
         $middleware = new AuthenticationMiddleware($this->container);
 
@@ -26,7 +26,7 @@ class AuthenticationMiddlewareTest extends Base
         $middleware->execute('jsonrpc', 'wrong', 'getVersion');
     }
 
-    public function testAppAuthenticationIsRefusedWhenTokenIsEmpty()
+    public function testAppAuthenticationIsRefusedWhenTokenIsEmpty(): void
     {
         $configModel = new ConfigModel($this->container);
         $this->assertTrue($configModel->save(['api_token' => '']));

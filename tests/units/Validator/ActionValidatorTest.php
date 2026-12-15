@@ -17,7 +17,7 @@ use Kanboard\Validator\ActionValidator;
 
 class ActionValidatorTest extends Base
 {
-    public function testValidateCreation()
+    public function testValidateCreation(): void
     {
         $actionValidator = new ActionValidator($this->container);
 
@@ -36,7 +36,7 @@ class ActionValidatorTest extends Base
         $this->assertFalse($result[0]);
     }
 
-    public function testValidateParametersWithProjectResources()
+    public function testValidateParametersWithProjectResources(): void
     {
         $actionValidator = new ActionValidator($this->container);
         $this->createProjects();
@@ -67,7 +67,7 @@ class ActionValidatorTest extends Base
         $this->assertTrue($actionValidator->validateParameters(1, 1, ['color_id' => 'red', 'duration' => 2, 'subject' => 'test']));
     }
 
-    public function testValidateParametersWithMalformedValues()
+    public function testValidateParametersWithMalformedValues(): void
     {
         $actionValidator = new ActionValidator($this->container);
         $this->createProjects();
@@ -88,7 +88,7 @@ class ActionValidatorTest extends Base
         $this->assertFalse($actionValidator->validateParameters(1, 1, ['column_id' => '']));
     }
 
-    public function testValidateParametersWithDestinationProject()
+    public function testValidateParametersWithDestinationProject(): void
     {
         $actionValidator = new ActionValidator($this->container);
         $this->createProjects();
@@ -112,7 +112,7 @@ class ActionValidatorTest extends Base
         $this->assertTrue($actionValidator->validateParameters(1, 1, ['project_id' => 3]));
     }
 
-    public function testValidateParametersWithDestinationProjectAsMember()
+    public function testValidateParametersWithDestinationProjectAsMember(): void
     {
         $actionValidator = new ActionValidator($this->container);
         $this->createDestinationProject(Role::PROJECT_MEMBER);
@@ -120,7 +120,7 @@ class ActionValidatorTest extends Base
         $this->assertTrue($actionValidator->validateParameters(1, 2, ['column_id' => 1, 'project_id' => 2]));
     }
 
-    public function testValidateParametersWithDestinationProjectAsViewer()
+    public function testValidateParametersWithDestinationProjectAsViewer(): void
     {
         $actionValidator = new ActionValidator($this->container);
         $this->createDestinationProject(Role::PROJECT_VIEWER);
@@ -129,7 +129,7 @@ class ActionValidatorTest extends Base
         $this->assertFalse($actionValidator->validateDestinationProjects(2, ['project_id' => 2]));
     }
 
-    public function testValidateParametersWithDestinationProjectWithTaskCreationRestriction()
+    public function testValidateParametersWithDestinationProjectWithTaskCreationRestriction(): void
     {
         $actionValidator = new ActionValidator($this->container);
         $this->createDestinationProject('Custom Role');
@@ -140,7 +140,7 @@ class ActionValidatorTest extends Base
         $this->assertFalse($actionValidator->validateParameters(1, 2, ['column_id' => 1, 'project_id' => 2]));
     }
 
-    public function testValidateParametersWithDestinationProjectWithFirstColumnRestriction()
+    public function testValidateParametersWithDestinationProjectWithFirstColumnRestriction(): void
     {
         $actionValidator = new ActionValidator($this->container);
         $this->createDestinationProject('Custom Role');
@@ -152,7 +152,7 @@ class ActionValidatorTest extends Base
         $this->assertFalse($actionValidator->validateParameters(1, 2, ['column_id' => 2, 'project_id' => 2]));
     }
 
-    public function testValidateParametersWithDestinationProjectWithMatchedColumnRestriction()
+    public function testValidateParametersWithDestinationProjectWithMatchedColumnRestriction(): void
     {
         $actionValidator = new ActionValidator($this->container);
         $this->createDestinationProject('Custom Role');
@@ -165,7 +165,7 @@ class ActionValidatorTest extends Base
         $this->assertTrue($actionValidator->validateParameters(1, 2, ['column_id' => 1, 'project_id' => 2]));
     }
 
-    public function testValidateParametersWithoutUserSession()
+    public function testValidateParametersWithoutUserSession(): void
     {
         $actionValidator = new ActionValidator($this->container);
         $this->createProjects();

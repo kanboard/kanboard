@@ -18,7 +18,7 @@ use Kanboard\Model\UserModel;
 
 class TaskProjectDuplicationModelTest extends Base
 {
-    public function testDuplicateAnotherProject()
+    public function testDuplicateAnotherProject(): void
     {
         $taskProjectDuplicationModel = new TaskProjectDuplicationModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
@@ -65,7 +65,7 @@ class TaskProjectDuplicationModelTest extends Base
         $this->assertEquals('test', $task['title']);
     }
 
-    public function testDuplicateAnotherProjectWithCategory()
+    public function testDuplicateAnotherProjectWithCategory(): void
     {
         $taskProjectDuplicationModel = new TaskProjectDuplicationModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
@@ -100,7 +100,7 @@ class TaskProjectDuplicationModelTest extends Base
         $this->assertEquals('test', $task['title']);
     }
 
-    public function testDuplicateAnotherProjectWithPredefinedCategory()
+    public function testDuplicateAnotherProjectWithPredefinedCategory(): void
     {
         $taskProjectDuplicationModel = new TaskProjectDuplicationModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
@@ -139,7 +139,7 @@ class TaskProjectDuplicationModelTest extends Base
         $this->assertEquals(3, $task['category_id']);
     }
 
-    public function testDuplicateAnotherProjectWithSwimlane()
+    public function testDuplicateAnotherProjectWithSwimlane(): void
     {
         $taskProjectDuplicationModel = new TaskProjectDuplicationModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
@@ -172,7 +172,7 @@ class TaskProjectDuplicationModelTest extends Base
         $this->assertEquals('test', $task['title']);
     }
 
-    public function testDuplicateAnotherProjectWithoutSwimlane()
+    public function testDuplicateAnotherProjectWithoutSwimlane(): void
     {
         $taskProjectDuplicationModel = new TaskProjectDuplicationModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
@@ -205,7 +205,7 @@ class TaskProjectDuplicationModelTest extends Base
         $this->assertEquals('test', $task['title']);
     }
 
-    public function testDuplicateAnotherProjectWithPredefinedSwimlane()
+    public function testDuplicateAnotherProjectWithPredefinedSwimlane(): void
     {
         $taskProjectDuplicationModel = new TaskProjectDuplicationModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
@@ -233,7 +233,7 @@ class TaskProjectDuplicationModelTest extends Base
         $this->assertEquals(4, $task['swimlane_id']);
     }
 
-    public function testDuplicateAnotherProjectWithPredefinedColumn()
+    public function testDuplicateAnotherProjectWithPredefinedColumn(): void
     {
         $taskProjectDuplicationModel = new TaskProjectDuplicationModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
@@ -256,7 +256,7 @@ class TaskProjectDuplicationModelTest extends Base
         $this->assertEquals(7, $task['column_id']);
     }
 
-    public function testDuplicateAnotherProjectWithUser()
+    public function testDuplicateAnotherProjectWithUser(): void
     {
         $taskProjectDuplicationModel = new TaskProjectDuplicationModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
@@ -312,7 +312,7 @@ class TaskProjectDuplicationModelTest extends Base
         $this->assertEquals(5, $task['column_id']);
     }
 
-    public function testDuplicateAnotherProjectWithPredefinedUser()
+    public function testDuplicateAnotherProjectWithPredefinedUser(): void
     {
         $taskProjectDuplicationModel = new TaskProjectDuplicationModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
@@ -337,7 +337,7 @@ class TaskProjectDuplicationModelTest extends Base
         $this->assertEquals(1, $task['owner_id']);
     }
 
-    public function testDuplicateAnotherProjectWithDifferentTags()
+    public function testDuplicateAnotherProjectWithDifferentTags(): void
     {
         $taskProjectMoveModel = new TaskProjectDuplicationModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);

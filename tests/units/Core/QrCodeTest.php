@@ -19,13 +19,13 @@ class QrCodeTest extends Base
         'H' => ['001011010001001', '001001110111110', '001110011100111', '001100111010000', '000011101100010', '000001001010101', '000110100001100', '000100000111011'],
     ];
 
-    public function testInvalidLevel()
+    public function testInvalidLevel(): void
     {
         $this->expectException(InvalidArgumentException::class);
         new QrCode('X');
     }
 
-    public function testReedSolomon()
+    public function testReedSolomon(): void
     {
         $method = new ReflectionMethod(QrCode::class, 'computeErrorCorrection');
         $data = [16, 32, 12, 86, 97, 128, 236, 17, 236, 17, 236, 17, 236, 17, 236, 17];
@@ -33,7 +33,7 @@ class QrCodeTest extends Base
         $this->assertSame([165, 36, 212, 193, 237, 54, 199, 135, 44, 85], $method->invoke(new QrCode(QrCode::LEVEL_M), $data, 10));
     }
 
-    public function testVersionSelection()
+    public function testVersionSelection(): void
     {
         $qrcode = new QrCode;
 
@@ -46,13 +46,13 @@ class QrCodeTest extends Base
         $this->assertCount(25, (new QrCode(QrCode::LEVEL_H))->encode(str_repeat('a', 8)));
     }
 
-    public function testDataTooLong()
+    public function testDataTooLong(): void
     {
         $this->expectException(InvalidArgumentException::class);
         (new QrCode)->encode(str_repeat('a', 2954));
     }
 
-    public function testUtf8DataUsesEciHeader()
+    public function testUtf8DataUsesEciHeader(): void
     {
         $qrcode = new QrCode;
 
@@ -64,7 +64,7 @@ class QrCodeTest extends Base
         $this->assertCount(21, $qrcode->encode(str_repeat("\xFF", 17)));
     }
 
-    public function testFunctionPatterns()
+    public function testFunctionPatterns(): void
     {
         // 150 bytes require a version 7 symbol at level L
         $matrix = (new QrCode)->encode(str_repeat('a', 150));
@@ -96,7 +96,7 @@ class QrCodeTest extends Base
         $this->assertTrue($matrix[$size - 8][8]);
     }
 
-    public function testFormatInformation()
+    public function testFormatInformation(): void
     {
         foreach (array_keys(self::FORMAT_STRINGS) as $level) {
             $matrix = (new QrCode($level))->encode('otpauth://totp/admin?secret=JBSWY3DPEHPK3PXP&issuer=Kanboard');
@@ -123,7 +123,7 @@ class QrCodeTest extends Base
         }
     }
 
-    public function testVersionInformation()
+    public function testVersionInformation(): void
     {
         $matrix = (new QrCode)->encode(str_repeat('a', 150));
         $size = count($matrix);
@@ -139,7 +139,7 @@ class QrCodeTest extends Base
         $this->assertSame('000111110010010100', $bottomLeft);
     }
 
-    public function testRenderSvg()
+    public function testRenderSvg(): void
     {
         $url = 'otpauth://totp/admin?secret=JBSWY3DPEHPK3PXP&issuer=Kanboard';
         $size = count((new QrCode)->encode($url));
@@ -159,7 +159,7 @@ class QrCodeTest extends Base
         $this->assertStringStartsWith('M0 0h7v1h-7z', (string) $xml->path['d']);
     }
 
-    public function testDecodeWithZbar()
+    public function testDecodeWithZbar(): void
     {
         $zbarimg = trim((string) shell_exec('command -v zbarimg 2>/dev/null'));
 

@@ -11,7 +11,7 @@ use KanboardTests\units\Base;
 
 class CronjobControllerTest extends Base
 {
-    public function testWrongTokenIsForbidden()
+    public function testWrongTokenIsForbidden(): void
     {
         $this->buildRequest(['token' => 'wrong']);
 
@@ -19,7 +19,7 @@ class CronjobControllerTest extends Base
         (new CronjobController($this->container))->run();
     }
 
-    public function testEmptyWebhookTokenIsForbidden()
+    public function testEmptyWebhookTokenIsForbidden(): void
     {
         $configModel = new ConfigModel($this->container);
         $this->assertTrue($configModel->save(['webhook_token' => '']));

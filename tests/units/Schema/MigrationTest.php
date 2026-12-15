@@ -7,7 +7,7 @@ use KanboardTests\units\Base;
 
 class MigrationTest extends Base
 {
-    public function testRotateLeakedTokens()
+    public function testRotateLeakedTokens(): void
     {
         $leakedToken = '0fde96ab43568a586f9e4ab95e6a38e7a955dcc6124a073f023e951a4197';
         $configModel = new ConfigModel($this->container);

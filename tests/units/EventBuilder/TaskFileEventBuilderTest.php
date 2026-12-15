@@ -10,14 +10,14 @@ use Kanboard\Model\TaskFileModel;
 
 class TaskFileEventBuilderTest extends Base
 {
-    public function testWithMissingFile()
+    public function testWithMissingFile(): void
     {
         $taskFileEventBuilder = new TaskFileEventBuilder($this->container);
         $taskFileEventBuilder->withFileId(42);
         $this->assertNull($taskFileEventBuilder->buildEvent());
     }
 
-    public function testBuild()
+    public function testBuild(): void
     {
         $taskFileModel = new TaskFileModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);

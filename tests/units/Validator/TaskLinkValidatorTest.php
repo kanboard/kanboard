@@ -10,7 +10,7 @@ use Kanboard\Model\ProjectModel;
 
 class TaskLinkValidatorTest extends Base
 {
-    public function testValidateCreation()
+    public function testValidateCreation(): void
     {
         $taskLinkValidator = new TaskLinkValidator($this->container);
         $taskLinkModel = new TaskLinkModel($this->container);
@@ -44,7 +44,7 @@ class TaskLinkValidatorTest extends Base
         $this->assertFalse($r[0]);
     }
 
-    public function testValidateModification()
+    public function testValidateModification(): void
     {
         $taskLinkValidator = new TaskLinkValidator($this->container);
         $projectModel = new ProjectModel($this->container);

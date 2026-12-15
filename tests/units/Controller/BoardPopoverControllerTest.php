@@ -19,7 +19,7 @@ use KanboardTests\units\Base;
 
 class BoardPopoverControllerTest extends Base
 {
-    public function testCloseColumnTasksAsProjectMember()
+    public function testCloseColumnTasksAsProjectMember(): void
     {
         $this->createProjectWithRole(Role::PROJECT_MEMBER);
         $this->buildCloseRequest('redirect');
@@ -30,7 +30,7 @@ class BoardPopoverControllerTest extends Base
         $this->assertEquals(0, $this->container['taskFinderModel']->getById(2)['is_active']);
     }
 
-    public function testCloseColumnTasksWithColumnRestriction()
+    public function testCloseColumnTasksWithColumnRestriction(): void
     {
         $this->createProjectWithRole('Custom Role');
         $this->assertEquals(1, (new ColumnRestrictionModel($this->container))->create(1, 1, 1, ColumnRestrictionModel::RULE_BLOCK_TASK_OPEN_CLOSE));
@@ -45,7 +45,7 @@ class BoardPopoverControllerTest extends Base
         }
     }
 
-    public function testConfirmCloseColumnTasksWithColumnRestriction()
+    public function testConfirmCloseColumnTasksWithColumnRestriction(): void
     {
         $this->createProjectWithRole('Custom Role');
         $this->assertEquals(1, (new ColumnRestrictionModel($this->container))->create(1, 1, 1, ColumnRestrictionModel::RULE_BLOCK_TASK_OPEN_CLOSE));
@@ -59,7 +59,7 @@ class BoardPopoverControllerTest extends Base
         (new BoardPopoverController($this->container))->confirmCloseColumnTasks();
     }
 
-    public function testConfirmCloseColumnTasksWithColumnFromAnotherProjectIsForbidden()
+    public function testConfirmCloseColumnTasksWithColumnFromAnotherProjectIsForbidden(): void
     {
         $this->createProjects();
         $columnModel = new ColumnModel($this->container);
@@ -77,7 +77,7 @@ class BoardPopoverControllerTest extends Base
         (new BoardPopoverController($this->container))->confirmCloseColumnTasks();
     }
 
-    public function testConfirmCloseColumnTasksWithSwimlaneFromAnotherProjectIsForbidden()
+    public function testConfirmCloseColumnTasksWithSwimlaneFromAnotherProjectIsForbidden(): void
     {
         $this->createProjects();
         $columnModel = new ColumnModel($this->container);

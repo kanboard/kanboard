@@ -11,7 +11,7 @@ use Kanboard\Model\SwimlaneModel;
 
 class TaskExportTest extends Base
 {
-    public function testExport()
+    public function testExport(): void
     {
         $taskCreationModel = new TaskCreationModel($this->container);
         $projectModel = new ProjectModel($this->container);
