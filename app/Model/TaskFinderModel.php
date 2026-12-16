@@ -436,6 +436,26 @@ class TaskFinderModel extends Base
     }
 
     /**
+     * Get the distinct assignees of all tasks (open and closed) in a column and swimlane
+     *
+     * @access public
+     * @param  integer   $project_id     Project id
+     * @param  integer   $column_id      Column id
+     * @param  integer   $swimlane_id    Swimlane id
+     * @return integer[]
+     */
+    public function getOwnerIdsByColumnAndSwimlaneId($project_id, $column_id, $swimlane_id)
+    {
+        return $this->db
+                    ->table(TaskModel::TABLE)
+                    ->eq('project_id', $project_id)
+                    ->eq('column_id', $column_id)
+                    ->eq('swimlane_id', $swimlane_id)
+                    ->distinct('owner_id')
+                    ->findAllByColumn('owner_id');
+    }
+
+    /**
      * Return true if the task exists
      *
      * @access public
