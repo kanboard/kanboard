@@ -6,6 +6,7 @@ use KanboardTests\units\Base;
 use Kanboard\Core\Security\Role;
 use Kanboard\Core\User\UserSession;
 use Kanboard\Helper\ProjectRoleHelper;
+use Kanboard\Model\ColumnModel;
 use Kanboard\Model\ColumnMoveRestrictionModel;
 use Kanboard\Model\ColumnRestrictionModel;
 use Kanboard\Model\ProjectModel;
@@ -104,6 +105,62 @@ class ProjectRoleHelperTest extends Base
         $this->assertEquals(1, $columnRestrictionModel->create(1, 1, 1, ColumnRestrictionModel::RULE_ALLOW_TASK_CREATION));
 
         $this->assertTrue($projectRoleHelper->canCreateTaskInColumn(1, 1));
+        $this->assertFalse($projectRoleHelper->canCreateTaskInColumn(1, 2));
+    }
+
+    public function testCanCreateTaskInColumnWithoutColumnAppliesFirstColumnBlockRule(): void
+    {
+        $projectRoleHelper = new ProjectRoleHelper($this->container);
+        $columnRestrictionModel = new ColumnRestrictionModel($this->container);
+        $this->createCustomRoleMember();
+
+        $this->assertEquals(1, $columnRestrictionModel->create(1, 1, 1, ColumnRestrictionModel::RULE_BLOCK_TASK_CREATION));
+
+        $this->assertFalse($projectRoleHelper->canCreateTaskInColumn(1, 1));
+        $this->assertTrue($projectRoleHelper->canCreateTaskInColumn(1, 2));
+        $this->assertFalse($projectRoleHelper->canCreateTaskInColumn(1, 0));
+        $this->assertFalse($projectRoleHelper->canCreateTaskInColumn(1, '0'));
+        $this->assertFalse($projectRoleHelper->canCreateTaskInColumn(1, ''));
+        $this->assertFalse($projectRoleHelper->canCreateTaskInColumn(1, null));
+    }
+
+    public function testCanCreateTaskInColumnWithoutColumnUsesColumnAtFirstPosition(): void
+    {
+        $projectRoleHelper = new ProjectRoleHelper($this->container);
+        $columnModel = new ColumnModel($this->container);
+        $columnRestrictionModel = new ColumnRestrictionModel($this->container);
+        $this->createCustomRoleMember();
+
+        $this->assertTrue($columnModel->changePosition(1, 3, 1));
+        $this->assertEquals(1, $columnRestrictionModel->create(1, 1, 3, ColumnRestrictionModel::RULE_BLOCK_TASK_CREATION));
+
+        $this->assertTrue($projectRoleHelper->canCreateTaskInColumn(1, 1));
+        $this->assertFalse($projectRoleHelper->canCreateTaskInColumn(1, 0));
+    }
+
+    public function testCanCreateTaskInColumnWithoutColumnAppliesFirstColumnAllowRule(): void
+    {
+        $projectRoleHelper = new ProjectRoleHelper($this->container);
+        $projectRoleRestrictionModel = new ProjectRoleRestrictionModel($this->container);
+        $columnRestrictionModel = new ColumnRestrictionModel($this->container);
+        $this->createCustomRoleMember();
+
+        $this->assertEquals(1, $projectRoleRestrictionModel->create(1, 1, ProjectRoleRestrictionModel::RULE_TASK_CREATION));
+        $this->assertEquals(1, $columnRestrictionModel->create(1, 1, 1, ColumnRestrictionModel::RULE_ALLOW_TASK_CREATION));
+
+        $this->assertTrue($projectRoleHelper->canCreateTaskInColumn(1, 0));
+        $this->assertFalse($projectRoleHelper->canCreateTaskInColumn(1, 2));
+    }
+
+    public function testCanCreateTaskInColumnWithoutColumnWhenOnlyAnotherColumnIsBlocked(): void
+    {
+        $projectRoleHelper = new ProjectRoleHelper($this->container);
+        $columnRestrictionModel = new ColumnRestrictionModel($this->container);
+        $this->createCustomRoleMember();
+
+        $this->assertEquals(1, $columnRestrictionModel->create(1, 1, 2, ColumnRestrictionModel::RULE_BLOCK_TASK_CREATION));
+
+        $this->assertTrue($projectRoleHelper->canCreateTaskInColumn(1, 0));
         $this->assertFalse($projectRoleHelper->canCreateTaskInColumn(1, 2));
     }
 
@@ -588,5 +645,24 @@ class ProjectRoleHelperTest extends Base
         $task = $taskFinderModel->getById(4);
         $this->assertNotEmpty($task);
         $this->assertFalse($projectRoleHelper->canRemoveTask($task));
+    }
+
+    private function createCustomRoleMember(): void
+    {
+        $projectModel = new ProjectModel($this->container);
+        $projectUserRole = new ProjectUserRoleModel($this->container);
+        $userModel = new UserModel($this->container);
+        $projectRoleModel = new ProjectRoleModel($this->container);
+
+        $_SESSION['user'] = [
+            'id' => 2,
+            'role' => Role::APP_USER,
+        ];
+
+        $this->assertEquals(2, $userModel->create(['username' => 'user']));
+        $this->assertEquals(1, $projectModel->create(['name' => 'Test']));
+
+        $this->assertEquals(1, $projectRoleModel->create(1, 'Custom Role'));
+        $this->assertTrue($projectUserRole->addUser(1, 2, 'Custom Role'));
     }
 }

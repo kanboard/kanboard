@@ -87,7 +87,7 @@ class ExternalTaskCreationController extends BaseController
 
         if (! $valid) {
             $this->step2($values, $errors);
-        } elseif (! $this->helper->projectRole->canCreateTaskInColumn($project['id'], $values['column_id'])) {
+        } elseif (! $this->helper->projectRole->canCreateTaskInColumn($project['id'], $values['column_id'] ?? 0)) {
             $this->flash->failure(t('You cannot create tasks in this column.'));
             $this->response->redirect($this->helper->url->to('BoardViewController', 'show', ['project_id' => $project['id']]), true);
         } else {
