@@ -8,7 +8,9 @@ use Kanboard\Core\Http\Request;
 use Kanboard\Core\Http\Response;
 use Kanboard\Core\Security\Role;
 use Kanboard\Core\Template;
+use Kanboard\Model\ColumnRestrictionModel;
 use Kanboard\Model\ProjectModel;
+use Kanboard\Model\ProjectRoleModel;
 use Kanboard\Model\ProjectUserRoleModel;
 use Kanboard\Model\TaskCreationModel;
 use Kanboard\Model\UserModel;
@@ -73,6 +75,56 @@ class TaskCreationControllerTest extends Base
 
         $task = $this->container['taskFinderModel']->getById(2);
         $this->assertEquals(2, $task['owner_id']);
+    }
+
+    public function testSaveWithBlockedFirstColumnForCustomRole(): void
+    {
+        $this->createProjects();
+        $this->blockFirstColumnForCustomRole();
+        $this->buildRequest(['title' => 'New task', 'column_id' => 1, 'swimlane_id' => 1], 'redirect');
+
+        $controller = new TaskCreationController($this->container);
+        $controller->save();
+
+        $this->assertEmpty($this->container['taskFinderModel']->getById(2));
+    }
+
+    public function testSaveWithZeroColumnWhenFirstColumnIsBlockedForCustomRole(): void
+    {
+        $this->createProjects();
+        $this->blockFirstColumnForCustomRole();
+        $this->buildRequest(['title' => 'New task', 'column_id' => '0', 'swimlane_id' => 1], 'redirect');
+
+        $controller = new TaskCreationController($this->container);
+        $controller->save();
+
+        $this->assertEmpty($this->container['taskFinderModel']->getById(2));
+    }
+
+    public function testSaveWithoutColumnWhenFirstColumnIsBlockedForCustomRole(): void
+    {
+        $this->createProjects();
+        $this->blockFirstColumnForCustomRole();
+        $this->buildRequest(['title' => 'New task', 'swimlane_id' => 1], 'redirect');
+
+        $controller = new TaskCreationController($this->container);
+        $controller->save();
+
+        $this->assertEmpty($this->container['taskFinderModel']->getById(2));
+    }
+
+    public function testSaveWithAllowedColumnWhenFirstColumnIsBlockedForCustomRole(): void
+    {
+        $this->createProjects();
+        $this->blockFirstColumnForCustomRole();
+        $this->buildRequest(['title' => 'New task', 'column_id' => 2, 'swimlane_id' => 1], 'redirect');
+
+        $controller = new TaskCreationController($this->container);
+        $controller->save();
+
+        $task = $this->container['taskFinderModel']->getById(2);
+        $this->assertEquals('New task', $task['title']);
+        $this->assertEquals(2, $task['column_id']);
     }
 
     public function testDuplicateProjectsToProjectsWhereUserIsMember(): void
@@ -181,5 +233,16 @@ class TaskCreationControllerTest extends Base
             'role' => Role::APP_USER,
             'username' => 'member',
         ];
+    }
+
+    private function blockFirstColumnForCustomRole(): void
+    {
+        $projectRoleModel = new ProjectRoleModel($this->container);
+        $projectUserRoleModel = new ProjectUserRoleModel($this->container);
+        $columnRestrictionModel = new ColumnRestrictionModel($this->container);
+
+        $this->assertEquals(1, $projectRoleModel->create(1, 'Creator'));
+        $this->assertTrue($projectUserRoleModel->changeUserRole(1, 2, 'Creator'));
+        $this->assertEquals(1, $columnRestrictionModel->create(1, 1, 1, ColumnRestrictionModel::RULE_BLOCK_TASK_CREATION));
     }
 }

@@ -141,6 +141,10 @@ class ProjectRoleHelper extends Base
         $role = $this->getProjectUserRole($projectId);
 
         if ($this->role->isCustomProjectRole($role)) {
+            if (empty($columnId)) {
+                $columnId = $this->columnModel->getFirstColumnId($projectId);
+            }
+
             if (! $this->isAllowedToCreateTask($projectId, $columnId, $role)) {
                 return false;
             }

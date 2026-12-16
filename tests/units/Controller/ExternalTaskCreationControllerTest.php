@@ -6,7 +6,9 @@ use Kanboard\Controller\ExternalTaskCreationController;
 use Kanboard\Core\Http\Request;
 use Kanboard\Core\Http\Response;
 use Kanboard\Core\Security\Role;
+use Kanboard\Model\ColumnRestrictionModel;
 use Kanboard\Model\ProjectModel;
+use Kanboard\Model\ProjectRoleModel;
 use Kanboard\Model\ProjectUserRoleModel;
 use Kanboard\Model\TaskCreationModel;
 use Kanboard\Model\UserModel;
@@ -47,6 +49,22 @@ class ExternalTaskCreationControllerTest extends Base
             'project_id'  => 2,
             'column_id'   => 5,
             'swimlane_id' => 2,
+        ], 'redirect');
+
+        $controller = new ExternalTaskCreationController($this->container);
+        $controller->step3();
+
+        $this->assertEmpty($this->container['taskFinderModel']->getById(2));
+    }
+
+    public function testStep3WithZeroColumnWhenFirstColumnIsBlockedForCustomRole(): void
+    {
+        $this->createProjects();
+        $this->blockFirstColumnForCustomRole();
+        $this->buildRequest([
+            'title'       => 'External task',
+            'column_id'   => '0',
+            'swimlane_id' => 1,
         ], 'redirect');
 
         $controller = new ExternalTaskCreationController($this->container);
@@ -101,5 +119,16 @@ class ExternalTaskCreationControllerTest extends Base
             'role' => Role::APP_USER,
             'username' => 'member',
         ];
+    }
+
+    private function blockFirstColumnForCustomRole(): void
+    {
+        $projectRoleModel = new ProjectRoleModel($this->container);
+        $projectUserRoleModel = new ProjectUserRoleModel($this->container);
+        $columnRestrictionModel = new ColumnRestrictionModel($this->container);
+
+        $this->assertEquals(1, $projectRoleModel->create(1, 'Creator'));
+        $this->assertTrue($projectUserRoleModel->changeUserRole(1, 2, 'Creator'));
+        $this->assertEquals(1, $columnRestrictionModel->create(1, 1, 1, ColumnRestrictionModel::RULE_BLOCK_TASK_CREATION));
     }
 }
