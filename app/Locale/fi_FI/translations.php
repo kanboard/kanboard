@@ -1473,4 +1473,8 @@ return [
     'This user is not allowed to be assigned to this task' => 'Tätä käyttäjää ei saa määrittää tähän tehtävään',
     'This user cannot be assigned to tasks of this project' => 'Tätä käyttäjää ei voi määrittää tämän projektin tehtäviin',
     'Search task title, description, and comments by default' => 'Etsi oletuksena tehtävän nimestä, kuvauksesta ja kommenteista',
+    // 'Email (grouped per task)' => '',
+    // '%d updates on the task #%d: %s' => '',
+    // '%d updates on this task:' => '',
+    // 'Email (grouped per task): the notifications of a task are sent together in one email, at most %d minute(s) after the first one. Mentions, closing and reopening a task are sent at once. If both email methods are selected, only the grouped one is used.' => '',
 ];
