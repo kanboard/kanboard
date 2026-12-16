@@ -112,6 +112,35 @@ class ProjectRoleHelper extends Base
     }
 
     /**
+     * Check if the user can reorder all tasks of a column and swimlane
+     *
+     * @param  int $projectId
+     * @param  int $swimlaneId
+     * @param  int $columnId
+     * @return bool
+     */
+    public function canReorderColumn($projectId, $swimlaneId, $columnId)
+    {
+        $role = $this->getProjectUserRole($projectId);
+
+        if (! $this->role->isCustomProjectRole($role)) {
+            return true;
+        }
+
+        if (! $this->isSortableColumn($projectId, $columnId)) {
+            return false;
+        }
+
+        foreach ($this->taskFinderModel->getOwnerIdsByColumnAndSwimlaneId($projectId, $columnId, $swimlaneId) as $ownerId) {
+            if (! $this->isSortableColumn($projectId, $columnId, $ownerId)) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    /**
      * Return true if the user can move a task out of the project
      *
      * @param  int $projectId

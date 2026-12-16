@@ -17,6 +17,11 @@ class TaskReorderController extends BaseController
 
         $swimlaneID = $this->request->getIntegerParam('swimlane_id');
         $columnID = $this->request->getIntegerParam('column_id');
+
+        if (! $this->helper->projectRole->canReorderColumn($project['id'], $swimlaneID, $columnID)) {
+            throw new AccessForbiddenException();
+        }
+
         $direction = $this->request->getStringParam('direction');
         $sort = $this->request->getStringParam('sort');
 

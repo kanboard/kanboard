@@ -42,7 +42,7 @@
                                 </li>
                             <?php endif ?>
                         </ul>
-                        <?php if ($column['nb_tasks'] > 0 && $this->user->hasProjectAccess('TaskModificationController', 'update', $column['project_id'])): ?>
+                        <?php if ($column['nb_tasks'] > 0 && $this->user->hasProjectAccess('TaskModificationController', 'update', $column['project_id']) && $this->projectRole->canReorderColumn($column['project_id'], $swimlane['id'], $column['id'])): ?>
                             <span class="dropdown">
                                 <a href="#" class="dropdown-menu"><i class="fa fa-sort"></i></i></a>
                                 <ul>
