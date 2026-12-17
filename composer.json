@@ -28,7 +28,7 @@
         "ext-session": "*",
         "pimple/pimple": "3.6.2",
         "psr/log": "3.0.2",
-        "symfony/console": "6.4.50",
+        "symfony/console": "6.4.51",
         "symfony/event-dispatcher-contracts": "^3",
         "symfony/service-contracts": "3.8.1",
         "symfony/string": "^6.4",
