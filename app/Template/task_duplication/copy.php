@@ -37,9 +37,11 @@
         <?= $this->form->select('category_id', $categories_list, $values) ?>
         <p class="form-help"><?= t('Current category: %s', $task['category_name'] ?: e('no category')) ?></p>
 
-        <?= $this->form->label(t('Assignee'), 'owner_id') ?>
-        <?= $this->form->select('owner_id', $users_list, $values) ?>
-        <p class="form-help"><?= t('Current assignee: %s', ($task['assignee_name'] ?: $task['assignee_username']) ?: e('not assigned')) ?></p>
+        <?php if ($can_change_assignee): ?>
+            <?= $this->form->label(t('Assignee'), 'owner_id') ?>
+            <?= $this->form->select('owner_id', $users_list, $values) ?>
+            <p class="form-help"><?= t('Current assignee: %s', ($task['assignee_name'] ?: $task['assignee_username']) ?: e('not assigned')) ?></p>
+        <?php endif ?>
 
         <?= $this->modal->submitButtons() ?>
     </form>

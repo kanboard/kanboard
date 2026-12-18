@@ -20,12 +20,17 @@ class TaskProjectMoveModel extends TaskDuplicationModel
      * @param  integer    $column_id
      * @param  integer    $category_id
      * @param  integer    $owner_id
+     * @param  boolean    $reopen      Open the task if it is closed
      * @return boolean
      */
-    public function moveToProject($task_id, $project_id, $swimlane_id = null, $column_id = null, $category_id = null, $owner_id = null)
+    public function moveToProject($task_id, $project_id, $swimlane_id = null, $column_id = null, $category_id = null, $owner_id = null, $reopen = true)
     {
         $task = $this->taskFinderModel->getById($task_id);
         $values = $this->prepare($project_id, $swimlane_id, $column_id, $category_id, $owner_id, $task);
+
+        if ($reopen) {
+            $values['is_active'] = 1;
+        }
 
         $this->checkDestinationProjectValues($values);
         $values['position'] = $this->getBottomPosition($project_id, $values['column_id'], $values['swimlane_id']);
@@ -76,7 +81,6 @@ class TaskProjectMoveModel extends TaskDuplicationModel
     protected function prepare($project_id, $swimlane_id, $column_id, $category_id, $owner_id, array $task)
     {
         $values = [];
-        $values['is_active'] = 1;
         $values['project_id'] = $project_id;
         $values['column_id'] = $column_id ?? $task['column_id'];
         $values['swimlane_id'] = $swimlane_id ?? $task['swimlane_id'];

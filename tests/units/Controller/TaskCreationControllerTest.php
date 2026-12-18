@@ -11,6 +11,7 @@ use Kanboard\Core\Template;
 use Kanboard\Model\ColumnRestrictionModel;
 use Kanboard\Model\ProjectModel;
 use Kanboard\Model\ProjectRoleModel;
+use Kanboard\Model\ProjectRoleRestrictionModel;
 use Kanboard\Model\ProjectUserRoleModel;
 use Kanboard\Model\TaskCreationModel;
 use Kanboard\Model\UserModel;
@@ -75,6 +76,34 @@ class TaskCreationControllerTest extends Base
 
         $task = $this->container['taskFinderModel']->getById(2);
         $this->assertEquals(2, $task['owner_id']);
+    }
+
+    public function testSaveIgnoresOwnerWithAssigneeRestriction(): void
+    {
+        $this->createProjects();
+        $this->restrictAssigneeForCustomRole();
+        $this->buildRequest(['title' => 'New task', 'column_id' => 1, 'swimlane_id' => 1, 'owner_id' => 2], 'redirect');
+
+        $controller = new TaskCreationController($this->container);
+        $controller->save();
+
+        $task = $this->container['taskFinderModel']->getById(2);
+        $this->assertEquals('New task', $task['title']);
+        $this->assertEquals(0, $task['owner_id']);
+    }
+
+    public function testSaveAnotherTaskWithAssigneeRestriction(): void
+    {
+        $this->createProjects();
+        $this->restrictAssigneeForCustomRole();
+        $this->buildRequest(['title' => 'New task', 'column_id' => 1, 'swimlane_id' => 1, 'color_id' => 'blue', 'another_task' => 1], 'html');
+        $params = $this->captureTemplateParams();
+
+        $controller = new TaskCreationController($this->container);
+        $controller->save();
+
+        $this->assertEquals(0, $this->container['taskFinderModel']->getById(2)['owner_id']);
+        $this->assertSame(0, $params['task_creation/show']['values']['owner_id']);
     }
 
     public function testSaveWithBlockedFirstColumnForCustomRole(): void
@@ -172,7 +201,18 @@ class TaskCreationControllerTest extends Base
             'duplicate_multiple_projects' => 1,
         ], 'html');
 
+        $params = $this->captureTemplateParams();
+
+        $controller = new TaskCreationController($this->container);
+        $controller->save();
+
+        $this->assertSame([2 => 'Project B'], $params['task_creation/duplicate_projects']['projects_list']);
+    }
+
+    private function captureTemplateParams()
+    {
         $params = new \ArrayObject();
+
         $this->container['template'] = $this->createStub(Template::class);
         $this->container['template']
             ->method('render')
@@ -181,10 +221,7 @@ class TaskCreationControllerTest extends Base
                 return '';
             });
 
-        $controller = new TaskCreationController($this->container);
-        $controller->save();
-
-        $this->assertSame([2 => 'Project B'], $params['task_creation/duplicate_projects']['projects_list']);
+        return $params;
     }
 
     private function buildRequest(array $values, string $responseMethod): void
@@ -233,6 +270,17 @@ class TaskCreationControllerTest extends Base
             'role' => Role::APP_USER,
             'username' => 'member',
         ];
+    }
+
+    private function restrictAssigneeForCustomRole(): void
+    {
+        $projectRoleModel = new ProjectRoleModel($this->container);
+        $projectUserRoleModel = new ProjectUserRoleModel($this->container);
+        $projectRoleRestrictionModel = new ProjectRoleRestrictionModel($this->container);
+
+        $this->assertEquals(1, $projectRoleModel->create(1, 'Restricted'));
+        $this->assertTrue($projectUserRoleModel->changeUserRole(1, 2, 'Restricted'));
+        $this->assertEquals(1, $projectRoleRestrictionModel->create(1, 1, ProjectRoleRestrictionModel::RULE_TASK_CHANGE_ASSIGNEE));
     }
 
     private function blockFirstColumnForCustomRole(): void

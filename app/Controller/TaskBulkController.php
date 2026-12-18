@@ -44,6 +44,11 @@ class TaskBulkController extends BaseController
         $project = $this->getProject();
         $values = $this->request->getValues();
         $values['project_id'] = $project['id'];
+
+        if (! $this->helper->projectRole->canChangeAssignee($values)) {
+            unset($values['owner_id']);
+        }
+
         list($valid, $errors) = $this->taskValidator->validateBulkCreation($values);
 
         if (! $valid) {
