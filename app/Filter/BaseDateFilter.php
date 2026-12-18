@@ -72,7 +72,7 @@ abstract class BaseDateFilter extends BaseFilter
             $this->query->$method($field, $this->getTimestampFromOperator($method, $timestamp));
         } else {
             $this->query->gte($field, $timestamp);
-            $this->query->lte($field, $timestamp + 86399);
+            $this->query->lt($field, strtotime('tomorrow', $timestamp));
         }
     }
 
@@ -88,12 +88,11 @@ abstract class BaseDateFilter extends BaseFilter
     {
         switch ($method) {
             case 'lte':
-                return $timestamp + 86399;
+            case 'gt':
+                return strtotime('tomorrow', $timestamp) - 1;
             case 'lt':
             case 'gte':
                 return $timestamp;
-            case 'gt':
-                return $timestamp + 86400;
         }
 
         return $timestamp;
