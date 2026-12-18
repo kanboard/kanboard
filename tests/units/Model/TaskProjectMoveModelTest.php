@@ -125,6 +125,46 @@ class TaskProjectMoveModelTest extends Base
         $this->assertEquals(3, $taskFinderModel->getById(3)['position']);
     }
 
+    public function testMoveClosedTaskToAnotherProjectReopensIt(): void
+    {
+        $taskProjectMoveModel = new TaskProjectMoveModel($this->container);
+        $taskCreationModel = new TaskCreationModel($this->container);
+        $taskFinderModel = new TaskFinderModel($this->container);
+        $taskStatusModel = new TaskStatusModel($this->container);
+        $projectModel = new ProjectModel($this->container);
+
+        $this->assertEquals(1, $projectModel->create(['name' => 'test1']));
+        $this->assertEquals(2, $projectModel->create(['name' => 'test2']));
+        $this->assertEquals(1, $taskCreationModel->create(['title' => 'test', 'project_id' => 1]));
+        $this->assertTrue($taskStatusModel->close(1));
+
+        $this->assertTrue($taskProjectMoveModel->moveToProject(1, 2));
+
+        $task = $taskFinderModel->getById(1);
+        $this->assertEquals(2, $task['project_id']);
+        $this->assertEquals(1, $task['is_active']);
+    }
+
+    public function testMoveClosedTaskToAnotherProjectWithoutReopening(): void
+    {
+        $taskProjectMoveModel = new TaskProjectMoveModel($this->container);
+        $taskCreationModel = new TaskCreationModel($this->container);
+        $taskFinderModel = new TaskFinderModel($this->container);
+        $taskStatusModel = new TaskStatusModel($this->container);
+        $projectModel = new ProjectModel($this->container);
+
+        $this->assertEquals(1, $projectModel->create(['name' => 'test1']));
+        $this->assertEquals(2, $projectModel->create(['name' => 'test2']));
+        $this->assertEquals(1, $taskCreationModel->create(['title' => 'test', 'project_id' => 1]));
+        $this->assertTrue($taskStatusModel->close(1));
+
+        $this->assertTrue($taskProjectMoveModel->moveToProject(1, 2, null, null, null, null, false));
+
+        $task = $taskFinderModel->getById(1);
+        $this->assertEquals(2, $task['project_id']);
+        $this->assertEquals(0, $task['is_active']);
+    }
+
     public function testMoveAnotherProjectCountsOnlyDestinationSwimlane(): void
     {
         $taskProjectMoveModel = new TaskProjectMoveModel($this->container);

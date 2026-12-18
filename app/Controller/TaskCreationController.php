@@ -72,6 +72,11 @@ class TaskCreationController extends BaseController
         $values = $this->request->getValues();
         $this->helper->model->removeFields($values, self::PROTECTED_FIELDS);
         $values['project_id'] = $project['id'];
+
+        if (! $this->helper->projectRole->canChangeAssignee($values)) {
+            unset($values['owner_id']);
+        }
+
         $files = $this->request->getFileInfo('files');
 
         $screenshot = null;
@@ -171,7 +176,7 @@ class TaskCreationController extends BaseController
             $this->chooseProjects($project, $task_id);
         } elseif (isset($values['another_task']) && $values['another_task'] == 1) {
             $this->show([
-                'owner_id' => $values['owner_id'],
+                'owner_id' => $values['owner_id'] ?? 0,
                 'color_id' => $values['color_id'],
                 'category_id' => $values['category_id'] ?? 0,
                 'column_id' => $values['column_id'],

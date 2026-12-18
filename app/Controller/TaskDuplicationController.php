@@ -61,7 +61,8 @@ class TaskDuplicationController extends BaseController
             list($valid, ) = $this->taskValidator->validateProjectModification($values);
 
             if ($valid) {
-                $this->checkDestinationTaskCreation($values['project_id'], $values['column_id'] ?? $task['column_id']);
+                $column_id = $values['column_id'] ?? $task['column_id'];
+                $this->checkDestinationTaskCreation($values['project_id'], $column_id);
 
                 if ($this->taskProjectMoveModel->moveToProject(
                     $task['id'],
@@ -69,7 +70,8 @@ class TaskDuplicationController extends BaseController
                     $values['swimlane_id'],
                     $values['column_id'],
                     $values['category_id'],
-                    $values['owner_id']
+                    $this->getDestinationOwnerId($task, $values),
+                    $this->canChangeTaskStatus($task, $values['project_id'], $column_id)
                 )) {
                     $this->flash->success(t('Task updated successfully.'));
                     return $this->response->redirect($this->helper->url->to('TaskViewController', 'show', ['task_id' => $task['id']]));
@@ -104,7 +106,7 @@ class TaskDuplicationController extends BaseController
                     $values['swimlane_id'],
                     $values['column_id'],
                     $values['category_id'],
-                    $values['owner_id']
+                    $this->getDestinationOwnerId($task, $values)
                 );
 
                 if ($task_id > 0) {
@@ -151,11 +153,13 @@ class TaskDuplicationController extends BaseController
 
             $values = $this->taskDuplicationModel->checkDestinationProjectValues($task);
             $values['project_id'] = $dst_project_id;
+            $can_change_assignee = $this->canChangeAssignee($task, $dst_project_id);
         } else {
             $swimlanes_list = [];
             $columns_list = [];
             $categories_list = [];
             $users_list = [];
+            $can_change_assignee = false;
         }
 
         $this->response->html($this->template->render($template, [
@@ -166,7 +170,52 @@ class TaskDuplicationController extends BaseController
             'columns_list' => $columns_list,
             'categories_list' => $categories_list,
             'users_list' => $users_list,
+            'can_change_assignee' => $can_change_assignee,
         ]));
+    }
+
+    /**
+     * Get the assignee chosen in the form, or null to keep the current one when the user cannot change it
+     *
+     * @access private
+     * @return integer|null
+     */
+    private function getDestinationOwnerId(array $task, array $values)
+    {
+        if (! $this->canChangeAssignee($task, $values['project_id'])) {
+            return null;
+        }
+
+        return $values['owner_id'] ?? null;
+    }
+
+    /**
+     * Return true if the user can change the assignee in the source and destination projects
+     *
+     * @access private
+     * @param  integer $dst_project_id
+     * @return bool
+     */
+    private function canChangeAssignee(array $task, $dst_project_id): bool
+    {
+        return $this->helper->projectRole->canChangeAssignee($task) &&
+            $this->helper->projectRole->canChangeAssignee(['project_id' => $dst_project_id]);
+    }
+
+    /**
+     * Return true if the user can open or close the task in the source and destination columns
+     *
+     * @access private
+     * @param  integer $dst_project_id
+     * @param  integer $column_id      Requested column id
+     * @return bool
+     */
+    private function canChangeTaskStatus(array $task, $dst_project_id, $column_id): bool
+    {
+        $dst_column_id = $this->taskDuplicationModel->getDestinationColumnId($dst_project_id, $column_id);
+
+        return $this->helper->projectRole->canChangeTaskStatusInColumn($task['project_id'], $task['column_id']) &&
+            $this->helper->projectRole->canChangeTaskStatusInColumn($dst_project_id, $dst_column_id);
     }
 
     /**
