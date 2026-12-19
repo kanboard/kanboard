@@ -95,6 +95,33 @@ class SwimlaneModelTest extends Base
         $this->assertEquals(1, $swimlane['task_limit']);
     }
 
+    public function testUpdateIgnoresOtherFieldsAndCastsTaskLimit(): void
+    {
+        $projectModel = new ProjectModel($this->container);
+        $swimlaneModel = new SwimlaneModel($this->container);
+
+        $this->assertEquals(1, $projectModel->create(['name' => 'Project #1']));
+        $this->assertEquals(2, $projectModel->create(['name' => 'Project #2']));
+        $this->assertEquals(3, $swimlaneModel->create(1, 'Swimlane #1'));
+
+        $this->assertTrue($swimlaneModel->update(3, [
+            'name'        => 'foobar',
+            'description' => 'test',
+            'task_limit'  => '1<meta http-equiv="refresh" content="1">',
+            'position'    => 42,
+            'is_active'   => 0,
+            'project_id'  => 2,
+        ]));
+
+        $swimlane = $swimlaneModel->getById(3);
+        $this->assertSame('foobar', $swimlane['name']);
+        $this->assertSame('test', $swimlane['description']);
+        $this->assertSame('1', (string) $swimlane['task_limit']);
+        $this->assertEquals(2, $swimlane['position']);
+        $this->assertEquals(1, $swimlane['is_active']);
+        $this->assertEquals(1, $swimlane['project_id']);
+    }
+
     public function testDisableEnable(): void
     {
         $projectModel = new ProjectModel($this->container);
