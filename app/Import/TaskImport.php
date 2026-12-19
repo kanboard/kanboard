@@ -6,6 +6,7 @@ use Kanboard\Core\Base;
 use Kanboard\Core\Csv;
 use Kanboard\Core\ExternalLink\ExternalLinkManager;
 use Kanboard\Core\ExternalLink\ExternalLinkProviderNotFound;
+use Kanboard\Model\TaskModel;
 use SimpleValidator\Validator;
 use SimpleValidator\Validators;
 
@@ -88,7 +89,7 @@ class TaskImport extends Base
         $values['reference'] = $row['reference'];
         $values['title'] = $row['title'];
         $values['description'] = $row['description'];
-        $values['is_active'] = Csv::getBooleanValue($row['is_active']) == 1 ? 0 : 1;
+        $values['is_active'] = $this->isClosedStatus($row['is_active']) ? TaskModel::STATUS_CLOSED : TaskModel::STATUS_OPEN;
         $values['score'] = (int) $row['score'];
         $values['priority'] = (int) $row['priority'];
         $values['time_estimated'] = (float) $row['time_estimated'];
@@ -132,6 +133,22 @@ class TaskImport extends Base
         );
 
         return $values;
+    }
+
+    private function isClosedStatus($status): bool
+    {
+        $label = mb_strtolower(trim((string) $status));
+
+        // Match exported labels first, since some translations of Open start with "t".
+        if ($label === 'open' || $label === mb_strtolower(e('Open'))) {
+            return false;
+        }
+
+        if ($label === 'closed' || $label === mb_strtolower(e('Closed'))) {
+            return true;
+        }
+
+        return Csv::getBooleanValue($status) == 1;
     }
 
     /**
