@@ -2,12 +2,18 @@ DOCKER_IMAGE := docker.io/kanboard/kanboard
 DOCKER_TAG := main
 VERSION := $(shell git rev-parse --short HEAD)
 
-.PHONY: archive test-sqlite test-mysql test-postgres sql \
+.PHONY: archive assets test-sqlite test-mysql test-postgres sql \
 	docker-image docker-images docker-run docker-sh
 
 archive:
 	@ echo "Build archive: version=$(VERSION)"
 	@ git archive --format=zip --prefix=kanboard/ $(VERSION) -o kanboard-$(VERSION).zip
+
+assets:
+	@ composer install
+	@ ./cli css
+	@ ./cli js
+	@ composer install --no-dev
 
 test-sqlite:
 	@ ./vendor/bin/phpunit -c tests/units.sqlite.xml
