@@ -3,6 +3,7 @@
 namespace KanboardTests\units\Action;
 
 use KanboardTests\units\Base;
+use Kanboard\Core\Security\Role;
 use Kanboard\Event\TaskEvent;
 use Kanboard\Model\TaskModel;
 use Kanboard\Model\TaskCreationModel;
@@ -14,7 +15,7 @@ class CommentCreationMoveTaskColumnTest extends Base
 {
     public function testSuccess(): void
     {
-        $_SESSION['user'] = ['id' => 1];
+        $_SESSION['user'] = ['id' => 1, 'role' => Role::APP_ADMIN];
 
         $projectModel = new ProjectModel($this->container);
         $commentModel = new CommentModel($this->container);
