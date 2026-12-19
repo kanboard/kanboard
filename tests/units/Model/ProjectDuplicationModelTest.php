@@ -459,6 +459,47 @@ class ProjectDuplicationModelTest extends Base
         $this->assertEquals(0, $actions[1]['params']['user_id']);
     }
 
+    public function testCloneProjectToPrivateProjectSkipsFirstActionThatCannotBeMapped(): void
+    {
+        $projectModel = new ProjectModel($this->container);
+        $actionModel = new ActionModel($this->container);
+        $userModel = new UserModel($this->container);
+        $projectUserRoleModel = new ProjectUserRoleModel($this->container);
+        $projectDuplicationModel = new ProjectDuplicationModel($this->container);
+
+        $this->assertEquals(1, $projectModel->create(['name' => 'P1']));
+        $this->assertEquals(2, $userModel->create(['username' => 'user1']));
+        $this->assertTrue($projectUserRoleModel->addUser(1, 2, Role::PROJECT_MEMBER));
+
+        // The assignee is not a member of the private copy, so this action is skipped
+        $this->assertEquals(1, $actionModel->create([
+            'project_id' => 1,
+            'event_name' => TaskModel::EVENT_MOVE_COLUMN,
+            'action_name' => 'TaskAssignSpecificUser',
+            'params' => ['column_id' => 2, 'user_id' => 2],
+        ]));
+
+        $this->assertEquals(2, $actionModel->create([
+            'project_id' => 1,
+            'event_name' => TaskModel::EVENT_CREATE_UPDATE,
+            'action_name' => 'TaskAssignColorColumn',
+            'params' => ['column_id' => 2, 'color_id' => 'red'],
+        ]));
+
+        $this->assertEquals(2, $projectDuplicationModel->duplicate(1, ['projectPermissionModel', 'categoryModel', 'actionModel'], 1, 'My private project', true));
+
+        $project = $projectModel->getById(2);
+        $this->assertNotEmpty($project);
+        $this->assertEquals('My private project', $project['name']);
+        $this->assertEquals(Role::PROJECT_MANAGER, $projectUserRoleModel->getUserRole(2, 1));
+
+        $actions = $actionModel->getAllByProject(2);
+        $this->assertCount(1, $actions);
+        $this->assertEquals('TaskAssignColorColumn', $actions[0]['action_name']);
+        $this->assertEquals(6, $actions[0]['params']['column_id']);
+        $this->assertEquals('red', $actions[0]['params']['color_id']);
+    }
+
     public function testCloneProjectWithSwimlanes(): void
     {
         $projectModel = new ProjectModel($this->container);

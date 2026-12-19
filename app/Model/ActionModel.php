@@ -180,6 +180,16 @@ class ActionModel extends Base
                 continue;
             }
 
+            // Resolve the parameters before writing anything: this method can run inside
+            // another transaction (project duplication) and PicoDb does not nest transactions,
+            // so cancelling here for a skipped action would roll back the caller's work too.
+            $params = $this->actionParameterModel->resolveParameters($dst_project_id, $action['params']);
+
+            if ($params === false) {
+                $this->logger->error('Action::duplicate => skip action '.$action['action_name'].' '.$action['id']);
+                continue;
+            }
+
             $this->db->startTransaction();
 
             $values = [
@@ -195,8 +205,7 @@ class ActionModel extends Base
 
             $action_id = $this->db->getLastId();
 
-            if (! $this->actionParameterModel->duplicateParameters($dst_project_id, $action_id, $action['params'])) {
-                $this->logger->error('Action::duplicate => skip action '.$action['action_name'].' '.$action['id']);
+            if (! $this->actionParameterModel->create($action_id, ['params' => $params])) {
                 $this->db->cancelTransaction();
                 continue;
             }
