@@ -106,26 +106,39 @@ class ActionParameterModel extends Base
      */
     public function duplicateParameters($project_id, $action_id, array $params)
     {
-        foreach ($params as $name => $value) {
-            $value = $this->resolveParameter($project_id, $name, $value);
+        $params = $this->resolveParameters($project_id, $params);
 
-            if ($value === false) {
-                $this->logger->error('ActionParameter::duplicateParameters => unable to resolve '.$name.'='.$value);
-                return false;
-            }
-
-            $values = [
-                'action_id' => $action_id,
-                'name' => $name,
-                'value' => $value,
-            ];
-
-            if (! $this->db->table(self::TABLE)->insert($values)) {
-                return false;
-            }
+        if ($params === false) {
+            return false;
         }
 
-        return true;
+        return $this->create($action_id, ['params' => $params]);
+    }
+
+    /**
+     * Resolve all action parameters according to another project
+     *
+     * @access public
+     * @param  integer  $project_id
+     * @param  array    $params
+     * @return array|false
+     */
+    public function resolveParameters($project_id, array $params)
+    {
+        $values = [];
+
+        foreach ($params as $name => $value) {
+            $resolved = $this->resolveParameter($project_id, $name, $value);
+
+            if ($resolved === false) {
+                $this->logger->error('ActionParameter::resolveParameters => unable to resolve '.$name.'='.$value);
+                return false;
+            }
+
+            $values[$name] = $resolved;
+        }
+
+        return $values;
     }
 
     /**
