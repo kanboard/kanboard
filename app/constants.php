@@ -118,6 +118,12 @@ defined('MAIL_SMTP_HELO_NAME') or define('MAIL_SMTP_HELO_NAME', getenv('MAIL_SMT
 defined('MAIL_SMTP_ENCRYPTION') or define('MAIL_SMTP_ENCRYPTION', getenv('MAIL_SMTP_ENCRYPTION') ?: null);
 defined('MAIL_SENDMAIL_COMMAND') or define('MAIL_SENDMAIL_COMMAND', getenv('MAIL_SENDMAIL_COMMAND') ?: '/usr/sbin/sendmail -bs');
 
+// Grouped email notifications ("Email (grouped per task)" notification method)
+defined('NOTIFICATION_DIGEST') or define('NOTIFICATION_DIGEST', strtolower(getenv('NOTIFICATION_DIGEST')) === 'true');
+defined('NOTIFICATION_DIGEST_QUIET_PERIOD') or define('NOTIFICATION_DIGEST_QUIET_PERIOD', is_numeric(getenv('NOTIFICATION_DIGEST_QUIET_PERIOD')) ? intval(getenv('NOTIFICATION_DIGEST_QUIET_PERIOD')) : 120);
+defined('NOTIFICATION_DIGEST_MAX_DELAY') or define('NOTIFICATION_DIGEST_MAX_DELAY', is_numeric(getenv('NOTIFICATION_DIGEST_MAX_DELAY')) ? intval(getenv('NOTIFICATION_DIGEST_MAX_DELAY')) : 600);
+defined('NOTIFICATION_DIGEST_SEND_ON_REQUEST') or define('NOTIFICATION_DIGEST_SEND_ON_REQUEST', getenv('NOTIFICATION_DIGEST_SEND_ON_REQUEST') ? strtolower(getenv('NOTIFICATION_DIGEST_SEND_ON_REQUEST')) === 'true' : true);
+
 // Enable or disable "Strict-Transport-Security" HTTP header
 defined('ENABLE_HSTS') or define('ENABLE_HSTS', getenv('ENABLE_HSTS') ? strtolower(getenv('ENABLE_HSTS')) === 'true' : true);
 
