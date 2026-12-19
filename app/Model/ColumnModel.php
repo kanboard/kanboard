@@ -216,6 +216,24 @@ class ColumnModel extends Base
     }
 
     /**
+     * Rename a column and change only the settings supplied by the caller.
+     */
+    public function updatePartial($column_id, $title, $task_limit = null, $description = null)
+    {
+        $values = ['title' => $title];
+
+        if (! is_null($task_limit)) {
+            $values['task_limit'] = intval($task_limit);
+        }
+
+        if (! is_null($description)) {
+            $values['description'] = $description;
+        }
+
+        return $this->db->table(self::TABLE)->eq('id', $column_id)->update($values);
+    }
+
+    /**
      * Remove a column and all tasks associated to this column
      *
      * @access public

@@ -26,10 +26,10 @@ class ColumnProcedure extends BaseProcedure
         return $this->columnModel->getById($column_id);
     }
 
-    public function updateColumn($column_id, $title, $task_limit = 0, $description = '')
+    public function updateColumn($column_id, $title, $task_limit = null, $description = null)
     {
         ColumnAuthorization::getInstance($this->container)->check($this->getClassName(), 'updateColumn', $column_id);
-        return $this->columnModel->update($column_id, $title, $task_limit, $description);
+        return $this->columnModel->updatePartial($column_id, $title, $task_limit, $description);
     }
 
     public function addColumn($project_id, $title, $task_limit = 0, $description = '')
