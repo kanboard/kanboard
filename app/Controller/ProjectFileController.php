@@ -2,6 +2,8 @@
 
 namespace Kanboard\Controller;
 
+use Kanboard\Core\Controller\PageNotFoundException;
+
 /**
  * Project File Controller
  *
@@ -60,7 +62,7 @@ class ProjectFileController extends BaseController
     {
         $this->checkCSRFParam();
         $project = $this->getProject();
-        $file = $this->getFile();
+        $file = $this->getProjectFile($project);
 
         if ($this->projectFileModel->remove($file['id'])) {
             $this->flash->success(t('File removed successfully.'));
@@ -79,11 +81,22 @@ class ProjectFileController extends BaseController
     public function confirm()
     {
         $project = $this->getProject();
-        $file = $this->getFile();
+        $file = $this->getProjectFile($project);
 
         $this->response->html($this->template->render('project_file/remove', [
             'project' => $project,
             'file' => $file,
         ]));
+    }
+
+    protected function getProjectFile(array $project)
+    {
+        $file = $this->projectFileModel->getById($this->request->getIntegerParam('file_id'));
+
+        if (empty($file) || $file['project_id'] != $project['id']) {
+            throw new PageNotFoundException();
+        }
+
+        return $file;
     }
 }
