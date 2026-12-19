@@ -6,17 +6,6 @@ use MatthiasMullie\Minify;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
 
-$path = __DIR__ . '/../../libs';
-require_once $path . '/minify/src/Minify.php';
-require_once $path . '/minify/src/CSS.php';
-require_once $path . '/minify/src/JS.php';
-require_once $path . '/minify/src/Exception.php';
-require_once $path . '/minify/src/Exceptions/BasicException.php';
-require_once $path . '/minify/src/Exceptions/FileImportException.php';
-require_once $path . '/minify/src/Exceptions/IOException.php';
-require_once $path . '/path-converter/src/ConverterInterface.php';
-require_once $path . '/path-converter/src/Converter.php';
-
 /**
  * Class CssCommand
  *
@@ -104,6 +93,11 @@ class CssCommand extends BaseCommand
 
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
+        if (! class_exists(Minify\CSS::class)) {
+            $output->writeln('<error>This command requires the development dependencies: run "composer install" from a Git checkout.</error>');
+            return self::FAILURE;
+        }
+
         $this->minifyFiles(self::CSS_SRC_PATH, array_merge(['themes'.DIRECTORY_SEPARATOR.'light.css'], $this->appFiles), 'light.min.css');
         $this->minifyFiles(self::CSS_SRC_PATH, array_merge(['themes'.DIRECTORY_SEPARATOR.'dark.css'], $this->appFiles), 'dark.min.css');
         $this->minifyFiles(self::CSS_SRC_PATH, array_merge(['themes'.DIRECTORY_SEPARATOR.'auto.css'], $this->appFiles), 'auto.min.css');

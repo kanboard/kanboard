@@ -18,8 +18,6 @@ return array(
     'Psr\\Log\\' => array($vendorDir . '/psr/log/src'),
     'Psr\\EventDispatcher\\' => array($vendorDir . '/psr/event-dispatcher/src'),
     'Psr\\Container\\' => array($vendorDir . '/psr/container/src'),
-    'MatthiasMullie\\PathConverter\\' => array($baseDir . '/libs/path-converter/src'),
-    'MatthiasMullie\\Minify\\' => array($baseDir . '/libs/minify/src'),
     'Kanboard\\' => array($baseDir . '/app'),
     'KanboardTests\\' => array($baseDir . '/tests'),
 );
