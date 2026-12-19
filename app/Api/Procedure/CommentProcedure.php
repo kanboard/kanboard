@@ -63,7 +63,7 @@ class CommentProcedure extends BaseProcedure
 
         if ($this->userSession->isLogged()) {
             $loggedUserID = $this->userSession->getId();
-            if ($user_id != $loggedUserID) {
+            if ((int) $user_id !== (int) $loggedUserID) {
                 return false;
             }
 
