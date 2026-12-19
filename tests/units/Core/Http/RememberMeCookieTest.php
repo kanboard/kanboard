@@ -4,9 +4,9 @@ namespace Kanboard\Core\Http;
 
 use KanboardTests\units\Core\Http\RememberMeCookieTest;
 
-function setcookie($name, $value = "", $expire = 0, $path = "", $domain = "", $secure = false, $httponly = false)
+function setcookie($name, $value = "", array $options = [])
 {
-    return RememberMeCookieTest::$functions->setcookie($name, $value, $expire, $path, $domain, $secure, $httponly);
+    return RememberMeCookieTest::$functions->setcookie($name, $value, $options);
 }
 
 namespace KanboardTests\units\Core\Http;
@@ -17,7 +17,7 @@ use KanboardTests\units\Base;
 
 class RememberMeFunctionsProxy
 {
-    public function setcookie($name, $value = "", $expire = 0, $path = "", $domain = "", $secure = false, $httponly = false)
+    public function setcookie($name, $value = "", array $options = [])
     {
     }
 }
@@ -76,11 +76,14 @@ class RememberMeCookieTest extends Base
             ->with(
                 RememberMeCookie::COOKIE_NAME,
                 'myToken|mySequence',
-                1234,
-                '',
-                '',
-                false,
-                true
+                [
+                    'expires' => 1234,
+                    'path' => '',
+                    'domain' => '',
+                    'secure' => false,
+                    'httponly' => true,
+                    'samesite' => 'Lax',
+                ]
             )
             ->willReturn(true);
 
@@ -108,11 +111,14 @@ class RememberMeCookieTest extends Base
             ->with(
                 RememberMeCookie::COOKIE_NAME,
                 '',
-                time() - 3600,
-                '',
-                '',
-                false,
-                true
+                [
+                    'expires' => time() - 3600,
+                    'path' => '',
+                    'domain' => '',
+                    'secure' => false,
+                    'httponly' => true,
+                    'samesite' => 'Lax',
+                ]
             )
             ->willReturn(true);
 

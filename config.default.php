@@ -260,6 +260,9 @@ define('SESSION_DURATION', 0);
 // Session handler: db or php
 define('SESSION_HANDLER', 'db');
 
+// SameSite attribute of the session and remember-me cookies: Lax, Strict or None (None requires HTTPS)
+define('SESSION_COOKIE_SAMESITE', 'Lax');
+
 // HTTP client proxy
 define('HTTP_PROXY_HOSTNAME', '');
 define('HTTP_PROXY_PORT', '3128');

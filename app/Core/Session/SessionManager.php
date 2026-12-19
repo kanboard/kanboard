@@ -98,14 +98,14 @@ class SessionManager extends Base
      */
     private function configure(): void
     {
-        // Session cookie: HttpOnly and secure flags
-        session_set_cookie_params(
-            max(0, SESSION_DURATION),
-            $this->getCookiePath(),
-            null,
-            $this->request->isHTTPS(),
-            true
-        );
+        // Session cookie: HttpOnly, Secure and SameSite flags
+        session_set_cookie_params([
+            'lifetime' => max(0, SESSION_DURATION),
+            'path' => $this->getCookiePath(),
+            'secure' => $this->request->isHTTPS(),
+            'httponly' => true,
+            'samesite' => SESSION_COOKIE_SAMESITE,
+        ]);
 
         // Use php_serialize handler so session data is a single serialize() call,
         // which allows safe sanitization in SessionHandler::read() (CWE-502 mitigation).
