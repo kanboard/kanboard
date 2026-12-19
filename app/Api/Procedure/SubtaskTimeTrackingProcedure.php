@@ -23,7 +23,9 @@ class SubtaskTimeTrackingProcedure extends BaseProcedure
     {
         SubtaskAuthorization::getInstance($this->container)->check($this->getClassName(), 'setSubtaskStartTime', $subtask_id);
 
-        if ($this->userSession->isLogged() && $user_id != $this->userSession->getId()) {
+        $user_id = (int) $user_id;
+
+        if ($this->userSession->isLogged() && $user_id !== (int) $this->userSession->getId()) {
             return false;
         }
 
@@ -34,7 +36,9 @@ class SubtaskTimeTrackingProcedure extends BaseProcedure
     {
         SubtaskAuthorization::getInstance($this->container)->check($this->getClassName(), 'setSubtaskEndTime', $subtask_id);
 
-        if ($this->userSession->isLogged() && $user_id != $this->userSession->getId()) {
+        $user_id = (int) $user_id;
+
+        if ($this->userSession->isLogged() && $user_id !== (int) $this->userSession->getId()) {
             return false;
         }
 
