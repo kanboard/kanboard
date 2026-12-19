@@ -3,9 +3,11 @@
 namespace KanboardTests\units\Import;
 
 use Kanboard\Core\Security\Role;
+use Kanboard\Core\Translator;
 use Kanboard\Import\TaskImport;
 use Kanboard\Model\ProjectModel;
 use Kanboard\Model\ProjectUserRoleModel;
+use Kanboard\Model\TaskModel;
 use Kanboard\Model\UserModel;
 use KanboardTests\units\Base;
 
@@ -56,6 +58,76 @@ class TaskImportTest extends Base
             $this->assertEquals($values['owner_id'], $task['owner_id'], 'owner_id of task #'.$taskId);
             $this->assertEquals($values['creator_id'], $task['creator_id'], 'creator_id of task #'.$taskId);
         }
+    }
+
+    public function testImportStatus(): void
+    {
+        $projectModel = new ProjectModel($this->container);
+        $this->assertEquals(1, $projectModel->create(['name' => 'Project A']));
+
+        $taskImport = new TaskImport($this->container);
+        $taskImport->setProjectId(1);
+
+        $rows = [
+            ['Open', TaskModel::STATUS_OPEN],
+            ['Closed', TaskModel::STATUS_CLOSED],
+            [' closed ', TaskModel::STATUS_CLOSED],
+            ['1', TaskModel::STATUS_CLOSED],
+            ['yes', TaskModel::STATUS_CLOSED],
+            ['true', TaskModel::STATUS_CLOSED],
+            ['', TaskModel::STATUS_OPEN],
+            ['0', TaskModel::STATUS_OPEN],
+        ];
+
+        foreach ($rows as $index => list($status, $isActive)) {
+            $row = $this->buildRow('Task '.$index, '', '');
+            $row['is_active'] = $status;
+            $taskImport->importTask($row, $index + 1);
+
+            $task = $this->container['taskFinderModel']->getById($index + 1);
+            $this->assertEquals($isActive, $task['is_active'], 'is_active for '.$status);
+
+            if ($isActive == TaskModel::STATUS_CLOSED) {
+                $this->assertEquals($task['date_creation'], $task['date_completed'], 'date_completed for '.$status);
+            } else {
+                $this->assertEmpty($task['date_completed'], 'date_completed for '.$status);
+            }
+        }
+    }
+
+    public function testImportTranslatedStatus(): void
+    {
+        $projectModel = new ProjectModel($this->container);
+        $this->assertEquals(1, $projectModel->create(['name' => 'Project A']));
+
+        $taskImport = new TaskImport($this->container);
+        $taskImport->setProjectId(1);
+
+        // Values written by the task export in French and Indonesian
+        $rows = [
+            ['fr_FR', 'Fermé', TaskModel::STATUS_CLOSED],
+            ['fr_FR', 'Ouvert', TaskModel::STATUS_OPEN],
+            ['id_ID', 'Ditutup', TaskModel::STATUS_CLOSED],
+            ['id_ID', 'Terbuka', TaskModel::STATUS_OPEN],
+        ];
+
+        foreach ($rows as $index => list($locale, $status, $isActive)) {
+            Translator::unload();
+            Translator::load($locale);
+
+            $row = $this->buildRow('Task '.$index, '', '');
+            $row['is_active'] = $status;
+            $taskImport->importTask($row, $index + 1);
+
+            $task = $this->container['taskFinderModel']->getById($index + 1);
+            $this->assertEquals($isActive, $task['is_active'], 'is_active for '.$status);
+        }
+    }
+
+    protected function tearDown(): void
+    {
+        Translator::unload();
+        parent::tearDown();
     }
 
     private function buildRow(string $title, string $assignee, string $creator)
