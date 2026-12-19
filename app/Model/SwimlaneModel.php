@@ -457,6 +457,7 @@ class SwimlaneModel extends Base
                     'position'    => $swimlane['position'],
                     'is_active'   => $swimlane['is_active'] ? self::ACTIVE : self::INACTIVE, // Avoid SQL error with Postgres
                     'project_id'  => $projectDstId,
+                    'task_limit'  => $swimlane['task_limit'],
                 ];
 
                 if (! $this->db->table(self::TABLE)->persist($values)) {

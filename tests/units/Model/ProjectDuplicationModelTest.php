@@ -704,4 +704,42 @@ class ProjectDuplicationModelTest extends Base
         $this->assertEquals('With Per-Swimlane Task Limits (Clone)', $project['name']);
         $this->assertEquals(1, $project['per_swimlane_task_limits']);
     }
+
+    public function testCloneProjectKeepsSwimlaneTaskLimits(): void
+    {
+        $projectModel = new ProjectModel($this->container);
+        $projectDuplicationModel = new ProjectDuplicationModel($this->container);
+        $swimlaneModel = new SwimlaneModel($this->container);
+
+        $this->assertEquals(1, $projectModel->create(['name' => 'P1']));
+        $this->assertTrue($projectModel->update(['id' => 1, 'task_limit' => 5, 'per_swimlane_task_limits' => 1]));
+        $this->assertEquals(2, $swimlaneModel->create(1, 'Urgent', '', 2));
+
+        $this->assertEquals(2, $projectDuplicationModel->duplicate(1));
+
+        $project = $projectModel->getById(2);
+        $this->assertEquals(5, $project['task_limit']);
+        $this->assertEquals(1, $project['per_swimlane_task_limits']);
+
+        $swimlanes = $swimlaneModel->getAll(2);
+        $this->assertCount(2, $swimlanes);
+        $this->assertEquals('Urgent', $swimlanes[1]['name']);
+        $this->assertEquals(2, $swimlanes[1]['task_limit']);
+    }
+
+    public function testDuplicateProjectWithTaskLimitOverrides(): void
+    {
+        $projectModel = new ProjectModel($this->container);
+        $projectDuplicationModel = new ProjectDuplicationModel($this->container);
+
+        $this->assertEquals(1, $projectModel->create(['name' => 'P1']));
+        $this->assertTrue($projectModel->update(['id' => 1, 'task_limit' => 5, 'per_swimlane_task_limits' => 1]));
+
+        $this->assertEquals(2, $projectDuplicationModel->duplicate(1, [], 0, 'P2', null, null, ['task_limit' => 10, 'per_swimlane_task_limits' => 0]));
+
+        $project = $projectModel->getById(2);
+        $this->assertEquals('P2', $project['name']);
+        $this->assertEquals(10, $project['task_limit']);
+        $this->assertEquals(0, $project['per_swimlane_task_limits']);
+    }
 }
