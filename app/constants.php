@@ -151,6 +151,9 @@ defined('SESSION_DURATION') or define('SESSION_DURATION', intval(getenv('SESSION
 // Session handler: db or php
 defined('SESSION_HANDLER') or define('SESSION_HANDLER', getenv('SESSION_HANDLER') ?: 'db');
 
+// SameSite attribute of the session and remember-me cookies: Lax, Strict or None (None requires HTTPS)
+defined('SESSION_COOKIE_SAMESITE') or define('SESSION_COOKIE_SAMESITE', getenv('SESSION_COOKIE_SAMESITE') ?: 'Lax');
+
 // HTTP Client
 defined('HTTP_TIMEOUT') or define('HTTP_TIMEOUT', intval(getenv('HTTP_TIMEOUT')) ?: 10);
 defined('HTTP_MAX_REDIRECTS') or define('HTTP_MAX_REDIRECTS', intval(getenv('HTTP_MAX_REDIRECTS')) ?: 3);

@@ -71,15 +71,7 @@ class RememberMeCookie extends Base
      */
     public function write($token, $sequence, $expiration)
     {
-        return setcookie(
-            self::COOKIE_NAME,
-            $this->encode($token, $sequence),
-            $expiration,
-            $this->helper->url->dir(),
-            '',
-            $this->request->isHTTPS(),
-            true
-        );
+        return setcookie(self::COOKIE_NAME, $this->encode($token, $sequence), $this->getCookieOptions($expiration));
     }
 
     /**
@@ -107,14 +99,18 @@ class RememberMeCookie extends Base
      */
     public function remove()
     {
-        return setcookie(
-            self::COOKIE_NAME,
-            '',
-            time() - 3600,
-            $this->helper->url->dir(),
-            '',
-            $this->request->isHTTPS(),
-            true
-        );
+        return setcookie(self::COOKIE_NAME, '', $this->getCookieOptions(time() - 3600));
+    }
+
+    private function getCookieOptions($expiration): array
+    {
+        return [
+            'expires' => (int) $expiration,
+            'path' => $this->helper->url->dir(),
+            'domain' => '',
+            'secure' => $this->request->isHTTPS(),
+            'httponly' => true,
+            'samesite' => SESSION_COOKIE_SAMESITE,
+        ];
     }
 }
