@@ -189,6 +189,8 @@ class TaskModificationController extends BaseController
             throw new AccessForbiddenException(t('You are not allowed to update tasks assigned to someone else.'));
         }
 
+        $this->checkRecurringTaskCreation($task['project_id'], $values, $task);
+
         $result = $this->taskModificationModel->update($values);
 
         if ($result && ! empty($task['external_uri'])) {

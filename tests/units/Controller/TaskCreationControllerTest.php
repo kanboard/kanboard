@@ -14,6 +14,7 @@ use Kanboard\Model\ProjectRoleModel;
 use Kanboard\Model\ProjectRoleRestrictionModel;
 use Kanboard\Model\ProjectUserRoleModel;
 use Kanboard\Model\TaskCreationModel;
+use Kanboard\Model\TaskModel;
 use Kanboard\Model\UserModel;
 use KanboardTests\units\Base;
 
@@ -154,6 +155,28 @@ class TaskCreationControllerTest extends Base
         $task = $this->container['taskFinderModel']->getById(2);
         $this->assertEquals('New task', $task['title']);
         $this->assertEquals(2, $task['column_id']);
+    }
+
+    public function testSaveRecurringTaskWithAllowedColumnWhenFirstColumnIsBlockedForCustomRole(): void
+    {
+        $this->createProjects();
+        $this->blockFirstColumnForCustomRole();
+        $this->buildRequest([
+            'title'              => 'New task',
+            'column_id'          => 2,
+            'swimlane_id'        => 1,
+            'recurrence_status'  => TaskModel::RECURRING_STATUS_PENDING,
+            'recurrence_trigger' => TaskModel::RECURRING_TRIGGER_CLOSE,
+        ], 'none');
+
+        $controller = new TaskCreationController($this->container);
+
+        try {
+            $controller->save();
+            $this->fail('Recurring tasks are created in the first column, so its restrictions must be applied');
+        } catch (AccessForbiddenException) {
+            $this->assertEmpty($this->container['taskFinderModel']->getById(2));
+        }
     }
 
     public function testDuplicateProjectsToProjectsWhereUserIsMember(): void
