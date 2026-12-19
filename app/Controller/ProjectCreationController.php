@@ -198,7 +198,11 @@ class ProjectCreationController extends BaseController
             $this->userSession->getId(),
             $values['name'],
             $values['is_private'] == 1,
-            $values['identifier']
+            $values['identifier'],
+            [
+                'task_limit' => $values['task_limit'] ?? 0,
+                'per_swimlane_task_limits' => $values['per_swimlane_task_limits'] ?? 0,
+            ]
         );
     }
 }
