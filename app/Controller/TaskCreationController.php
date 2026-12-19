@@ -77,6 +77,8 @@ class TaskCreationController extends BaseController
             unset($values['owner_id']);
         }
 
+        $this->checkRecurringTaskCreation($project['id'], $values);
+
         $files = $this->request->getFileInfo('files');
 
         $screenshot = null;

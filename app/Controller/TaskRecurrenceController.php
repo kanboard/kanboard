@@ -66,6 +66,8 @@ class TaskRecurrenceController extends BaseController
         ]));
         $values['id'] = $task['id'];
 
+        $this->checkRecurringTaskCreation($task['project_id'], $values, $task);
+
         list($valid, $errors) = $this->taskValidator->validateEditRecurrence($values);
 
         if ($valid) {

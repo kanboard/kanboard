@@ -3,13 +3,17 @@
 namespace KanboardTests\units\Controller;
 
 use Kanboard\Controller\TaskModificationController;
+use Kanboard\Core\Controller\AccessForbiddenException;
 use Kanboard\Core\Http\Request;
 use Kanboard\Core\Http\Response;
 use Kanboard\Core\Security\Role;
 use Kanboard\Model\CategoryModel;
 use Kanboard\Model\ProjectModel;
+use Kanboard\Model\ProjectRoleModel;
+use Kanboard\Model\ProjectRoleRestrictionModel;
 use Kanboard\Model\ProjectUserRoleModel;
 use Kanboard\Model\TaskCreationModel;
+use Kanboard\Model\TaskModel;
 use Kanboard\Model\UserModel;
 use KanboardTests\units\Base;
 
@@ -93,6 +97,40 @@ class TaskModificationControllerTest extends Base
         $this->assertEquals(2, $task['owner_id']);
     }
 
+    public function testUpdateWithTaskCreationRestriction(): void
+    {
+        $this->createProjects();
+        $this->restrictTaskCreationForCustomRole();
+        $this->buildRequest(['title' => 'Changed'], 'redirect');
+
+        $controller = new TaskModificationController($this->container);
+        $controller->update();
+
+        $this->assertEquals('Changed', $this->container['taskFinderModel']->getById(1)['title']);
+    }
+
+    public function testUpdateCannotEnableRecurrenceWithTaskCreationRestriction(): void
+    {
+        $this->createProjects();
+        $this->restrictTaskCreationForCustomRole();
+        $this->buildRequest([
+            'title'              => 'Changed',
+            'recurrence_status'  => TaskModel::RECURRING_STATUS_PENDING,
+            'recurrence_trigger' => TaskModel::RECURRING_TRIGGER_CLOSE,
+        ], 'none');
+
+        $controller = new TaskModificationController($this->container);
+
+        try {
+            $controller->update();
+            $this->fail('A custom role without task creation must not be able to enable a recurrence');
+        } catch (AccessForbiddenException) {
+            $task = $this->container['taskFinderModel']->getById(1);
+            $this->assertEquals('Task A1', $task['title']);
+            $this->assertEquals(TaskModel::RECURRING_STATUS_NONE, $task['recurrence_status']);
+        }
+    }
+
     private function buildRequest(array $values, string $responseMethod): void
     {
         $values['csrf_token'] = $this->container['token']->getCSRFToken();
@@ -143,5 +181,16 @@ class TaskModificationControllerTest extends Base
             'role' => Role::APP_USER,
             'username' => 'member',
         ];
+    }
+
+    private function restrictTaskCreationForCustomRole(): void
+    {
+        $projectRoleModel = new ProjectRoleModel($this->container);
+        $projectUserRoleModel = new ProjectUserRoleModel($this->container);
+        $projectRoleRestrictionModel = new ProjectRoleRestrictionModel($this->container);
+
+        $this->assertEquals(1, $projectRoleModel->create(1, 'Restricted'));
+        $this->assertTrue($projectUserRoleModel->changeUserRole(1, 2, 'Restricted'));
+        $this->assertEquals(1, $projectRoleRestrictionModel->create(1, 1, ProjectRoleRestrictionModel::RULE_TASK_CREATION));
     }
 }

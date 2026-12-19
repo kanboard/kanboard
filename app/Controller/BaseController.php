@@ -5,6 +5,7 @@ namespace Kanboard\Controller;
 use Kanboard\Core\Base;
 use Kanboard\Core\Controller\AccessForbiddenException;
 use Kanboard\Core\Controller\PageNotFoundException;
+use Kanboard\Model\TaskModel;
 
 /**
  * Base Controller
@@ -89,6 +90,32 @@ abstract class BaseController extends Base
     protected function checkDestinationTaskCreation($project_id, $column_id)
     {
         if (! $this->canCreateTaskInDestination($project_id, $column_id)) {
+            throw new AccessForbiddenException();
+        }
+    }
+
+    /**
+     * Check that the user can create the tasks of a recurrence enabled by the submitted values
+     *
+     * Recurring tasks are created in the first column of the project.
+     *
+     * @access protected
+     * @param  integer $project_id Project id
+     * @param  array   $values     Submitted task values
+     * @param  array   $task       Current task, empty for a new task
+     * @throws AccessForbiddenException
+     */
+    protected function checkRecurringTaskCreation($project_id, array $values, array $task = [])
+    {
+        if (! isset($values['recurrence_status']) || (int) $values['recurrence_status'] !== TaskModel::RECURRING_STATUS_PENDING) {
+            return;
+        }
+
+        if (isset($task['recurrence_status']) && (int) $task['recurrence_status'] === TaskModel::RECURRING_STATUS_PENDING) {
+            return;
+        }
+
+        if (! $this->helper->projectRole->canCreateTaskInColumn($project_id, $this->columnModel->getFirstColumnId($project_id))) {
             throw new AccessForbiddenException();
         }
     }
