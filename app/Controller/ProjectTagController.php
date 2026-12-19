@@ -172,6 +172,8 @@ class ProjectTagController extends BaseController
      */
     public function updateSettings()
     {
+        $this->checkCSRFForm();
+
         $project = $this->getProject();
         $values = $this->request->getValues();
 

@@ -25,6 +25,8 @@ class ProjectPredefinedContentController extends BaseController
 
     public function update()
     {
+        $this->checkCSRFForm();
+
         $project = $this->getProject();
         $values = $this->request->getValues();
 

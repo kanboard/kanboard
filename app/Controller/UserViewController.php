@@ -147,6 +147,8 @@ class UserViewController extends BaseController
         $user = $this->getUser();
 
         if ($this->request->isPost()) {
+            $this->checkCSRFForm();
+
             $values = $this->request->getValues();
             $this->userNotificationModel->saveSettings($user['id'], $values);
             $this->flash->success(t('User updated successfully.'));

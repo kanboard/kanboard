@@ -49,6 +49,8 @@ class TaskRecurrenceController extends BaseController
      */
     public function update()
     {
+        $this->checkCSRFForm();
+
         $task = $this->getTask();
 
         if (! $this->helper->projectRole->canUpdateTask($task)) {

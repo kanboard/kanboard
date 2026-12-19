@@ -32,6 +32,8 @@ class ConfigController extends BaseController
      */
     public function save()
     {
+        $this->checkCSRFForm();
+
         $values =  $this->request->getValues();
         $redirect = $this->request->getStringParam('redirect', 'application');
 

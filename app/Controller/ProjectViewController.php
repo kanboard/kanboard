@@ -119,6 +119,8 @@ class ProjectViewController extends BaseController
      */
     public function updateNotifications()
     {
+        $this->checkCSRFForm();
+
         $project = $this->getProject();
         $values = $this->request->getValues();
 
