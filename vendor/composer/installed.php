@@ -3,7 +3,7 @@
         'name' => 'kanboard/kanboard',
         'pretty_version' => 'dev-main',
         'version' => 'dev-main',
-        'reference' => '74d0b1205eabc93226e9f0f5756fe4e8d82dff42',
+        'reference' => 'b0fe9f9fdc9bd721eeebb10ef11d87ef0bb507a9',
         'type' => 'project',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -13,7 +13,7 @@
         'kanboard/kanboard' => array(
             'pretty_version' => 'dev-main',
             'version' => 'dev-main',
-            'reference' => '74d0b1205eabc93226e9f0f5756fe4e8d82dff42',
+            'reference' => 'b0fe9f9fdc9bd721eeebb10ef11d87ef0bb507a9',
             'type' => 'project',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),
@@ -45,6 +45,12 @@
             'install_path' => __DIR__ . '/../psr/event-dispatcher',
             'aliases' => array(),
             'dev_requirement' => false,
+        ),
+        'psr/event-dispatcher-implementation' => array(
+            'dev_requirement' => false,
+            'provided' => array(
+                0 => '1.0',
+            ),
         ),
         'psr/log' => array(
             'pretty_version' => '3.0.2',
@@ -79,6 +85,15 @@
             'aliases' => array(),
             'dev_requirement' => false,
         ),
+        'symfony/event-dispatcher' => array(
+            'pretty_version' => 'v6.4.44',
+            'version' => '6.4.44.0',
+            'reference' => 'd7110a878e7e7cbd8aaebe9f55da8af885b8c0af',
+            'type' => 'library',
+            'install_path' => __DIR__ . '/../symfony/event-dispatcher',
+            'aliases' => array(),
+            'dev_requirement' => false,
+        ),
         'symfony/event-dispatcher-contracts' => array(
             'pretty_version' => 'v3.8.1',
             'version' => '3.8.1.0',
@@ -87,6 +102,12 @@
             'install_path' => __DIR__ . '/../symfony/event-dispatcher-contracts',
             'aliases' => array(),
             'dev_requirement' => false,
+        ),
+        'symfony/event-dispatcher-implementation' => array(
+            'dev_requirement' => false,
+            'provided' => array(
+                0 => '2.0|3.0',
+            ),
         ),
         'symfony/polyfill-ctype' => array(
             'dev_requirement' => false,

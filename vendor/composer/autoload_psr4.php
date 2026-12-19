@@ -11,7 +11,7 @@ return array(
     'Symfony\\Contracts\\Service\\' => array($vendorDir . '/symfony/service-contracts'),
     'Symfony\\Contracts\\EventDispatcher\\' => array($vendorDir . '/symfony/event-dispatcher-contracts'),
     'Symfony\\Component\\String\\' => array($vendorDir . '/symfony/string'),
-    'Symfony\\Component\\EventDispatcher\\' => array($baseDir . '/libs/event-dispatcher'),
+    'Symfony\\Component\\EventDispatcher\\' => array($vendorDir . '/symfony/event-dispatcher'),
     'Symfony\\Component\\Console\\' => array($vendorDir . '/symfony/console'),
     'SimpleValidator\\' => array($baseDir . '/libs/SimpleValidator'),
     'SimpleQueue\\' => array($baseDir . '/libs/SimpleQueue'),

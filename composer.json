@@ -29,6 +29,7 @@
         "pimple/pimple": "3.6.2",
         "psr/log": "3.0.2",
         "symfony/console": "6.4.51",
+        "symfony/event-dispatcher": "6.4.44",
         "symfony/event-dispatcher-contracts": "^3",
         "symfony/service-contracts": "3.8.1",
         "symfony/string": "^6.4",
@@ -50,8 +51,7 @@
             "MatthiasMullie\\Minify\\": "libs/minify/src/",
             "MatthiasMullie\\PathConverter\\": "libs/path-converter/src/",
             "SimpleQueue\\": "libs/SimpleQueue",
-            "SimpleValidator\\": "libs/SimpleValidator",
-            "Symfony\\Component\\EventDispatcher\\": "libs/event-dispatcher"
+            "SimpleValidator\\": "libs/SimpleValidator"
         },
         "psr-0": {
             "JsonRPC": "libs/jsonrpc/src",
