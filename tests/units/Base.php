@@ -2,6 +2,17 @@
 
 namespace KanboardTests\units;
 
+if (defined('DB_DRIVER') && DB_DRIVER === 'sqlite' && ! defined('DB_FILENAME')) {
+    $filename = tempnam(sys_get_temp_dir(), 'kanboard-');
+    if ($filename === false) {
+        throw new \RuntimeException('Cannot create temporary SQLite database');
+    }
+    define('DB_FILENAME', $filename);
+    define('DB_WAL_MODE', false); // Keep the entire fixture in one file.
+    define('SQLITE_TEST_FIXTURE', true);
+    register_shutdown_function('unlink', $filename);
+}
+
 require __DIR__.'/../../app/constants.php';
 
 use Composer\Autoload\ClassLoader;
@@ -83,7 +94,20 @@ abstract class Base extends TestCase
         $this->container->register(new CacheProvider());
         $this->container->register(new HelperProvider());
         $this->container->register(new AuthenticationProvider());
+        // Replay the pristine database, not the migrations, for subsequent tests.
+        static $sqliteFixture = null;
+        if ($sqliteFixture !== null && file_put_contents(DB_FILENAME, $sqliteFixture) !== strlen($sqliteFixture)) {
+            throw new \RuntimeException('Cannot restore SQLite fixture');
+        }
         $this->container->register(new DatabaseProvider());
+        if (defined('SQLITE_TEST_FIXTURE')) {
+            // Like :memory:, this disposable database needs no durable commits.
+            $this->container['db']->getConnection()->exec('PRAGMA synchronous=OFF');
+            $sqliteFixture ??= file_get_contents(DB_FILENAME);
+            if ($sqliteFixture === false) {
+                throw new \RuntimeException('Cannot read SQLite fixture');
+            }
+        }
         $this->container->register(new ClassProvider());
         $this->container->register(new NotificationProvider());
         $this->container->register(new RouteProvider());
