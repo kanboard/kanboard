@@ -45,7 +45,7 @@
                 <?php endif ?>
             </td>
             <td>
-                <?= $swimlane['task_limit'] > 0 ? $swimlane['task_limit'] : '∞' ?>
+                <?= $swimlane['task_limit'] > 0 ? $this->text->e($swimlane['task_limit']) : '∞' ?>
             </td>
             <td>
                 <?= $swimlane['nb_open_tasks'] ?>

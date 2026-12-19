@@ -68,7 +68,9 @@ class SwimlaneValidator extends BaseValidator
         return [
             new Validators\Integer('id', t('The id must be an integer')),
             new Validators\Integer('project_id', t('The project id must be an integer')),
-            new Validators\MaxLength('name', t('The maximum length is %d characters', 191), 191)
+            new Validators\MaxLength('name', t('The maximum length is %d characters', 191), 191),
+            new Validators\Integer('task_limit', t('This value must be an integer')),
+            new Validators\GreaterThan('task_limit', t('This value must be greater than %d', -1), -1),
         ];
     }
 }

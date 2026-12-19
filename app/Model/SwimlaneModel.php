@@ -268,8 +268,8 @@ class SwimlaneModel extends Base
      */
     public function update($swimlaneId, array $values)
     {
-        unset($values['id']);
-        unset($values['project_id']);
+        $values = array_intersect_key($values, array_flip(['name', 'description', 'task_limit']));
+        $this->helper->model->convertIntegerFields($values, ['task_limit']);
 
         return $this->db
             ->table(self::TABLE)
