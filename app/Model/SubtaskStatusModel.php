@@ -80,6 +80,8 @@ class SubtaskStatusModel extends Base
      */
     public function closeAll($task_id)
     {
+        $this->subtaskTimeTrackingModel->stopTimersForTask($task_id);
+
         return $this->db
             ->table(SubtaskModel::TABLE)
             ->eq('task_id', $task_id)
