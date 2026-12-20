@@ -172,6 +172,7 @@ class ActionParameterModel extends Base
                     return 0;
                 }
                 return $this->projectPermissionModel->isAssignable($project_id, $value) ? $value : false;
+            case 'dest_swimlane_id':
             case 'swimlane_id':
                 $column = $this->swimlaneModel->getById($value);
                 return empty($column) ? false : ($this->swimlaneModel->getIdByName($project_id, $column['name']) ?: false);
