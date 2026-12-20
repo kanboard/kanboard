@@ -170,6 +170,23 @@ class SubtaskTimeTrackingModel extends Base
     }
 
     /**
+     * Stop all running timers for the subtasks of a task.
+     */
+    public function stopTimersForTask($task_id): void
+    {
+        $timers = $this->db->table(self::TABLE)
+            ->columns(self::TABLE.'.subtask_id', self::TABLE.'.user_id')
+            ->join(SubtaskModel::TABLE, 'id', 'subtask_id')
+            ->eq(SubtaskModel::TABLE.'.task_id', $task_id)
+            ->eq($this->db->escapeIdentifier('end', self::TABLE), 0)
+            ->findAll();
+
+        foreach ($timers as $timer) {
+            $this->logEndTime($timer['subtask_id'], $timer['user_id']);
+        }
+    }
+
+    /**
      * Log end time
      *
      * @access public
