@@ -10,6 +10,7 @@ use Kanboard\Model\UserModel;
 use Kanboard\Model\ColumnModel;
 use Kanboard\Model\CategoryModel;
 use Kanboard\Model\ProjectUserRoleModel;
+use Kanboard\Model\SwimlaneModel;
 use Kanboard\Core\Security\Role;
 
 class ActionModelTest extends Base
@@ -560,6 +561,60 @@ class ActionModelTest extends Base
             'event_name' => TaskModel::EVENT_CREATE_UPDATE,
             'action_name' => '\Kanboard\Action\TaskAssignColorCategory',
             'params' => ['column_id' => 1, 'category_id' => 1],
+        ]));
+
+        $this->assertTrue($actionModel->duplicate(1, 2));
+
+        $actions = $actionModel->getAllByProject(2);
+        $this->assertCount(0, $actions);
+    }
+
+    public function testDuplicateWithSwimlaneParameters(): void
+    {
+        $projectModel = new ProjectModel($this->container);
+        $actionModel = new ActionModel($this->container);
+        $swimlaneModel = new SwimlaneModel($this->container);
+
+        $this->assertEquals(1, $projectModel->create(['name' => 'test1']));
+        $this->assertEquals(2, $projectModel->create(['name' => 'test2']));
+
+        $this->assertEquals(3, $swimlaneModel->create(1, 'Urgent'));
+        $this->assertEquals(4, $swimlaneModel->create(2, 'Urgent'));
+
+        $this->assertEquals(1, $actionModel->create([
+            'project_id' => 1,
+            'event_name' => TaskModel::EVENT_ASSIGNEE_CHANGE,
+            'action_name' => '\Kanboard\Action\TaskMoveSwimlaneAssigned',
+            'params' => ['swimlane_id' => 1, 'dest_swimlane_id' => 3],
+        ]));
+
+        $this->assertTrue($actionModel->duplicate(1, 2));
+
+        $actions = $actionModel->getAllByProject(2);
+        $this->assertCount(1, $actions);
+
+        $this->assertEquals(2, $actions[0]['project_id']);
+        $this->assertEquals('\Kanboard\Action\TaskMoveSwimlaneAssigned', $actions[0]['action_name']);
+        $this->assertEquals(TaskModel::EVENT_ASSIGNEE_CHANGE, $actions[0]['event_name']);
+        $this->assertEquals(['swimlane_id' => 2, 'dest_swimlane_id' => 4], $actions[0]['params']);
+    }
+
+    public function testDuplicateWithSwimlaneParameterNotFound(): void
+    {
+        $projectModel = new ProjectModel($this->container);
+        $actionModel = new ActionModel($this->container);
+        $swimlaneModel = new SwimlaneModel($this->container);
+
+        $this->assertEquals(1, $projectModel->create(['name' => 'test1']));
+        $this->assertEquals(2, $projectModel->create(['name' => 'test2']));
+
+        $this->assertEquals(3, $swimlaneModel->create(1, 'Urgent'));
+
+        $this->assertEquals(1, $actionModel->create([
+            'project_id' => 1,
+            'event_name' => TaskModel::EVENT_ASSIGNEE_CHANGE,
+            'action_name' => '\Kanboard\Action\TaskMoveSwimlaneAssigned',
+            'params' => ['dest_swimlane_id' => 3],
         ]));
 
         $this->assertTrue($actionModel->duplicate(1, 2));
