@@ -199,10 +199,29 @@ class ProjectCreationController extends BaseController
             $values['name'],
             $values['is_private'] == 1,
             $values['identifier'],
-            [
-                'task_limit' => $values['task_limit'] ?? 0,
-                'per_swimlane_task_limits' => $values['per_swimlane_task_limits'] ?? 0,
-            ]
+            $this->getTaskLimitOverrides($values)
         );
+    }
+
+    /**
+     * Task limit fields of the creation form that were filled in; empty ones keep the source project values
+     *
+     * @access private
+     * @param  array $values
+     * @return array
+     */
+    private function getTaskLimitOverrides(array $values)
+    {
+        $overrides = [];
+
+        if (isset($values['task_limit']) && $values['task_limit'] !== '') {
+            $overrides['task_limit'] = $values['task_limit'];
+        }
+
+        if (! empty($values['per_swimlane_task_limits'])) {
+            $overrides['per_swimlane_task_limits'] = 1;
+        }
+
+        return $overrides;
     }
 }
