@@ -1,3 +1,37 @@
+Version 1.2.60 (December 20, 2026)
+----------------------------------
+
+* test: restore a clean SQLite fixture between unit tests
+* test(action): set session role in comment move column test
+* refactor: add void return type to public test methods
+* fix(task): stop running subtask timers when closing a task
+* fix(task): check task creation restrictions when enabling a recurrence
+* fix(session): stop writing php_serialize files for SESSION_HANDLER=php
+* fix(security): validate and escape the swimlane task limit
+* fix(security): require a CSRF token on settings save actions
+* fix(role): resolve default column before checking task creation
+* fix(role): apply assignee and status restrictions to moves and creation
+* fix(project): only override task limits that were set on the creation form
+* fix(project): map destination swimlane when copying actions
+* fix(project): keep task limits when creating a project from another project
+* fix(project): keep project copy when an action cannot be mapped
+* fix(import): recognize exported task status labels in CSV imports
+* fix(filter): use local day boundaries for date comparisons
+* fix(file): load project files from the project table only
+* fix(board): apply project role restrictions to column reordering
+* fix(api): preserve omitted column settings in updateColumn
+* fix(api): compare user ids strictly in user-only procedures
+* feat(session): set SameSite=Lax on session and remember-me cookies
+* docs: rewrite contributing guide and pull request template
+* chore(deps): install symfony/event-dispatcher with Composer
+* chore(deps): install matthiasmullie/minify with Composer
+* chore(deps-dev): bump phpunit to 12.5.50 and its dependencies
+* chore(deps): bump symfony/console, symfony/string and polyfill-intl-grapheme
+* chore(deps): bump bundled symfony/event-dispatcher to 6.4.44
+* chore(deps): bump bundled minify to 1.3.76 and path-converter to 1.1.3
+* chore(assets): rebuild minified CSS and JavaScript
+* build(docker): upgrade Alpine to 3.25
+
 Version 1.2.59 (December 13, 2026)
 ----------------------------------
 
