@@ -112,6 +112,39 @@ class CsvTest extends Base
         );
     }
 
+    public function testReadQuotedValueEndingWithBackslash(): void
+    {
+        $filename = tempnam(sys_get_temp_dir(), 'UT');
+        file_put_contents($filename, "A,B\n\"C:\\backup\\\",one\n\"next\",two\n");
+
+        $rows = [];
+        $csv = new Csv;
+        $csv->setColumnMapping(['A', 'B']);
+        $csv->read($filename, function (array $row) use (&$rows): void {
+            $rows[] = $row;
+        });
+
+        unlink($filename);
+
+        $this->assertSame([
+            ['C:\\backup\\', 'one'],
+            ['next', 'two'],
+        ], $rows);
+    }
+
+    public function testWriteDoublesQuoteAfterBackslash(): void
+    {
+        $filename = tempnam(sys_get_temp_dir(), 'UT');
+
+        $csv = new Csv;
+        $csv->write($filename, [['Quote \\"x\\" end']]);
+        $content = file_get_contents($filename);
+
+        unlink($filename);
+
+        $this->assertSame('"Quote \\""x\\"" end"'."\n", $content);
+    }
+
     public function readRow(array $row, $line): void
     {
         $this->assertEquals(['value a', 'value b', ''], $row);
