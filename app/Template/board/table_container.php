@@ -47,6 +47,7 @@
                 <?php endif ?>
 
                 <?= $this->render('board/table_column', [
+                    'project' => $project,
                     'swimlane' => $swimlane,
                     'not_editable' => isset($not_editable),
                 ]) ?>

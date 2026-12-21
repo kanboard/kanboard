@@ -108,7 +108,11 @@
                 </span>
                 <?php endif ?>
 
-                <?php if (! empty($column['nb_unfiltered_tasks_across_swimlane'])): ?>
+                <?php if (! empty($column['nb_unfiltered_tasks_across_swimlane']) && $column['task_limit'] > 0 && ! empty($project['per_swimlane_task_limits'])): ?>
+                <span title="<?= t('Column task limits are applied to each swimlane individually') ?>">
+                    (<span><span class="ui-helper-hidden-accessible"><?= t('Task count') ?> </span><?= $column['column_nb_open_tasks'] ?></span>/<span title="<?= t('Task limit') ?>"><span class="ui-helper-hidden-accessible"><?= t('Task limit') ?> </span><?= $this->text->e($column['task_limit']) ?></span>)
+                </span>
+                <?php elseif (! empty($column['nb_unfiltered_tasks_across_swimlane'])): ?>
                 <span title="<?= t('Total number of tasks in this column across all swimlanes') ?>">
                     <?php if ($column['task_limit'] > 0): ?>
                         (<span><span class="ui-helper-hidden-accessible"><?= t('Total number of tasks in this column across all swimlanes') ?> </span><?= $column['nb_unfiltered_tasks_across_swimlane'] ?></span>/<span title="<?= t('Task limit') ?>"><span class="ui-helper-hidden-accessible"><?= t('Task limit') ?> </span><?= $this->text->e($column['task_limit']) ?></span>)
