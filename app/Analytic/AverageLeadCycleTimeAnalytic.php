@@ -37,10 +37,10 @@ class AverageLeadCycleTimeAnalytic extends Base
             $stats['count']++;
             $stats['total_lead_time'] += $this->calculateLeadTime($task);
 
-            // Tasks without a start date have no cycle time
+            // Tasks without a valid start date have no cycle time
             $cycle_time = $this->calculateCycleTime($task);
 
-            if ($cycle_time > 0) {
+            if ($cycle_time !== null) {
                 $cycle_time_count++;
                 $stats['total_cycle_time'] += $cycle_time;
             }
@@ -56,11 +56,11 @@ class AverageLeadCycleTimeAnalytic extends Base
      * Calculate average
      *
      * @access private
-     * @param  integer $total
-     * @param  integer $count
+     * @param  integer|float $total
+     * @param  integer       $count
      * @return integer
      */
-    private function calculateAverage(int $total, int $count): int
+    private function calculateAverage(int|float $total, int $count): int
     {
         if ($count > 0) {
             return (int) ($total / $count);
@@ -89,19 +89,19 @@ class AverageLeadCycleTimeAnalytic extends Base
      *
      * @access private
      * @param  array  &$task
-     * @return integer
+     * @return integer|null
      */
-    private function calculateCycleTime(array &$task): int
+    private function calculateCycleTime(array &$task): ?int
     {
         $end = (int) $task['date_completed'] ?: time();
         $start = (int) $task['date_started'];
 
         // Start date can be in the future when defined with the Gantt chart
-        if ($start > 0 && $end > $start) {
-            return $end - $start;
+        if ($start === 0 || $start > $end) {
+            return null;
         }
 
-        return 0;
+        return $end - $start;
     }
 
     /**
