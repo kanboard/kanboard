@@ -4,6 +4,7 @@ namespace Kanboard\Controller;
 
 use Kanboard\Filter\TaskProjectFilter;
 use Kanboard\Model\TaskModel;
+use Kanboard\Pagination\TaskPagination;
 
 /**
  * Task List Controller
@@ -42,16 +43,13 @@ class TaskListController extends BaseController
             $formatter = $this->taskListFormatter;
         }
 
-        list($order, $direction) = $this->userSession->getListOrder($project['id']);
-        $direction = $this->request->getStringParam('direction', $direction);
-        $order = $this->request->getStringParam('order', $order);
-        $this->userSession->setListOrder($project['id'], $order, $direction);
-
         $paginator = $this->paginator
             ->setUrl('TaskListController', 'show', ['project_id' => $project['id'], 'csrf_token' => $this->token->getReusableCSRFToken()])
             ->setMax(30)
-            ->setOrder($order)
-            ->setDirection($direction)
+            ->setOrder(TaskModel::TABLE.'.id')
+            ->setDirection('DESC')
+            ->setAllowedOrders(TaskPagination::ALLOWED_ORDERS)
+            ->applySorting(...$this->userSession->getListOrder($project['id']))
             ->setFormatter($formatter)
             ->setQuery(
                 $this->taskLexer
@@ -60,6 +58,8 @@ class TaskListController extends BaseController
                 ->getQuery()
             )
             ->calculate();
+
+        $this->userSession->setListOrder($project['id'], ...$paginator->getSorting());
 
         $this->response->html($this->helper->layout->app('task_list/listing', [
             'project'     => $project,

@@ -14,6 +14,11 @@ use Kanboard\Model\ProjectModel;
  */
 class ProjectPagination extends Base
 {
+    public const ALLOWED_ORDERS = [
+        'projects.id', 'projects.name', 'projects.is_active', 'projects.start_date',
+        'projects.end_date', 'projects.is_public', 'projects.is_private',
+    ];
+
     /**
      * Get dashboard pagination
      *
@@ -32,6 +37,7 @@ class ProjectPagination extends Base
             ->setUrl('DashboardController', $method, ['pagination' => 'projects', 'user_id' => $user_id])
             ->setMax($max)
             ->setOrder(ProjectModel::TABLE.'.name')
+            ->setAllowedOrders(self::ALLOWED_ORDERS)
             ->setQuery($query)
             ->calculateOnlyIf($this->request->getStringParam('pagination') === 'projects');
     }

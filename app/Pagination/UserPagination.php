@@ -14,6 +14,11 @@ use Kanboard\Model\UserModel;
  */
 class UserPagination extends Base
 {
+    public const ALLOWED_ORDERS = [
+        'users.id', 'users.username', 'users.name', 'users.email', 'users.is_ldap_user',
+        'users.role', 'users.twofactor_activated', 'users.is_active',
+    ];
+
     /**
      * Get user listing pagination
      *
@@ -26,6 +31,7 @@ class UserPagination extends Base
             ->setUrl('UserListController', 'show')
             ->setMax(30)
             ->setOrder(UserModel::TABLE.'.username')
+            ->setAllowedOrders(self::ALLOWED_ORDERS)
             ->setQuery($this->userModel->getQuery())
             ->calculate();
     }

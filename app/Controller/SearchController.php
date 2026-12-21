@@ -4,6 +4,7 @@ namespace Kanboard\Controller;
 
 use Kanboard\Filter\TaskProjectsFilter;
 use Kanboard\Model\TaskModel;
+use Kanboard\Pagination\TaskPagination;
 
 /**
  * Search Controller
@@ -23,6 +24,7 @@ class SearchController extends BaseController
                 ->setUrl('SearchController', 'index', ['search' => $search])
                 ->setMax(30)
                 ->setOrder(TaskModel::TABLE.'.id')
+                ->setAllowedOrders(TaskPagination::ALLOWED_ORDERS)
                 ->setDirection('DESC');
 
         if ($search !== '' && ! empty($projects)) {

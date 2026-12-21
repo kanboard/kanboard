@@ -60,7 +60,7 @@ class SubtaskTimeTrackingModel extends Base
                         $this->db->escapeIdentifier('subtask_id', self::TABLE),
                         $this->db->escapeIdentifier('end', self::TABLE),
                         $this->db->escapeIdentifier('start', self::TABLE),
-                        $this->db->escapeIdentifier('time_spent', self::TABLE),
+                        $this->db->escapeIdentifier('time_spent', self::TABLE).' AS time_spent',
                         $this->db->escapeIdentifier('task_id', SubtaskModel::TABLE),
                         $this->db->escapeIdentifier('title', SubtaskModel::TABLE).' AS subtask_title',
                         $this->db->escapeIdentifier('title', TaskModel::TABLE).' AS task_title',

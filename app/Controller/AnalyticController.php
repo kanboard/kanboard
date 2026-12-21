@@ -48,6 +48,7 @@ class AnalyticController extends BaseController
             ->setUrl('AnalyticController', 'timeComparison', ['project_id' => $project['id']])
             ->setMax(30)
             ->setOrder(TaskModel::TABLE.'.id')
+            ->setAllowedOrders(['tasks.id', 'tasks.title', 'tasks.is_active', 'tasks.time_estimated', 'tasks.time_spent'])
             ->setQuery(
                 $this->taskQuery
                 ->withFilter(new TaskProjectFilter($project['id']))

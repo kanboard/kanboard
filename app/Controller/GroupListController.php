@@ -4,6 +4,7 @@ namespace Kanboard\Controller;
 
 use Kanboard\Model\GroupModel;
 use Kanboard\Model\UserModel;
+use Kanboard\Pagination\UserPagination;
 
 /**
  * Group Controller
@@ -31,6 +32,7 @@ class GroupListController extends BaseController
             ->setUrl('GroupListController', 'index')
             ->setMax(30)
             ->setOrder(GroupModel::TABLE.'.name')
+            ->setAllowedOrders(['groups.id', 'groups.name', 'groups.external_id'])
             ->setQuery($query)
             ->calculate();
 
@@ -57,6 +59,7 @@ class GroupListController extends BaseController
             ->setUrl('GroupListController', 'users', ['group_id' => $group_id])
             ->setMax(30)
             ->setOrder(UserModel::TABLE.'.username')
+            ->setAllowedOrders(UserPagination::ALLOWED_ORDERS)
             ->setQuery($this->groupMemberModel->getQuery($group_id))
             ->calculate();
 

@@ -2,6 +2,8 @@
 
 namespace Kanboard\Controller;
 
+use Kanboard\Pagination\ProjectPagination;
+
 /**
  * Class ProjectListController
  *
@@ -33,7 +35,8 @@ class ProjectListController extends BaseController
         $paginator = $this->paginator
             ->setUrl('ProjectListController', 'show')
             ->setMax(20)
-            ->setOrder('name')
+            ->setOrder('projects.name')
+            ->setAllowedOrders(ProjectPagination::ALLOWED_ORDERS)
             ->setQuery($query)
             ->calculate();
 

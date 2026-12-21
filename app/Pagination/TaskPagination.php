@@ -14,6 +14,12 @@ use Kanboard\Model\TaskModel;
  */
 class TaskPagination extends Base
 {
+    public const ALLOWED_ORDERS = [
+        'tasks.id', 'swimlane_name', 'column_name', 'category_name', 'tasks.priority',
+        'tasks.position', 'tasks.title', 'assignee_name', 'tasks.date_due',
+        'tasks.date_started', 'tasks.is_active', 'tasks.reference',
+    ];
+
     /**
      * Get dashboard pagination
      *
@@ -32,6 +38,7 @@ class TaskPagination extends Base
             ->setUrl('DashboardController', $method, ['pagination' => 'tasks', 'user_id' => $userId])
             ->setMax($max)
             ->setOrder(TaskModel::TABLE.'.id')
+            ->setAllowedOrders(self::ALLOWED_ORDERS)
             ->setQuery($query)
             ->setFormatter($this->taskListFormatter)
             ->calculateOnlyIf($this->request->getStringParam('pagination') === 'tasks');

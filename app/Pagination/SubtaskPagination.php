@@ -31,6 +31,7 @@ class SubtaskPagination extends Base
             ->setMax(50)
             ->setOrder(TaskModel::TABLE.'.priority')
             ->setDirection('DESC')
+            ->setAllowedOrders(['tasks.id', 'tasks.title', 'tasks.priority'])
             ->setFormatter($this->taskListSubtaskAssigneeFormatter->withUserId($userId)->withoutEmptyTasks())
             ->setQuery($query)
             ->calculate();
