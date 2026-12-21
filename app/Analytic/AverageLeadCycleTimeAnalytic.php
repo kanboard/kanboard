@@ -31,15 +31,23 @@ class AverageLeadCycleTimeAnalytic extends Base
         ];
 
         $tasks = $this->getTasks($project_id);
+        $cycle_time_count = 0;
 
         foreach ($tasks as &$task) {
             $stats['count']++;
             $stats['total_lead_time'] += $this->calculateLeadTime($task);
-            $stats['total_cycle_time'] += $this->calculateCycleTime($task);
+
+            // Tasks without a start date have no cycle time
+            $cycle_time = $this->calculateCycleTime($task);
+
+            if ($cycle_time > 0) {
+                $cycle_time_count++;
+                $stats['total_cycle_time'] += $cycle_time;
+            }
         }
 
-        $stats['avg_lead_time'] = $this->calculateAverage($stats, 'total_lead_time');
-        $stats['avg_cycle_time'] = $this->calculateAverage($stats, 'total_cycle_time');
+        $stats['avg_lead_time'] = $this->calculateAverage($stats['total_lead_time'], $stats['count']);
+        $stats['avg_cycle_time'] = $this->calculateAverage($stats['total_cycle_time'], $cycle_time_count);
 
         return $stats;
     }
@@ -48,14 +56,14 @@ class AverageLeadCycleTimeAnalytic extends Base
      * Calculate average
      *
      * @access private
-     * @param  array  &$stats
-     * @param  string $field
-     * @return float
+     * @param  integer $total
+     * @param  integer $count
+     * @return integer
      */
-    private function calculateAverage(array &$stats, string $field): int
+    private function calculateAverage(int $total, int $count): int
     {
-        if ($stats['count'] > 0) {
-            return (int) ($stats[$field] / $stats['count']);
+        if ($count > 0) {
+            return (int) ($total / $count);
         }
 
         return 0;

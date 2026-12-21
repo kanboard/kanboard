@@ -47,7 +47,32 @@ class AverageLeadCycleTimeAnalyticTest extends Base
         $this->assertEqualsWithDelta(3600 + 1800 + 3600 + 2 * 3600, $stats['total_lead_time'], 10, '');
         $this->assertEqualsWithDelta(1800 + 900, $stats['total_cycle_time'], 5, '');
         $this->assertEqualsWithDelta((3600 + 1800 + 3600 + 2 * 3600) / 5, $stats['avg_lead_time'], 5, '');
-        $this->assertEqualsWithDelta((1800 + 900) / 5, $stats['avg_cycle_time'], 5, '');
+        $this->assertEqualsWithDelta((1800 + 900) / 2, $stats['avg_cycle_time'], 5, '');
+    }
+
+    public function testAverageCycleTimeIgnoresTasksWithoutStartDate(): void
+    {
+        $taskCreationModel = new TaskCreationModel($this->container);
+        $projectModel = new ProjectModel($this->container);
+        $averageLeadCycleTimeAnalytic = new AverageLeadCycleTimeAnalytic($this->container);
+        $now = time();
+        $sixDays = 6 * 86400;
+
+        $this->assertEquals(1, $projectModel->create(['name' => 'test1']));
+
+        $this->assertEquals(1, $taskCreationModel->create(['project_id' => 1, 'title' => 'test']));
+        $this->assertEquals(2, $taskCreationModel->create(['project_id' => 1, 'title' => 'test']));
+        $this->assertEquals(3, $taskCreationModel->create(['project_id' => 1, 'title' => 'test']));
+        $this->assertEquals(4, $taskCreationModel->create(['project_id' => 1, 'title' => 'test']));
+
+        $this->container['db']->table(TaskModel::TABLE)->in('id', [1, 2])->update(['date_completed' => $now, 'date_started' => $now - $sixDays]);
+        $this->container['db']->table(TaskModel::TABLE)->in('id', [3, 4])->update(['date_completed' => $now]);
+
+        $stats = $averageLeadCycleTimeAnalytic->build(1);
+
+        $this->assertEquals(4, $stats['count']);
+        $this->assertEquals(2 * $sixDays, $stats['total_cycle_time']);
+        $this->assertEquals($sixDays, $stats['avg_cycle_time']);
     }
 
     public function testBuildWithNoTasks(): void
