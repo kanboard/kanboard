@@ -36,6 +36,7 @@ class DashboardPagination extends Base
                 ->setMax(15)
                 ->setOrder(TaskModel::TABLE.'.priority')
                 ->setDirection('DESC')
+                ->setAllowedOrders(TaskPagination::ALLOWED_ORDERS)
                 ->setFormatter($this->taskListSubtaskAssigneeFormatter->withUserId($userId))
                 ->setQuery($query)
                 ->calculateOnlyIf($this->request->getStringParam('pagination') === 'tasks-'.$projectId);

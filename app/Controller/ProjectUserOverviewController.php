@@ -42,6 +42,7 @@ class ProjectUserOverviewController extends BaseController
             ->setUrl('ProjectUserOverviewController', $action, ['user_id' => $user_id])
             ->setMax(30)
             ->setOrder('projects.name')
+            ->setAllowedOrders(['users.username', 'projects.name'])
             ->setQuery($query)
             ->calculate();
 
@@ -68,6 +69,10 @@ class ProjectUserOverviewController extends BaseController
             ->setUrl('ProjectUserOverviewController', $action, ['user_id' => $user_id])
             ->setMax(50)
             ->setOrder(TaskModel::TABLE.'.id')
+            ->setAllowedOrders([
+                'tasks.id', 'projects.name', 'tasks.column_id', 'tasks.title',
+                'users.username', 'tasks.date_started', 'tasks.date_due',
+            ])
             ->setQuery($query)
             ->calculate();
 

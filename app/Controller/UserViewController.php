@@ -62,6 +62,7 @@ class UserViewController extends BaseController
             ->setUrl('UserViewController', 'timesheet', ['user_id' => $user['id'], 'pagination' => 'subtasks'])
             ->setMax(20)
             ->setOrder('start')
+            ->setAllowedOrders(['task_title', 'subtask_title', 'start', 'end', 'time_spent'])
             ->setDirection('DESC')
             ->setQuery($this->subtaskTimeTrackingModel->getUserQuery($user['id']))
             ->calculateOnlyIf($this->request->getStringParam('pagination') === 'subtasks');

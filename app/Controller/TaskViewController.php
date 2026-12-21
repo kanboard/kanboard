@@ -118,6 +118,7 @@ class TaskViewController extends BaseController
             ->setUrl('TaskViewController', 'timetracking', ['task_id' => $task['id'], 'pagination' => 'subtasks'])
             ->setMax(15)
             ->setOrder('start')
+            ->setAllowedOrders(['username', 'subtask_title', 'start', 'end', 'subtask_time_tracking.time_spent'])
             ->setDirection('DESC')
             ->setQuery($this->subtaskTimeTrackingModel->getTaskQuery($task['id']))
             ->calculateOnlyIf($this->request->getStringParam('pagination') === 'subtasks');

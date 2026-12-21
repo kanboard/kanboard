@@ -304,7 +304,7 @@ class SubtaskTimeTrackingModelTest extends Base
         $subtaskTimeTrackingModel->logEndTime(2, 2);
         $subtaskTimeTrackingModel->logEndTime(2, 3);
 
-        $u1stt = $subtaskTimeTrackingModel->getUserQuery(1)->findAll();
+        $u1stt = $subtaskTimeTrackingModel->getUserQuery(1)->orderBy('time_spent')->findAll();
         $this->assertCount(1, $u1stt, "User #1 SubTaskTiming Query Row Count");
         $row = $u1stt[0];
         $this->assertCount(10, $row, "User #1 SubTaskTiming Query Column Count");

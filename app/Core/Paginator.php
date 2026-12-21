@@ -62,6 +62,13 @@ class Paginator
     private $order = '';
 
     /**
+     * Columns allowed for sorting: null allows any column, an empty list disables request sorting
+     *
+     * @access private
+     */
+    private ?array $allowedOrders = null;
+
+    /**
      * Sorting direction
      *
      * @access private
@@ -286,6 +293,50 @@ class Paginator
     }
 
     /**
+     * Restrict sorting from the request or session to these columns and aliases.
+     *
+     * @param string[] $columns
+     * @return $this
+     */
+    public function setAllowedOrders(array $columns)
+    {
+        $this->allowedOrders = $columns;
+        return $this;
+    }
+
+    /**
+     * Keep the current sort if either part of the proposed sort is invalid.
+     *
+     * @return $this
+     */
+    public function applySorting($order, $direction)
+    {
+        if (! is_string($order) || ! is_string($direction)) {
+            return $this;
+        }
+
+        if ($this->allowedOrders !== null && ! in_array($order, $this->allowedOrders, true)) {
+            return $this;
+        }
+
+        $direction = strtoupper($direction);
+        if ($direction === 'ASC' || $direction === 'DESC') {
+            $this->order = $order;
+            $this->direction = $direction;
+        }
+
+        return $this;
+    }
+
+    /**
+     * @return array{string, string} Column and direction for the next page or session.
+     */
+    public function getSorting(): array
+    {
+        return [$this->order, $this->direction];
+    }
+
+    /**
      * Set the default sorting direction
      *
      * @access public
@@ -357,8 +408,10 @@ class Paginator
     public function calculate()
     {
         $this->page = $this->container['request']->getIntegerParam('page', 1);
-        $this->direction = $this->container['request']->getStringParam('direction', $this->direction);
-        $this->order = $this->container['request']->getStringParam('order', $this->order);
+        $this->applySorting(
+            $this->container['request']->getStringParam('order', $this->order),
+            $this->container['request']->getStringParam('direction', $this->direction)
+        );
 
         if ($this->page < 1) {
             $this->page = 1;
