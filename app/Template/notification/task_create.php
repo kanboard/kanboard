@@ -39,9 +39,9 @@
 
 <?php if (! empty($task['description'])): ?>
     <h2><?= t('Description') ?></h2>
-    <?= $this->text->markdown($task['description'], true) ?>
+    <?= $this->text->markdown($task['description'], true, $task['project_id']) ?>
 <?php endif ?>
 
-<?= $this->render('notification/footer', array('task' => $task)) ?>
+<?= $this->render('notification/footer', ['task' => $task]) ?>
 </body>
 </html>

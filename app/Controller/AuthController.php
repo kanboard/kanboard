@@ -14,10 +14,8 @@ class AuthController extends BaseController
      * Display the form login
      *
      * @access public
-     * @param array $values
-     * @param array $errors
      */
-    public function login(array $values = array(), array $errors = array())
+    public function login(array $values = [], array $errors = [])
     {
         if ($this->userSession->isLogged()) {
             $this->response->redirect($this->helper->url->to('DashboardController', 'show'));
@@ -28,13 +26,13 @@ class AuthController extends BaseController
             } elseif ($this->captchaModel->isLocked($this->request->getIpAddress())) {
                 $showCaptcha = true;
             }
-            $this->response->html($this->helper->layout->app('auth/index', array(
+            $this->response->html($this->helper->layout->app('auth/index', [
                 'captcha' => $showCaptcha,
                 'errors' => $errors,
                 'values' => $values,
                 'no_layout' => true,
                 'title' => t('Login')
-            )));
+            ]));
         }
     }
 

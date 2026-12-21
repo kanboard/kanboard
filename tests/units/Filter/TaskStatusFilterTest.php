@@ -11,16 +11,16 @@ use Kanboard\Model\TaskModel;
 
 class TaskStatusFilterTest extends Base
 {
-    public function testWithOpenValue()
+    public function testWithOpenValue(): void
     {
         $taskFinderModel = new TaskFinderModel($this->container);
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
         $query = $taskFinderModel->getExtendedQuery();
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'Test')));
-        $this->assertEquals(1, $taskCreationModel->create(array('project_id' => 1, 'title' => 'test1')));
-        $this->assertEquals(2, $taskCreationModel->create(array('project_id' => 1, 'title' => 'test2', 'is_active' => TaskModel::STATUS_CLOSED)));
+        $this->assertEquals(1, $projectModel->create(['name' => 'Test']));
+        $this->assertEquals(1, $taskCreationModel->create(['project_id' => 1, 'title' => 'test1']));
+        $this->assertEquals(2, $taskCreationModel->create(['project_id' => 1, 'title' => 'test2', 'is_active' => TaskModel::STATUS_CLOSED]));
 
         $filter = new TaskStatusFilter();
         $filter->withQuery($query);
@@ -32,16 +32,16 @@ class TaskStatusFilterTest extends Base
         $this->assertEquals('test1', $tasks[0]['title']);
     }
 
-    public function testWithOpenNumericValue()
+    public function testWithOpenNumericValue(): void
     {
         $taskFinderModel = new TaskFinderModel($this->container);
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
         $query = $taskFinderModel->getExtendedQuery();
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'Test')));
-        $this->assertEquals(1, $taskCreationModel->create(array('project_id' => 1, 'title' => 'test1')));
-        $this->assertEquals(2, $taskCreationModel->create(array('project_id' => 1, 'title' => 'test2', 'is_active' => TaskModel::STATUS_CLOSED)));
+        $this->assertEquals(1, $projectModel->create(['name' => 'Test']));
+        $this->assertEquals(1, $taskCreationModel->create(['project_id' => 1, 'title' => 'test1']));
+        $this->assertEquals(2, $taskCreationModel->create(['project_id' => 1, 'title' => 'test2', 'is_active' => TaskModel::STATUS_CLOSED]));
 
         $filter = new TaskStatusFilter();
         $filter->withQuery($query);
@@ -53,16 +53,16 @@ class TaskStatusFilterTest extends Base
         $this->assertEquals('test1', $tasks[0]['title']);
     }
 
-    public function testWithClosedValue()
+    public function testWithClosedValue(): void
     {
         $taskFinderModel = new TaskFinderModel($this->container);
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
         $query = $taskFinderModel->getExtendedQuery();
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'Test')));
-        $this->assertEquals(1, $taskCreationModel->create(array('project_id' => 1, 'title' => 'test1')));
-        $this->assertEquals(2, $taskCreationModel->create(array('project_id' => 1, 'title' => 'test2', 'is_active' => TaskModel::STATUS_CLOSED)));
+        $this->assertEquals(1, $projectModel->create(['name' => 'Test']));
+        $this->assertEquals(1, $taskCreationModel->create(['project_id' => 1, 'title' => 'test1']));
+        $this->assertEquals(2, $taskCreationModel->create(['project_id' => 1, 'title' => 'test2', 'is_active' => TaskModel::STATUS_CLOSED]));
 
         $filter = new TaskStatusFilter();
         $filter->withQuery($query);
@@ -74,16 +74,16 @@ class TaskStatusFilterTest extends Base
         $this->assertEquals('test2', $tasks[0]['title']);
     }
 
-    public function testWithClosedNumericValue()
+    public function testWithClosedNumericValue(): void
     {
         $taskFinderModel = new TaskFinderModel($this->container);
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
         $query = $taskFinderModel->getExtendedQuery();
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'Test')));
-        $this->assertEquals(1, $taskCreationModel->create(array('project_id' => 1, 'title' => 'test1')));
-        $this->assertEquals(2, $taskCreationModel->create(array('project_id' => 1, 'title' => 'test2', 'is_active' => TaskModel::STATUS_CLOSED)));
+        $this->assertEquals(1, $projectModel->create(['name' => 'Test']));
+        $this->assertEquals(1, $taskCreationModel->create(['project_id' => 1, 'title' => 'test1']));
+        $this->assertEquals(2, $taskCreationModel->create(['project_id' => 1, 'title' => 'test2', 'is_active' => TaskModel::STATUS_CLOSED]));
 
         $filter = new TaskStatusFilter();
         $filter->withQuery($query);
@@ -95,16 +95,16 @@ class TaskStatusFilterTest extends Base
         $this->assertEquals('test2', $tasks[0]['title']);
     }
 
-    public function testWithAllValue()
+    public function testWithAllValue(): void
     {
         $taskFinderModel = new TaskFinderModel($this->container);
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
         $query = $taskFinderModel->getExtendedQuery();
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'Test')));
-        $this->assertEquals(1, $taskCreationModel->create(array('project_id' => 1, 'title' => 'test1')));
-        $this->assertEquals(2, $taskCreationModel->create(array('project_id' => 1, 'title' => 'test2', 'is_active' => TaskModel::STATUS_CLOSED)));
+        $this->assertEquals(1, $projectModel->create(['name' => 'Test']));
+        $this->assertEquals(1, $taskCreationModel->create(['project_id' => 1, 'title' => 'test1']));
+        $this->assertEquals(2, $taskCreationModel->create(['project_id' => 1, 'title' => 'test2', 'is_active' => TaskModel::STATUS_CLOSED]));
 
         $filter = new TaskStatusFilter();
         $filter->withQuery($query);

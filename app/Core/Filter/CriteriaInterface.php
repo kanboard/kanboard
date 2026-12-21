@@ -16,7 +16,6 @@ interface CriteriaInterface
      * Set the Query
      *
      * @access public
-     * @param Table $query
      * @return CriteriaInterface
      */
     public function withQuery(Table $query);
@@ -25,7 +24,6 @@ interface CriteriaInterface
      * Set filter
      *
      * @access public
-     * @param  FilterInterface $filter
      * @return CriteriaInterface
      */
     public function withFilter(FilterInterface $filter);

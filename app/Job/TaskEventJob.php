@@ -18,15 +18,11 @@ class TaskEventJob extends BaseJob
      * Set job params
      *
      * @param  int    $taskId
-     * @param  array  $eventNames
-     * @param  array  $changes
-     * @param  array  $values
-     * @param  array  $task
      * @return $this
      */
-    public function withParams($taskId, array $eventNames, array $changes = array(), array $values = array(), array $task = array())
+    public function withParams($taskId, array $eventNames, array $changes = [], array $values = [], array $task = [])
     {
-        $this->jobParams = array($taskId, $eventNames, $changes, $values, $task);
+        $this->jobParams = [$taskId, $eventNames, $changes, $values, $task];
         return $this;
     }
 
@@ -34,12 +30,8 @@ class TaskEventJob extends BaseJob
      * Execute job
      *
      * @param  int    $taskId
-     * @param  array  $eventNames
-     * @param  array  $changes
-     * @param  array  $values
-     * @param  array  $task
      */
-    public function execute($taskId, array $eventNames, array $changes = array(), array $values = array(), array $task = array())
+    public function execute($taskId, array $eventNames, array $changes = [], array $values = [], array $task = [])
     {
         $event = TaskEventBuilder::getInstance($this->container)
             ->withTaskId($taskId)
@@ -60,7 +52,6 @@ class TaskEventJob extends BaseJob
      *
      * @access protected
      * @param  string    $eventName
-     * @param  TaskEvent $event
      */
     protected function fireEvent($eventName, TaskEvent $event)
     {

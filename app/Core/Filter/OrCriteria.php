@@ -20,13 +20,12 @@ class OrCriteria implements CriteriaInterface
     /**
      * @var FilterInterface[]
      */
-    protected $filters = array();
+    protected $filters = [];
 
     /**
      * Set the Query
      *
      * @access public
-     * @param  Table $query
      * @return CriteriaInterface
      */
     public function withQuery(Table $query)
@@ -39,7 +38,6 @@ class OrCriteria implements CriteriaInterface
      * Set filter
      *
      * @access public
-     * @param  FilterInterface $filter
      * @return CriteriaInterface
      */
     public function withFilter(FilterInterface $filter)

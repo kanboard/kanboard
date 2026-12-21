@@ -21,13 +21,12 @@ class ActionManager extends Base
      * @access private
      * @var ActionBase[]
      */
-    private $actions = array();
+    private array $actions = [];
 
     /**
      * Register a new automatic action
      *
      * @access public
-     * @param  ActionBase $action
      * @return ActionManager
      */
     public function register(ActionBase $action)
@@ -60,7 +59,7 @@ class ActionManager extends Base
      */
     public function getAvailableActions()
     {
-        $actions = array();
+        $actions = [];
 
         foreach ($this->actions as $action) {
             if (count($action->getEvents()) > 0) {
@@ -77,12 +76,11 @@ class ActionManager extends Base
      * Get all available action parameters
      *
      * @access public
-     * @param  array  $actions
      * @return array
      */
     public function getAvailableParameters(array $actions)
     {
-        $params = array();
+        $params = [];
 
         foreach ($actions as $action) {
             try {
@@ -105,7 +103,7 @@ class ActionManager extends Base
      */
     public function getCompatibleEvents($name)
     {
-        $events = array();
+        $events = [];
         $actionEvents = $this->getAction($name)->getEvents();
 
         foreach ($this->eventManager->getAll() as $event => $description) {
@@ -140,7 +138,7 @@ class ActionManager extends Base
                     $listener->setParam($param_name, $param_value);
                 }
 
-                $this->dispatcher->addListener($action['event_name'], array($listener, 'execute'));
+                $this->dispatcher->addListener($action['event_name'], [$listener, 'execute']);
             } catch (Exception $e) {
                 $this->logger->error(__METHOD__.': '.$e->getMessage());
             }

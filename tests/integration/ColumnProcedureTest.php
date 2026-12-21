@@ -5,9 +5,9 @@ namespace KanboardTests\integration;
 class ColumnProcedureTest extends BaseProcedureTest
 {
     protected $projectName = 'My project to test columns';
-    private $columns = array();
+    private $columns = [];
 
-    public function testAll()
+    public function testAll(): void
     {
         $this->assertCreateTeamProject();
         $this->assertGetColumns();
@@ -17,14 +17,14 @@ class ColumnProcedureTest extends BaseProcedureTest
         $this->assertChangeColumnPosition();
     }
 
-    public function assertGetColumns()
+    public function assertGetColumns(): void
     {
         $this->columns = $this->app->getColumns($this->projectId);
         $this->assertCount(4, $this->columns);
         $this->assertEquals('Done', $this->columns[3]['title']);
     }
 
-    public function assertUpdateColumn()
+    public function assertUpdateColumn(): void
     {
         $this->assertTrue($this->app->updateColumn($this->columns[3]['id'], 'Another column', 2));
 
@@ -33,7 +33,7 @@ class ColumnProcedureTest extends BaseProcedureTest
         $this->assertEquals(2, $this->columns[3]['task_limit']);
     }
 
-    public function assertAddColumn()
+    public function assertAddColumn(): void
     {
         $column_id = $this->app->addColumn($this->projectId, 'New column');
         $this->assertNotFalse($column_id);
@@ -44,7 +44,7 @@ class ColumnProcedureTest extends BaseProcedureTest
         $this->assertEquals('New column', $this->columns[4]['title']);
     }
 
-    public function assertRemoveColumn()
+    public function assertRemoveColumn(): void
     {
         $this->assertTrue($this->app->removeColumn($this->columns[3]['id']));
 
@@ -52,7 +52,7 @@ class ColumnProcedureTest extends BaseProcedureTest
         $this->assertCount(4, $this->columns);
     }
 
-    public function assertChangeColumnPosition()
+    public function assertChangeColumnPosition(): void
     {
         $this->assertTrue($this->app->changeColumnPosition($this->projectId, $this->columns[0]['id'], 3));
 
@@ -67,17 +67,17 @@ class ColumnProcedureTest extends BaseProcedureTest
         $this->assertEquals(4, $this->columns[3]['position']);
     }
 
-    public function testChangeColumnPositionCannotModifyColumnFromAnotherProjectWithForgedProjectId()
+    public function testChangeColumnPositionCannotModifyColumnFromAnotherProjectWithForgedProjectId(): void
     {
-        $projectIdA = $this->manager->createProject(array(
+        $projectIdA = $this->manager->createProject([
             'name' => 'Project A',
             'owner_id' => $this->managerUserId,
-        ));
+        ]);
 
-        $projectIdB = $this->manager->createProject(array(
+        $projectIdB = $this->manager->createProject([
             'name' => 'Project B',
             'owner_id' => $this->managerUserId,
-        ));
+        ]);
 
         $this->assertNotFalse($projectIdA);
         $this->assertNotFalse($projectIdB);

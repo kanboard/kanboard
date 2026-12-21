@@ -68,6 +68,15 @@ class TaskProcedure extends BaseProcedure
     public function removeTask($task_id)
     {
         TaskAuthorization::getInstance($this->container)->check($this->getClassName(), 'removeTask', $task_id);
+
+        if ($this->userSession->isLogged()) {
+            $task = $this->taskFinderModel->getById($task_id);
+
+            if (! $this->helper->projectRole->canRemoveTask($task)) {
+                return false;
+            }
+        }
+
         return $this->taskModel->remove($task_id);
     }
 
@@ -117,7 +126,7 @@ class TaskProcedure extends BaseProcedure
         $recurrence_timeframe = 0,
         $recurrence_basedate = 0,
         $reference = '',
-        array $tags = array(),
+        array $tags = [],
         $date_started = '',
         $time_spent = null,
         $time_estimated = null
@@ -132,7 +141,7 @@ class TaskProcedure extends BaseProcedure
             return false;
         }
 
-        $values = array(
+        $values = [
             'title' => $title,
             'project_id' => $project_id,
             'color_id' => $color_id,
@@ -155,7 +164,7 @@ class TaskProcedure extends BaseProcedure
             'date_started' => $date_started,
             'time_spent' => $time_spent,
             'time_estimated' => $time_estimated,
-        );
+        ];
 
         list($valid, ) = $this->taskValidator->validateCreation($values);
 
@@ -194,7 +203,7 @@ class TaskProcedure extends BaseProcedure
             return false;
         }
 
-        $values = $this->filterValues(array(
+        $values = $this->filterValues([
             'id' => $id,
             'title' => $title,
             'color_id' => $color_id,
@@ -214,7 +223,7 @@ class TaskProcedure extends BaseProcedure
             'date_started' => $date_started,
             'time_spent' => $time_spent,
             'time_estimated' => $time_estimated,
-        ));
+        ]);
 
         list($valid) = $this->taskValidator->validateApiModification($values);
         return $valid && $this->taskModificationModel->update($values);

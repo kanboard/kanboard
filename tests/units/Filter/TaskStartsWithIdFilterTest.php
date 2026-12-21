@@ -10,17 +10,17 @@ use Kanboard\Model\TaskFinderModel;
 
 class TaskStartsWithIdFilterTest extends Base
 {
-    public function testManyResults()
+    public function testManyResults(): void
     {
         $taskFinderModel = new TaskFinderModel($this->container);
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
         $query = $taskFinderModel->getExtendedQuery();
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'Test')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'Test']));
 
         for ($i = 1; $i <= 20; $i++) {
-            $this->assertNotFalse($taskCreationModel->create(array('project_id' => 1, 'title' => 'Task #'.$i)));
+            $this->assertNotFalse($taskCreationModel->create(['project_id' => 1, 'title' => 'Task #'.$i]));
         }
 
         $filter = new TaskStartsWithIdFilter();
@@ -34,17 +34,17 @@ class TaskStartsWithIdFilterTest extends Base
         $this->assertEquals('Task #19', $tasks[10]['title']);
     }
 
-    public function testOneResult()
+    public function testOneResult(): void
     {
         $taskFinderModel = new TaskFinderModel($this->container);
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
         $query = $taskFinderModel->getExtendedQuery();
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'Test')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'Test']));
 
         for ($i = 1; $i <= 20; $i++) {
-            $this->assertNotFalse($taskCreationModel->create(array('project_id' => 1, 'title' => 'Task #'.$i)));
+            $this->assertNotFalse($taskCreationModel->create(['project_id' => 1, 'title' => 'Task #'.$i]));
         }
 
         $filter = new TaskStartsWithIdFilter();
@@ -57,17 +57,17 @@ class TaskStartsWithIdFilterTest extends Base
         $this->assertEquals('Task #3', $tasks[0]['title']);
     }
 
-    public function testEmptyResult()
+    public function testEmptyResult(): void
     {
         $taskFinderModel = new TaskFinderModel($this->container);
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
         $query = $taskFinderModel->getExtendedQuery();
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'Test')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'Test']));
 
         for ($i = 1; $i <= 20; $i++) {
-            $this->assertNotFalse($taskCreationModel->create(array('project_id' => 1, 'title' => 'Task #'.$i)));
+            $this->assertNotFalse($taskCreationModel->create(['project_id' => 1, 'title' => 'Task #'.$i]));
         }
 
         $filter = new TaskStartsWithIdFilter();
@@ -79,17 +79,17 @@ class TaskStartsWithIdFilterTest extends Base
         $this->assertCount(0, $tasks);
     }
 
-    public function testWithTwoDigits()
+    public function testWithTwoDigits(): void
     {
         $taskFinderModel = new TaskFinderModel($this->container);
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
         $query = $taskFinderModel->getExtendedQuery();
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'Test')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'Test']));
 
         for ($i = 1; $i <= 20; $i++) {
-            $this->assertNotFalse($taskCreationModel->create(array('project_id' => 1, 'title' => 'Task #'.$i)));
+            $this->assertNotFalse($taskCreationModel->create(['project_id' => 1, 'title' => 'Task #'.$i]));
         }
 
         $filter = new TaskStartsWithIdFilter();

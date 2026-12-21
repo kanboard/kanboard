@@ -7,7 +7,7 @@ use Kanboard\Core\Plugin\SchemaHandler;
 
 class SchemaHandlerTest extends Base
 {
-    public function testGetSchemaVersion()
+    public function testGetSchemaVersion(): void
     {
         $p = new SchemaHandler($this->container);
         $this->assertEquals(0, $p->getSchemaVersion('not_found'));

@@ -10,15 +10,15 @@ use Kanboard\Model\TaskFinderModel;
 
 class TaskAutoCompleteFormatterTest extends Base
 {
-    public function testFormat()
+    public function testFormat(): void
     {
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
         $taskFinderModel = new TaskFinderModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'My Project')));
-        $this->assertEquals(1, $taskCreationModel->create(array('title' => 'Task 1', 'project_id' => 1)));
-        $this->assertEquals(2, $taskCreationModel->create(array('title' => 'Task 2', 'project_id' => 1)));
+        $this->assertEquals(1, $projectModel->create(['name' => 'My Project']));
+        $this->assertEquals(1, $taskCreationModel->create(['title' => 'Task 1', 'project_id' => 1]));
+        $this->assertEquals(2, $taskCreationModel->create(['title' => 'Task 2', 'project_id' => 1]));
 
         $tasks = TaskAutoCompleteFormatter::getInstance($this->container)
             ->withQuery($taskFinderModel->getExtendedQuery())

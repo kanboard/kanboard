@@ -26,35 +26,35 @@ function concat_files(array $files)
 
 function session_get($key)
 {
-    return isset($_SESSION[$key]) ? $_SESSION[$key] : null;
+    return $_SESSION[$key] ?? null;
 }
 
-function session_set($key, $value)
+function session_set($key, $value): void
 {
     $_SESSION[$key] = $value;
 }
 
-function session_remove($key)
+function session_remove($key): void
 {
     unset($_SESSION[$key]);
 }
 
-function session_exists($key)
+function session_exists($key): bool
 {
     return isset($_SESSION[$key]);
 }
 
-function session_is_true($key)
+function session_is_true($key): bool
 {
     return isset($_SESSION[$key]) && $_SESSION[$key] === true;
 }
 
-function session_merge($key, array $value)
+function session_merge($key, array $value): void
 {
     $_SESSION[$key] = array_merge($_SESSION[$key], $value);
 }
 
-function session_flush()
+function session_flush(): void
 {
     $_SESSION = [];
 }
@@ -68,7 +68,7 @@ function session_flush()
 function explode_csv_field($str)
 {
     $fields = explode(',', $str);
-    array_walk($fields, function (&$value) {
+    array_walk($fields, function (&$value): void {
         $value = trim($value);
     });
     return array_filter($fields);
@@ -77,18 +77,16 @@ function explode_csv_field($str)
 /**
  * Associate another dict to a dict based on a common key
  *
- * @param array  $input
- * @param array  $relations
  * @param string $relation
  * @param string $column
  */
-function array_merge_relation(array &$input, array &$relations, $relation, $column)
+function array_merge_relation(array &$input, array &$relations, $relation, $column): void
 {
     foreach ($input as &$row) {
         if (isset($row[$column]) && isset($relations[$row[$column]])) {
             $row[$relation] = $relations[$row[$column]];
         } else {
-            $row[$relation] = array();
+            $row[$relation] = [];
         }
     }
 }
@@ -107,13 +105,12 @@ function array_merge_relation(array &$input, array &$relations, $relation, $colu
  *   3 => [['k1' => 3, 'k2' => 4]],
  * ]
  *
- * @param  array   $input
  * @param  string  $column
  * @return array
  */
 function array_column_index(array &$input, $column)
 {
-    $result = array();
+    $result = [];
 
     foreach ($input as &$row) {
         if (isset($row[$column])) {
@@ -138,13 +135,12 @@ function array_column_index(array &$input, $column)
  *   3 => ['k1' => 3, 'k2' => 4],
  * ]
  *
- * @param  array   $input
  * @param  string  $column
  * @return array
  */
 function array_column_index_unique(array &$input, $column)
 {
-    $result = array();
+    $result = [];
 
     foreach ($input as &$row) {
         if (isset($row[$column]) && ! isset($result[$row[$column]])) {
@@ -164,7 +160,6 @@ function array_column_index_unique(array &$input, $column)
  *
  * array_column_sum($input, 'column') returns 5
  *
- * @param  array   $input
  * @param  string  $column
  * @return double
  */
@@ -259,7 +254,6 @@ function convert_php_size_to_bytes($value)
 /**
  * Get file extension
  *
- * @param  $filename
  * @return string
  */
 function get_file_extension($filename)
@@ -274,7 +268,7 @@ function get_file_extension($filename)
  */
 function t()
 {
-    return call_user_func_array(array(Translator::getInstance(), 'translate'), func_get_args());
+    return call_user_func_array([Translator::getInstance(), 'translate'], func_get_args());
 }
 
 /**
@@ -284,7 +278,7 @@ function t()
  */
 function e()
 {
-    return call_user_func_array(array(Translator::getInstance(), 'translateNoEscaping'), func_get_args());
+    return call_user_func_array([Translator::getInstance(), 'translateNoEscaping'], func_get_args());
 }
 
 /**
@@ -300,9 +294,6 @@ function n($value)
 
 /**
  * Sanitize a file path
- *
- * @param  string $path
- * @return string|false
  */
 function sanitize_path(string $path): string|false
 {
@@ -322,7 +313,7 @@ function sanitize_path(string $path): string|false
     }
 
     // If path is not absolute, make it relative to current working directory
-    if ($driveLetter === '' && substr($path, 0, 1) !== '/') {
+    if ($driveLetter === '' && !str_starts_with($path, '/')) {
         $path = getcwd() . $dirSeparator . $path;
     }
 

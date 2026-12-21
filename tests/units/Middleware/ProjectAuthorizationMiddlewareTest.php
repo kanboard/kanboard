@@ -11,10 +11,7 @@ use KanboardTests\units\Base;
 #[\PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations]
 class ProjectAuthorizationMiddlewareTest extends Base
 {
-    /**
-     * @var ProjectAuthorizationMiddleware
-     */
-    private $middleware;
+    private ?ProjectAuthorizationMiddleware $middleware = null;
     private $nextMiddleware;
 
     protected function setUp(): void
@@ -23,27 +20,27 @@ class ProjectAuthorizationMiddlewareTest extends Base
 
         $this->container['helper']->user = $this
             ->getMockBuilder('Kanboard\Helper\UserHelper')
-            ->setConstructorArgs(array($this->container))
-            ->onlyMethods(array('hasProjectAccess'))
+            ->setConstructorArgs([$this->container])
+            ->onlyMethods(['hasProjectAccess'])
             ->getMock();
 
         $this->container['request'] = $this
             ->getMockBuilder('Kanboard\Core\Http\Request')
-            ->setConstructorArgs(array($this->container))
-            ->onlyMethods(array('getIntegerParam'))
+            ->setConstructorArgs([$this->container])
+            ->onlyMethods(['getIntegerParam'])
             ->getMock();
 
         $this->nextMiddleware = $this
             ->getMockBuilder('Kanboard\Middleware\ProjectAuthorizationMiddleware')
-            ->setConstructorArgs(array($this->container))
-            ->onlyMethods(array('execute'))
+            ->setConstructorArgs([$this->container])
+            ->onlyMethods(['execute'])
             ->getMock();
 
         $this->middleware = new ProjectAuthorizationMiddleware($this->container);
         $this->middleware->setNextMiddleware($this->nextMiddleware);
     }
 
-    public function testWithAccessDenied()
+    public function testWithAccessDenied(): void
     {
         $this->container['request']
             ->method('getIntegerParam')
@@ -62,7 +59,7 @@ class ProjectAuthorizationMiddlewareTest extends Base
         $this->middleware->execute();
     }
 
-    public function testWithAccessGranted()
+    public function testWithAccessGranted(): void
     {
         $this->container['request']
             ->method('getIntegerParam')
@@ -80,12 +77,12 @@ class ProjectAuthorizationMiddlewareTest extends Base
         $this->middleware->execute();
     }
 
-    public function testWithTaskFromAnotherProject()
+    public function testWithTaskFromAnotherProject(): void
     {
         $this->createFixtures();
 
         // The user has access to the project given in the URL but not to the project of the task
-        $this->container['request'] = new Request($this->container, array(), array('project_id' => 1, 'task_id' => 1));
+        $this->container['request'] = new Request($this->container, [], ['project_id' => 1, 'task_id' => 1]);
 
         $this->container['helper']->user
             ->expects($this->once())
@@ -101,11 +98,11 @@ class ProjectAuthorizationMiddlewareTest extends Base
         $this->middleware->execute();
     }
 
-    public function testWithTaskFromTheSameProject()
+    public function testWithTaskFromTheSameProject(): void
     {
         $this->createFixtures();
 
-        $this->container['request'] = new Request($this->container, array(), array('project_id' => 2, 'task_id' => 1));
+        $this->container['request'] = new Request($this->container, [], ['project_id' => 2, 'task_id' => 1]);
 
         $this->container['helper']->user
             ->expects($this->once())
@@ -120,13 +117,13 @@ class ProjectAuthorizationMiddlewareTest extends Base
         $this->middleware->execute();
     }
 
-    private function createFixtures()
+    private function createFixtures(): void
     {
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'Project A')));
-        $this->assertEquals(2, $projectModel->create(array('name' => 'Project B')));
-        $this->assertEquals(1, $taskCreationModel->create(array('project_id' => 2, 'title' => 'Task B')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'Project A']));
+        $this->assertEquals(2, $projectModel->create(['name' => 'Project B']));
+        $this->assertEquals(1, $taskCreationModel->create(['project_id' => 2, 'title' => 'Task B']));
     }
 }

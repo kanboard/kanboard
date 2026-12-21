@@ -16,13 +16,12 @@ class Entry
      * @access protected
      * @var array
      */
-    protected $entry = array();
+    protected $entry = [];
 
     /**
      * Constructor
      *
      * @access public
-     * @param  array $entry
      */
     public function __construct(array $entry)
     {
@@ -38,7 +37,7 @@ class Entry
      */
     public function getAll($attribute)
     {
-        $attributes = array();
+        $attributes = [];
 
         if ($attribute === null) {
             return $attributes;
@@ -69,7 +68,7 @@ class Entry
             return $default;
         }
 
-        return isset($this->entry[$attribute][0]) ? $this->entry[$attribute][0] : $default;
+        return $this->entry[$attribute][0] ?? $default;
     }
 
     /**
@@ -80,7 +79,7 @@ class Entry
      */
     public function getDn()
     {
-        return isset($this->entry['dn']) ? $this->entry['dn'] : '';
+        return $this->entry['dn'] ?? '';
     }
 
     /**

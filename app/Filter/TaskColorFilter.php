@@ -18,15 +18,13 @@ class TaskColorFilter extends BaseFilter implements FilterInterface
      * Color object
      *
      * @access private
-     * @var    ColorModel
      */
-    private $colorModel;
+    private ?ColorModel $colorModel = null;
 
     /**
      * Set color model object
      *
      * @access public
-     * @param  ColorModel $colorModel
      * @return TaskColorFilter
      */
     public function setColorModel(ColorModel $colorModel)
@@ -43,7 +41,7 @@ class TaskColorFilter extends BaseFilter implements FilterInterface
      */
     public function getAttributes()
     {
-        return array('color', 'colour');
+        return ['color', 'colour'];
     }
 
     /**

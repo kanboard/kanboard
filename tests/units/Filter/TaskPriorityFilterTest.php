@@ -10,15 +10,15 @@ use Kanboard\Model\TaskFinderModel;
 
 class TaskPriorityFilterTest extends Base
 {
-    public function testWithDefinedPriority()
+    public function testWithDefinedPriority(): void
     {
         $taskFinder = new TaskFinderModel($this->container);
         $taskCreation = new TaskCreationModel($this->container);
         $projectModel = new ProjectModel($this->container);
         $query = $taskFinder->getExtendedQuery();
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'Test')));
-        $this->assertEquals(1, $taskCreation->create(array('title' => 'Test', 'project_id' => 1, 'priority' => 2)));
+        $this->assertEquals(1, $projectModel->create(['name' => 'Test']));
+        $this->assertEquals(1, $taskCreation->create(['title' => 'Test', 'project_id' => 1, 'priority' => 2]));
 
         $filter = new TaskPriorityFilter();
         $filter->withQuery($query);
@@ -28,15 +28,15 @@ class TaskPriorityFilterTest extends Base
         $this->assertCount(1, $query->findAll());
     }
 
-    public function testWithNoPriority()
+    public function testWithNoPriority(): void
     {
         $taskFinder = new TaskFinderModel($this->container);
         $taskCreation = new TaskCreationModel($this->container);
         $projectModel = new ProjectModel($this->container);
         $query = $taskFinder->getExtendedQuery();
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'Test')));
-        $this->assertEquals(1, $taskCreation->create(array('title' => 'Test', 'project_id' => 1)));
+        $this->assertEquals(1, $projectModel->create(['name' => 'Test']));
+        $this->assertEquals(1, $taskCreation->create(['title' => 'Test', 'project_id' => 1]));
 
         $filter = new TaskPriorityFilter();
         $filter->withQuery($query);

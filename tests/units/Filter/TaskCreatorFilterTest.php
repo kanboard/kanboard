@@ -11,15 +11,15 @@ use Kanboard\Model\UserModel;
 
 class TaskCreatorFilterTest extends Base
 {
-    public function testWithIntegerAssigneeId()
+    public function testWithIntegerAssigneeId(): void
     {
         $taskFinder = new TaskFinderModel($this->container);
         $taskCreation = new TaskCreationModel($this->container);
         $projectModel = new ProjectModel($this->container);
         $query = $taskFinder->getExtendedQuery();
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'Test')));
-        $this->assertEquals(1, $taskCreation->create(array('title' => 'Test', 'project_id' => 1, 'creator_id' => 1)));
+        $this->assertEquals(1, $projectModel->create(['name' => 'Test']));
+        $this->assertEquals(1, $taskCreation->create(['title' => 'Test', 'project_id' => 1, 'creator_id' => 1]));
 
         $filter = new TaskCreatorFilter();
         $filter->withQuery($query);
@@ -36,15 +36,15 @@ class TaskCreatorFilterTest extends Base
         $this->assertCount(0, $query->findAll());
     }
 
-    public function testWithStringAssigneeId()
+    public function testWithStringAssigneeId(): void
     {
         $taskFinder = new TaskFinderModel($this->container);
         $taskCreation = new TaskCreationModel($this->container);
         $projectModel = new ProjectModel($this->container);
         $query = $taskFinder->getExtendedQuery();
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'Test')));
-        $this->assertEquals(1, $taskCreation->create(array('title' => 'Test', 'project_id' => 1, 'creator_id' => 1)));
+        $this->assertEquals(1, $projectModel->create(['name' => 'Test']));
+        $this->assertEquals(1, $taskCreation->create(['title' => 'Test', 'project_id' => 1, 'creator_id' => 1]));
 
         $filter = new TaskCreatorFilter();
         $filter->withQuery($query);
@@ -61,15 +61,15 @@ class TaskCreatorFilterTest extends Base
         $this->assertCount(0, $query->findAll());
     }
 
-    public function testWithUsername()
+    public function testWithUsername(): void
     {
         $taskFinder = new TaskFinderModel($this->container);
         $taskCreation = new TaskCreationModel($this->container);
         $projectModel = new ProjectModel($this->container);
         $query = $taskFinder->getExtendedQuery();
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'Test')));
-        $this->assertEquals(1, $taskCreation->create(array('title' => 'Test', 'project_id' => 1, 'creator_id' => 1)));
+        $this->assertEquals(1, $projectModel->create(['name' => 'Test']));
+        $this->assertEquals(1, $taskCreation->create(['title' => 'Test', 'project_id' => 1, 'creator_id' => 1]));
 
         $filter = new TaskCreatorFilter();
         $filter->withQuery($query);
@@ -86,7 +86,7 @@ class TaskCreatorFilterTest extends Base
         $this->assertCount(0, $query->findAll());
     }
 
-    public function testWithName()
+    public function testWithName(): void
     {
         $taskFinder = new TaskFinderModel($this->container);
         $taskCreation = new TaskCreationModel($this->container);
@@ -94,9 +94,9 @@ class TaskCreatorFilterTest extends Base
         $userModel = new UserModel($this->container);
         $query = $taskFinder->getExtendedQuery();
 
-        $this->assertEquals(2, $userModel->create(array('username' => 'foobar', 'name' => 'Foo Bar')));
-        $this->assertEquals(1, $projectModel->create(array('name' => 'Test')));
-        $this->assertEquals(1, $taskCreation->create(array('title' => 'Test', 'project_id' => 1, 'creator_id' => 2)));
+        $this->assertEquals(2, $userModel->create(['username' => 'foobar', 'name' => 'Foo Bar']));
+        $this->assertEquals(1, $projectModel->create(['name' => 'Test']));
+        $this->assertEquals(1, $taskCreation->create(['title' => 'Test', 'project_id' => 1, 'creator_id' => 2]));
 
         $filter = new TaskCreatorFilter();
         $filter->withQuery($query);
@@ -113,15 +113,15 @@ class TaskCreatorFilterTest extends Base
         $this->assertCount(0, $query->findAll());
     }
 
-    public function testWithNobody()
+    public function testWithNobody(): void
     {
         $taskFinder = new TaskFinderModel($this->container);
         $taskCreation = new TaskCreationModel($this->container);
         $projectModel = new ProjectModel($this->container);
         $query = $taskFinder->getExtendedQuery();
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'Test')));
-        $this->assertEquals(1, $taskCreation->create(array('title' => 'Test', 'project_id' => 1)));
+        $this->assertEquals(1, $projectModel->create(['name' => 'Test']));
+        $this->assertEquals(1, $taskCreation->create(['title' => 'Test', 'project_id' => 1]));
 
         $filter = new TaskCreatorFilter();
         $filter->withQuery($query);
@@ -131,15 +131,15 @@ class TaskCreatorFilterTest extends Base
         $this->assertCount(1, $query->findAll());
     }
 
-    public function testWithCurrentUser()
+    public function testWithCurrentUser(): void
     {
         $taskFinder = new TaskFinderModel($this->container);
         $taskCreation = new TaskCreationModel($this->container);
         $projectModel = new ProjectModel($this->container);
         $query = $taskFinder->getExtendedQuery();
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'Test')));
-        $this->assertEquals(1, $taskCreation->create(array('title' => 'Test', 'project_id' => 1, 'creator_id' => 1)));
+        $this->assertEquals(1, $projectModel->create(['name' => 'Test']));
+        $this->assertEquals(1, $taskCreation->create(['title' => 'Test', 'project_id' => 1, 'creator_id' => 1]));
 
         $filter = new TaskCreatorFilter();
         $filter->setCurrentUserId(1);

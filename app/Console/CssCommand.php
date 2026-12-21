@@ -6,17 +6,6 @@ use MatthiasMullie\Minify;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
 
-$path = __DIR__ . '/../../libs';
-require_once $path . '/minify/src/Minify.php';
-require_once $path . '/minify/src/CSS.php';
-require_once $path . '/minify/src/JS.php';
-require_once $path . '/minify/src/Exception.php';
-require_once $path . '/minify/src/Exceptions/BasicException.php';
-require_once $path . '/minify/src/Exceptions/FileImportException.php';
-require_once $path . '/minify/src/Exceptions/IOException.php';
-require_once $path . '/path-converter/src/ConverterInterface.php';
-require_once $path . '/path-converter/src/Converter.php';
-
 /**
  * Class CssCommand
  *
@@ -29,7 +18,7 @@ class CssCommand extends BaseCommand
     const CSS_VENDOR_PATH = 'assets/vendor/';
     const CSS_DIST_PATH = 'assets/css/';
 
-    private $appFiles = [
+    private array $appFiles = [
         'base.css',
         'links.css',
         'titles.css',
@@ -82,11 +71,11 @@ class CssCommand extends BaseCommand
         'bulk_change.css',
     ];
 
-    private $printFiles = [
+    private array $printFiles = [
         'print.css',
     ];
 
-    private $vendorFiles = [
+    private array $vendorFiles = [
         self::CSS_VENDOR_PATH.'jquery-ui/jquery-ui.min.css',
         self::CSS_VENDOR_PATH.'jqueryui-timepicker-addon/jquery-ui-timepicker-addon.min.css',
         self::CSS_VENDOR_PATH.'select2/css/select2.min.css',
@@ -104,6 +93,11 @@ class CssCommand extends BaseCommand
 
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
+        if (! class_exists(Minify\CSS::class)) {
+            $output->writeln('<error>This command requires the development dependencies: run "composer install" from a Git checkout.</error>');
+            return self::FAILURE;
+        }
+
         $this->minifyFiles(self::CSS_SRC_PATH, array_merge(['themes'.DIRECTORY_SEPARATOR.'light.css'], $this->appFiles), 'light.min.css');
         $this->minifyFiles(self::CSS_SRC_PATH, array_merge(['themes'.DIRECTORY_SEPARATOR.'dark.css'], $this->appFiles), 'dark.min.css');
         $this->minifyFiles(self::CSS_SRC_PATH, array_merge(['themes'.DIRECTORY_SEPARATOR.'auto.css'], $this->appFiles), 'auto.min.css');
@@ -114,7 +108,7 @@ class CssCommand extends BaseCommand
         return 0;
     }
 
-    private function minifyFiles($folder, array $files, $destination)
+    private function minifyFiles(string $folder, array $files, string $destination): void
     {
         $minifier = new Minify\CSS();
 

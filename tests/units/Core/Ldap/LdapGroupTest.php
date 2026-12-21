@@ -23,54 +23,54 @@ class LdapGroupTest extends Base
 
         $this->client = $this
             ->getMockBuilder('\Kanboard\Core\Ldap\Client')
-            ->onlyMethods(array(
+            ->onlyMethods([
                 'getConnection',
-            ))
+            ])
             ->getMock();
 
         $this->query = $this
             ->getMockBuilder('\Kanboard\Core\Ldap\Query')
-            ->setConstructorArgs(array($this->client))
-            ->onlyMethods(array(
+            ->setConstructorArgs([$this->client])
+            ->onlyMethods([
                 'execute',
                 'hasResult',
                 'getEntries',
-            ))
+            ])
             ->getMock();
 
         $this->group = $this
             ->getMockBuilder('\Kanboard\Core\Ldap\Group')
-            ->setConstructorArgs(array($this->query))
-            ->onlyMethods(array(
+            ->setConstructorArgs([$this->query])
+            ->onlyMethods([
                 'getAttributeName',
                 'getBaseDn',
-            ))
+            ])
             ->getMock();
     }
 
-    public function testGetGroups()
+    public function testGetGroups(): void
     {
-        $entries = new Entries(array(
+        $entries = new Entries([
             'count' => 2,
-            0 => array(
-                'cn' => array(
+            0 => [
+                'cn' => [
                     'count' => 1,
                     0 => 'Kanboard Other Group',
-                ),
+                ],
                 0 => 'cn',
                 'count' => 1,
                 'dn' => 'CN=Kanboard Other Group,CN=Users,DC=kanboard,DC=local',
-            ),
-            1 => array(
-                'cn' => array(
+            ],
+            1 => [
+                'cn' => [
                     'count' => 1,
                     0 => 'Kanboard Users',
-                ),
+                ],
                 0 => 'cn',
                 'count' => 1,
                 'dn' => 'CN=Kanboard Users,CN=Users,DC=kanboard,DC=local',
-            ),
-        ));
+            ],
+        ]);
 
         $this->client
             ->method('getConnection')
@@ -112,9 +112,9 @@ class LdapGroupTest extends Base
         $this->assertEquals('CN=Kanboard Users,CN=Users,DC=kanboard,DC=local', $groups[1]->getExternalId());
     }
 
-    public function testGetGroupsWithNoResult()
+    public function testGetGroupsWithNoResult(): void
     {
-        $entries = new Entries(array());
+        $entries = new Entries([]);
 
         $this->client
             ->method('getConnection')
@@ -149,7 +149,7 @@ class LdapGroupTest extends Base
         $this->assertCount(0, $groups);
     }
 
-    public function testGetBaseDnNotConfigured()
+    public function testGetBaseDnNotConfigured(): void
     {
         $this->expectException('\LogicException');
 

@@ -22,8 +22,8 @@ class Loader extends \Kanboard\Core\Base
      * @access protected
      * @var array
      */
-    protected $plugins = array();
-    protected $incompatiblePlugins = array();
+    protected $plugins = [];
+    protected $incompatiblePlugins = [];
 
     /**
      * Get list of loaded plugins
@@ -62,7 +62,7 @@ class Loader extends \Kanboard\Core\Base
             $dir = new DirectoryIterator(PLUGINS_DIR);
 
             foreach ($dir as $fileInfo) {
-                if ($fileInfo->isDir() && substr($fileInfo->getFilename(), 0, 1) !== '.') {
+                if ($fileInfo->isDir() && !str_starts_with($fileInfo->getFilename(), '.')) {
                     $pluginName = $fileInfo->getFilename();
                     $this->initializePlugin($pluginName);
                 }
@@ -118,7 +118,7 @@ class Loader extends \Kanboard\Core\Base
                 $this->loadSchema($pluginName);
 
                 if (method_exists($plugin, 'onStartup')) {
-                    $this->dispatcher->addListener('app.bootstrap', array($plugin, 'onStartup'));
+                    $this->dispatcher->addListener('app.bootstrap', [$plugin, 'onStartup']);
                 }
 
                 Tool::buildDIC($this->container, $plugin->getClasses());

@@ -18,12 +18,17 @@ class UserSync extends Base
      * Synchronize user profile
      *
      * @access public
-     * @param  UserProviderInterface $user
      * @return array|null
      */
     public function synchronize(UserProviderInterface $user)
     {
         $profile = $this->userModel->getByExternalId($user->getExternalIdColumn(), $user->getExternalId());
+
+        if (! empty($profile) && $this->userModel->isLocalUserConflict($user->getExternalIdColumn(), $profile)) {
+            $this->logger->error('External login refused for "'.$user->getExternalId().'": a local account already uses this username, mark it as a remote user to link it');
+            return [];
+        }
+
         $properties = UserProperty::getProperties($user);
 
         if (! empty($profile)) {
@@ -39,8 +44,6 @@ class UserSync extends Base
      * Update user profile
      *
      * @access public
-     * @param  array    $profile
-     * @param  array    $properties
      * @return array
      */
     private function updateUser(array $profile, array $properties)
@@ -60,8 +63,6 @@ class UserSync extends Base
      * Create user
      *
      * @access public
-     * @param  UserProviderInterface  $user
-     * @param  array                  $properties
      * @return array
      */
     private function createUser(UserProviderInterface $user, array $properties)
@@ -70,7 +71,7 @@ class UserSync extends Base
 
         if ($userId === false) {
             $this->logger->error('Unable to create user profile: '.$user->getExternalId());
-            return array();
+            return [];
         }
 
         if ($this->configModel->get('notifications_enabled', 0) == 1) {

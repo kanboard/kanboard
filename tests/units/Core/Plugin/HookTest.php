@@ -7,7 +7,7 @@ use Kanboard\Core\Plugin\Hook;
 
 class HookTest extends Base
 {
-    public function testGetListeners()
+    public function testGetListeners(): void
     {
         $hook = new Hook;
         $this->assertEmpty($hook->getListeners('myhook'));
@@ -15,10 +15,10 @@ class HookTest extends Base
         $hook->on('myhook', 'A');
         $hook->on('myhook', 'B');
 
-        $this->assertEquals(array('A', 'B'), $hook->getListeners('myhook'));
+        $this->assertEquals(['A', 'B'], $hook->getListeners('myhook'));
     }
 
-    public function testExists()
+    public function testExists(): void
     {
         $hook = new Hook;
         $this->assertFalse($hook->exists('myhook'));
@@ -28,41 +28,41 @@ class HookTest extends Base
         $this->assertTrue($hook->exists('myhook'));
     }
 
-    public function testMergeWithNoBinding()
+    public function testMergeWithNoBinding(): void
     {
         $hook = new Hook;
-        $values = array('A', 'B');
+        $values = ['A', 'B'];
 
-        $result = $hook->merge('myhook', $values, array('p' => 'c'));
+        $result = $hook->merge('myhook', $values, ['p' => 'c']);
         $this->assertEquals($values, $result);
     }
 
-    public function testMergeWithBindings()
+    public function testMergeWithBindings(): void
     {
         $hook = new Hook;
-        $values = array('A', 'B');
-        $expected = array('A', 'B', 'c', 'D');
+        $values = ['A', 'B'];
+        $expected = ['A', 'B', 'c', 'D'];
 
-        $hook->on('myhook', function ($p) {
-            return array($p);
+        $hook->on('myhook', function ($p): array {
+            return [$p];
         });
 
-        $hook->on('myhook', function ($p) {
-            return array('D');
+        $hook->on('myhook', function ($p): array {
+            return ['D'];
         });
 
-        $result = $hook->merge('myhook', $values, array('p' => 'c'));
+        $result = $hook->merge('myhook', $values, ['p' => 'c']);
         $this->assertEquals($expected, $result);
         $this->assertEquals($expected, $values);
     }
 
-    public function testMergeWithBindingButReturningBadData()
+    public function testMergeWithBindingButReturningBadData(): void
     {
         $hook = new Hook;
-        $values = array('A', 'B');
-        $expected = array('A', 'B');
+        $values = ['A', 'B'];
+        $expected = ['A', 'B'];
 
-        $hook->on('myhook', function () {
+        $hook->on('myhook', function (): string {
             return 'string';
         });
 
@@ -71,19 +71,19 @@ class HookTest extends Base
         $this->assertEquals($expected, $values);
     }
 
-    public function testFirstWithNoBinding()
+    public function testFirstWithNoBinding(): void
     {
         $hook = new Hook;
 
-        $result = $hook->first('myhook', array('p' => 2));
+        $result = $hook->first('myhook', ['p' => 2]);
         $this->assertEquals(null, $result);
     }
 
-    public function testFirstWithMultipleBindings()
+    public function testFirstWithMultipleBindings(): void
     {
         $hook = new Hook;
 
-        $hook->on('myhook', function ($p) {
+        $hook->on('myhook', function ($p): int|float {
             return $p + 1;
         });
 
@@ -91,15 +91,15 @@ class HookTest extends Base
             return $p;
         });
 
-        $result = $hook->first('myhook', array('p' => 3));
+        $result = $hook->first('myhook', ['p' => 3]);
         $this->assertEquals(4, $result);
     }
 
-    public function testHookWithReference()
+    public function testHookWithReference(): void
     {
         $hook = new Hook();
 
-        $hook->on('myhook', function (&$p) {
+        $hook->on('myhook', function (&$p): void {
             $p = 2;
         });
 

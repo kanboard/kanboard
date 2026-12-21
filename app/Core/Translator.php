@@ -17,7 +17,7 @@ class Translator
      * @access public
      * @var array
      */
-    public static $locales = array();
+    public static $locales = [];
 
     /**
      * Instance
@@ -26,7 +26,7 @@ class Translator
      * @access private
      * @var Translator
      */
-    private static $instance = null;
+    private static $instance;
 
     /**
      * Get instance
@@ -182,7 +182,7 @@ class Translator
 
         $realFilePath = realpath(implode(DIRECTORY_SEPARATOR, [$localeDir, $languageCode, 'translations.php']));
 
-        if ($realFilePath !== false && strpos($realFilePath, $baseDir) === 0) {
+        if ($realFilePath !== false && str_starts_with($realFilePath, rtrim($baseDir, DIRECTORY_SEPARATOR).DIRECTORY_SEPARATOR)) {
             self::$locales = array_merge(self::$locales, require($realFilePath));
             return true;
         }
@@ -198,7 +198,7 @@ class Translator
      */
     public static function unload()
     {
-        self::$locales = array();
+        self::$locales = [];
     }
 
     /**
@@ -209,6 +209,6 @@ class Translator
      */
     public static function getDefaultFolder()
     {
-        return implode(DIRECTORY_SEPARATOR, array(__DIR__, '..', 'Locale'));
+        return implode(DIRECTORY_SEPARATOR, [__DIR__, '..', 'Locale']);
     }
 }

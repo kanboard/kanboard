@@ -63,12 +63,12 @@
         <?= $content_for_layout ?>
     <?php else: ?>
         <?= $this->hook->render('template:layout:top') ?>
-        <?= $this->render('header', array(
+        <?= $this->render('header', [
             'title' => $title,
-            'description' => isset($description) ? $description : '',
-            'board_selector' => isset($board_selector) ? $board_selector : array(),
-            'project' => isset($project) ? $project : array(),
-        )) ?>
+            'description' => $description ?? '',
+            'board_selector' => $board_selector ?? [],
+            'project' => $project ?? [],
+        ]) ?>
         <section class="page">
             <?= $this->app->flashMessage() ?>
             <?= $content_for_layout ?>

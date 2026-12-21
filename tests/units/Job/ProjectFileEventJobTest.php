@@ -9,17 +9,17 @@ use Kanboard\Model\ProjectModel;
 
 class ProjectFileEventJobTest extends Base
 {
-    public function testJobParams()
+    public function testJobParams(): void
     {
         $projectFileEventJob = new ProjectFileEventJob($this->container);
         $projectFileEventJob->withParams(123, 'foobar');
 
-        $this->assertSame(array(123, 'foobar'), $projectFileEventJob->getJobParams());
+        $this->assertSame([123, 'foobar'], $projectFileEventJob->getJobParams());
     }
 
-    public function testWithMissingFile()
+    public function testWithMissingFile(): void
     {
-        $this->container['dispatcher']->addListener(ProjectFileModel::EVENT_CREATE, function () {
+        $this->container['dispatcher']->addListener(ProjectFileModel::EVENT_CREATE, function (): void {
         });
 
         $projectFileEventJob = new ProjectFileEventJob($this->container);
@@ -29,15 +29,15 @@ class ProjectFileEventJobTest extends Base
         $this->assertEmpty($called);
     }
 
-    public function testTriggerEvents()
+    public function testTriggerEvents(): void
     {
-        $this->container['dispatcher']->addListener(ProjectFileModel::EVENT_CREATE, function () {
+        $this->container['dispatcher']->addListener(ProjectFileModel::EVENT_CREATE, function (): void {
         });
 
         $projectModel = new ProjectModel($this->container);
         $projectFileModel = new ProjectFileModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'test1')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'test1']));
         $this->assertEquals(1, $projectFileModel->create(1, 'Test', '/tmp/test', 123));
 
         $called = $this->container['dispatcher']->getCalledListeners();

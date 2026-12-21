@@ -14,9 +14,13 @@ class TaskPositionModel extends Base
 {
     public function moveBottom($project_id, $task_id, $swimlane_id, $column_id)
     {
-        $this->db->startTransaction();
-
         $task = $this->taskFinderModel->getById($task_id);
+
+        if (! $this->isValidMove($project_id, $task, $column_id, $swimlane_id)) {
+            return false;
+        }
+
+        $this->db->startTransaction();
 
         $result = $this->db->table(TaskModel::TABLE)
             ->eq('project_id', $project_id)
@@ -71,8 +75,16 @@ class TaskPositionModel extends Base
 
         $task = $this->taskFinderModel->getById($task_id);
 
+        if (empty($task)) {
+            return false;
+        }
+
         if ($swimlane_id == 0) {
             $swimlane_id = $task['swimlane_id'];
+        }
+
+        if (! $this->isValidMove($project_id, $task, $column_id, $swimlane_id)) {
+            return false;
         }
 
         if ($onlyOpen && $task['is_active'] == TaskModel::STATUS_CLOSED) {
@@ -97,6 +109,28 @@ class TaskPositionModel extends Base
     }
 
     /**
+     * Return true if the task, column and swimlane belong to the project
+     *
+     * @access private
+     * @param  integer    $project_id
+     * @param  array|null $task
+     * @param  integer    $column_id
+     * @param  integer    $swimlane_id
+     * @return boolean
+     */
+    private function isValidMove($project_id, $task, $column_id, $swimlane_id)
+    {
+        if (empty($task) || empty($column_id) || empty($swimlane_id) || (int) $task['project_id'] !== (int) $project_id) {
+            return false;
+        }
+
+        return $this->taskModel->hasValidProjectReferences($project_id, [
+            'column_id' => $column_id,
+            'swimlane_id' => $swimlane_id,
+        ]);
+    }
+
+    /**
      * Move a task to another swimlane
      *
      * @access private
@@ -107,9 +141,8 @@ class TaskPositionModel extends Base
      * @param  integer    $new_column_id
      * @param  integer    $original_swimlane_id
      * @param  integer    $new_swimlane_id
-     * @return boolean
      */
-    private function saveSwimlaneChange($project_id, $task_id, $position, $original_column_id, $new_column_id, $original_swimlane_id, $new_swimlane_id)
+    private function saveSwimlaneChange($project_id, $task_id, $position, $original_column_id, $new_column_id, $original_swimlane_id, $new_swimlane_id): bool
     {
         $this->db->startTransaction();
         $r1 = $this->saveTaskPositions($project_id, $task_id, 0, $original_column_id, $original_swimlane_id);
@@ -130,9 +163,8 @@ class TaskPositionModel extends Base
      * @param  integer    $swimlane_id
      * @param  integer    $original_column_id
      * @param  integer    $new_column_id
-     * @return boolean
      */
-    private function saveColumnChange($project_id, $task_id, $position, $swimlane_id, $original_column_id, $new_column_id)
+    private function saveColumnChange($project_id, $task_id, $position, $swimlane_id, $original_column_id, $new_column_id): bool
     {
         $this->db->startTransaction();
         $r1 = $this->saveTaskPositions($project_id, $task_id, 0, $original_column_id, $swimlane_id);
@@ -174,7 +206,7 @@ class TaskPositionModel extends Base
      * @param  integer    $swimlane_id
      * @return boolean
      */
-    private function saveTaskPositions($project_id, $task_id, $position, $column_id, $swimlane_id)
+    private function saveTaskPositions($project_id, $task_id, $position, $column_id, $swimlane_id): bool
     {
         $tasks_ids = $this->db->table(TaskModel::TABLE)
             ->eq('is_active', 1)
@@ -225,10 +257,10 @@ class TaskPositionModel extends Base
     {
         $now = time();
 
-        return $this->db->table(TaskModel::TABLE)->eq('id', $task_id)->update(array(
+        return $this->db->table(TaskModel::TABLE)->eq('id', $task_id)->update([
             'date_moved' => $now,
             'date_modification' => $now,
-        ));
+        ]);
     }
 
     /**
@@ -241,13 +273,13 @@ class TaskPositionModel extends Base
      * @param  integer    $swimlane_id
      * @return boolean
      */
-    private function saveTaskPosition($task_id, $position, $column_id, $swimlane_id)
+    private function saveTaskPosition($task_id, int $position, $column_id, $swimlane_id): bool
     {
-        $result = $this->db->table(TaskModel::TABLE)->eq('id', $task_id)->update(array(
+        $result = $this->db->table(TaskModel::TABLE)->eq('id', $task_id)->update([
             'position' => $position,
             'column_id' => $column_id,
             'swimlane_id' => $swimlane_id,
-        ));
+        ]);
 
         if (! $result) {
             $this->db->cancelTransaction();
@@ -261,14 +293,13 @@ class TaskPositionModel extends Base
      * Fire events
      *
      * @access private
-     * @param  array     $task
      * @param  integer   $new_column_id
      * @param  integer   $new_position
      * @param  integer   $new_swimlane_id
      */
-    private function fireEvents(array $task, $new_column_id, $new_position, $new_swimlane_id)
+    private function fireEvents(array $task, $new_column_id, $new_position, $new_swimlane_id): void
     {
-        $changes = array(
+        $changes = [
             'project_id' => $task['project_id'],
             'position' => $new_position,
             'column_id' => $new_column_id,
@@ -278,12 +309,12 @@ class TaskPositionModel extends Base
             'date_moved' => $task['date_moved'],
             'recurrence_status' => $task['recurrence_status'],
             'recurrence_trigger' => $task['recurrence_trigger'],
-        );
+        ];
 
         if ($task['swimlane_id'] != $new_swimlane_id) {
             $this->taskEventJob->execute(
                 $task['id'],
-                array(TaskModel::EVENT_MOVE_SWIMLANE),
+                [TaskModel::EVENT_MOVE_SWIMLANE],
                 $changes,
                 $changes
             );
@@ -291,7 +322,7 @@ class TaskPositionModel extends Base
             if ($task['column_id'] != $new_column_id) {
                 $this->taskEventJob->execute(
                     $task['id'],
-                    array(TaskModel::EVENT_MOVE_COLUMN),
+                    [TaskModel::EVENT_MOVE_COLUMN],
                     $changes,
                     $changes
                 );
@@ -299,14 +330,14 @@ class TaskPositionModel extends Base
         } elseif ($task['column_id'] != $new_column_id) {
             $this->taskEventJob->execute(
                 $task['id'],
-                array(TaskModel::EVENT_MOVE_COLUMN),
+                [TaskModel::EVENT_MOVE_COLUMN],
                 $changes,
                 $changes
             );
         } elseif ($task['position'] != $new_position) {
             $this->taskEventJob->execute(
                 $task['id'],
-                array(TaskModel::EVENT_MOVE_POSITION),
+                [TaskModel::EVENT_MOVE_POSITION],
                 $changes,
                 $changes
             );

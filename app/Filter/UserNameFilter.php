@@ -3,6 +3,7 @@
 namespace Kanboard\Filter;
 
 use Kanboard\Core\Filter\FilterInterface;
+use Kanboard\Model\UserModel;
 
 class UserNameFilter extends BaseFilter implements FilterInterface
 {
@@ -14,7 +15,7 @@ class UserNameFilter extends BaseFilter implements FilterInterface
      */
     public function getAttributes()
     {
-        return array('name');
+        return ['name'];
     }
 
     /**
@@ -27,8 +28,14 @@ class UserNameFilter extends BaseFilter implements FilterInterface
     {
         $this->query->beginOr()
             ->ilike('username', '%'.$this->value.'%')
-            ->ilike('name', '%'.$this->value.'%')
-            ->closeOr();
+            ->ilike('name', '%'.$this->value.'%');
+
+        // Email addresses are matched exactly to avoid exposing them through partial searches
+        if (str_contains($this->value, '@')) {
+            $this->query->eq('LOWER('.UserModel::TABLE.'.email)', strtolower($this->value));
+        }
+
+        $this->query->closeOr();
 
         return $this;
     }

@@ -56,10 +56,10 @@ class DateParser extends Base
      */
     public function getTimeFormats()
     {
-        return array(
+        return [
             'H:i',
             'g:i a',
-        );
+        ];
     }
 
     /**
@@ -71,21 +71,21 @@ class DateParser extends Base
      */
     public function getDateFormats($iso = false)
     {
-        $formats = array(
+        $formats = [
             $this->getUserDateFormat(),
-        );
+        ];
 
-        $isoFormats = array(
+        $isoFormats = [
             'Y-m-d',
             'Y_m_d',
-        );
+        ];
 
-        $userFormats = array(
+        $userFormats = [
             'm/d/Y',
             'd/m/Y',
             'Y/m/d',
             'd.m.Y',
-        );
+        ];
 
         if ($iso) {
             $formats = array_merge($formats, $isoFormats, $userFormats);
@@ -105,9 +105,9 @@ class DateParser extends Base
      */
     public function getDateTimeFormats($iso = false)
     {
-        $formats = array(
+        $formats = [
             $this->getUserDateTimeFormat(),
-        );
+        ];
 
         foreach ($this->getDateFormats($iso) as $date) {
             foreach ($this->getTimeFormats() as $time) {
@@ -134,12 +134,11 @@ class DateParser extends Base
      * Get available formats (visible in settings)
      *
      * @access public
-     * @param  array  $formats
      * @return array
      */
     public function getAvailableFormats(array $formats)
     {
-        $values = array();
+        $values = [];
 
         foreach ($formats as $format) {
             $values[$format] = date($format).' ('.$format.')';
@@ -156,14 +155,14 @@ class DateParser extends Base
      */
     public function getParserFormats()
     {
-        return array(
+        return [
             $this->getUserDateFormat(),
             'Y-m-d',
             'Y_m_d',
             $this->getUserDateTimeFormat(),
             'Y-m-d H:i',
             'Y_m_d H:i',
-        );
+        ];
     }
 
     /**
@@ -218,9 +217,6 @@ class DateParser extends Base
      * Return true if the date is within the date range
      *
      * @access public
-     * @param  DateTime  $date
-     * @param  DateTime  $start
-     * @param  DateTime  $end
      * @return boolean
      */
     public function withinDateRange(DateTime $date, DateTime $start, DateTime $end)
@@ -233,8 +229,6 @@ class DateParser extends Base
      * Minutes are rounded to the nearest quarter
      *
      * @access public
-     * @param  DateTime $d1
-     * @param  DateTime $d2
      * @return float
      */
     public function getHours(DateTime $d1, DateTime $d2)

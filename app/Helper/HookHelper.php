@@ -37,10 +37,9 @@ class HookHelper extends Base
      *
      * @access public
      * @param  string  $hook
-     * @param  array   $variables
      * @return string
      */
-    public function render($hook, array $variables = array())
+    public function render($hook, array $variables = [])
     {
         $buffer = '';
 
@@ -68,15 +67,14 @@ class HookHelper extends Base
      * @access public
      * @param  string $hook
      * @param  string $template
-     * @param  array  $variables
      * @return $this
      */
-    public function attach($hook, $template, array $variables = array())
+    public function attach($hook, $template, array $variables = [])
     {
-        $this->hook->on($hook, array(
+        $this->hook->on($hook, [
             'template' => $template,
             'variables' => $variables,
-        ));
+        ]);
 
         return $this;
     }
@@ -89,15 +87,14 @@ class HookHelper extends Base
      * @access public
      * @param  string   $hook
      * @param  string   $template
-     * @param  Closure  $callable
      * @return $this
      */
     public function attachCallable($hook, $template, Closure $callable)
     {
-        $this->hook->on($hook, array(
+        $this->hook->on($hook, [
             'template' => $template,
             'callable' => $callable,
-        ));
+        ]);
 
         return $this;
     }

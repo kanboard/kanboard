@@ -23,9 +23,8 @@ class MailHelper extends Base
     {
         $subject = str_ireplace('RE: ', '', $subject);
         $subject = str_ireplace('FW: ', '', $subject);
-        $subject = str_ireplace('Fwd: ', '', $subject);
 
-        return $subject;
+        return str_ireplace('Fwd: ', '', $subject);
     }
 
     /**

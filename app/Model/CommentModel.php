@@ -31,6 +31,29 @@ class CommentModel extends Base
     const EVENT_USER_MENTION = 'comment.user.mention';
 
     /**
+     * Get the comment visibilities that an application role is allowed to see
+     *
+     * Unknown or empty roles only see comments visible to standard users.
+     *
+     * @static
+     * @access public
+     * @param  string|null $role
+     * @return string[]
+     */
+    public static function getVisibilitiesByRole($role)
+    {
+        if ($role === Role::APP_ADMIN) {
+            return [Role::APP_USER, Role::APP_MANAGER, Role::APP_ADMIN];
+        }
+
+        if ($role === Role::APP_MANAGER) {
+            return [Role::APP_USER, Role::APP_MANAGER];
+        }
+
+        return [Role::APP_USER];
+    }
+
+    /**
      * Get projectId from commentId
      *
      * @access public
@@ -171,7 +194,7 @@ class CommentModel extends Base
         $result = $this->db
                     ->table(self::TABLE)
                     ->eq('id', $values['id'])
-                    ->update(array('comment' => $values['comment'], 'date_modification' => time()));
+                    ->update(['comment' => $values['comment'], 'date_modification' => time()]);
 
         if ($result) {
             $this->queueManager->push($this->commentEventJob->withParams($values['id'], self::EVENT_UPDATE));
@@ -184,7 +207,6 @@ class CommentModel extends Base
      * Clamp the visibility field so it never exceeds the current user's role
      *
      * @access protected
-     * @param  array $values
      * @return array
      */
     protected function clampVisibility(array $values)
@@ -193,7 +215,7 @@ class CommentModel extends Base
             return $values;
         }
 
-        $visibility = isset($values['visibility']) ? $values['visibility'] : Role::APP_USER;
+        $visibility = $values['visibility'] ?? Role::APP_USER;
         $userRole = $this->userSession->getRole();
 
         if ($userRole === Role::APP_MANAGER && $visibility === Role::APP_ADMIN) {

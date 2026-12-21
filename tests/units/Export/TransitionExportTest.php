@@ -10,23 +10,23 @@ use Kanboard\Model\ProjectModel;
 
 class TransitionExportTest extends Base
 {
-    public function testExport()
+    public function testExport(): void
     {
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
         $transitionModel = new TransitionModel($this->container);
         $transitionExportModel = new TransitionExport($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'test')));
-        $this->assertEquals(1, $taskCreationModel->create(array('project_id' => 1, 'title' => 'test')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'test']));
+        $this->assertEquals(1, $taskCreationModel->create(['project_id' => 1, 'title' => 'test']));
 
-        $task_event = array(
+        $task_event = [
             'project_id' => 1,
             'task_id' => 1,
             'src_column_id' => 1,
             'dst_column_id' => 2,
             'date_moved' => time() - 3600
-        );
+        ];
 
         $this->assertTrue($transitionModel->save(1, $task_event));
 
@@ -34,12 +34,12 @@ class TransitionExportTest extends Base
         $this->assertCount(2, $export);
 
         $this->assertEquals(
-            array('Id', 'Task Title', 'Source column', 'Destination column', 'Executer', 'Date', 'Time spent'),
+            ['Id', 'Task Title', 'Source column', 'Destination column', 'Executer', 'Date', 'Time spent'],
             $export[0]
         );
 
         $this->assertEquals(
-            array(1, 'test', 'Backlog', 'Ready', 'admin', date('m/d/Y H:i', time()), 1.0),
+            [1, 'test', 'Backlog', 'Ready', 'admin', date('m/d/Y H:i', time()), 1.0],
             $export[1]
         );
     }

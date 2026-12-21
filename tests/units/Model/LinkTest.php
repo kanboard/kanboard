@@ -7,7 +7,7 @@ use Kanboard\Model\LinkModel;
 
 class LinkTest extends Base
 {
-    public function testCreateLink()
+    public function testCreateLink(): void
     {
         $l = new LinkModel($this->container);
 
@@ -37,7 +37,7 @@ class LinkTest extends Base
         $this->assertNotEquals($link1['opposite_id'], $link2['opposite_id']);
     }
 
-    public function testGetOppositeLinkId()
+    public function testGetOppositeLinkId(): void
     {
         $l = new LinkModel($this->container);
 
@@ -49,11 +49,11 @@ class LinkTest extends Base
         $this->assertEquals(2, $l->getOppositeLinkId(3));
     }
 
-    public function testUpdate()
+    public function testUpdate(): void
     {
         $l = new LinkModel($this->container);
 
-        $this->assertTrue($l->update(array('id' => 2, 'label' => 'test', 'opposite_id' => 0)));
+        $this->assertTrue($l->update(['id' => 2, 'label' => 'test', 'opposite_id' => 0]));
 
         $link = $l->getById(2);
         $this->assertNotEmpty($link);
@@ -61,7 +61,7 @@ class LinkTest extends Base
         $this->assertEquals(0, $link['opposite_id']);
     }
 
-    public function testRemove()
+    public function testRemove(): void
     {
         $l = new LinkModel($this->container);
 
@@ -81,7 +81,7 @@ class LinkTest extends Base
         $this->assertEquals(0, $link['opposite_id']);
     }
 
-    public function testGetMergedList()
+    public function testGetMergedList(): void
     {
         $l = new LinkModel($this->container);
         $links = $l->getMergedList();
@@ -92,7 +92,7 @@ class LinkTest extends Base
         $this->assertEquals('is blocked by', $links[1]['opposite_label']);
     }
 
-    public function testGetList()
+    public function testGetList(): void
     {
         $l = new LinkModel($this->container);
         $links = $l->getList();

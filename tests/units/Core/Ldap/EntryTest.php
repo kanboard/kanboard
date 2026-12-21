@@ -7,35 +7,35 @@ use Kanboard\Core\Ldap\Entry;
 
 class EntryTest extends Base
 {
-    private $entry = array(
+    private array $entry = [
         'count' => 2,
         'dn' => 'uid=my_user,ou=People,dc=kanboard,dc=local',
-        'displayname' => array(
+        'displayname' => [
             'count' => 1,
             0 => 'My LDAP user',
-        ),
-        'broken' => array(
-        ),
-        'mail' => array(
+        ],
+        'broken' => [
+        ],
+        'mail' => [
             'count' => 2,
             0 => 'user1@localhost',
             1 => 'user2@localhost',
-        ),
-        'samaccountname' => array(
+        ],
+        'samaccountname' => [
             'count' => 1,
             0 => 'my_ldap_user',
-        ),
+        ],
         0 => 'displayname',
         1 => 'mail',
         2 => 'samaccountname',
-    );
+    ];
 
-    public function testGetAll()
+    public function testGetAll(): void
     {
-        $expected = array(
+        $expected = [
             'user1@localhost',
             'user2@localhost',
-        );
+        ];
 
         $entry = new Entry($this->entry);
         $this->assertEquals($expected, $entry->getAll('mail'));
@@ -43,7 +43,7 @@ class EntryTest extends Base
         $this->assertEmpty($entry->getAll('broken'));
     }
 
-    public function testGetFirst()
+    public function testGetFirst(): void
     {
         $entry = new Entry($this->entry);
         $this->assertEquals('user1@localhost', $entry->getFirstValue('mail'));
@@ -52,16 +52,16 @@ class EntryTest extends Base
         $this->assertEquals('default', $entry->getFirstValue('broken', 'default'));
     }
 
-    public function testGetDn()
+    public function testGetDn(): void
     {
         $entry = new Entry($this->entry);
         $this->assertEquals('uid=my_user,ou=People,dc=kanboard,dc=local', $entry->getDn());
 
-        $entry = new Entry(array());
+        $entry = new Entry([]);
         $this->assertEquals('', $entry->getDn());
     }
 
-    public function testHasValue()
+    public function testHasValue(): void
     {
         $entry = new Entry($this->entry);
         $this->assertTrue($entry->hasValue('mail', 'user2@localhost'));

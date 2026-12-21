@@ -7,7 +7,7 @@ use Kanboard\Model\LanguageModel;
 
 class LanguageTest extends Base
 {
-    public function testGetCodes()
+    public function testGetCodes(): void
     {
         $codes = LanguageModel::getCodes();
         $this->assertContains('fr_FR', $codes);
@@ -15,7 +15,7 @@ class LanguageTest extends Base
         $this->assertContains('en_US', $codes);
     }
 
-    public function testFindCode()
+    public function testFindCode(): void
     {
         $this->assertSame('', LanguageModel::findCode('xx-XX'));
         $this->assertSame('fr_FR', LanguageModel::findCode('fr-FR'));
@@ -23,46 +23,46 @@ class LanguageTest extends Base
         $this->assertSame('en_US', LanguageModel::findCode('en-US'));
     }
 
-    public function testGetJsLanguage()
+    public function testGetJsLanguage(): void
     {
         $languageModel = new LanguageModel($this->container);
         $this->assertEquals('en', $languageModel->getJsLanguageCode());
 
-        $_SESSION['user'] = array('language' => 'fr_FR');
+        $_SESSION['user'] = ['language' => 'fr_FR'];
         $this->assertEquals('fr', $languageModel->getJsLanguageCode());
 
-        $_SESSION['user'] = array('language' => 'xx_XX');
+        $_SESSION['user'] = ['language' => 'xx_XX'];
         $this->assertEquals('en', $languageModel->getJsLanguageCode());
     }
 
-    public function testIsRtlLanguage()
+    public function testIsRtlLanguage(): void
     {
         $languageModel = new LanguageModel($this->container);
         $this->assertFalse($languageModel->isRtlLanguage());
 
-        $_SESSION['user'] = array('language' => 'ar_SY');
+        $_SESSION['user'] = ['language' => 'ar_SY'];
         $this->assertTrue($languageModel->isRtlLanguage());
 
-        $_SESSION['user'] = array('language' => 'en_GB');
+        $_SESSION['user'] = ['language' => 'en_GB'];
         $this->assertFalse($languageModel->isRtlLanguage());
     }
 
-    public function testGetCurrentLanguage()
+    public function testGetCurrentLanguage(): void
     {
         $languageModel = new LanguageModel($this->container);
         $this->assertEquals('en_US', $languageModel->getCurrentLanguage());
 
-        $_SESSION['user'] = array('language' => 'en_GB');
+        $_SESSION['user'] = ['language' => 'en_GB'];
         $this->assertEquals('en_GB', $languageModel->getCurrentLanguage());
 
-        $_SESSION['user'] = array('language' => 'fr_FR');
+        $_SESSION['user'] = ['language' => 'fr_FR'];
         $this->assertEquals('fr_FR', $languageModel->getCurrentLanguage());
 
-        $_SESSION['user'] = array('language' => 'xx_XX');
+        $_SESSION['user'] = ['language' => 'xx_XX'];
         $this->assertEquals('xx_XX', $languageModel->getCurrentLanguage());
     }
 
-    public function testGetLanguages()
+    public function testGetLanguages(): void
     {
         $languageModel = new LanguageModel($this->container);
         $this->assertNotEmpty($languageModel->getLanguages());

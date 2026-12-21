@@ -36,7 +36,7 @@ class TaskLinkProcedure extends BaseProcedure
     public function getAllTaskLinks($task_id)
     {
         TaskAuthorization::getInstance($this->container)->check($this->getClassName(), 'getAllTaskLinks', $task_id);
-        return $this->taskLinkModel->getAll($task_id);
+        return $this->taskLinkModel->getAll($task_id, $this->userSession->isLogged() ? $this->userSession->getId() : null);
     }
 
     /**

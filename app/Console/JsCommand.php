@@ -6,17 +6,6 @@ use MatthiasMullie\Minify;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
 
-$path = __DIR__ . '/../../libs';
-require_once $path . '/minify/src/Minify.php';
-require_once $path . '/minify/src/CSS.php';
-require_once $path . '/minify/src/JS.php';
-require_once $path . '/minify/src/Exception.php';
-require_once $path . '/minify/src/Exceptions/BasicException.php';
-require_once $path . '/minify/src/Exceptions/FileImportException.php';
-require_once $path . '/minify/src/Exceptions/IOException.php';
-require_once $path . '/path-converter/src/ConverterInterface.php';
-require_once $path . '/path-converter/src/Converter.php';
-
 /**
  * Class JsCommand
  *
@@ -27,7 +16,7 @@ class JsCommand extends BaseCommand
 {
     const CSS_DIST_PATH = 'assets/js/';
 
-    private $appFiles = [
+    private array $appFiles = [
         'assets/vendor/text-caret/index.js',
         'assets/js/polyfills/*.js',
         'assets/js/core/base.js',
@@ -55,7 +44,7 @@ class JsCommand extends BaseCommand
         'assets/js/src/Bootstrap.js'
     ];
 
-    private $vendorFiles = [
+    private array $vendorFiles = [
         'assets/vendor/jquery/jquery-3.6.1.min.js',
         'assets/vendor/jquery-ui/jquery-ui.min.js',
         'assets/vendor/jquery-ui/i18n/datepicker-*.js',
@@ -79,6 +68,11 @@ class JsCommand extends BaseCommand
 
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
+        if (! class_exists(Minify\JS::class)) {
+            $output->writeln('<error>This command requires the development dependencies: run "composer install" from a Git checkout.</error>');
+            return self::FAILURE;
+        }
+
         $appBundle = concat_files($this->appFiles);
         $vendorBundle = concat_files($this->vendorFiles);
 

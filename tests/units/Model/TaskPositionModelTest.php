@@ -14,7 +14,7 @@ use Kanboard\Model\SwimlaneModel;
 
 class TaskPositionModelTest extends Base
 {
-    public function testGetTaskProgression()
+    public function testGetTaskProgression(): void
     {
         $taskModel = new TaskModel($this->container);
         $taskStatusModel = new TaskStatusModel($this->container);
@@ -24,8 +24,8 @@ class TaskPositionModelTest extends Base
         $projectModel = new ProjectModel($this->container);
         $columnModel = new ColumnModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'Project #1')));
-        $this->assertEquals(1, $taskCreationModel->create(array('title' => 'Task #1', 'project_id' => 1, 'column_id' => 1)));
+        $this->assertEquals(1, $projectModel->create(['name' => 'Project #1']));
+        $this->assertEquals(1, $taskCreationModel->create(['title' => 'Task #1', 'project_id' => 1, 'column_id' => 1]));
         $this->assertEquals(0, $taskModel->getProgress($taskFinderModel->getById(1), $columnModel->getList(1)));
 
         $this->assertTrue($taskPositionModel->movePosition(1, 1, 2, 1));
@@ -41,17 +41,17 @@ class TaskPositionModelTest extends Base
         $this->assertEquals(100, $taskModel->getProgress($taskFinderModel->getById(1), $columnModel->getList(1)));
     }
 
-    public function testMoveTaskToWrongPosition()
+    public function testMoveTaskToWrongPosition(): void
     {
         $taskPositionModel = new TaskPositionModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
         $taskFinderModel = new TaskFinderModel($this->container);
         $projectModel = new ProjectModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'Project #1')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'Project #1']));
 
-        $this->assertEquals(1, $taskCreationModel->create(array('title' => 'Task #1', 'project_id' => 1, 'column_id' => 1)));
-        $this->assertEquals(2, $taskCreationModel->create(array('title' => 'Task #2', 'project_id' => 1, 'column_id' => 1)));
+        $this->assertEquals(1, $taskCreationModel->create(['title' => 'Task #1', 'project_id' => 1, 'column_id' => 1]));
+        $this->assertEquals(2, $taskCreationModel->create(['title' => 'Task #2', 'project_id' => 1, 'column_id' => 1]));
 
         // We move the task 2 to the position 0
         $this->assertFalse($taskPositionModel->movePosition(1, 1, 3, 0));
@@ -68,17 +68,17 @@ class TaskPositionModelTest extends Base
         $this->assertEquals(2, $task['position']);
     }
 
-    public function testMoveTaskToGreaterPosition()
+    public function testMoveTaskToGreaterPosition(): void
     {
         $taskPositionModel = new TaskPositionModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
         $taskFinderModel = new TaskFinderModel($this->container);
         $projectModel = new ProjectModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'Project #1')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'Project #1']));
 
-        $this->assertEquals(1, $taskCreationModel->create(array('title' => 'Task #1', 'project_id' => 1, 'column_id' => 1)));
-        $this->assertEquals(2, $taskCreationModel->create(array('title' => 'Task #2', 'project_id' => 1, 'column_id' => 1)));
+        $this->assertEquals(1, $taskCreationModel->create(['title' => 'Task #1', 'project_id' => 1, 'column_id' => 1]));
+        $this->assertEquals(2, $taskCreationModel->create(['title' => 'Task #2', 'project_id' => 1, 'column_id' => 1]));
 
         // We move the task 2 to the position 42
         $this->assertTrue($taskPositionModel->movePosition(1, 1, 1, 42));
@@ -95,17 +95,17 @@ class TaskPositionModelTest extends Base
         $this->assertEquals(1, $task['position']);
     }
 
-    public function testMoveTaskToEmptyColumn()
+    public function testMoveTaskToEmptyColumn(): void
     {
         $taskPositionModel = new TaskPositionModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
         $taskFinderModel = new TaskFinderModel($this->container);
         $projectModel = new ProjectModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'Project #1')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'Project #1']));
 
-        $this->assertEquals(1, $taskCreationModel->create(array('title' => 'Task #1', 'project_id' => 1, 'column_id' => 1)));
-        $this->assertEquals(2, $taskCreationModel->create(array('title' => 'Task #2', 'project_id' => 1, 'column_id' => 1)));
+        $this->assertEquals(1, $taskCreationModel->create(['title' => 'Task #1', 'project_id' => 1, 'column_id' => 1]));
+        $this->assertEquals(2, $taskCreationModel->create(['title' => 'Task #2', 'project_id' => 1, 'column_id' => 1]));
 
         // We move the task 1 to the column 3
         $this->assertTrue($taskPositionModel->movePosition(1, 1, 3, 1));
@@ -122,23 +122,23 @@ class TaskPositionModelTest extends Base
         $this->assertEquals(1, $task['position']);
     }
 
-    public function testMoveTaskToAnotherColumn()
+    public function testMoveTaskToAnotherColumn(): void
     {
         $taskPositionModel = new TaskPositionModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
         $taskFinderModel = new TaskFinderModel($this->container);
         $projectModel = new ProjectModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'Project #1')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'Project #1']));
 
-        $this->assertEquals(1, $taskCreationModel->create(array('title' => 'Task #1', 'project_id' => 1, 'column_id' => 1)));
-        $this->assertEquals(2, $taskCreationModel->create(array('title' => 'Task #2', 'project_id' => 1, 'column_id' => 1)));
-        $this->assertEquals(3, $taskCreationModel->create(array('title' => 'Task #3', 'project_id' => 1, 'column_id' => 1)));
-        $this->assertEquals(4, $taskCreationModel->create(array('title' => 'Task #4', 'project_id' => 1, 'column_id' => 2)));
-        $this->assertEquals(5, $taskCreationModel->create(array('title' => 'Task #5', 'project_id' => 1, 'column_id' => 2)));
-        $this->assertEquals(6, $taskCreationModel->create(array('title' => 'Task #6', 'project_id' => 1, 'column_id' => 2)));
-        $this->assertEquals(7, $taskCreationModel->create(array('title' => 'Task #7', 'project_id' => 1, 'column_id' => 3)));
-        $this->assertEquals(8, $taskCreationModel->create(array('title' => 'Task #8', 'project_id' => 1, 'column_id' => 1)));
+        $this->assertEquals(1, $taskCreationModel->create(['title' => 'Task #1', 'project_id' => 1, 'column_id' => 1]));
+        $this->assertEquals(2, $taskCreationModel->create(['title' => 'Task #2', 'project_id' => 1, 'column_id' => 1]));
+        $this->assertEquals(3, $taskCreationModel->create(['title' => 'Task #3', 'project_id' => 1, 'column_id' => 1]));
+        $this->assertEquals(4, $taskCreationModel->create(['title' => 'Task #4', 'project_id' => 1, 'column_id' => 2]));
+        $this->assertEquals(5, $taskCreationModel->create(['title' => 'Task #5', 'project_id' => 1, 'column_id' => 2]));
+        $this->assertEquals(6, $taskCreationModel->create(['title' => 'Task #6', 'project_id' => 1, 'column_id' => 2]));
+        $this->assertEquals(7, $taskCreationModel->create(['title' => 'Task #7', 'project_id' => 1, 'column_id' => 3]));
+        $this->assertEquals(8, $taskCreationModel->create(['title' => 'Task #8', 'project_id' => 1, 'column_id' => 1]));
 
         // We move the task 3 to the column 3
         $this->assertTrue($taskPositionModel->movePosition(1, 3, 3, 2));
@@ -185,18 +185,18 @@ class TaskPositionModelTest extends Base
         $this->assertEquals(3, $task['position']);
     }
 
-    public function testMoveTaskTop()
+    public function testMoveTaskTop(): void
     {
         $taskPositionModel = new TaskPositionModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
         $taskFinderModel = new TaskFinderModel($this->container);
         $projectModel = new ProjectModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'Project #1')));
-        $this->assertEquals(1, $taskCreationModel->create(array('title' => 'Task #1', 'project_id' => 1, 'column_id' => 1)));
-        $this->assertEquals(2, $taskCreationModel->create(array('title' => 'Task #2', 'project_id' => 1, 'column_id' => 1)));
-        $this->assertEquals(3, $taskCreationModel->create(array('title' => 'Task #3', 'project_id' => 1, 'column_id' => 1)));
-        $this->assertEquals(4, $taskCreationModel->create(array('title' => 'Task #4', 'project_id' => 1, 'column_id' => 1)));
+        $this->assertEquals(1, $projectModel->create(['name' => 'Project #1']));
+        $this->assertEquals(1, $taskCreationModel->create(['title' => 'Task #1', 'project_id' => 1, 'column_id' => 1]));
+        $this->assertEquals(2, $taskCreationModel->create(['title' => 'Task #2', 'project_id' => 1, 'column_id' => 1]));
+        $this->assertEquals(3, $taskCreationModel->create(['title' => 'Task #3', 'project_id' => 1, 'column_id' => 1]));
+        $this->assertEquals(4, $taskCreationModel->create(['title' => 'Task #4', 'project_id' => 1, 'column_id' => 1]));
 
         // Move the last task to the top
         $this->assertTrue($taskPositionModel->movePosition(1, 4, 1, 1));
@@ -223,18 +223,18 @@ class TaskPositionModelTest extends Base
         $this->assertEquals(1, $task['position']);
     }
 
-    public function testMoveTaskBottom()
+    public function testMoveTaskBottom(): void
     {
         $taskPositionModel = new TaskPositionModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
         $taskFinderModel = new TaskFinderModel($this->container);
         $projectModel = new ProjectModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'Project #1')));
-        $this->assertEquals(1, $taskCreationModel->create(array('title' => 'Task #1', 'project_id' => 1, 'column_id' => 1)));
-        $this->assertEquals(2, $taskCreationModel->create(array('title' => 'Task #2', 'project_id' => 1, 'column_id' => 1)));
-        $this->assertEquals(3, $taskCreationModel->create(array('title' => 'Task #3', 'project_id' => 1, 'column_id' => 1)));
-        $this->assertEquals(4, $taskCreationModel->create(array('title' => 'Task #4', 'project_id' => 1, 'column_id' => 1)));
+        $this->assertEquals(1, $projectModel->create(['name' => 'Project #1']));
+        $this->assertEquals(1, $taskCreationModel->create(['title' => 'Task #1', 'project_id' => 1, 'column_id' => 1]));
+        $this->assertEquals(2, $taskCreationModel->create(['title' => 'Task #2', 'project_id' => 1, 'column_id' => 1]));
+        $this->assertEquals(3, $taskCreationModel->create(['title' => 'Task #3', 'project_id' => 1, 'column_id' => 1]));
+        $this->assertEquals(4, $taskCreationModel->create(['title' => 'Task #4', 'project_id' => 1, 'column_id' => 1]));
 
         // Move the first task to the bottom
         $this->assertTrue($taskPositionModel->movePosition(1, 1, 1, 4));
@@ -261,25 +261,25 @@ class TaskPositionModelTest extends Base
         $this->assertEquals(3, $task['position']);
     }
 
-    public function testMovePosition()
+    public function testMovePosition(): void
     {
         $taskPositionModel = new TaskPositionModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
         $taskFinderModel = new TaskFinderModel($this->container);
         $projectModel = new ProjectModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'Project #1')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'Project #1']));
         $counter = 1;
         $task_per_column = 5;
 
-        foreach (array(1, 2, 3, 4) as $column_id) {
+        foreach ([1, 2, 3, 4] as $column_id) {
             for ($i = 1; $i <= $task_per_column; $i++, $counter++) {
-                $task = array(
+                $task = [
                     'title' => 'Task #'.$i.'-'.$column_id,
                     'project_id' => 1,
                     'column_id' => $column_id,
                     'owner_id' => 0,
-                );
+                ];
 
                 $this->assertEquals($counter, $taskCreationModel->create($task));
 
@@ -414,7 +414,7 @@ class TaskPositionModelTest extends Base
         $this->assertEquals($task_per_column + 1, $taskFinderModel->countByColumnId(1, 4));
     }
 
-    public function testMoveTaskSwimlane()
+    public function testMoveTaskSwimlane(): void
     {
         $taskPositionModel = new TaskPositionModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
@@ -422,13 +422,13 @@ class TaskPositionModelTest extends Base
         $projectModel = new ProjectModel($this->container);
         $swimlaneModel = new SwimlaneModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'Project #1')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'Project #1']));
         $this->assertEquals(2, $swimlaneModel->create(1, 'Swimlane #1'));
-        $this->assertEquals(1, $taskCreationModel->create(array('title' => 'Task #1', 'project_id' => 1, 'column_id' => 1)));
-        $this->assertEquals(2, $taskCreationModel->create(array('title' => 'Task #2', 'project_id' => 1, 'column_id' => 1)));
-        $this->assertEquals(3, $taskCreationModel->create(array('title' => 'Task #3', 'project_id' => 1, 'column_id' => 1)));
-        $this->assertEquals(4, $taskCreationModel->create(array('title' => 'Task #4', 'project_id' => 1, 'column_id' => 1)));
-        $this->assertEquals(5, $taskCreationModel->create(array('title' => 'Task #5', 'project_id' => 1, 'column_id' => 1)));
+        $this->assertEquals(1, $taskCreationModel->create(['title' => 'Task #1', 'project_id' => 1, 'column_id' => 1]));
+        $this->assertEquals(2, $taskCreationModel->create(['title' => 'Task #2', 'project_id' => 1, 'column_id' => 1]));
+        $this->assertEquals(3, $taskCreationModel->create(['title' => 'Task #3', 'project_id' => 1, 'column_id' => 1]));
+        $this->assertEquals(4, $taskCreationModel->create(['title' => 'Task #4', 'project_id' => 1, 'column_id' => 1]));
+        $this->assertEquals(5, $taskCreationModel->create(['title' => 'Task #5', 'project_id' => 1, 'column_id' => 1]));
 
         // Move the task to the swimlane
         $this->assertTrue($taskPositionModel->movePosition(1, 1, 2, 1, 2));
@@ -521,7 +521,7 @@ class TaskPositionModelTest extends Base
         $this->assertEquals(1, $task['swimlane_id']);
     }
 
-    public function testEvents()
+    public function testEvents(): void
     {
         $taskPositionModel = new TaskPositionModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
@@ -529,15 +529,15 @@ class TaskPositionModelTest extends Base
         $projectModel = new ProjectModel($this->container);
         $swimlaneModel = new SwimlaneModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'Project #1')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'Project #1']));
         $this->assertEquals(2, $swimlaneModel->create(1, 'Swimlane #1'));
 
-        $this->assertEquals(1, $taskCreationModel->create(array('title' => 'Task #1', 'project_id' => 1, 'column_id' => 1)));
-        $this->assertEquals(2, $taskCreationModel->create(array('title' => 'Task #2', 'project_id' => 1, 'column_id' => 2)));
+        $this->assertEquals(1, $taskCreationModel->create(['title' => 'Task #1', 'project_id' => 1, 'column_id' => 1]));
+        $this->assertEquals(2, $taskCreationModel->create(['title' => 'Task #2', 'project_id' => 1, 'column_id' => 2]));
 
-        $this->container['dispatcher']->addListener(TaskModel::EVENT_MOVE_COLUMN, array($this, 'onMoveColumn'));
-        $this->container['dispatcher']->addListener(TaskModel::EVENT_MOVE_POSITION, array($this, 'onMovePosition'));
-        $this->container['dispatcher']->addListener(TaskModel::EVENT_MOVE_SWIMLANE, array($this, 'onMoveSwimlane'));
+        $this->container['dispatcher']->addListener(TaskModel::EVENT_MOVE_COLUMN, [$this, 'onMoveColumn']);
+        $this->container['dispatcher']->addListener(TaskModel::EVENT_MOVE_POSITION, [$this, 'onMovePosition']);
+        $this->container['dispatcher']->addListener(TaskModel::EVENT_MOVE_SWIMLANE, [$this, 'onMoveSwimlane']);
 
         // We move the task 1 to the column 2
         $this->assertTrue($taskPositionModel->movePosition(1, 1, 2, 1));
@@ -590,7 +590,7 @@ class TaskPositionModelTest extends Base
         $this->assertCount(3, $called);
     }
 
-    public function onMoveColumn($event)
+    public function onMoveColumn($event): void
     {
         $this->assertInstanceOf('Kanboard\Event\TaskEvent', $event);
 
@@ -602,7 +602,7 @@ class TaskPositionModelTest extends Base
         $this->assertEquals(1, $event_data['project_id']);
     }
 
-    public function onMovePosition($event)
+    public function onMovePosition($event): void
     {
         $this->assertInstanceOf('Kanboard\Event\TaskEvent', $event);
 
@@ -614,7 +614,7 @@ class TaskPositionModelTest extends Base
         $this->assertEquals(1, $event_data['project_id']);
     }
 
-    public function onMoveSwimlane($event)
+    public function onMoveSwimlane($event): void
     {
         $this->assertInstanceOf('Kanboard\Event\TaskEvent', $event);
 
@@ -625,5 +625,38 @@ class TaskPositionModelTest extends Base
         $this->assertEquals(2, $event_data['column_id']);
         $this->assertEquals(1, $event_data['project_id']);
         $this->assertEquals(2, $event_data['swimlane_id']);
+    }
+
+    public function testMoveRejectsReferencesFromAnotherProject(): void
+    {
+        $taskPositionModel = new TaskPositionModel($this->container);
+        $taskCreationModel = new TaskCreationModel($this->container);
+        $taskFinderModel = new TaskFinderModel($this->container);
+        $projectModel = new ProjectModel($this->container);
+
+        $this->assertEquals(1, $projectModel->create(['name' => 'Project #1']));
+        $this->assertEquals(2, $projectModel->create(['name' => 'Project #2']));
+        $this->assertEquals(1, $taskCreationModel->create(['title' => 'Task #1', 'project_id' => 1]));
+        $this->assertEquals(2, $taskCreationModel->create(['title' => 'Task #2', 'project_id' => 2]));
+
+        $this->assertFalse($taskPositionModel->movePosition(1, 1, 5, 1));
+        $this->assertFalse($taskPositionModel->movePosition(1, 1, 2, 1, 2));
+        $this->assertFalse($taskPositionModel->movePosition(1, 2, 2, 1, 1));
+        $this->assertFalse($taskPositionModel->movePosition(1, 999, 2, 1, 1));
+        $this->assertFalse($taskPositionModel->moveBottom(1, 1, 1, 5));
+        $this->assertFalse($taskPositionModel->moveBottom(1, 1, 2, 2));
+        $this->assertFalse($taskPositionModel->moveBottom(1, 2, 1, 2));
+
+        $task = $taskFinderModel->getById(1);
+        $this->assertEquals(1, $task['column_id']);
+        $this->assertEquals(1, $task['swimlane_id']);
+
+        $task = $taskFinderModel->getById(2);
+        $this->assertEquals(2, $task['project_id']);
+        $this->assertEquals(5, $task['column_id']);
+        $this->assertEquals(2, $task['swimlane_id']);
+
+        $this->assertTrue($taskPositionModel->movePosition(1, 1, 2, 1, 1));
+        $this->assertTrue($taskPositionModel->moveBottom(1, 1, 1, 3));
     }
 }

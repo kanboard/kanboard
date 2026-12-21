@@ -16,13 +16,24 @@ class TaskModificationModel extends Base
      * Update a task
      *
      * @access public
-     * @param  array     $values
      * @param  boolean   $fire_events
      * @return boolean
      */
     public function update(array $values, $fire_events = true)
     {
         $task = $this->taskFinderModel->getById($values['id']);
+
+        if (empty($task)) {
+            return false;
+        }
+
+        if (isset($values['project_id']) && (int) $values['project_id'] !== (int) $task['project_id']) {
+            return false;
+        }
+
+        if (! $this->taskModel->hasValidProjectReferences($task['project_id'], $values)) {
+            return false;
+        }
 
         if (isset($values['tags_only_add_new']) && $values['tags_only_add_new'] == 1) {
             $this->updateTags($values, $task, false);
@@ -44,12 +55,10 @@ class TaskModificationModel extends Base
      * Fire events
      *
      * @access protected
-     * @param  array $task
-     * @param  array $changes
      */
     protected function fireEvents(array $task, array $changes)
     {
-        $events = array();
+        $events = [];
 
         if ($this->isAssigneeChanged($task, $changes)) {
             $events[] = TaskModel::EVENT_ASSIGNEE_CHANGE;
@@ -61,7 +70,7 @@ class TaskModificationModel extends Base
         if (! empty($events)) {
             $this->queueManager->push(
                 $this->taskEventJob
-                ->withParams($task['id'], $events, $changes, array(), $task)
+                ->withParams($task['id'], $events, $changes, [], $task)
             );
         }
     }
@@ -70,8 +79,6 @@ class TaskModificationModel extends Base
      * Return true if the task have been modified
      *
      * @access protected
-     * @param  array $task
-     * @param  array $changes
      * @return bool
      */
     protected function isModified(array $task, array $changes)
@@ -85,8 +92,6 @@ class TaskModificationModel extends Base
      * Return true if the field is the only modified value
      *
      * @access protected
-     * @param  array  $task
-     * @param  array  $changes
      * @return bool
      */
     protected function isAssigneeChanged(array $task, array $changes)
@@ -100,16 +105,15 @@ class TaskModificationModel extends Base
      * Prepare data before task modification
      *
      * @access protected
-     * @param  array  $values
      */
     protected function prepare(array &$values)
     {
-        $values = $this->dateParser->convert($values, array('date_due'), true);
-        $values = $this->dateParser->convert($values, array('date_started'), true);
+        $values = $this->dateParser->convert($values, ['date_due'], true);
+        $values = $this->dateParser->convert($values, ['date_started'], true);
 
-        $this->helper->model->removeFields($values, array('id'));
-        $this->helper->model->resetFields($values, array('date_due', 'date_started', 'score', 'category_id', 'time_estimated', 'time_spent'));
-        $this->helper->model->convertIntegerFields($values, array('priority', 'is_active', 'recurrence_status', 'recurrence_trigger', 'recurrence_factor', 'recurrence_timeframe', 'recurrence_basedate'));
+        $this->helper->model->removeFields($values, ['id']);
+        $this->helper->model->resetFields($values, ['date_due', 'date_started', 'score', 'category_id', 'time_estimated', 'time_spent']);
+        $this->helper->model->convertIntegerFields($values, ['priority', 'is_active', 'recurrence_status', 'recurrence_trigger', 'recurrence_factor', 'recurrence_timeframe', 'recurrence_basedate']);
 
         $values['date_modification'] = time();
 
@@ -120,8 +124,6 @@ class TaskModificationModel extends Base
      * Update tags
      *
      * @access protected
-     * @param  array  $values
-     * @param  array  $original_task
      */
     protected function updateTags(array &$values, array $original_task, $remove_other_tags = true)
     {

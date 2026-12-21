@@ -25,7 +25,6 @@ class Group
      * Constructor
      *
      * @access public
-     * @param  Query   $query
      */
     public function __construct(Query $query)
     {
@@ -37,7 +36,6 @@ class Group
      *
      * @static
      * @access public
-     * @param  Client    $client
      * @param  string    $query
      * @return LdapGroupProvider[]
      */
@@ -57,7 +55,7 @@ class Group
     public function find($query)
     {
         $this->query->execute($this->getBaseDn(), $query, $this->getAttributes());
-        $groups = array();
+        $groups = [];
 
         if ($this->query->hasResult()) {
             $groups = $this->build();
@@ -74,7 +72,7 @@ class Group
      */
     protected function build()
     {
-        $groups = array();
+        $groups = [];
 
         foreach ($this->query->getEntries()->getAll() as $entry) {
             $groups[] = new LdapGroupProvider($entry->getDn(), $entry->getFirstValue($this->getAttributeName()));
@@ -93,9 +91,9 @@ class Group
      */
     public function getAttributes()
     {
-        return array_values(array_filter(array(
+        return array_values(array_filter([
             $this->getAttributeName(),
-        )));
+        ]));
     }
 
     /**

@@ -22,15 +22,32 @@ class Directory extends BaseCore
     public function getAvailablePlugins($url = PLUGIN_API_URL)
     {
         $plugins = $this->httpClient->getJson($url);
-        $plugins = array_filter($plugins, array($this, 'isCompatible'));
-        $plugins = array_filter($plugins, array($this, 'isInstallable'));
-        return $plugins;
+        $plugins = array_filter($plugins, [$this, 'isCompatible']);
+        return array_filter($plugins, [$this, 'isInstallable']);
+    }
+
+    /**
+     * Check if an archive URL belongs to an available plugin
+     *
+     * @access public
+     * @param  string $archiveUrl
+     * @param  string $url
+     * @return bool
+     */
+    public function isAvailableArchiveUrl($archiveUrl, $url = PLUGIN_API_URL)
+    {
+        foreach ($this->getAvailablePlugins($url) as $plugin) {
+            if (isset($plugin['download']) && $plugin['download'] === $archiveUrl) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     /**
      * Filter plugins
      *
-     * @param array  $plugin
      * @param string $appVersion
      * @return bool
      */
@@ -42,7 +59,6 @@ class Directory extends BaseCore
     /**
      * Filter plugins
      *
-     * @param array  $plugin
      * @return bool
      */
     public function isInstallable(array $plugin)

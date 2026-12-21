@@ -20,7 +20,6 @@ class DatabaseProvider implements ServiceProviderInterface
      * Register provider
      *
      * @access public
-     * @param  Container $container
      * @return Container
      */
     public function register(Container $container)
@@ -60,11 +59,7 @@ class DatabaseProvider implements ServiceProviderInterface
                 $db = $this->getPostgresInstance();
                 break;
             case 'dblib':
-                $db = $this->getMssqlInstance();
-                break;
             case 'mssql':
-                $db = $this->getMssqlInstance();
-                break;
             case 'odbc':
                 $db = $this->getMssqlInstance();
                 break;
@@ -80,7 +75,6 @@ class DatabaseProvider implements ServiceProviderInterface
      *
      * @static
      * @access public
-     * @param  Database $db
      * @return int
      */
     public static function getSchemaVersion(Database $db)
@@ -94,7 +88,6 @@ class DatabaseProvider implements ServiceProviderInterface
      * @static
      * @access public
      * @throws RuntimeException
-     * @param  Database $db
      * @return bool
      */
     public static function runMigrations(Database $db)
@@ -113,7 +106,7 @@ class DatabaseProvider implements ServiceProviderInterface
      * @access private
      * @return \PicoDb\Database
      */
-    private function getSqliteInstance()
+    private function getSqliteInstance(): Database
     {
         require_once __DIR__.'/../Schema/Sqlite.php';
 
@@ -130,11 +123,11 @@ class DatabaseProvider implements ServiceProviderInterface
      * @access private
      * @return \PicoDb\Database
      */
-    private function getMysqlInstance()
+    private function getMysqlInstance(): Database
     {
         require_once __DIR__.'/../Schema/Mysql.php';
 
-        return new Database(array(
+        return new Database([
             'driver'   => 'mysql',
             'hostname' => DB_HOSTNAME,
             'username' => DB_USERNAME,
@@ -147,7 +140,7 @@ class DatabaseProvider implements ServiceProviderInterface
             'ssl_cert' => DB_SSL_CERT,
             'verify_server_cert' => DB_VERIFY_SERVER_CERT,
             'timeout'  => DB_TIMEOUT,
-        ));
+        ]);
     }
 
     /**
@@ -156,11 +149,11 @@ class DatabaseProvider implements ServiceProviderInterface
      * @access private
      * @return \PicoDb\Database
      */
-    private function getPostgresInstance()
+    private function getPostgresInstance(): Database
     {
         require_once __DIR__.'/../Schema/Postgres.php';
 
-        return new Database(array(
+        return new Database([
             'driver'   => 'postgres',
             'hostname' => DB_HOSTNAME,
             'username' => DB_USERNAME,
@@ -168,7 +161,7 @@ class DatabaseProvider implements ServiceProviderInterface
             'database' => DB_NAME,
             'port'     => DB_PORT,
             'timeout'  => DB_TIMEOUT,
-        ));
+        ]);
     }
 
     /**
@@ -177,11 +170,11 @@ class DatabaseProvider implements ServiceProviderInterface
      * @access private
      * @return \PicoDb\Database
      */
-    private function getMssqlInstance()
+    private function getMssqlInstance(): Database
     {
         require_once __DIR__.'/../Schema/Mssql.php';
 
-        return new Database(array(
+        return new Database([
             'driver'   => DB_DRIVER,
             'hostname' => DB_HOSTNAME,
             'username' => DB_USERNAME,
@@ -191,6 +184,6 @@ class DatabaseProvider implements ServiceProviderInterface
             'odbc-dsn' => DB_ODBC_DSN,
             'timeout'  => DB_TIMEOUT,
             'appname'  => 'Kanboard',
-        ));
+        ]);
     }
 }

@@ -12,23 +12,20 @@ class TaskBulkController extends BaseController
 {
     /**
      * Show the form
-     *
-     * @param array $values
-     * @param array $errors
      */
-    public function show(array $values = array(), array $errors = array())
+    public function show(array $values = [], array $errors = [])
     {
         $project = $this->getProject();
 
         if (empty($values)) {
-            $values = array(
+            $values = [
                 'swimlane_id' => $this->request->getIntegerParam('swimlane_id'),
                 'column_id' => $this->request->getIntegerParam('column_id'),
                 'project_id' => $project['id'],
-            );
+            ];
         }
 
-        $this->response->html($this->template->render('task_bulk/show', array(
+        $this->response->html($this->template->render('task_bulk/show', [
             'project' => $project,
             'values' => $values,
             'errors' => $errors,
@@ -36,7 +33,7 @@ class TaskBulkController extends BaseController
             'colors_list' => $this->colorModel->getList(),
             'categories_list' => $this->categoryModel->getList($project['id']),
             'task_description_templates' => $this->predefinedTaskDescriptionModel->getList($project['id']),
-        )));
+        ]));
     }
 
     /**
@@ -46,19 +43,25 @@ class TaskBulkController extends BaseController
     {
         $project = $this->getProject();
         $values = $this->request->getValues();
+        $values['project_id'] = $project['id'];
+
+        if (! $this->helper->projectRole->canChangeAssignee($values)) {
+            unset($values['owner_id']);
+        }
+
         list($valid, $errors) = $this->taskValidator->validateBulkCreation($values);
 
         if (! $valid) {
             $this->show($values, $errors);
         } elseif (! $this->helper->projectRole->canCreateTaskInColumn($project['id'], $values['column_id'])) {
             $this->flash->failure(t('You cannot create tasks in this column.'));
-            $this->response->redirect($this->helper->url->to('BoardViewController', 'show', array('project_id' => $project['id'])), true);
+            $this->response->redirect($this->helper->url->to('BoardViewController', 'show', ['project_id' => $project['id']]), true);
         } else {
             $this->createTasks($project, $values);
             $this->response->redirect($this->helper->url->to(
                 'BoardViewController',
                 'show',
-                array('project_id' => $project['id']),
+                ['project_id' => $project['id']],
                 'swimlane-'. $values['swimlane_id']
             ), true);
         }
@@ -66,9 +69,6 @@ class TaskBulkController extends BaseController
 
     /**
      * Create all tasks
-     *
-     * @param array $project
-     * @param array $values
      */
     protected function createTasks(array $project, array $values)
     {
@@ -78,7 +78,7 @@ class TaskBulkController extends BaseController
             $title = trim($title);
 
             if (! empty($title)) {
-                $this->taskCreationModel->create(array(
+                $this->taskCreationModel->create([
                     'title' => $title,
                     'column_id' => $values['column_id'],
                     'swimlane_id' => $values['swimlane_id'],
@@ -92,7 +92,7 @@ class TaskBulkController extends BaseController
                     'score' => $values['score'],
                     'time_estimated' => $values['time_estimated'],
                     'date_due' => $values['date_due'],
-                ));
+                ]);
             }
         }
     }

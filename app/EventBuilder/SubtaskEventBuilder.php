@@ -28,7 +28,7 @@ class SubtaskEventBuilder extends BaseEventBuilder
      * @access protected
      * @var array
      */
-    protected $values = array();
+    protected $values = [];
 
     /**
      * Set SubtaskId
@@ -45,7 +45,6 @@ class SubtaskEventBuilder extends BaseEventBuilder
     /**
      * Set values
      *
-     * @param  array $values
      * @return $this
      */
     public function withValues(array $values)
@@ -62,7 +61,7 @@ class SubtaskEventBuilder extends BaseEventBuilder
      */
     public function buildEvent()
     {
-        $eventData = array();
+        $eventData = [];
         $eventData['subtask'] = $this->subtaskModel->getByIdWithDetails($this->subtaskId);
 
         if (empty($eventData['subtask'])) {
@@ -84,7 +83,6 @@ class SubtaskEventBuilder extends BaseEventBuilder
      * @access public
      * @param  string $author
      * @param  string $eventName
-     * @param  array  $eventData
      * @return string
      */
     public function buildTitleWithAuthor($author, $eventName, array $eventData)
@@ -106,7 +104,6 @@ class SubtaskEventBuilder extends BaseEventBuilder
      *
      * @access public
      * @param  string $eventName
-     * @param  array  $eventData
      * @return string
      */
     public function buildTitleWithoutAuthor($eventName, array $eventData)

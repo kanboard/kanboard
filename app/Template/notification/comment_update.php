@@ -4,8 +4,8 @@
 
 <h3><?= t('Comment updated') ?></h3>
 
-<?= $this->text->markdown($comment['comment'], true) ?>
+<?= $this->text->markdown($comment['comment'], true, $task['project_id']) ?>
 
-<?= $this->render('notification/footer', array('task' => $task)) ?>
+<?= $this->render('notification/footer', ['task' => $task]) ?>
 </body>
 </html>

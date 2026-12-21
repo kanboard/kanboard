@@ -25,7 +25,7 @@ class SubtaskTaskConversionModel extends Base
         $subtask = $this->subtaskModel->getById($subtask_id);
         $parent_task = $this->taskFinderModel->getById($subtask['task_id']);
 
-        $task_id = $this->taskCreationModel->create(array(
+        $task_id = $this->taskCreationModel->create([
             'project_id' => $project_id,
             'title' => $subtask['title'],
             'time_estimated' => $subtask['time_estimated'],
@@ -36,7 +36,7 @@ class SubtaskTaskConversionModel extends Base
             'column_id' => $parent_task['column_id'],
             'category_id' => $parent_task['category_id'],
             'color_id' => $parent_task['color_id']
-        ));
+        ]);
 
         if ($task_id !== false) {
             $link = $this->linkModel->getByLabel('is a child of');

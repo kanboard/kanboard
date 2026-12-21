@@ -21,14 +21,13 @@ class ProjectPermissionModel extends Base
      * Get query for project users overview
      *
      * @access public
-     * @param  array    $project_ids
      * @param  string   $role
      * @return \PicoDb\Table
      */
     public function getQueryByRole(array $project_ids, $role)
     {
         if (empty($project_ids)) {
-            $project_ids = array(-1);
+            $project_ids = [-1];
         }
 
         return $this
@@ -106,7 +105,7 @@ class ProjectPermissionModel extends Base
     public function getMembersWithEmail($project_id)
     {
         $members = $this->getMembers($project_id);
-        return array_filter($members, function (array $user) {
+        return array_filter($members, function (array $user): bool {
             return ! empty($user['email']);
         });
     }

@@ -22,7 +22,7 @@ class ReverseProxyAuth extends Base implements PreAuthenticationProviderInterfac
      * @access protected
      * @var \Kanboard\User\ReverseProxyUserProvider
      */
-    protected $userInfo = null;
+    protected $userInfo;
 
     /**
      * Get authentication provider name
@@ -49,7 +49,7 @@ class ReverseProxyAuth extends Base implements PreAuthenticationProviderInterfac
 
         if (! empty($username)) {
             $userProfile = $this->userCacheDecorator->getByUsername($username);
-            $this->userInfo = new ReverseProxyUserProvider($username, $email, $fullname, $userProfile ?: array());
+            $this->userInfo = new ReverseProxyUserProvider($username, $email, $fullname, $userProfile ?: []);
             return true;
         }
 

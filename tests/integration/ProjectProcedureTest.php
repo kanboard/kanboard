@@ -6,7 +6,7 @@ class ProjectProcedureTest extends BaseProcedureTest
 {
     protected $projectName = 'My team project';
 
-    public function testAll()
+    public function testAll(): void
     {
         $this->assertCreateTeamProject();
         $this->assertGetProjectById();
@@ -24,7 +24,7 @@ class ProjectProcedureTest extends BaseProcedureTest
         $this->assertCreateProjectWithOwnerId();
     }
 
-    public function assertGetProjectById()
+    public function assertGetProjectById(): void
     {
         $project = $this->app->getProjectById($this->projectId);
         $this->assertNotNull($project);
@@ -34,7 +34,7 @@ class ProjectProcedureTest extends BaseProcedureTest
         $this->assertArrayHasKey('list', $project['url']);
     }
 
-    public function assertGetProjectByName()
+    public function assertGetProjectByName(): void
     {
         $project = $this->app->getProjectByName($this->projectName);
         $this->assertNotNull($project);
@@ -43,13 +43,13 @@ class ProjectProcedureTest extends BaseProcedureTest
         $this->assertEquals('Description', $project['description']);
     }
 
-    public function assertGetInexistingProjectByName()
+    public function assertGetInexistingProjectByName(): void
     {
         $project = $this->app->getProjectByName('inexisting project');
         $this->assertFalse($project);
     }
 
-    public function assertGetAllProjects()
+    public function assertGetAllProjects(): void
     {
         $projects = $this->app->getAllProjects();
         $this->assertNotEmpty($projects);
@@ -58,38 +58,38 @@ class ProjectProcedureTest extends BaseProcedureTest
         $this->assertArrayHasKey('list', $projects[0]['url']);
     }
 
-    public function assertGetProjectActivity()
+    public function assertGetProjectActivity(): void
     {
         $activities = $this->app->getProjectActivity($this->projectId);
         $this->assertIsArray($activities);
         $this->assertCount(0, $activities);
     }
 
-    public function assertGetProjectsActivity()
+    public function assertGetProjectsActivity(): void
     {
-        $activities = $this->app->getProjectActivities(array('project_ids' => array($this->projectId)));
+        $activities = $this->app->getProjectActivities(['project_ids' => [$this->projectId]]);
         $this->assertIsArray($activities);
         $this->assertCount(0, $activities);
     }
 
-    public function assertUpdateProject()
+    public function assertUpdateProject(): void
     {
-        $this->assertTrue($this->app->updateProject(array('project_id' => $this->projectId, 'name' => 'test', 'description' => 'test')));
+        $this->assertTrue($this->app->updateProject(['project_id' => $this->projectId, 'name' => 'test', 'description' => 'test']));
 
         $project = $this->app->getProjectById($this->projectId);
         $this->assertNotNull($project);
         $this->assertEquals('test', $project['name']);
         $this->assertEquals('test', $project['description']);
 
-        $this->assertTrue($this->app->updateProject(array('project_id' => $this->projectId, 'name' => $this->projectName)));
+        $this->assertTrue($this->app->updateProject(['project_id' => $this->projectId, 'name' => $this->projectName]));
     }
 
-    public function assertUpdateProjectIdentifier()
+    public function assertUpdateProjectIdentifier(): void
     {
-        $this->assertTrue($this->app->updateProject(array(
+        $this->assertTrue($this->app->updateProject([
             'project_id' => $this->projectId,
             'identifier' => 'MYPROJECT',
-        )));
+        ]));
 
         $project = $this->app->getProjectById($this->projectId);
         $this->assertNotNull($project);
@@ -97,12 +97,12 @@ class ProjectProcedureTest extends BaseProcedureTest
         $this->assertEquals('MYPROJECT', $project['identifier']);
     }
 
-    public function assertCreateProjectWithIdentifier()
+    public function assertCreateProjectWithIdentifier(): void
     {
-        $projectId = $this->app->createProject(array(
+        $projectId = $this->app->createProject([
             'name' => 'My project with an identifier',
             'identifier' => 'MYPROJECTWITHIDENTIFIER',
-        ));
+        ]);
 
         $this->assertNotFalse($projectId);
 
@@ -112,35 +112,35 @@ class ProjectProcedureTest extends BaseProcedureTest
         $this->assertEquals('MYPROJECTWITHIDENTIFIER', $project['identifier']);
     }
 
-    public function assertEnableDisableProject()
+    public function assertEnableDisableProject(): void
     {
         $this->assertTrue($this->app->disableProject($this->projectId));
         $this->assertTrue($this->app->enableProject($this->projectId));
     }
 
-    public function assertEnableDisablePublicAccess()
+    public function assertEnableDisablePublicAccess(): void
     {
         $this->assertTrue($this->app->disableProjectPublicAccess($this->projectId));
         $this->assertTrue($this->app->enableProjectPublicAccess($this->projectId));
     }
 
-    public function assertRemoveProject()
+    public function assertRemoveProject(): void
     {
         $this->assertTrue($this->app->removeProject($this->projectId));
         $this->assertNull($this->app->getProjectById($this->projectId));
     }
 
-    public function assertCreateProjectWithOwnerId()
+    public function assertCreateProjectWithOwnerId(): void
     {
-        $this->assertFalse($this->app->createProject(array(
+        $this->assertFalse($this->app->createProject([
             'name' => 'My project with an owner',
             'owner_id' => 999,
-        )));
+        ]));
 
-        $projectId = $this->app->createProject(array(
+        $projectId = $this->app->createProject([
             'name' => 'My project with an owner',
             'owner_id' => 1,
-        ));
+        ]);
 
         $this->assertNotFalse($projectId);
 

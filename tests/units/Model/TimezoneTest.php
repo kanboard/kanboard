@@ -7,7 +7,7 @@ use Kanboard\Model\TimezoneModel;
 
 class TimezoneTest extends Base
 {
-    public function testGetTimezones()
+    public function testGetTimezones(): void
     {
         $timezoneModel = new TimezoneModel($this->container);
         $this->assertNotEmpty($timezoneModel->getTimezones());
@@ -19,15 +19,15 @@ class TimezoneTest extends Base
         $this->assertContains('Application default', $timezoneModel->getTimezones(true));
     }
 
-    public function testGetCurrentTimezone()
+    public function testGetCurrentTimezone(): void
     {
         $timezoneModel = new TimezoneModel($this->container);
         $this->assertEquals('UTC', $timezoneModel->getCurrentTimezone());
 
-        $_SESSION['user'] = array('timezone' => 'Europe/Paris');
+        $_SESSION['user'] = ['timezone' => 'Europe/Paris'];
         $this->assertEquals('Europe/Paris', $timezoneModel->getCurrentTimezone());
 
-        $_SESSION['user'] = array('timezone' => 'Something');
+        $_SESSION['user'] = ['timezone' => 'Something'];
         $this->assertEquals('Something', $timezoneModel->getCurrentTimezone());
     }
 }

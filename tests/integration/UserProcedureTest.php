@@ -4,7 +4,7 @@ namespace KanboardTests\integration;
 
 class UserProcedureTest extends BaseProcedureTest
 {
-    public function testAll()
+    public function testAll(): void
     {
         $this->assertCreateUser();
         $this->assertGetUserById();
@@ -15,7 +15,7 @@ class UserProcedureTest extends BaseProcedureTest
         $this->assertRemoveUser();
     }
 
-    public function assertGetUserById()
+    public function assertGetUserById(): void
     {
         $user = $this->app->getUser($this->userId);
         $this->assertNotNull($user);
@@ -23,7 +23,7 @@ class UserProcedureTest extends BaseProcedureTest
         $this->assertNoPrivateColumns($user);
     }
 
-    public function assertGetUserByName()
+    public function assertGetUserByName(): void
     {
         $user = $this->app->getUserByName($this->username);
         $this->assertNotNull($user);
@@ -31,7 +31,7 @@ class UserProcedureTest extends BaseProcedureTest
         $this->assertNoPrivateColumns($user);
     }
 
-    public function assertGetAllUsers()
+    public function assertGetAllUsers(): void
     {
         $users = $this->app->getAllUsers();
         $this->assertIsArray($users);
@@ -42,7 +42,7 @@ class UserProcedureTest extends BaseProcedureTest
         }
     }
 
-    public function assertEnableDisableUser()
+    public function assertEnableDisableUser(): void
     {
         $this->assertTrue($this->app->disableUser($this->userId));
         $this->assertFalse($this->app->isActiveUser($this->userId));
@@ -50,19 +50,19 @@ class UserProcedureTest extends BaseProcedureTest
         $this->assertTrue($this->app->isActiveUser($this->userId));
     }
 
-    public function assertUpdateUser()
+    public function assertUpdateUser(): void
     {
-        $this->assertTrue($this->app->updateUser(array(
+        $this->assertTrue($this->app->updateUser([
             'id' => $this->userId,
             'name' => 'My user',
-        )));
+        ]));
 
         $user = $this->app->getUser($this->userId);
         $this->assertNotNull($user);
         $this->assertEquals('My user', $user['name']);
     }
 
-    public function assertRemoveUser()
+    public function assertRemoveUser(): void
     {
         $this->assertTrue($this->app->removeUser($this->userId));
     }

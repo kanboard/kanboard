@@ -7,7 +7,7 @@ use Kanboard\Core\Security\Token;
 
 class TokenTest extends Base
 {
-    public function testGenerateToken()
+    public function testGenerateToken(): void
     {
         $t1 = Token::getToken();
         $t2 = Token::getToken();
@@ -18,7 +18,7 @@ class TokenTest extends Base
         $this->assertNotEquals($t1, $t2);
     }
 
-    public function testCSRFTokens()
+    public function testCSRFTokens(): void
     {
         $token = new Token($this->container);
 

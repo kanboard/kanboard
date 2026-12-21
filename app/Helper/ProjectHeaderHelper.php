@@ -16,7 +16,6 @@ class ProjectHeaderHelper extends Base
      * Get current search query
      *
      * @access public
-     * @param  array  $project
      * @return string
      */
     public function getSearchQuery(array $project)
@@ -30,7 +29,6 @@ class ProjectHeaderHelper extends Base
      * Render project header (views switcher and search box)
      *
      * @access public
-     * @param  array  $project
      * @param  string $controller
      * @param  string $action
      * @param  bool   $boardView
@@ -39,22 +37,22 @@ class ProjectHeaderHelper extends Base
      */
     public function render(array $project, $controller, $action, $boardView = false, $plugin = '')
     {
-        $filters = array(
+        $filters = [
             'controller' => $controller,
             'action' => $action,
             'project_id' => $project['id'],
             'search' => $this->getSearchQuery($project),
             'plugin' => $plugin,
-        );
+        ];
 
-        return $this->template->render('project_header/header', array(
+        return $this->template->render('project_header/header', [
             'project' => $project,
             'filters' => $filters,
             'categories_list' => $this->categoryModel->getList($project['id'], false),
             'users_list' => $this->projectUserRoleModel->getAssignableUsersList($project['id'], false),
             'custom_filters_list' => $this->customFilterModel->getAll($project['id'], $this->userSession->getId()),
             'board_view' => $boardView,
-        ));
+        ]);
     }
 
     /**

@@ -17,14 +17,13 @@ class TaskFinderModel extends Base
      * Get query for project user overview
      *
      * @access public
-     * @param array    $project_ids
      * @param integer  $is_active
      * @return \PicoDb\Table
      */
     public function getProjectUserOverviewQuery(array $project_ids, $is_active)
     {
         if (empty($project_ids)) {
-            $project_ids = array(-1);
+            $project_ids = [-1];
         }
 
         return $this->db
@@ -170,10 +169,9 @@ class TaskFinderModel extends Base
      *
      * @access public
      * @param  integer   $project_id
-     * @param  array     $status
      * @return array
      */
-    public function getAllIds($project_id, array $status = array(TaskModel::STATUS_OPEN))
+    public function getAllIds($project_id, array $status = [TaskModel::STATUS_OPEN])
     {
         return $this->db
                     ->table(TaskModel::TABLE)
@@ -273,7 +271,7 @@ class TaskFinderModel extends Base
 
         $projectIds = $this->projectPermissionModel->getActiveProjectIds($user_id);
 
-        return empty($projectIds) ? array(-1) : $projectIds;
+        return empty($projectIds) ? [-1] : $projectIds;
     }
 
     /**
@@ -285,7 +283,7 @@ class TaskFinderModel extends Base
      */
     public function getProjectId($task_id)
     {
-        return (int) $this->db->table(TaskModel::TABLE)->eq('id', $task_id)->findOneColumn('project_id') ?: 0;
+        return (int) $this->db->table(TaskModel::TABLE)->eq('id', $task_id)->findOneColumn('project_id');
     }
 
     /**
@@ -355,17 +353,31 @@ class TaskFinderModel extends Base
     public function getICalQuery()
     {
         return $this->db->table(TaskModel::TABLE)
-            ->left(UserModel::TABLE, 'ua', 'id', TaskModel::TABLE, 'owner_id')
-            ->left(UserModel::TABLE, 'uc', 'id', TaskModel::TABLE, 'creator_id')
-            ->columns(
-                TaskModel::TABLE.'.*',
-                'ua.email AS assignee_email',
-                'ua.name AS assignee_name',
-                'ua.username AS assignee_username',
-                'uc.email AS creator_email',
-                'uc.name AS creator_name',
-                'uc.username AS creator_username'
+            ->columns(TaskModel::TABLE.'.*');
+    }
+
+    /**
+     * Get iCal query restricted to the active projects a user can access
+     *
+     * @access public
+     * @param  integer $user_id
+     * @return \PicoDb\Table
+     */
+    public function getUserICalQuery($user_id)
+    {
+        $query = $this->getICalQuery();
+        $projectIds = $this->getActiveProjectIdsByUser($user_id);
+
+        if ($projectIds === null) {
+            $query->inSubquery(
+                TaskModel::TABLE.'.project_id',
+                $this->db->table(ProjectModel::TABLE)->columns('id')->eq('is_active', ProjectModel::ACTIVE)
             );
+        } else {
+            $query->in(TaskModel::TABLE.'.project_id', $projectIds);
+        }
+
+        return $query;
     }
 
     /**
@@ -376,7 +388,7 @@ class TaskFinderModel extends Base
      * @param  array     $status       List of status id
      * @return integer
      */
-    public function countByProjectId($project_id, array $status = array(TaskModel::STATUS_OPEN, TaskModel::STATUS_CLOSED))
+    public function countByProjectId($project_id, array $status = [TaskModel::STATUS_OPEN, TaskModel::STATUS_CLOSED])
     {
         return $this->db
                     ->table(TaskModel::TABLE)
@@ -391,10 +403,9 @@ class TaskFinderModel extends Base
      * @access public
      * @param  integer $project_id Project id
      * @param  integer $column_id Column id
-     * @param  array   $status
      * @return int
      */
-    public function countByColumnId($project_id, $column_id, array $status = array(TaskModel::STATUS_OPEN))
+    public function countByColumnId($project_id, $column_id, array $status = [TaskModel::STATUS_OPEN])
     {
         return $this->db
                     ->table(TaskModel::TABLE)
@@ -425,6 +436,26 @@ class TaskFinderModel extends Base
     }
 
     /**
+     * Get the distinct assignees of all tasks (open and closed) in a column and swimlane
+     *
+     * @access public
+     * @param  integer   $project_id     Project id
+     * @param  integer   $column_id      Column id
+     * @param  integer   $swimlane_id    Swimlane id
+     * @return integer[]
+     */
+    public function getOwnerIdsByColumnAndSwimlaneId($project_id, $column_id, $swimlane_id)
+    {
+        return $this->db
+                    ->table(TaskModel::TABLE)
+                    ->eq('project_id', $project_id)
+                    ->eq('column_id', $column_id)
+                    ->eq('swimlane_id', $swimlane_id)
+                    ->distinct('owner_id')
+                    ->findAllByColumn('owner_id');
+    }
+
+    /**
      * Return true if the task exists
      *
      * @access public
@@ -441,13 +472,16 @@ class TaskFinderModel extends Base
      *
      * @access public
      * @param  integer $task_id
+     * @param  integer $project_id
      * @return string
      */
-    public function getProjectToken($task_id)
+    public function getProjectToken($task_id, $project_id)
     {
         return $this->db
             ->table(TaskModel::TABLE)
             ->eq(TaskModel::TABLE.'.id', $task_id)
+            ->eq(TaskModel::TABLE.'.project_id', $project_id)
+            ->eq(TaskModel::TABLE.'.is_active', TaskModel::STATUS_OPEN)
             ->join(ProjectModel::TABLE, 'id', 'project_id')
             ->findOneColumn(ProjectModel::TABLE.'.token');
     }

@@ -10,23 +10,23 @@ use Kanboard\Model\TaskLinkModel;
 
 class TaskLinkEventBuilderTest extends Base
 {
-    public function testWithMissingLink()
+    public function testWithMissingLink(): void
     {
         $taskLinkEventBuilder = new TaskLinkEventBuilder($this->container);
         $taskLinkEventBuilder->withTaskLinkId(42);
         $this->assertNull($taskLinkEventBuilder->buildEvent());
     }
 
-    public function testBuild()
+    public function testBuild(): void
     {
         $taskLinkModel = new TaskLinkModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
         $projectModel = new ProjectModel($this->container);
         $taskLinkEventBuilder = new TaskLinkEventBuilder($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'test1')));
-        $this->assertEquals(1, $taskCreationModel->create(array('title' => 'task 1', 'project_id' => 1)));
-        $this->assertEquals(2, $taskCreationModel->create(array('title' => 'task 2', 'project_id' => 1)));
+        $this->assertEquals(1, $projectModel->create(['name' => 'test1']));
+        $this->assertEquals(1, $taskCreationModel->create(['title' => 'task 1', 'project_id' => 1]));
+        $this->assertEquals(2, $taskCreationModel->create(['title' => 'task 2', 'project_id' => 1]));
         $this->assertEquals(1, $taskLinkModel->create(1, 2, 1));
 
         $event = $taskLinkEventBuilder->withTaskLinkId(1)->buildEvent();
@@ -38,16 +38,16 @@ class TaskLinkEventBuilderTest extends Base
         $this->assertEquals(1, $event->getProjectId());
     }
 
-    public function testBuildTitle()
+    public function testBuildTitle(): void
     {
         $taskLinkModel = new TaskLinkModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
         $projectModel = new ProjectModel($this->container);
         $taskLinkEventBuilder = new TaskLinkEventBuilder($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'test1')));
-        $this->assertEquals(1, $taskCreationModel->create(array('title' => 'task 1', 'project_id' => 1)));
-        $this->assertEquals(2, $taskCreationModel->create(array('title' => 'task 2', 'project_id' => 1)));
+        $this->assertEquals(1, $projectModel->create(['name' => 'test1']));
+        $this->assertEquals(1, $taskCreationModel->create(['title' => 'task 1', 'project_id' => 1]));
+        $this->assertEquals(2, $taskCreationModel->create(['title' => 'task 2', 'project_id' => 1]));
         $this->assertEquals(1, $taskLinkModel->create(1, 2, 1));
 
         $eventData = $taskLinkEventBuilder->withTaskLinkId(1)->buildEvent();

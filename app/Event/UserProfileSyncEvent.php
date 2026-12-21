@@ -16,23 +16,16 @@ class UserProfileSyncEvent extends Event
 {
     /**
      * User profile
-     *
-     * @var array
      */
-    private $profile;
+    private ?array $profile = null;
 
     /**
      * User provider
-     *
-     * @var UserProviderInterface
      */
-    private $user;
+    private ?UserProviderInterface $user = null;
 
     /**
      * UserProfileSyncEvent constructor.
-     *
-     * @param array                 $profile
-     * @param UserProviderInterface $user
      */
     public function __construct(array $profile, UserProviderInterface $user)
     {

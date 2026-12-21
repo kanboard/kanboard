@@ -12,16 +12,16 @@ use Kanboard\Model\TaskModel;
 
 class ProjectActivityCreationDateFilterTest extends Base
 {
-    public function testWithToday()
+    public function testWithToday(): void
     {
         $taskFinder = new TaskFinderModel($this->container);
         $taskCreation = new TaskCreationModel($this->container);
         $projectModel = new ProjectModel($this->container);
         $projectActivityModel = new ProjectActivityModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'P1')));
-        $this->assertEquals(1, $taskCreation->create(array('title' => 'Test', 'project_id' => 1)));
-        $this->assertNotFalse($projectActivityModel->createEvent(1, 1, 1, TaskModel::EVENT_CREATE, array('task' => $taskFinder->getById(1))));
+        $this->assertEquals(1, $projectModel->create(['name' => 'P1']));
+        $this->assertEquals(1, $taskCreation->create(['title' => 'Test', 'project_id' => 1]));
+        $this->assertNotFalse($projectActivityModel->createEvent(1, 1, 1, TaskModel::EVENT_CREATE, ['task' => $taskFinder->getById(1)]));
 
         $query = $projectActivityModel->getQuery();
         $filter = new ProjectActivityCreationDateFilter('today');
@@ -32,16 +32,16 @@ class ProjectActivityCreationDateFilterTest extends Base
         $this->assertCount(1, $events);
     }
 
-    public function testWithYesterday()
+    public function testWithYesterday(): void
     {
         $taskFinder = new TaskFinderModel($this->container);
         $taskCreation = new TaskCreationModel($this->container);
         $projectModel = new ProjectModel($this->container);
         $projectActivityModel = new ProjectActivityModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'P1')));
-        $this->assertEquals(1, $taskCreation->create(array('title' => 'Test', 'project_id' => 1)));
-        $this->assertNotFalse($projectActivityModel->createEvent(1, 1, 1, TaskModel::EVENT_CREATE, array('task' => $taskFinder->getById(1))));
+        $this->assertEquals(1, $projectModel->create(['name' => 'P1']));
+        $this->assertEquals(1, $taskCreation->create(['title' => 'Test', 'project_id' => 1]));
+        $this->assertNotFalse($projectActivityModel->createEvent(1, 1, 1, TaskModel::EVENT_CREATE, ['task' => $taskFinder->getById(1)]));
 
         $query = $projectActivityModel->getQuery();
         $filter = new ProjectActivityCreationDateFilter('yesterday');
@@ -52,16 +52,16 @@ class ProjectActivityCreationDateFilterTest extends Base
         $this->assertCount(0, $events);
     }
 
-    public function testWithStrtotimeString()
+    public function testWithStrtotimeString(): void
     {
         $taskFinder = new TaskFinderModel($this->container);
         $taskCreation = new TaskCreationModel($this->container);
         $projectModel = new ProjectModel($this->container);
         $projectActivityModel = new ProjectActivityModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'P1')));
-        $this->assertEquals(1, $taskCreation->create(array('title' => 'Test', 'project_id' => 1)));
-        $this->assertNotFalse($projectActivityModel->createEvent(1, 1, 1, TaskModel::EVENT_CREATE, array('task' => $taskFinder->getById(1))));
+        $this->assertEquals(1, $projectModel->create(['name' => 'P1']));
+        $this->assertEquals(1, $taskCreation->create(['title' => 'Test', 'project_id' => 1]));
+        $this->assertNotFalse($projectActivityModel->createEvent(1, 1, 1, TaskModel::EVENT_CREATE, ['task' => $taskFinder->getById(1)]));
 
         $query = $projectActivityModel->getQuery();
         $filter = new ProjectActivityCreationDateFilter('<=last week');
@@ -72,16 +72,16 @@ class ProjectActivityCreationDateFilterTest extends Base
         $this->assertCount(0, $events);
     }
 
-    public function testWithIsoDate()
+    public function testWithIsoDate(): void
     {
         $taskFinder = new TaskFinderModel($this->container);
         $taskCreation = new TaskCreationModel($this->container);
         $projectModel = new ProjectModel($this->container);
         $projectActivityModel = new ProjectActivityModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'P1')));
-        $this->assertEquals(1, $taskCreation->create(array('title' => 'Test', 'project_id' => 1)));
-        $this->assertNotFalse($projectActivityModel->createEvent(1, 1, 1, TaskModel::EVENT_CREATE, array('task' => $taskFinder->getById(1))));
+        $this->assertEquals(1, $projectModel->create(['name' => 'P1']));
+        $this->assertEquals(1, $taskCreation->create(['title' => 'Test', 'project_id' => 1]));
+        $this->assertNotFalse($projectActivityModel->createEvent(1, 1, 1, TaskModel::EVENT_CREATE, ['task' => $taskFinder->getById(1)]));
 
         $query = $projectActivityModel->getQuery();
         $filter = new ProjectActivityCreationDateFilter(date('Y-m-d'));
@@ -92,16 +92,16 @@ class ProjectActivityCreationDateFilterTest extends Base
         $this->assertCount(1, $events);
     }
 
-    public function testWithOperatorAndIsoDate()
+    public function testWithOperatorAndIsoDate(): void
     {
         $taskFinder = new TaskFinderModel($this->container);
         $taskCreation = new TaskCreationModel($this->container);
         $projectModel = new ProjectModel($this->container);
         $projectActivityModel = new ProjectActivityModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'P1')));
-        $this->assertEquals(1, $taskCreation->create(array('title' => 'Test', 'project_id' => 1)));
-        $this->assertNotFalse($projectActivityModel->createEvent(1, 1, 1, TaskModel::EVENT_CREATE, array('task' => $taskFinder->getById(1))));
+        $this->assertEquals(1, $projectModel->create(['name' => 'P1']));
+        $this->assertEquals(1, $taskCreation->create(['title' => 'Test', 'project_id' => 1]));
+        $this->assertNotFalse($projectActivityModel->createEvent(1, 1, 1, TaskModel::EVENT_CREATE, ['task' => $taskFinder->getById(1)]));
 
         $query = $projectActivityModel->getQuery();
         $filter = new ProjectActivityCreationDateFilter('>='.date('Y-m-d'));

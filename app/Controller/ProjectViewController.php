@@ -20,11 +20,11 @@ class ProjectViewController extends BaseController
         $project = $this->getProject();
         $columns = $this->columnModel->getAllWithTaskCount($project['id']);
 
-        $this->response->html($this->helper->layout->project('project_view/show', array(
+        $this->response->html($this->helper->layout->project('project_view/show', [
             'project' => $project,
             'columns' => $columns,
             'title'   => $project['name'],
-        )));
+        ]));
     }
 
     /**
@@ -36,10 +36,10 @@ class ProjectViewController extends BaseController
     {
         $project = $this->getProject();
 
-        $this->response->html($this->helper->layout->project('project_view/share', array(
+        $this->response->html($this->helper->layout->project('project_view/share', [
             'project' => $project,
             'title' => t('Public access'),
-        )));
+        ]));
     }
 
     /**
@@ -60,7 +60,7 @@ class ProjectViewController extends BaseController
             $this->flash->failure(t('Unable to update this project.'));
         }
 
-        $this->response->redirect($this->helper->url->to('ProjectViewController', 'share', array('project_id' => $project['id'])));
+        $this->response->redirect($this->helper->url->to('ProjectViewController', 'share', ['project_id' => $project['id']]));
     }
 
     /**
@@ -72,13 +72,13 @@ class ProjectViewController extends BaseController
     {
         $project = $this->getProject();
 
-        $this->response->html($this->helper->layout->project('project_view/integrations', array(
+        $this->response->html($this->helper->layout->project('project_view/integrations', [
             'project' => $project,
             'title' => t('Integrations'),
             'webhook_token' => $this->configModel->get('webhook_token'),
             'values' => $this->projectMetadataModel->getAll($project['id']),
-            'errors' => array(),
-        )));
+            'errors' => [],
+        ]));
     }
 
     /**
@@ -92,7 +92,7 @@ class ProjectViewController extends BaseController
 
         $this->projectMetadataModel->save($project['id'], $this->request->getValues());
         $this->flash->success(t('Project updated successfully.'));
-        $this->response->redirect($this->helper->url->to('ProjectViewController', 'integrations', array('project_id' => $project['id'])));
+        $this->response->redirect($this->helper->url->to('ProjectViewController', 'integrations', ['project_id' => $project['id']]));
     }
 
     /**
@@ -104,12 +104,12 @@ class ProjectViewController extends BaseController
     {
         $project = $this->getProject();
 
-        $this->response->html($this->helper->layout->project('project_view/notifications', array(
+        $this->response->html($this->helper->layout->project('project_view/notifications', [
             'notifications' => $this->projectNotificationModel->readSettings($project['id']),
             'types' => $this->projectNotificationTypeModel->getTypes(),
             'project' => $project,
             'title' => t('Notifications'),
-        )));
+        ]));
     }
 
     /**
@@ -119,12 +119,14 @@ class ProjectViewController extends BaseController
      */
     public function updateNotifications()
     {
+        $this->checkCSRFForm();
+
         $project = $this->getProject();
         $values = $this->request->getValues();
 
         $this->projectNotificationModel->saveSettings($project['id'], $values);
         $this->flash->success(t('Project updated successfully.'));
-        $this->response->redirect($this->helper->url->to('ProjectViewController', 'notifications', array('project_id' => $project['id'])));
+        $this->response->redirect($this->helper->url->to('ProjectViewController', 'notifications', ['project_id' => $project['id']]));
     }
 
     /**
@@ -138,10 +140,10 @@ class ProjectViewController extends BaseController
     {
         $project = $this->getProject();
 
-        $this->response->html($this->helper->layout->project('project_view/duplicate', array(
+        $this->response->html($this->helper->layout->project('project_view/duplicate', [
             'project' => $project,
             'title' => t('Clone this project')
-        )));
+        ]));
     }
 
     /**
@@ -162,7 +164,7 @@ class ProjectViewController extends BaseController
             $this->flash->failure(t('Unable to clone this project.'));
         }
 
-        $this->response->redirect($this->helper->url->to('ProjectViewController', 'show', array('project_id' => $project_id)));
+        $this->response->redirect($this->helper->url->to('ProjectViewController', 'show', ['project_id' => $project_id]));
     }
 
     /**
@@ -180,19 +182,19 @@ class ProjectViewController extends BaseController
         // Remove current project from the list of the user's projects.
         $otherProjects = array_filter(
             $this->projectUserRoleModel->getActiveProjectsByUser($this->userSession->getId()),
-            static function ($projectId) use ($project) {
+            static function ($projectId) use ($project): bool {
                 return (int) $project['id'] !== $projectId;
             },
             ARRAY_FILTER_USE_KEY
         );
 
-        $this->response->html($this->helper->layout->project('project_view/importTasks', array(
+        $this->response->html($this->helper->layout->project('project_view/importTasks', [
             'project' => $project,
             'title' => t('Import tasks from another project'),
             'projects' => $otherProjects,
             'values' => [],
             'errors' => [],
-        )));
+        ]));
     }
 
     /**
@@ -211,7 +213,7 @@ class ProjectViewController extends BaseController
         $srcProjectId = isset($values['src_project_id']) ? (int) $values['src_project_id'] : 0;
 
         if (empty($srcProjectId) || !$this->projectPermissionModel->isUserAllowed($srcProjectId, $this->userSession->getId())) {
-            $this->response->redirect($this->helper->url->to('ProjectViewController', 'importTasks', array('project_id' => $project['id'])));
+            $this->response->redirect($this->helper->url->to('ProjectViewController', 'importTasks', ['project_id' => $project['id']]));
             return;
         }
 
@@ -219,10 +221,10 @@ class ProjectViewController extends BaseController
             $this->flash->success(t('Tasks copied successfully.'));
         } else {
             $this->flash->failure(t('Unable to copy tasks.'));
-            $this->response->redirect($this->helper->url->to('ProjectViewController', 'importTasks', array('project_id' => $project['id'])));
+            $this->response->redirect($this->helper->url->to('ProjectViewController', 'importTasks', ['project_id' => $project['id']]));
             return;
         }
 
-        $this->response->redirect($this->helper->url->to('ProjectViewController', 'show', array('project_id' => $project['id'])));
+        $this->response->redirect($this->helper->url->to('ProjectViewController', 'show', ['project_id' => $project['id']]));
     }
 }

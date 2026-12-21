@@ -79,21 +79,19 @@ class FileHelper extends Base
      * Return the image mimetype based on the file extension
      *
      * @access public
-     * @param  $filename
      * @return string
      */
     public function getImageMimeType($filename)
     {
         switch (get_file_extension($filename)) {
-            case 'jpeg':
-            case 'jpg':
-                return 'image/jpeg';
             case 'png':
                 return 'image/png';
             case 'gif':
                 return 'image/gif';
             case 'webp':
                 return 'image/webp';
+            case 'jpeg':
+            case 'jpg':
             default:
                 return 'image/jpeg';
         }
@@ -123,7 +121,6 @@ class FileHelper extends Base
      * Return the browser view mime-type based on the file extension.
      *
      * @access public
-     * @param  $filename
      * @return string
      */
     public function getBrowserViewType($filename)

@@ -7,31 +7,31 @@ use Kanboard\Core\Ldap\Entries;
 
 class EntriesTest extends Base
 {
-    private $entries = array(
+    private array $entries = [
         'count' => 2,
-        0 => array(
-            'cn' => array(
+        0 => [
+            'cn' => [
                 'count' => 1,
                 0 => 'Kanboard Other Group',
-            ),
+            ],
             0 => 'cn',
             'count' => 1,
             'dn' => 'CN=Kanboard Other Group,CN=Users,DC=kanboard,DC=local',
-        ),
-        1 => array(
-            'cn' => array(
+        ],
+        1 => [
+            'cn' => [
                 'count' => 1,
                 0 => 'Kanboard Users',
-            ),
+            ],
             0 => 'cn',
             'count' => 1,
             'dn' => 'CN=Kanboard Users,CN=Users,DC=kanboard,DC=local',
-        ),
-    );
+        ],
+    ];
 
-    public function testGetAll()
+    public function testGetAll(): void
     {
-        $entries = new Entries(array());
+        $entries = new Entries([]);
         $this->assertEmpty($entries->getAll());
 
         $entries = new Entries($this->entries);
@@ -42,9 +42,9 @@ class EntriesTest extends Base
         $this->assertEquals('Kanboard Users', $result[1]->getFirstValue('cn'));
     }
 
-    public function testGetFirst()
+    public function testGetFirst(): void
     {
-        $entries = new Entries(array());
+        $entries = new Entries([]);
         $this->assertEquals('', $entries->getFirstEntry()->getDn());
 
         $entries = new Entries($this->entries);

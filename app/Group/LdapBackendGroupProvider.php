@@ -32,7 +32,7 @@ class LdapBackendGroupProvider extends Base implements GroupBackendProviderInter
 
         } catch (LdapException $e) {
             $this->logger->error($e->getMessage());
-            return array();
+            return [];
         }
     }
 

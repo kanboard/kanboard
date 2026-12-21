@@ -13,7 +13,7 @@ use Kanboard\Core\Base;
  */
 class ProcedureAuthorization extends Base
 {
-    private $userSpecificProcedures = array(
+    private array $userSpecificProcedures = [
         'getMe',
         'getMyDashboard',
         'getMyActivityStream',
@@ -21,11 +21,13 @@ class ProcedureAuthorization extends Base
         'getMyProjectsList',
         'getMyProjects',
         'getMyOverdueTasks',
-    );
+    ];
 
     public function check($procedure)
     {
-        if (! $this->userSession->isLogged() && in_array($procedure, $this->userSpecificProcedures)) {
+        $userSpecificProcedures = array_map('strtolower', $this->userSpecificProcedures);
+
+        if (! $this->userSession->isLogged() && in_array(strtolower($procedure), $userSpecificProcedures, true)) {
             throw new AccessDeniedException('This procedure is not available with the API credentials');
         }
     }

@@ -1,9 +1,9 @@
-<form method="post" action="<?= $this->url->href('ExternalTaskCreationController', 'step3', array('project_id' => $project['id'], 'provider_name' => $provider_name)) ?>">
+<form method="post" action="<?= $this->url->href('ExternalTaskCreationController', 'step3', ['project_id' => $project['id'], 'provider_name' => $provider_name]) ?>">
     <?= $this->form->csrf() ?>
     <?= $this->form->hidden('external_provider', $values) ?>
     <?= $this->form->hidden('external_uri', $values) ?>
 
-    <?= $this->render($template, array(
+    <?= $this->render($template, [
         'project' => $project,
         'external_task' => $external_task,
         'values' => $values,
@@ -12,7 +12,7 @@
         'categories_list' => $categories_list,
         'swimlanes_list' => $swimlanes_list,
         'columns_list' => $columns_list,
-    )) ?>
+    ]) ?>
 
     <?php if (! empty($error_message)): ?>
         <div class="alert alert-error"><?= $this->text->e($error_message) ?></div>

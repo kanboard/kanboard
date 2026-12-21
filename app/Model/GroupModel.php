@@ -117,17 +117,16 @@ class GroupModel extends Base
      */
     public function create($name, $external_id = '')
     {
-        return $this->db->table(self::TABLE)->persist(array(
+        return $this->db->table(self::TABLE)->persist([
             'name' => $name,
             'external_id' => $external_id,
-        ));
+        ]);
     }
 
     /**
      * Update existing group
      *
      * @access public
-     * @param  array $values
      * @return boolean
      */
     public function update(array $values)

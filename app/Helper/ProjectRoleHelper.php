@@ -30,7 +30,6 @@ class ProjectRoleHelper extends Base
     /**
      * Return true if the task can be moved by the logged user
      *
-     * @param array $task
      * @return bool
      */
     public function isDraggable(array &$task)
@@ -60,7 +59,7 @@ class ProjectRoleHelper extends Base
             foreach ($sortableColumns as $column) {
                 if ($column['src_column_id'] == $columnId || $column['dst_column_id'] == $columnId) {
                     if ($column['only_assigned'] == 1 && $assigneeId !== null && $assigneeId != $this->userSession->getId()) {
-                        return false;
+                        continue;
                     }
 
                     return true;
@@ -76,32 +75,83 @@ class ProjectRoleHelper extends Base
     /**
      * Check if the user can move a task
      *
-     * @param  int $projectId
-     * @param  int $srcColumnId
-     * @param  int $dstColumnId
+     * @param  int      $projectId
+     * @param  int      $srcColumnId
+     * @param  int      $dstColumnId
+     * @param  int|null $assigneeId
      * @return bool|int
      */
-    public function canMoveTask($projectId, $srcColumnId, $dstColumnId)
+    public function canMoveTask($projectId, $srcColumnId, $dstColumnId, $assigneeId = null)
     {
         $role = $this->getProjectUserRole($projectId);
 
         if ($this->role->isCustomProjectRole($role)) {
             if ($srcColumnId == $dstColumnId) {
-                return true;
+                return $this->isSortableColumn($projectId, $srcColumnId, $assigneeId);
             }
 
             $sortableColumns = $this->columnMoveRestrictionCacheDecorator->getSortableColumns($projectId, $role);
 
             foreach ($sortableColumns as $column) {
-                if ($column['src_column_id'] == $srcColumnId && $column['dst_column_id'] == $dstColumnId) {
-                    return true;
-                }
+                if (
+                    ($column['src_column_id'] == $srcColumnId && $column['dst_column_id'] == $dstColumnId) ||
+                    ($column['dst_column_id'] == $srcColumnId && $column['src_column_id'] == $dstColumnId)
+                ) {
+                    if ($column['only_assigned'] == 1 && $assigneeId !== null && $assigneeId != $this->userSession->getId()) {
+                        continue;
+                    }
 
-                if ($column['dst_column_id'] == $srcColumnId && $column['src_column_id'] == $dstColumnId) {
                     return true;
                 }
             }
 
+            return empty($sortableColumns) && $this->isAllowedToMoveTask($projectId, $role);
+        }
+
+        return true;
+    }
+
+    /**
+     * Check if the user can reorder all tasks of a column and swimlane
+     *
+     * @param  int $projectId
+     * @param  int $swimlaneId
+     * @param  int $columnId
+     * @return bool
+     */
+    public function canReorderColumn($projectId, $swimlaneId, $columnId)
+    {
+        $role = $this->getProjectUserRole($projectId);
+
+        if (! $this->role->isCustomProjectRole($role)) {
+            return true;
+        }
+
+        if (! $this->isSortableColumn($projectId, $columnId)) {
+            return false;
+        }
+
+        foreach ($this->taskFinderModel->getOwnerIdsByColumnAndSwimlaneId($projectId, $columnId, $swimlaneId) as $ownerId) {
+            if (! $this->isSortableColumn($projectId, $columnId, $ownerId)) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    /**
+     * Return true if the user can move a task out of the project
+     *
+     * @param  int $projectId
+     * @return bool
+     */
+    public function canMoveTaskToAnotherProject($projectId)
+    {
+        $role = $this->getProjectUserRole($projectId);
+
+        if ($this->role->isCustomProjectRole($role)) {
+            $sortableColumns = $this->columnMoveRestrictionCacheDecorator->getSortableColumns($projectId, $role);
             return empty($sortableColumns) && $this->isAllowedToMoveTask($projectId, $role);
         }
 
@@ -120,6 +170,10 @@ class ProjectRoleHelper extends Base
         $role = $this->getProjectUserRole($projectId);
 
         if ($this->role->isCustomProjectRole($role)) {
+            if (empty($columnId)) {
+                $columnId = $this->columnModel->getFirstColumnId($projectId);
+            }
+
             if (! $this->isAllowedToCreateTask($projectId, $columnId, $role)) {
                 return false;
             }
@@ -154,7 +208,6 @@ class ProjectRoleHelper extends Base
      * Regular users can't remove tasks from other people
      *
      * @public
-     * @param  array $task
      * @return bool
      */
     public function canRemoveTask(array $task)
@@ -180,7 +233,6 @@ class ProjectRoleHelper extends Base
      * Return true if the user can change assignee
      *
      * @public
-     * @param  array $task
      * @return bool
      */
     public function canChangeAssignee(array $task)
@@ -198,7 +250,6 @@ class ProjectRoleHelper extends Base
      * Return true if the user can update a task
      *
      * @public
-     * @param  array $task
      * @return bool
      */
     public function canUpdateTask(array $task)

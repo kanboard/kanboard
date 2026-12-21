@@ -18,12 +18,11 @@ class UserMentionJob extends BaseJob
      *
      * @param  string       $text
      * @param  string       $eventName
-     * @param  GenericEvent $event
      * @return $this
      */
     public function withParams($text, $eventName, GenericEvent $event)
     {
-        $this->jobParams = array($text, $eventName, $event->getAll());
+        $this->jobParams = [$text, $eventName, $event->getAll()];
         return $this;
     }
 
@@ -32,7 +31,6 @@ class UserMentionJob extends BaseJob
      *
      * @param string       $text
      * @param string       $eventName
-     * @param array        $eventData
      */
     public function execute($text, $eventName, array $eventData)
     {
@@ -56,14 +54,14 @@ class UserMentionJob extends BaseJob
      */
     public function getMentionedUsers($text)
     {
-        $users = array();
+        $users = [];
 
         if ($text !== null && preg_match_all('/@([^\s,!:?]+)/', $text, $matches)) {
-            array_walk($matches[1], function (&$username) {
+            array_walk($matches[1], function (&$username): void {
                 $username = rtrim($username, '.');
             });
             $users = $this->db->table(UserModel::TABLE)
-                ->columns('id', 'username', 'name', 'email', 'language')
+                ->columns('id', 'username', 'name', 'email', 'language', 'role')
                 ->eq('notifications_enabled', 1)
                 ->neq('id', $this->userSession->getId())
                 ->in('username', array_unique($matches[1]))

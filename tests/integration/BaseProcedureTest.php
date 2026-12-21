@@ -7,10 +7,10 @@ use PHPUnit\Framework\TestCase;
 
 abstract class BaseProcedureTest extends TestCase
 {
-    protected $app = null;
-    protected $admin = null;
-    protected $manager = null;
-    protected $user = null;
+    protected $app;
+    protected $admin;
+    protected $manager;
+    protected $user;
 
     protected $adminUserId = 0;
     protected $managerUserId = 0;
@@ -38,21 +38,21 @@ abstract class BaseProcedureTest extends TestCase
         $this->setUpStandardUser();
     }
 
-    public function assertNoPrivateColumns(array $user)
+    public function assertNoPrivateColumns(array $user): void
     {
-        foreach (array('password', 'twofactor_secret', 'api_access_token', 'token') as $column) {
+        foreach (['password', 'twofactor_secret', 'api_access_token', 'token'] as $column) {
             $this->assertArrayNotHasKey($column, $user);
         }
     }
 
-    public function setUpAppClient()
+    public function setUpAppClient(): void
     {
         $this->app = new Client(API_URL);
         $this->app->authentication('jsonrpc', API_KEY);
         $this->app->getHttpClient()->withDebug()->withTimeout(10);
     }
 
-    public function setUpAdminUser()
+    public function setUpAdminUser(): void
     {
         $this->adminUserId = $this->getUserId('superuser');
 
@@ -66,7 +66,7 @@ abstract class BaseProcedureTest extends TestCase
         $this->admin->getHttpClient()->withDebug();
     }
 
-    public function setUpManagerUser()
+    public function setUpManagerUser(): void
     {
         $this->managerUserId = $this->getUserId('manager');
 
@@ -80,7 +80,7 @@ abstract class BaseProcedureTest extends TestCase
         $this->manager->getHttpClient()->withDebug();
     }
 
-    public function setUpStandardUser()
+    public function setUpStandardUser(): void
     {
         $this->userUserId = $this->getUserId('user');
 
@@ -105,19 +105,19 @@ abstract class BaseProcedureTest extends TestCase
         return 0;
     }
 
-    public function assertCreateTeamProject()
+    public function assertCreateTeamProject(): void
     {
         $this->projectId = $this->app->createProject($this->projectName, 'Description');
         $this->assertNotFalse($this->projectId);
     }
 
-    public function assertCreateUser()
+    public function assertCreateUser(): void
     {
         $this->userId = $this->app->createUser($this->username, 'password');
         $this->assertNotFalse($this->userId);
     }
 
-    public function assertCreateGroups()
+    public function assertCreateGroups(): void
     {
         $this->groupId1 = $this->app->createGroup($this->groupName1);
         $this->groupId2 = $this->app->createGroup($this->groupName2, 'External ID');
@@ -125,18 +125,18 @@ abstract class BaseProcedureTest extends TestCase
         $this->assertNotFalse($this->groupId2);
     }
 
-    public function assertCreateTask()
+    public function assertCreateTask(): void
     {
-        $this->taskId = $this->app->createTask(array('title' => $this->taskTitle, 'project_id' => $this->projectId));
+        $this->taskId = $this->app->createTask(['title' => $this->taskTitle, 'project_id' => $this->projectId]);
         $this->assertNotFalse($this->taskId);
     }
 
-    public function assertCreateSubtask()
+    public function assertCreateSubtask(): void
     {
-        $this->subtaskId = $this->app->createSubtask(array(
+        $this->subtaskId = $this->app->createSubtask([
             'task_id' => $this->taskId,
             'title' => 'subtask #1',
-        ));
+        ]);
 
         $this->assertNotFalse($this->subtaskId);
     }

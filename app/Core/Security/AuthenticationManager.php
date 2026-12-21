@@ -27,9 +27,8 @@ class AuthenticationManager extends Base
      * List of authentication providers
      *
      * @access private
-     * @var array
      */
-    private $providers = array();
+    private array $providers = [];
 
     public function reset()
     {
@@ -40,7 +39,6 @@ class AuthenticationManager extends Base
      * Register a new authentication provider
      *
      * @access public
-     * @param  AuthenticationProviderInterface $provider
      * @return AuthenticationManager
      */
     public function register(AuthenticationProviderInterface $provider)
@@ -189,11 +187,11 @@ class AuthenticationManager extends Base
      * @param  string $interface
      * @return array
      */
-    private function filterProviders($interface)
+    private function filterProviders(string $interface): array
     {
         $interface = '\Kanboard\Core\Security\\'.$interface;
 
-        return array_filter($this->providers, function (AuthenticationProviderInterface $provider) use ($interface) {
+        return array_filter($this->providers, function (AuthenticationProviderInterface $provider) use ($interface): bool {
             return is_a($provider, $interface);
         });
     }

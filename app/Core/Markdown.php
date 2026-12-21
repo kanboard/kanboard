@@ -23,23 +23,31 @@ class Markdown extends Parsedown
     private $isPublicLink = false;
 
     /**
+     * Project ID used to build public task links
+     *
+     * @access private
+     * @var integer
+     */
+    private $projectId = 0;
+
+    /**
      * Container
      *
      * @access private
-     * @var Container
      */
-    private $container;
+    private ?Container $container = null;
 
     /**
      * Constructor
      *
      * @access public
-     * @param  Container  $container
      * @param  boolean    $isPublicLink
+     * @param  integer    $projectId
      */
-    public function __construct(Container $container, $isPublicLink)
+    public function __construct(Container $container, $isPublicLink, $projectId = 0)
     {
         $this->isPublicLink = $isPublicLink;
+        $this->projectId = (int) $projectId;
         $this->container = $container;
         $this->BlockTypes['#'][0] = 'CustomHeader';
         $this->InlineTypes['#'][] = 'TaskLink';
@@ -62,7 +70,6 @@ class Markdown extends Parsedown
      * Replace "#123" by a link to the task
      *
      * @access public
-     * @param  array  $Excerpt
      * @return array|null
      */
     protected function inlineTaskLink(array $Excerpt)
@@ -71,14 +78,14 @@ class Markdown extends Parsedown
             $link = $this->buildTaskLink($matches[1]);
 
             if (! empty($link)) {
-                return array(
+                return [
                     'extent' => strlen($matches[0]),
-                    'element' => array(
+                    'element' => [
                         'name' => 'a',
                         'text' => $matches[0],
-                        'attributes' => array('href' => $link),
-                    ),
-                );
+                        'attributes' => ['href' => $link],
+                    ],
+                ];
             }
         }
 
@@ -91,7 +98,6 @@ class Markdown extends Parsedown
      * Replace "@username" by a link to the user
      *
      * @access public
-     * @param  array  $Excerpt
      * @return array|null
      */
     protected function inlineUserLink(array $Excerpt)
@@ -101,22 +107,22 @@ class Markdown extends Parsedown
             $user = $this->container['userCacheDecorator']->getByUsername($username);
 
             if (! empty($user)) {
-                $url = $this->container['helper']->url->to('UserViewController', 'profile', array('user_id' => $user['id']));
+                $url = $this->container['helper']->url->to('UserViewController', 'profile', ['user_id' => $user['id']]);
                 $name = $user['name'] ?: $user['username'];
 
-                return array(
+                return [
                     'extent'  => strlen($username) + 1,
-                    'element' => array(
+                    'element' => [
                         'name'       => 'a',
                         'text'       => '@' . $username,
-                        'attributes' => array(
+                        'attributes' => [
                             'href'  => $url,
                             'class' => 'user-mention-link',
                             'title' => $name,
                             'aria-label' => $name,
-                        ),
-                    ),
-                );
+                        ],
+                    ],
+                ];
             }
         }
 
@@ -133,16 +139,16 @@ class Markdown extends Parsedown
     private function buildTaskLink($task_id)
     {
         if ($this->isPublicLink) {
-            $token = $this->container['memoryCache']->proxy($this->container['taskFinderModel'], 'getProjectToken', $task_id);
+            $token = $this->container['memoryCache']->proxy($this->container['taskFinderModel'], 'getProjectToken', $task_id, $this->projectId);
 
             if (! empty($token)) {
                 return $this->container['helper']->url->to(
                     'TaskViewController',
                     'readonly',
-                    array(
+                    [
                         'token' => $token,
                         'task_id' => $task_id,
-                    ),
+                    ],
                     '',
                     true
                 );
@@ -154,7 +160,7 @@ class Markdown extends Parsedown
         return $this->container['helper']->url->to(
             'TaskViewController',
             'show',
-            array('task_id' => $task_id)
+            ['task_id' => $task_id]
         );
     }
 

@@ -8,10 +8,10 @@ use Kanboard\Core\Security\Role;
 
 class UserSessionTest extends Base
 {
-    public function testInitialize()
+    public function testInitialize(): void
     {
         $userSession = new UserSession($this->container);
-        $user = array(
+        $user = [
             'id' => '123',
             'username' => 'john',
             'password' => 'something',
@@ -22,7 +22,7 @@ class UserSessionTest extends Base
             'twofactor_activated' => '0',
             'role' => Role::APP_MANAGER,
             'filter' => 'status:close',
-        );
+        ];
 
         $userSession->initialize($user);
 
@@ -41,52 +41,52 @@ class UserSessionTest extends Base
         $this->assertEquals('john', $userSession->getUsername());
     }
 
-    public function testGetId()
+    public function testGetId(): void
     {
         $userSession = new UserSession($this->container);
 
         $this->assertEquals(0, $userSession->getId());
 
-        $_SESSION['user'] = array('id' => 2);
+        $_SESSION['user'] = ['id' => 2];
         $this->assertEquals(2, $userSession->getId());
 
-        $_SESSION['user'] = array('id' => '2');
+        $_SESSION['user'] = ['id' => '2'];
         $this->assertEquals(2, $userSession->getId());
     }
 
-    public function testIsLogged()
+    public function testIsLogged(): void
     {
         $userSession = new UserSession($this->container);
         $this->assertFalse($userSession->isLogged());
 
-        $_SESSION['user'] = array();
+        $_SESSION['user'] = [];
         $this->assertFalse($userSession->isLogged());
 
-        $_SESSION['user'] = array('id' => 1);
+        $_SESSION['user'] = ['id' => 1];
         $this->assertTrue($userSession->isLogged());
     }
 
-    public function testIsAdmin()
+    public function testIsAdmin(): void
     {
         $userSession = new UserSession($this->container);
         $this->assertFalse($userSession->isAdmin());
 
-        $_SESSION['user'] = array('role' => Role::APP_ADMIN);
+        $_SESSION['user'] = ['role' => Role::APP_ADMIN];
         $this->assertTrue($userSession->isAdmin());
 
-        $_SESSION['user'] = array('role' => Role::APP_USER);
+        $_SESSION['user'] = ['role' => Role::APP_USER];
         $this->assertFalse($userSession->isAdmin());
 
-        $_SESSION['user'] = array('role' => '');
+        $_SESSION['user'] = ['role' => ''];
         $this->assertFalse($userSession->isAdmin());
     }
 
-    public function testFilters()
+    public function testFilters(): void
     {
         $userSession = new UserSession($this->container);
         $this->assertEquals('status:open', $userSession->getFilters(1));
 
-        $_SESSION['user'] = array('filter' => 'status:open');
+        $_SESSION['user'] = ['filter' => 'status:open'];
         $this->assertEquals('status:open', $userSession->getFilters(1));
 
         $userSession->setFilters(1, 'assignee:me');
@@ -98,7 +98,7 @@ class UserSessionTest extends Base
         $this->assertEquals('assignee:bob', $userSession->getFilters(2));
     }
 
-    public function testListOrder()
+    public function testListOrder(): void
     {
         $userSession = new UserSession($this->container);
         list($order, $direction) = $userSession->getListOrder(1);
@@ -120,7 +120,7 @@ class UserSessionTest extends Base
         $this->assertEquals('DESC', $direction);
     }
 
-    public function testPostAuthentication()
+    public function testPostAuthentication(): void
     {
         $userSession = new UserSession($this->container);
         $this->assertFalse($userSession->isPostAuthenticationValidated());
@@ -131,13 +131,13 @@ class UserSessionTest extends Base
         $userSession->setPostAuthenticationAsValidated();
         $this->assertTrue($userSession->isPostAuthenticationValidated());
 
-        $_SESSION['user'] = array();
+        $_SESSION['user'] = [];
         $this->assertFalse($userSession->hasPostAuthentication());
 
-        $_SESSION['user'] = array('twofactor_activated' => false);
+        $_SESSION['user'] = ['twofactor_activated' => false];
         $this->assertFalse($userSession->hasPostAuthentication());
 
-        $_SESSION['user'] = array('twofactor_activated' => true);
+        $_SESSION['user'] = ['twofactor_activated' => true];
         $this->assertTrue($userSession->hasPostAuthentication());
 
         $userSession->disablePostAuthentication();

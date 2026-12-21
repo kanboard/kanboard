@@ -6,7 +6,7 @@ class ActionProcedureTest extends BaseProcedureTest
 {
     protected $projectName = 'My project to test actions';
 
-    public function testGetAvailableActions()
+    public function testGetAvailableActions(): void
     {
         $actions = $this->app->getAvailableActions();
         $this->assertNotEmpty($actions);
@@ -14,7 +14,7 @@ class ActionProcedureTest extends BaseProcedureTest
         $this->assertArrayHasKey('\Kanboard\Action\TaskCloseColumn', $actions);
     }
 
-    public function testGetAvailableActionEvents()
+    public function testGetAvailableActionEvents(): void
     {
         $events = $this->app->getAvailableActionEvents();
         $this->assertNotEmpty($events);
@@ -22,7 +22,7 @@ class ActionProcedureTest extends BaseProcedureTest
         $this->assertArrayHasKey('task.move.column', $events);
     }
 
-    public function testGetCompatibleActionEvents()
+    public function testGetCompatibleActionEvents(): void
     {
         $events = $this->app->getCompatibleActionEvents('\Kanboard\Action\TaskCloseColumn');
         $this->assertNotEmpty($events);
@@ -30,7 +30,7 @@ class ActionProcedureTest extends BaseProcedureTest
         $this->assertArrayHasKey('task.move.column', $events);
     }
 
-    public function testCRUD()
+    public function testCRUD(): void
     {
         $this->assertCreateTeamProject();
         $this->assertCreateAction();
@@ -38,17 +38,17 @@ class ActionProcedureTest extends BaseProcedureTest
         $this->assertRemoveAction();
     }
 
-    public function assertCreateAction()
+    public function assertCreateAction(): void
     {
         $columns = $this->app->getColumns($this->projectId);
         $this->assertNotEmpty($columns);
 
-        $actionId = $this->app->createAction($this->projectId, 'task.move.column', '\Kanboard\Action\TaskCloseColumn', array('column_id' => $columns[0]['id']));
+        $actionId = $this->app->createAction($this->projectId, 'task.move.column', '\Kanboard\Action\TaskCloseColumn', ['column_id' => $columns[0]['id']]);
         $this->assertNotFalse($actionId);
         $this->assertTrue($actionId > 0);
     }
 
-    public function assertGetActions()
+    public function assertGetActions(): void
     {
         $actions = $this->app->getActions($this->projectId);
         $this->assertNotEmpty($actions);
@@ -61,10 +61,10 @@ class ActionProcedureTest extends BaseProcedureTest
         $this->assertArrayHasKey('column_id', $actions[0]['params']);
     }
 
-    public function assertRemoveAction()
+    public function assertRemoveAction(): void
     {
         $columns = $this->app->getColumns($this->projectId);
-        $actionId = $this->app->createAction($this->projectId, 'task.move.column', '\Kanboard\Action\TaskCloseColumn', array('column_id' => $columns[0]['id']));
+        $actionId = $this->app->createAction($this->projectId, 'task.move.column', '\Kanboard\Action\TaskCloseColumn', ['column_id' => $columns[0]['id']]);
         $this->assertTrue($this->app->removeAction($actionId));
     }
 }

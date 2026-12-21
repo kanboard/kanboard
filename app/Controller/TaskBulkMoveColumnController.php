@@ -28,15 +28,24 @@ class TaskBulkMoveColumnController extends BaseController
         $project = $this->getProject();
         $values = $this->request->getValues();
         $taskIDs = explode(',', $values['task_ids']);
+        $tasks = [];
 
         foreach ($taskIDs as $taskID) {
             $task = $this->taskFinderModel->getById($taskID);
 
-            if (! $this->helper->projectRole->canMoveTask($task['project_id'], $task['column_id'], $values['column_id'])) {
+            if (empty($task) || (int) $task['project_id'] !== (int) $project['id']) {
+                throw new AccessForbiddenException();
+            }
+
+            if (! $this->helper->projectRole->canMoveTask($task['project_id'], $task['column_id'], $values['column_id'], $task['owner_id'])) {
                 throw new AccessForbiddenException(e('You are not allowed to move this task.'));
             }
 
-            $this->taskPositionModel->moveBottom($project['id'], $taskID, $values['swimlane_id'], $values['column_id']);
+            $tasks[] = $task;
+        }
+
+        foreach ($tasks as $task) {
+            $this->taskPositionModel->moveBottom($project['id'], $task['id'], $values['swimlane_id'], $values['column_id']);
         }
 
         $this->response->redirect($this->helper->url->to('TaskListController', 'show', ['project_id' => $project['id']]), true);

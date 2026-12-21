@@ -21,7 +21,7 @@ class ExportController extends BaseController
      * @param  string $page_title
      * @throws \Kanboard\Core\Controller\PageNotFoundException
      */
-    private function common($model, $method, $filename, $action, $page_title)
+    private function common(string $model, string $method, $filename, string $action, $page_title): void
     {
         $project = $this->getProject();
 
@@ -35,16 +35,16 @@ class ExportController extends BaseController
                 $this->response->csv($data, $this->request->getRawValue('bom') === '1');
             }
         } else {
-            $this->response->html($this->template->render('export/'.$action, array(
-                'values'  => array(
+            $this->response->html($this->template->render('export/'.$action, [
+                'values'  => [
                     'project_id' => $project['id'],
                     'from'       => '',
                     'to'         => '',
-                ),
-                'errors'  => array(),
+                ],
+                'errors'  => [],
                 'project' => $project,
                 'title'   => $page_title,
-            )));
+            ]));
         }
     }
 
@@ -89,16 +89,16 @@ class ExportController extends BaseController
                 $this->response->csv($data, $this->request->getRawValue('bom') === '1');
             }
         } else {
-            $this->response->html($this->template->render('export/summary', array(
-                'values'  => array(
+            $this->response->html($this->template->render('export/summary', [
+                'values'  => [
                     'project_id' => $project['id'],
                     'from'       => '',
                     'to'         => '',
-                ),
-                'errors'  => array(),
+                ],
+                'errors'  => [],
                 'project' => $project,
                 'title'   => t('Daily project summary export'),
-            )));
+            ]));
         }
     }
 

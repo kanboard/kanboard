@@ -15,14 +15,14 @@ use KanboardTests\units\Base;
 
 class SubtaskControllerTest extends Base
 {
-    public function testSaveWithAssigneeNotMemberOfTheProject()
+    public function testSaveWithAssigneeNotMemberOfTheProject(): void
     {
         $this->createProject();
-        $this->buildRequest(array(
+        $this->buildRequest([
             'task_id' => 1,
             'title'   => 'inject',
             'user_id' => 3,
-        ));
+        ]);
 
         $controller = new SubtaskController($this->container);
         $controller->save();
@@ -30,14 +30,14 @@ class SubtaskControllerTest extends Base
         $this->assertEmpty($this->container['subtaskModel']->getAll(1));
     }
 
-    public function testSaveWithAssigneeMemberOfTheProject()
+    public function testSaveWithAssigneeMemberOfTheProject(): void
     {
         $this->createProject();
-        $this->buildRequest(array(
+        $this->buildRequest([
             'task_id' => 1,
             'title'   => 'subtask',
             'user_id' => 2,
-        ), array('task_id' => 1), 'redirect');
+        ], ['task_id' => 1], 'redirect');
 
         $controller = new SubtaskController($this->container);
         $controller->save();
@@ -47,18 +47,18 @@ class SubtaskControllerTest extends Base
         $this->assertEquals(2, $subtasks[0]['user_id']);
     }
 
-    public function testUpdateWithAssigneeNotMemberOfTheProject()
+    public function testUpdateWithAssigneeNotMemberOfTheProject(): void
     {
         $this->createProject();
         $subtaskModel = new SubtaskModel($this->container);
-        $this->assertEquals(1, $subtaskModel->create(array('task_id' => 1, 'title' => 'subtask')));
+        $this->assertEquals(1, $subtaskModel->create(['task_id' => 1, 'title' => 'subtask']));
 
-        $this->buildRequest(array(
+        $this->buildRequest([
             'id'      => 1,
             'task_id' => 1,
             'title'   => 'subtask',
             'user_id' => 3,
-        ), array('task_id' => 1, 'subtask_id' => 1));
+        ], ['task_id' => 1, 'subtask_id' => 1]);
 
         $controller = new SubtaskController($this->container);
         $controller->update();
@@ -67,21 +67,21 @@ class SubtaskControllerTest extends Base
         $this->assertEquals(0, $subtask['user_id']);
     }
 
-    private function buildRequest(array $values, array $params = array('task_id' => 1), $responseMethod = 'html')
+    private function buildRequest(array $values, array $params = ['task_id' => 1], string $responseMethod = 'html'): void
     {
         $values['csrf_token'] = $this->container['token']->getCSRFToken();
 
         $this->container['request'] = new Request(
             $this->container,
-            array('REQUEST_METHOD' => 'POST'),
+            ['REQUEST_METHOD' => 'POST'],
             $params,
             $values
         );
 
         // The form is rendered again with the validation errors
         $this->container['response'] = $this->getMockBuilder(Response::class)
-            ->setConstructorArgs(array($this->container))
-            ->onlyMethods(array($responseMethod))
+            ->setConstructorArgs([$this->container])
+            ->onlyMethods([$responseMethod])
             ->getMock();
 
         $this->container['response']
@@ -89,24 +89,24 @@ class SubtaskControllerTest extends Base
             ->method($responseMethod);
     }
 
-    private function createProject()
+    private function createProject(): void
     {
         $projectModel = new ProjectModel($this->container);
         $projectUserRoleModel = new ProjectUserRoleModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
         $userModel = new UserModel($this->container);
 
-        $this->assertEquals(2, $userModel->create(array('username' => 'member')));
-        $this->assertEquals(3, $userModel->create(array('username' => 'outsider')));
+        $this->assertEquals(2, $userModel->create(['username' => 'member']));
+        $this->assertEquals(3, $userModel->create(['username' => 'outsider']));
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'Project A')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'Project A']));
         $this->assertTrue($projectUserRoleModel->addUser(1, 2, Role::PROJECT_MEMBER));
-        $this->assertEquals(1, $taskCreationModel->create(array('project_id' => 1, 'title' => 'Task A')));
+        $this->assertEquals(1, $taskCreationModel->create(['project_id' => 1, 'title' => 'Task A']));
 
-        $_SESSION['user'] = array(
+        $_SESSION['user'] = [
             'id' => 2,
             'role' => Role::APP_USER,
             'username' => 'member',
-        );
+        ];
     }
 }

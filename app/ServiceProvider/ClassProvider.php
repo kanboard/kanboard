@@ -17,16 +17,16 @@ use Kanboard\Core\Http\Client as HttpClient;
  */
 class ClassProvider implements ServiceProviderInterface
 {
-    private $classes = array(
-        'Analytic' => array(
+    private array $classes = [
+        'Analytic' => [
             'TaskDistributionAnalytic',
             'UserDistributionAnalytic',
             'EstimatedTimeComparisonAnalytic',
             'AverageLeadCycleTimeAnalytic',
             'AverageTimeSpentColumnAnalytic',
             'EstimatedActualColumnAnalytic',
-        ),
-        'Model' => array(
+        ],
+        'Model' => [
             'ActionModel',
             'ActionParameterModel',
             'AvatarFileModel',
@@ -100,8 +100,8 @@ class ClassProvider implements ServiceProviderInterface
             'UserNotificationFilterModel',
             'UserUnreadNotificationModel',
             'UserMetadataModel',
-        ),
-        'Validator' => array(
+        ],
+        'Validator' => [
             'ActionValidator',
             'AuthValidator',
             'CategoryValidator',
@@ -125,70 +125,70 @@ class ClassProvider implements ServiceProviderInterface
             'TaskValidator',
             'UserValidator',
             'PredefinedTaskDescriptionValidator',
-        ),
-        'Import' => array(
+        ],
+        'Import' => [
             'UserImport',
-        ),
-        'Export' => array(
+        ],
+        'Export' => [
             'SubtaskExport',
             'TaskExport',
             'TransitionExport',
-        ),
-        'Pagination' => array(
+        ],
+        'Pagination' => [
             'DashboardPagination',
             'ProjectPagination',
             'SubtaskPagination',
             'TaskPagination',
             'UserPagination',
-        ),
-        'Core' => array(
+        ],
+        'Core' => [
             'DateParser',
             'Lexer',
-        ),
-        'Core\Event' => array(
+        ],
+        'Core\Event' => [
             'EventManager',
-        ),
-        'Core\Http' => array(
+        ],
+        'Core\Http' => [
             'Request',
             'Response',
             'RememberMeCookie',
-        ),
-        'Core\Plugin' => array(
+        ],
+        'Core\Plugin' => [
             'Hook',
-        ),
-        'Core\Security' => array(
+        ],
+        'Core\Security' => [
             'Token',
             'Role',
-        ),
-        'Core\User' => array(
+        ],
+        'Core\User' => [
             'GroupSync',
             'UserSync',
             'UserSession',
             'UserProfile',
-        )
-    );
+        ]
+    ];
 
     public function register(Container $container)
     {
         Tool::buildDIC($container, $this->classes);
 
-        $container['paginator'] = $container->factory(function ($c) {
+        $container['paginator'] = $container->factory(function ($c): Paginator {
             return new Paginator($c);
         });
 
-        $container['oauth'] = $container->factory(function ($c) {
+        $container['oauth'] = $container->factory(function ($c): OAuth2 {
             return new OAuth2($c);
         });
 
-        $container['httpClient'] = function ($c) {
+        $container['httpClient'] = function ($c): HttpClient {
             return new HttpClient($c);
         };
 
-        $container['cspRules'] = array(
+        $container['cspRules'] = [
             'default-src' => "'self'",
             'style-src' => "'self' 'unsafe-inline'",
             'img-src' => '* data:',
-        );
+        ];
 
         return $container;
     }

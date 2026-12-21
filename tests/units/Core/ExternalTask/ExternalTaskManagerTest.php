@@ -8,7 +8,7 @@ use Kanboard\Core\ExternalTask\ExternalTaskManager;
 #[\PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations]
 class ExternalTaskManagerTest extends Base
 {
-    public function testProviderNotFound()
+    public function testProviderNotFound(): void
     {
         $this->expectException('Kanboard\Core\ExternalTask\ProviderNotFoundException');
 
@@ -16,7 +16,7 @@ class ExternalTaskManagerTest extends Base
         $manager->getProvider('foobar');
     }
 
-    public function testRegister()
+    public function testRegister(): void
     {
         $provider = $this->getMockBuilder('Kanboard\Core\ExternalTask\ExternalTaskProviderInterface')->getMock();
         $provider->method('getName')->willReturn('MyProvider');
@@ -27,7 +27,7 @@ class ExternalTaskManagerTest extends Base
         $this->assertInstanceOf('Kanboard\Core\ExternalTask\ExternalTaskProviderInterface', $manager->getProvider('MyProvider'));
     }
 
-    public function testGetList()
+    public function testGetList(): void
     {
         $provider1 = $this->getMockBuilder('Kanboard\Core\ExternalTask\ExternalTaskProviderInterface')->getMock();
         $provider1->method('getName')->willReturn('MyProvider1');
@@ -40,13 +40,13 @@ class ExternalTaskManagerTest extends Base
         $manager->register($provider2);
         $providers = $manager->getProvidersList();
 
-        $expected = array('MyProvider1' => 'MyProvider1', 'MyProvider2' => 'MyProvider2');
+        $expected = ['MyProvider1' => 'MyProvider1', 'MyProvider2' => 'MyProvider2'];
         $this->assertEquals($expected, $providers);
     }
 
-    public function testGetProviderListWithNoProviders()
+    public function testGetProviderListWithNoProviders(): void
     {
         $manager = new ExternalTaskManager();
-        $this->assertSame(array(), $manager->getProvidersList());
+        $this->assertSame([], $manager->getProvidersList());
     }
 }

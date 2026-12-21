@@ -24,7 +24,6 @@ abstract class SettingModel extends Base
      *
      * @abstract
      * @access public
-     * @param  array $values
      * @return array
      */
     abstract public function prepare(array $values);
@@ -77,12 +76,11 @@ abstract class SettingModel extends Base
      * Update or insert new settings
      *
      * @access public
-     * @param  array    $values
      * @return boolean
      */
     public function save(array $values)
     {
-        $results = array();
+        $results = [];
         $values = $this->prepare($values);
         $user_id = $this->userSession->getId();
         $timestamp = time();
@@ -91,18 +89,18 @@ abstract class SettingModel extends Base
 
         foreach ($values as $option => $value) {
             if ($this->exists($option)) {
-                $results[] = $this->db->table(self::TABLE)->eq('option', $option)->update(array(
+                $results[] = $this->db->table(self::TABLE)->eq('option', $option)->update([
                     'value' => $value,
                     'changed_on' => $timestamp,
                     'changed_by' => $user_id,
-                ));
+                ]);
             } else {
-                $results[] = $this->db->table(self::TABLE)->insert(array(
+                $results[] = $this->db->table(self::TABLE)->insert([
                     'option' => $option,
                     'value' => $value,
                     'changed_on' => $timestamp,
                     'changed_by' => $user_id,
-                ));
+                ]);
             }
         }
 

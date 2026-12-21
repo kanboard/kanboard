@@ -36,8 +36,6 @@ class MetadataCacheDecorator
     /**
      * Constructor
      *
-     * @param CacheInterface     $cache
-     * @param MetadataModel      $metadataModel
      * @param string             $cachePrefix
      * @param integer            $entityId
      */
@@ -65,20 +63,17 @@ class MetadataCacheDecorator
             $this->cache->set($this->getCacheKey(), $metadata);
         }
 
-        return isset($metadata[$key]) ? $metadata[$key] : $default;
+        return $metadata[$key] ?? $default;
     }
 
     /**
      * Set new metadata value
-     *
-     * @param $key
-     * @param $value
      */
     public function set($key, $value)
     {
-        $this->metadataModel->save($this->entityId, array(
+        $this->metadataModel->save($this->entityId, [
             $key => $value,
-        ));
+        ]);
 
         $metadata = $this->metadataModel->getAll($this->entityId);
         $this->cache->set($this->getCacheKey(), $metadata);

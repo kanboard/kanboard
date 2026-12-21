@@ -8,47 +8,47 @@ use Kanboard\Model\PasswordResetModel;
 
 class PasswordResetTest extends Base
 {
-    public function testCreate()
+    public function testCreate(): void
     {
         $userModel = new UserModel($this->container);
         $passwordResetModel = new PasswordResetModel($this->container);
 
-        $this->assertEquals(2, $userModel->create(array('username' => 'user1')));
-        $this->assertEquals(3, $userModel->create(array('username' => 'user2', 'email' => 'user1@localhost')));
+        $this->assertEquals(2, $userModel->create(['username' => 'user1']));
+        $this->assertEquals(3, $userModel->create(['username' => 'user2', 'email' => 'user1@localhost']));
 
         $this->assertFalse($passwordResetModel->create('user0'));
         $this->assertFalse($passwordResetModel->create('user1'));
         $this->assertNotFalse($passwordResetModel->create('user2'));
     }
 
-    public function testGetUserIdByToken()
+    public function testGetUserIdByToken(): void
     {
         $userModel = new UserModel($this->container);
         $passwordResetModel = new PasswordResetModel($this->container);
 
-        $this->assertEquals(2, $userModel->create(array('username' => 'user2', 'email' => 'user1@localhost')));
+        $this->assertEquals(2, $userModel->create(['username' => 'user2', 'email' => 'user1@localhost']));
 
         $token = $passwordResetModel->create('user2');
         $this->assertEquals(2, $passwordResetModel->getUserIdByToken($token));
     }
 
-    public function testGetUserIdByTokenWhenExpired()
+    public function testGetUserIdByTokenWhenExpired(): void
     {
         $userModel = new UserModel($this->container);
         $passwordResetModel = new PasswordResetModel($this->container);
 
-        $this->assertEquals(2, $userModel->create(array('username' => 'user2', 'email' => 'user1@localhost')));
+        $this->assertEquals(2, $userModel->create(['username' => 'user2', 'email' => 'user1@localhost']));
 
         $token = $passwordResetModel->create('user2', strtotime('-1 year'));
         $this->assertFalse($passwordResetModel->getUserIdByToken($token));
     }
 
-    public function testDisableTokens()
+    public function testDisableTokens(): void
     {
         $userModel = new UserModel($this->container);
         $passwordResetModel = new PasswordResetModel($this->container);
 
-        $this->assertEquals(2, $userModel->create(array('username' => 'user2', 'email' => 'user1@localhost')));
+        $this->assertEquals(2, $userModel->create(['username' => 'user2', 'email' => 'user1@localhost']));
 
         $token1 = $passwordResetModel->create('user2');
         $token2 = $passwordResetModel->create('user2');
@@ -62,12 +62,12 @@ class PasswordResetTest extends Base
         $this->assertFalse($passwordResetModel->getUserIdByToken($token2));
     }
 
-    public function testGetAll()
+    public function testGetAll(): void
     {
         $userModel = new UserModel($this->container);
         $passwordResetModel = new PasswordResetModel($this->container);
 
-        $this->assertEquals(2, $userModel->create(array('username' => 'user2', 'email' => 'user1@localhost')));
+        $this->assertEquals(2, $userModel->create(['username' => 'user2', 'email' => 'user1@localhost']));
         $this->assertNotFalse($passwordResetModel->create('user2'));
         $this->assertNotFalse($passwordResetModel->create('user2'));
 

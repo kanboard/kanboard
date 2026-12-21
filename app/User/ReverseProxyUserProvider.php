@@ -41,9 +41,8 @@ class ReverseProxyUserProvider implements UserProviderInterface
      * User profile if the user already exists
      *
      * @access protected
-     * @var array
      */
-    private $userProfile = array();
+    private array $userProfile = [];
 
     /**
      * Constructor
@@ -53,7 +52,7 @@ class ReverseProxyUserProvider implements UserProviderInterface
      * @param  string $email
      * @param  string $fullname
      */
-    public function __construct($username, $email, $fullname, array $userProfile = array())
+    public function __construct($username, $email, $fullname, array $userProfile = [])
     {
         $this->username = $username;
         $this->email = $email;
@@ -117,11 +116,7 @@ class ReverseProxyUserProvider implements UserProviderInterface
             return Role::APP_ADMIN;
         }
 
-        if (isset($this->userProfile['role'])) {
-            return $this->userProfile['role'];
-        }
-
-        return Role::APP_USER;
+        return $this->userProfile['role'] ?? Role::APP_USER;
     }
 
     /**
@@ -169,7 +164,7 @@ class ReverseProxyUserProvider implements UserProviderInterface
      */
     public function getExternalGroupIds()
     {
-        return array();
+        return [];
     }
 
     /**
@@ -180,9 +175,9 @@ class ReverseProxyUserProvider implements UserProviderInterface
      */
     public function getExtraAttributes()
     {
-        return array(
+        return [
             'is_ldap_user' => 1,
             'disable_login_form' => 1,
-        );
+        ];
     }
 }

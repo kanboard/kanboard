@@ -22,7 +22,7 @@ class ProjectDuplicationModel extends Base
      */
     public function getOptionalSelection()
     {
-        return array(
+        return [
             'categoryModel',
             'projectRoleModel',
             'projectPermissionModel',
@@ -31,7 +31,7 @@ class ProjectDuplicationModel extends Base
             'customFilterModel',
             'projectMetadataModel',
             'projectTaskDuplicationModel',
-        );
+        ];
     }
 
     /**
@@ -42,7 +42,7 @@ class ProjectDuplicationModel extends Base
      */
     public function getPossibleSelection()
     {
-        return array(
+        return [
             'swimlaneModel',
             'boardModel',
             'categoryModel',
@@ -54,7 +54,7 @@ class ProjectDuplicationModel extends Base
             'customFilterModel',
             'projectMetadataModel',
             'projectTaskDuplicationModel',
-        );
+        ];
     }
 
     /**
@@ -85,14 +85,15 @@ class ProjectDuplicationModel extends Base
      * @param  string     $name                 Name of the project
      * @param  boolean    $private              Force the project to be private
      * @param  string     $identifier           Identifier of the project
+     * @param  array      $overrides            Project values that replace the ones copied from the source project
      * @return integer                          Cloned Project Id
      */
-    public function duplicate($src_project_id, $selection = array('projectPermissionModel', 'categoryModel', 'actionModel'), $owner_id = 0, $name = null, $private = null, $identifier = null)
+    public function duplicate($src_project_id, $selection = ['projectPermissionModel', 'categoryModel', 'actionModel'], $owner_id = 0, $name = null, $private = null, $identifier = null, array $overrides = [])
     {
         $this->db->startTransaction();
 
         // Get the cloned project Id
-        $dst_project_id = $this->copy($src_project_id, $owner_id, $name, $private, $identifier);
+        $dst_project_id = $this->copy($src_project_id, $owner_id, $name, $private, $identifier, $overrides);
 
         if ($dst_project_id === false) {
             $this->db->cancelTransaction();
@@ -137,9 +138,10 @@ class ProjectDuplicationModel extends Base
      * @param  string     $name
      * @param  boolean    $private
      * @param  string     $identifier
+     * @param  array      $overrides
      * @return integer
      */
-    private function copy($src_project_id, $owner_id = 0, $name = null, $private = null, $identifier = null)
+    private function copy($src_project_id, $owner_id = 0, $name = null, $private = null, $identifier = null, array $overrides = [])
     {
         $project = $this->projectModel->getById($src_project_id);
         $is_private = empty($project['is_private']) ? 0 : 1;
@@ -148,7 +150,7 @@ class ProjectDuplicationModel extends Base
             $identifier = strtoupper($identifier);
         }
 
-        $values = array(
+        $values = [
             'name' => $name ?: $this->getClonedProjectName($project['name']),
             'is_active' => 1,
             'last_modified' => time(),
@@ -162,7 +164,16 @@ class ProjectDuplicationModel extends Base
             'per_swimlane_task_limits' => empty($project['per_swimlane_task_limits']) ? 0 : 1,
             'task_limit' => $project['task_limit'],
             'identifier' => $identifier,
-        );
+        ];
+
+        foreach (['task_limit', 'per_swimlane_task_limits'] as $field) {
+            if (array_key_exists($field, $overrides)) {
+                $values[$field] = $overrides[$field];
+            }
+        }
+
+        $values['per_swimlane_task_limits'] = empty($values['per_swimlane_task_limits']) ? 0 : 1;
+        $values['task_limit'] = (int) $values['task_limit'];
 
         return $this->db->table(ProjectModel::TABLE)->persist($values);
     }
@@ -175,7 +186,7 @@ class ProjectDuplicationModel extends Base
      * @param  integer $owner_id
      * @return boolean
      */
-    private function makeOwnerManager($dst_project_id, $owner_id)
+    private function makeOwnerManager($dst_project_id, $owner_id): bool
     {
         if ($owner_id > 0) {
             $this->projectUserRoleModel->removeUser($dst_project_id, $owner_id);

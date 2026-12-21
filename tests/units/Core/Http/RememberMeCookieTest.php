@@ -4,9 +4,9 @@ namespace Kanboard\Core\Http;
 
 use KanboardTests\units\Core\Http\RememberMeCookieTest;
 
-function setcookie($name, $value = "", $expire = 0, $path = "", $domain = "", $secure = false, $httponly = false)
+function setcookie($name, $value = "", array $options = [])
 {
-    return RememberMeCookieTest::$functions->setcookie($name, $value, $expire, $path, $domain, $secure, $httponly);
+    return RememberMeCookieTest::$functions->setcookie($name, $value, $options);
 }
 
 namespace KanboardTests\units\Core\Http;
@@ -17,7 +17,7 @@ use KanboardTests\units\Base;
 
 class RememberMeFunctionsProxy
 {
-    public function setcookie($name, $value = "", $expire = 0, $path = "", $domain = "", $secure = false, $httponly = false)
+    public function setcookie($name, $value = "", array $options = [])
     {
     }
 }
@@ -33,9 +33,9 @@ class RememberMeCookieTest extends Base
 
         self::$functions = $this
             ->getMockBuilder(RememberMeFunctionsProxy::class)
-            ->onlyMethods(array(
+            ->onlyMethods([
                 'setcookie',
-            ))
+            ])
             ->getMock();
     }
 
@@ -45,30 +45,30 @@ class RememberMeCookieTest extends Base
         self::$functions = null;
     }
 
-    public function testEncode()
+    public function testEncode(): void
     {
         $cookie = new RememberMeCookie($this->container);
         $this->assertEquals('a|b', $cookie->encode('a', 'b'));
     }
 
-    public function testDecode()
+    public function testDecode(): void
     {
         $cookie = new RememberMeCookie($this->container);
-        $this->assertEquals(array('token' => 'a', 'sequence' => 'b'), $cookie->decode('a|b'));
+        $this->assertEquals(['token' => 'a', 'sequence' => 'b'], $cookie->decode('a|b'));
     }
 
-    public function testHasCookie()
+    public function testHasCookie(): void
     {
-        $this->container['request'] = new Request($this->container, array(), array(), array(), array(), array());
+        $this->container['request'] = new Request($this->container, [], [], [], [], []);
 
         $cookie = new RememberMeCookie($this->container);
         $this->assertFalse($cookie->hasCookie());
 
-        $this->container['request'] = new Request($this->container, array(), array(), array(), array(), array(RememberMeCookie::COOKIE_NAME => 'miam'));
+        $this->container['request'] = new Request($this->container, [], [], [], [], [RememberMeCookie::COOKIE_NAME => 'miam']);
         $this->assertTrue($cookie->hasCookie());
     }
 
-    public function testWrite()
+    public function testWrite(): void
     {
         self::$functions
             ->expects($this->once())
@@ -76,11 +76,14 @@ class RememberMeCookieTest extends Base
             ->with(
                 RememberMeCookie::COOKIE_NAME,
                 'myToken|mySequence',
-                1234,
-                '',
-                '',
-                false,
-                true
+                [
+                    'expires' => 1234,
+                    'path' => '',
+                    'domain' => '',
+                    'secure' => false,
+                    'httponly' => true,
+                    'samesite' => 'Lax',
+                ]
             )
             ->willReturn(true);
 
@@ -88,19 +91,19 @@ class RememberMeCookieTest extends Base
         $this->assertTrue($cookie->write('myToken', 'mySequence', 1234));
     }
 
-    public function testRead()
+    public function testRead(): void
     {
-        $this->container['request'] = new Request($this->container, array(), array(), array(), array(), array());
+        $this->container['request'] = new Request($this->container, [], [], [], [], []);
 
         $cookie = new RememberMeCookie($this->container);
         $this->assertFalse($cookie->read());
 
-        $this->container['request'] = new Request($this->container, array(), array(), array(), array(), array(RememberMeCookie::COOKIE_NAME => 'T|S'));
+        $this->container['request'] = new Request($this->container, [], [], [], [], [RememberMeCookie::COOKIE_NAME => 'T|S']);
 
-        $this->assertEquals(array('token' => 'T', 'sequence' => 'S'), $cookie->read());
+        $this->assertEquals(['token' => 'T', 'sequence' => 'S'], $cookie->read());
     }
 
-    public function testRemove()
+    public function testRemove(): void
     {
         self::$functions
             ->expects($this->once())
@@ -108,11 +111,14 @@ class RememberMeCookieTest extends Base
             ->with(
                 RememberMeCookie::COOKIE_NAME,
                 '',
-                time() - 3600,
-                '',
-                '',
-                false,
-                true
+                [
+                    'expires' => time() - 3600,
+                    'path' => '',
+                    'domain' => '',
+                    'secure' => false,
+                    'httponly' => true,
+                    'samesite' => 'Lax',
+                ]
             )
             ->willReturn(true);
 

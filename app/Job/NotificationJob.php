@@ -15,20 +15,18 @@ class NotificationJob extends BaseJob
     /**
      * Set job parameters
      *
-     * @param GenericEvent $event
      * @param string       $eventName
      * @return $this
      */
     public function withParams(GenericEvent $event, $eventName)
     {
-        $this->jobParams = array($event->getAll(), $eventName);
+        $this->jobParams = [$event->getAll(), $eventName];
         return $this;
     }
 
     /**
      * Execute job
      *
-     * @param array  $eventData
      * @param string $eventName
      */
     public function execute(array $eventData, $eventName)

@@ -55,33 +55,31 @@ class SubtaskStatusController extends BaseController
             $this->subtaskTimeTrackingModel->updateTaskTimeTracking($task['id']);
         }
 
-        $this->response->html($this->template->render('subtask/timer', array(
+        $this->response->html($this->template->render('subtask/timer', [
             'task'    => $task,
             'subtask' => $this->subtaskModel->getByIdWithDetails($subtask['id']),
-        )));
+        ]));
     }
 
     /**
      * Render table
      *
      * @access protected
-     * @param  array  $task
      * @return string
      */
     protected function renderTable(array $task)
     {
-        return $this->template->render('subtask/table', array(
+        return $this->template->render('subtask/table', [
             'task'     => $task,
             'subtasks' => $this->subtaskModel->getAll($task['id']),
             'editable' => true,
-        ));
+        ]);
     }
 
     /**
      * Render task list rows
      *
      * @access protected
-     * @param  array  $task
      * @return string
      */
     protected function renderRows(array $task)
@@ -89,14 +87,14 @@ class SubtaskStatusController extends BaseController
         $userId = $this->request->getIntegerParam('user_id');
 
         if ($userId > 0) {
-            $task['subtasks'] = $this->subtaskModel->getAllByTaskIdsAndAssignee(array($task['id']), $userId);
+            $task['subtasks'] = $this->subtaskModel->getAllByTaskIdsAndAssignee([$task['id']], $userId);
         } else {
             $task['subtasks'] = $this->subtaskModel->getAll($task['id']);
         }
 
-        return $this->template->render('task_list/task_subtasks', array(
+        return $this->template->render('task_list/task_subtasks', [
             'task'    => $task,
             'user_id' => $userId,
-        ));
+        ]);
     }
 }

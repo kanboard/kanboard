@@ -14,9 +14,9 @@ use Kanboard\Core\Csv;
 class Response extends Base
 {
     private $httpStatusCode = 200;
-    private $httpHeaders = array();
+    private array $httpHeaders = [];
     private $httpBody = '';
-    private $responseSent = false;
+    private bool $responseSent = false;
 
     /**
      * Return true if the response have been sent to the user agent
@@ -86,10 +86,9 @@ class Response extends Base
      * Set header Content-Security-Policy
      *
      * @access public
-     * @param  array  $policies
      * @return $this
      */
-    public function withContentSecurityPolicy(array $policies = array())
+    public function withContentSecurityPolicy(array $policies = [])
     {
         $values = '';
 
@@ -402,7 +401,6 @@ class Response extends Base
      * @access public
      * @param  string  $data
      * @param  integer $statusCode
-     * @param  string  $fileName
      */
     public function pdf($data, int $statusCode = 200, string $fileName = "")
     {

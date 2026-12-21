@@ -9,12 +9,12 @@ use Kanboard\Model\TaskCreationModel;
 
 class ColumnModelTest extends Base
 {
-    public function testGetColumn()
+    public function testGetColumn(): void
     {
         $projectModel = new ProjectModel($this->container);
         $columnModel = new ColumnModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'UnitTest')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'UnitTest']));
 
         $column = $columnModel->getById(3);
         $this->assertNotEmpty($column);
@@ -24,57 +24,57 @@ class ColumnModelTest extends Base
         $this->assertEmpty($column);
     }
 
-    public function testGetFirstColumnId()
+    public function testGetFirstColumnId(): void
     {
         $projectModel = new ProjectModel($this->container);
         $columnModel = new ColumnModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'UnitTest')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'UnitTest']));
         $this->assertEquals(1, $columnModel->getFirstColumnId(1));
     }
 
-    public function testGetLastColumnId()
+    public function testGetLastColumnId(): void
     {
         $projectModel = new ProjectModel($this->container);
         $columnModel = new ColumnModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'UnitTest')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'UnitTest']));
         $this->assertEquals(4, $columnModel->getLastColumnId(1));
     }
 
-    public function testGetLastColumnPosition()
+    public function testGetLastColumnPosition(): void
     {
         $projectModel = new ProjectModel($this->container);
         $columnModel = new ColumnModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'UnitTest')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'UnitTest']));
         $this->assertEquals(4, $columnModel->getLastColumnPosition(1));
     }
 
-    public function testGetColumnIdByTitle()
+    public function testGetColumnIdByTitle(): void
     {
         $projectModel = new ProjectModel($this->container);
         $columnModel = new ColumnModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'UnitTest')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'UnitTest']));
         $this->assertEquals(2, $columnModel->getColumnIdByTitle(1, 'Ready'));
     }
 
-    public function testGetTitleByColumnId()
+    public function testGetTitleByColumnId(): void
     {
         $projectModel = new ProjectModel($this->container);
         $columnModel = new ColumnModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'UnitTest')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'UnitTest']));
         $this->assertEquals('Work in progress', $columnModel->getColumnTitleById(3));
     }
 
-    public function testGetAll()
+    public function testGetAll(): void
     {
         $projectModel = new ProjectModel($this->container);
         $columnModel = new ColumnModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'UnitTest')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'UnitTest']));
 
         $columns = $columnModel->getAll(1);
         $this->assertCount(4, $columns);
@@ -96,15 +96,15 @@ class ColumnModelTest extends Base
         $this->assertEquals('Done', $columns[3]['title']);
     }
 
-    public function testGetAllWithTasksCount()
+    public function testGetAllWithTasksCount(): void
     {
         $projectModel = new ProjectModel($this->container);
         $columnModel = new ColumnModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'UnitTest')));
-        $this->assertEquals(1, $taskCreationModel->create(array('title' => 'UnitTest', 'project_id' => 1, 'column_id' => 1)));
-        $this->assertEquals(2, $taskCreationModel->create(array('title' => 'UnitTest', 'project_id' => 1, 'column_id' => 2, 'is_active' => 0)));
+        $this->assertEquals(1, $projectModel->create(['name' => 'UnitTest']));
+        $this->assertEquals(1, $taskCreationModel->create(['title' => 'UnitTest', 'project_id' => 1, 'column_id' => 1]));
+        $this->assertEquals(2, $taskCreationModel->create(['title' => 'UnitTest', 'project_id' => 1, 'column_id' => 2, 'is_active' => 0]));
 
         $columns = $columnModel->getAllWithTaskCount(1);
         $this->assertCount(4, $columns);
@@ -126,12 +126,12 @@ class ColumnModelTest extends Base
         $this->assertEquals(1, $columns[1]['nb_closed_tasks']);
     }
 
-    public function testGetList()
+    public function testGetList(): void
     {
         $projectModel = new ProjectModel($this->container);
         $columnModel = new ColumnModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'UnitTest')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'UnitTest']));
 
         $columns = $columnModel->getList(1);
         $this->assertCount(4, $columns);
@@ -149,12 +149,12 @@ class ColumnModelTest extends Base
         $this->assertEquals('Done', $columns[4]);
     }
 
-    public function testAddColumn()
+    public function testAddColumn(): void
     {
         $projectModel = new ProjectModel($this->container);
         $columnModel = new ColumnModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'UnitTest')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'UnitTest']));
         $this->assertNotFalse($columnModel->create(1, 'another column'));
         $this->assertNotFalse($columnModel->create(1, 'one more', 3, 'one more description'));
 
@@ -172,12 +172,12 @@ class ColumnModelTest extends Base
         $this->assertEquals('one more description', $columns[5]['description']);
     }
 
-    public function testUpdateColumn()
+    public function testUpdateColumn(): void
     {
         $projectModel = new ProjectModel($this->container);
         $columnModel = new ColumnModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'UnitTest')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'UnitTest']));
 
         $this->assertTrue($columnModel->update(3, 'blah', 5));
         $this->assertTrue($columnModel->update(2, 'boo'));
@@ -193,12 +193,12 @@ class ColumnModelTest extends Base
         $this->assertEquals(0, $column['task_limit']);
     }
 
-    public function testRemoveColumn()
+    public function testRemoveColumn(): void
     {
         $projectModel = new ProjectModel($this->container);
         $columnModel = new ColumnModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'UnitTest')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'UnitTest']));
         $this->assertTrue($columnModel->remove(3));
         $this->assertFalse($columnModel->remove(322));
 
@@ -207,12 +207,12 @@ class ColumnModelTest extends Base
         $this->assertEquals(3, count($columns));
     }
 
-    public function testChangePosition()
+    public function testChangePosition(): void
     {
         $projectModel = new ProjectModel($this->container);
         $columnModel = new ColumnModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'test1')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'test1']));
 
         $columns = $columnModel->getAll(1);
         $this->assertEquals(1, $columns[0]['position']);

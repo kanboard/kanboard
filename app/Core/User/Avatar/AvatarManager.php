@@ -16,13 +16,12 @@ class AvatarManager
      * @access private
      * @var AvatarProviderInterface[]
      */
-    private $providers = array();
+    private array $providers = [];
 
     /**
      * Register a new Avatar provider
      *
      * @access public
-     * @param  AvatarProviderInterface $provider
      * @return $this
      */
     public function register(AvatarProviderInterface $provider)
@@ -45,13 +44,13 @@ class AvatarManager
      */
     public function render($user_id, $username, $name, $email, $avatar_path, $size)
     {
-        $user = array(
+        $user = [
             'id' => $user_id,
             'username' => $username,
             'name' => $name,
             'email' => $email,
             'avatar_path' => $avatar_path,
-        );
+        ];
 
         krsort($this->providers);
 
@@ -77,13 +76,13 @@ class AvatarManager
             ksort($this->providers);
             $provider = current($this->providers);
 
-            $user = array(
+            $user = [
                 'id' => 0,
                 'username' => '',
                 'name' => '?',
                 'email' => '',
                 'avatar_path' => '',
-            );
+            ];
 
             return $provider->render($user, $size);
         }

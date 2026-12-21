@@ -3,7 +3,7 @@
     <?php foreach ($task['subtasks'] as $subtask): ?>
         <div class="task-list-subtask">
             <span class="subtask-cell column-50">
-                <?= $this->subtask->renderToggleStatus($task, $subtask, 'rows', isset($user_id) ? $user_id : 0) ?>
+                <?= $this->subtask->renderToggleStatus($task, $subtask, 'rows', $user_id ?? 0) ?>
             </span>
             <span class="subtask-cell column-20 subtask-assignee">
                 <?php if (! empty($subtask['username'])): ?>
@@ -11,10 +11,10 @@
                 <?php endif ?>
             </span>
             <span class="subtask-cell subtask-time-tracking-cell">
-                <?= $this->render('subtask/timer', array(
+                <?= $this->render('subtask/timer', [
                     'task'    => $task,
                     'subtask' => $subtask,
-                )) ?>
+                ]) ?>
             </span>
         </div>
     <?php endforeach ?>

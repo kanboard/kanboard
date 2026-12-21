@@ -16,7 +16,7 @@ class Query
      * @access protected
      * @var Client
      */
-    protected $client = null;
+    protected $client;
 
     /**
      * Query result
@@ -24,13 +24,12 @@ class Query
      * @access protected
      * @var array
      */
-    protected $entries = array();
+    protected $entries = [];
 
     /**
      * Constructor
      *
      * @access public
-     * @param  Client $client
      */
     public function __construct(Client $client)
     {
@@ -43,7 +42,6 @@ class Query
      * @access public
      * @param  string    $baseDn
      * @param  string    $filter
-     * @param  array     $attributes
      * @param  integer   $limit
      * @return $this
      */

@@ -9,38 +9,38 @@ use Kanboard\Model\ProjectRoleRestrictionModel;
 
 class ProjectRoleRestrictionModelTest extends Base
 {
-    public function testCreation()
+    public function testCreation(): void
     {
         $projectModel = new ProjectModel($this->container);
         $projectRoleModel = new ProjectRoleModel($this->container);
         $projectRoleRestrictionModel = new ProjectRoleRestrictionModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'Test')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'Test']));
         $this->assertEquals(1, $projectRoleModel->create(1, 'my-custom-role'));
         $this->assertEquals(1, $projectRoleRestrictionModel->create(1, 1, ProjectRoleRestrictionModel::RULE_TASK_CREATION));
     }
 
-    public function testRemove()
+    public function testRemove(): void
     {
         $projectModel = new ProjectModel($this->container);
         $projectRoleModel = new ProjectRoleModel($this->container);
         $projectRoleRestrictionModel = new ProjectRoleRestrictionModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'Test')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'Test']));
         $this->assertEquals(1, $projectRoleModel->create(1, 'my-custom-role'));
         $this->assertEquals(1, $projectRoleRestrictionModel->create(1, 1, ProjectRoleRestrictionModel::RULE_TASK_CREATION));
         $this->assertTrue($projectRoleRestrictionModel->remove(1, 1));
         $this->assertFalse($projectRoleRestrictionModel->remove(1, 1));
     }
 
-    public function testRemoveFromAnotherProject()
+    public function testRemoveFromAnotherProject(): void
     {
         $projectModel = new ProjectModel($this->container);
         $projectRoleModel = new ProjectRoleModel($this->container);
         $projectRoleRestrictionModel = new ProjectRoleRestrictionModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'Project A')));
-        $this->assertEquals(2, $projectModel->create(array('name' => 'Project B')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'Project A']));
+        $this->assertEquals(2, $projectModel->create(['name' => 'Project B']));
         $this->assertEquals(1, $projectRoleModel->create(1, 'my-custom-role'));
         $this->assertEquals(1, $projectRoleRestrictionModel->create(1, 1, ProjectRoleRestrictionModel::RULE_TASK_CREATION));
 
@@ -52,13 +52,13 @@ class ProjectRoleRestrictionModelTest extends Base
         $this->assertTrue($projectRoleRestrictionModel->remove(1, 1));
     }
 
-    public function testGetById()
+    public function testGetById(): void
     {
         $projectModel = new ProjectModel($this->container);
         $projectRoleModel = new ProjectRoleModel($this->container);
         $projectRoleRestrictionModel = new ProjectRoleRestrictionModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'Test')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'Test']));
         $this->assertEquals(1, $projectRoleModel->create(1, 'my-custom-role'));
         $this->assertEquals(1, $projectRoleRestrictionModel->create(1, 1, ProjectRoleRestrictionModel::RULE_TASK_CREATION));
 
@@ -68,13 +68,13 @@ class ProjectRoleRestrictionModelTest extends Base
         $this->assertEquals(1, $restriction['restriction_id']);
     }
 
-    public function testGetAll()
+    public function testGetAll(): void
     {
         $projectModel = new ProjectModel($this->container);
         $projectRoleModel = new ProjectRoleModel($this->container);
         $projectRoleRestrictionModel = new ProjectRoleRestrictionModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'Test')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'Test']));
         $this->assertEquals(1, $projectRoleModel->create(1, 'my-custom-role'));
         $this->assertEquals(1, $projectRoleRestrictionModel->create(1, 1, ProjectRoleRestrictionModel::RULE_TASK_CREATION));
 
@@ -86,13 +86,13 @@ class ProjectRoleRestrictionModelTest extends Base
         $this->assertEquals(1, $restrictions[0]['role_id']);
     }
 
-    public function testGetByRole()
+    public function testGetByRole(): void
     {
         $projectModel = new ProjectModel($this->container);
         $projectRoleModel = new ProjectRoleModel($this->container);
         $projectRoleRestrictionModel = new ProjectRoleRestrictionModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'Test')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'Test']));
         $this->assertEquals(1, $projectRoleModel->create(1, 'my-custom-role'));
         $this->assertEquals(1, $projectRoleRestrictionModel->create(1, 1, ProjectRoleRestrictionModel::RULE_TASK_CREATION));
 
@@ -105,7 +105,7 @@ class ProjectRoleRestrictionModelTest extends Base
         $this->assertEquals('my-custom-role', $restrictions[0]['role']);
     }
 
-    public function testGetRules()
+    public function testGetRules(): void
     {
         $projectRoleRestrictionModel = new ProjectRoleRestrictionModel($this->container);
         $rules = $projectRoleRestrictionModel->getRules();

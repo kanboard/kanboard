@@ -7,25 +7,25 @@ use Kanboard\ExternalLink\WebLinkProvider;
 
 class WebLinkProviderTest extends Base
 {
-    public function testGetName()
+    public function testGetName(): void
     {
         $webLinkProvider = new WebLinkProvider($this->container);
         $this->assertEquals('Web Link', $webLinkProvider->getName());
     }
 
-    public function testGetType()
+    public function testGetType(): void
     {
         $webLinkProvider = new WebLinkProvider($this->container);
         $this->assertEquals('weblink', $webLinkProvider->getType());
     }
 
-    public function testGetDependencies()
+    public function testGetDependencies(): void
     {
         $webLinkProvider = new WebLinkProvider($this->container);
-        $this->assertEquals(array('related' => 'Related'), $webLinkProvider->getDependencies());
+        $this->assertEquals(['related' => 'Related'], $webLinkProvider->getDependencies());
     }
 
-    public function testMatch()
+    public function testMatch(): void
     {
         $webLinkProvider = new WebLinkProvider($this->container);
 
@@ -45,7 +45,7 @@ class WebLinkProviderTest extends Base
         $this->assertFalse($webLinkProvider->match());
     }
 
-    public function testGetLink()
+    public function testGetLink(): void
     {
         $webLinkProvider = new WebLinkProvider($this->container);
         $this->assertInstanceOf('\Kanboard\ExternalLink\WebLink', $webLinkProvider->getLink());

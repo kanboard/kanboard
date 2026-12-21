@@ -17,18 +17,18 @@ class TaskFileModelTest extends Base
         $this->container['objectStorage'] = $this
             ->getMockBuilder('\Kanboard\Core\ObjectStorage\FileStorage')
             ->setConstructorArgs([sys_get_temp_dir()])
-            ->onlyMethods(array('put', 'moveFile', 'remove', 'moveUploadedFile'))
+            ->onlyMethods(['put', 'moveFile', 'remove', 'moveUploadedFile'])
             ->getMock();
     }
 
-    public function testCreation()
+    public function testCreation(): void
     {
         $projectModel = new ProjectModel($this->container);
         $fileModel = new TaskFileModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'test')));
-        $this->assertEquals(1, $taskCreationModel->create(array('project_id' => 1, 'title' => 'test')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'test']));
+        $this->assertEquals(1, $taskCreationModel->create(['project_id' => 1, 'title' => 'test']));
 
         $this->assertEquals(1, $fileModel->create(1, 'test', '/tmp/foo', 10));
 
@@ -49,14 +49,14 @@ class TaskFileModelTest extends Base
         $this->assertEquals(1, $file['is_image']);
     }
 
-    public function testCreationWithFileNameTooLong()
+    public function testCreationWithFileNameTooLong(): void
     {
         $projectModel = new ProjectModel($this->container);
         $fileModel = new TaskFileModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'test')));
-        $this->assertEquals(1, $taskCreationModel->create(array('project_id' => 1, 'title' => 'test')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'test']));
+        $this->assertEquals(1, $taskCreationModel->create(['project_id' => 1, 'title' => 'test']));
 
         $this->assertNotFalse($fileModel->create(1, 'test', '/tmp/foo', 10));
         $this->assertNotFalse($fileModel->create(1, str_repeat('a', 1000), '/tmp/foo', 10));
@@ -69,16 +69,16 @@ class TaskFileModelTest extends Base
         $this->assertEquals('test', $files[1]['name']);
     }
 
-    public function testCreationWithSessionOpen()
+    public function testCreationWithSessionOpen(): void
     {
-        $_SESSION['user'] = array('id' => 1);
+        $_SESSION['user'] = ['id' => 1];
 
         $projectModel = new ProjectModel($this->container);
         $fileModel = new TaskFileModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'test')));
-        $this->assertEquals(1, $taskCreationModel->create(array('project_id' => 1, 'title' => 'test')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'test']));
+        $this->assertEquals(1, $taskCreationModel->create(['project_id' => 1, 'title' => 'test']));
         $this->assertEquals(1, $fileModel->create(1, 'test', '/tmp/foo', 10));
 
         $file = $fileModel->getById(1);
@@ -86,14 +86,14 @@ class TaskFileModelTest extends Base
         $this->assertEquals(1, $file['user_id']);
     }
 
-    public function testGetAll()
+    public function testGetAll(): void
     {
         $projectModel = new ProjectModel($this->container);
         $fileModel = new TaskFileModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'test')));
-        $this->assertEquals(1, $taskCreationModel->create(array('project_id' => 1, 'title' => 'test')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'test']));
+        $this->assertEquals(1, $taskCreationModel->create(['project_id' => 1, 'title' => 'test']));
 
         $this->assertEquals(1, $fileModel->create(1, 'B.pdf', '/tmp/foo', 10));
         $this->assertEquals(2, $fileModel->create(1, 'A.png', '/tmp/foo', 10));
@@ -121,7 +121,7 @@ class TaskFileModelTest extends Base
         $this->assertEquals('D.doc', $fileModeliles[1]['name']);
     }
 
-    public function testIsImage()
+    public function testIsImage(): void
     {
         $fileModel = new TaskFileModel($this->container);
 
@@ -136,13 +136,13 @@ class TaskFileModelTest extends Base
         $this->assertFalse($fileModel->isImage('test.pdf'));
     }
 
-    public function testGetThumbnailPath()
+    public function testGetThumbnailPath(): void
     {
         $fileModel = new TaskFileModel($this->container);
         $this->assertEquals('thumbnails'.DIRECTORY_SEPARATOR.'test', $fileModel->getThumbnailPath('test'));
     }
 
-    public function testGeneratePath()
+    public function testGeneratePath(): void
     {
         $fileModel = new TaskFileModel($this->container);
 
@@ -150,38 +150,38 @@ class TaskFileModelTest extends Base
         $this->assertNotEquals($fileModel->generatePath(34, 'test1.png'), $fileModel->generatePath(34, 'test2.png'));
     }
 
-    public function testUploadFiles()
+    public function testUploadFiles(): void
     {
         $fileModel = $this
             ->getMockBuilder('\Kanboard\Model\TaskFileModel')
-            ->setConstructorArgs(array($this->container))
-            ->onlyMethods(array('generateThumbnailFromFile'))
+            ->setConstructorArgs([$this->container])
+            ->onlyMethods(['generateThumbnailFromFile'])
             ->getMock();
 
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'test')));
-        $this->assertEquals(1, $taskCreationModel->create(array('project_id' => 1, 'title' => 'test')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'test']));
+        $this->assertEquals(1, $taskCreationModel->create(['project_id' => 1, 'title' => 'test']));
 
-        $files = array(
-            'name' => array(
+        $files = [
+            'name' => [
                 'file1.png',
                 'file2.doc',
-            ),
-            'tmp_name' => array(
+            ],
+            'tmp_name' => [
                 '/tmp/phpYzdqkD',
                 '/tmp/phpeEwEWG',
-            ),
-            'error' => array(
+            ],
+            'error' => [
                 UPLOAD_ERR_OK,
                 UPLOAD_ERR_OK,
-            ),
-            'size' => array(
+            ],
+            'size' => [
                 123,
                 456,
-            ),
-        );
+            ],
+        ];
 
         $fileModel
             ->expects($this->once())
@@ -190,7 +190,7 @@ class TaskFileModelTest extends Base
         $this->container['objectStorage']
             ->expects($this->exactly(2))
             ->method('moveUploadedFile')
-            ->willReturnCallback(function ($path) {
+            ->willReturnCallback(function ($path): void {
                 static $calls = 0;
                 $calls++;
                 $expected = $calls === 1 ? '/tmp/phpYzdqkD' : '/tmp/phpeEwEWG';
@@ -219,57 +219,57 @@ class TaskFileModelTest extends Base
         $this->assertEqualsWithDelta(time(), $files[1]['date'], 2, '');
     }
 
-    public function testUploadFilesWithEmptyFiles()
+    public function testUploadFilesWithEmptyFiles(): void
     {
         $fileModel = new TaskFileModel($this->container);
-        $this->assertFalse($fileModel->uploadFiles(1, array()));
+        $this->assertFalse($fileModel->uploadFiles(1, []));
     }
 
-    public function testUploadFilesWithUploadError()
+    public function testUploadFilesWithUploadError(): void
     {
-        $files = array(
-            'name' => array(
+        $files = [
+            'name' => [
                 'file1.png',
                 'file2.doc',
-            ),
-            'tmp_name' => array(
+            ],
+            'tmp_name' => [
                 '',
                 '/tmp/phpeEwEWG',
-            ),
-            'error' => array(
+            ],
+            'error' => [
                 UPLOAD_ERR_CANT_WRITE,
                 UPLOAD_ERR_OK,
-            ),
-            'size' => array(
+            ],
+            'size' => [
                 123,
                 456,
-            ),
-        );
+            ],
+        ];
 
         $fileModel = new TaskFileModel($this->container);
         $this->assertFalse($fileModel->uploadFiles(1, $files));
     }
 
-    public function testUploadFilesWithObjectStorageError()
+    public function testUploadFilesWithObjectStorageError(): void
     {
-        $files = array(
-            'name' => array(
+        $files = [
+            'name' => [
                 'file1.csv',
                 'file2.doc',
-            ),
-            'tmp_name' => array(
+            ],
+            'tmp_name' => [
                 '/tmp/phpYzdqkD',
                 '/tmp/phpeEwEWG',
-            ),
-            'error' => array(
+            ],
+            'error' => [
                 UPLOAD_ERR_OK,
                 UPLOAD_ERR_OK,
-            ),
-            'size' => array(
+            ],
+            'size' => [
                 123,
                 456,
-            ),
-        );
+            ],
+        ];
 
         $this->container['objectStorage']
             ->expects($this->once())
@@ -281,20 +281,20 @@ class TaskFileModelTest extends Base
         $this->assertFalse($fileModel->uploadFiles(1, $files));
     }
 
-    public function testUploadFileContent()
+    public function testUploadFileContent(): void
     {
         $fileModel = $this
             ->getMockBuilder('\Kanboard\Model\TaskFileModel')
-            ->setConstructorArgs(array($this->container))
-            ->onlyMethods(array('generateThumbnailFromFile'))
+            ->setConstructorArgs([$this->container])
+            ->onlyMethods(['generateThumbnailFromFile'])
             ->getMock();
 
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
         $data = 'test';
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'test')));
-        $this->assertEquals(1, $taskCreationModel->create(array('project_id' => 1, 'title' => 'test')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'test']));
+        $this->assertEquals(1, $taskCreationModel->create(['project_id' => 1, 'title' => 'test']));
 
         $this->container['objectStorage']
             ->expects($this->once())
@@ -315,20 +315,20 @@ class TaskFileModelTest extends Base
         $this->assertEqualsWithDelta(time(), $files[0]['date'], 2, '');
     }
 
-    public function testUploadFileContentWithObjectStorageError()
+    public function testUploadFileContentWithObjectStorageError(): void
     {
         $fileModel = $this
             ->getMockBuilder('\Kanboard\Model\TaskFileModel')
-            ->setConstructorArgs(array($this->container))
-            ->onlyMethods(array('generateThumbnailFromFile'))
+            ->setConstructorArgs([$this->container])
+            ->onlyMethods(['generateThumbnailFromFile'])
             ->getMock();
 
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
         $data = 'test';
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'test')));
-        $this->assertEquals(1, $taskCreationModel->create(array('project_id' => 1, 'title' => 'test')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'test']));
+        $this->assertEquals(1, $taskCreationModel->create(['project_id' => 1, 'title' => 'test']));
 
         $this->container['objectStorage']
             ->expects($this->once())
@@ -339,20 +339,20 @@ class TaskFileModelTest extends Base
         $this->assertFalse($fileModel->uploadContent(1, 'test.doc', base64_encode($data)));
     }
 
-    public function testUploadScreenshot()
+    public function testUploadScreenshot(): void
     {
         $fileModel = $this
             ->getMockBuilder('\Kanboard\Model\TaskFileModel')
-            ->setConstructorArgs(array($this->container))
-            ->onlyMethods(array('generateThumbnailFromData'))
+            ->setConstructorArgs([$this->container])
+            ->onlyMethods(['generateThumbnailFromData'])
             ->getMock();
 
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
         $data = 'test';
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'test')));
-        $this->assertEquals(1, $taskCreationModel->create(array('project_id' => 1, 'title' => 'test')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'test']));
+        $this->assertEquals(1, $taskCreationModel->create(['project_id' => 1, 'title' => 'test']));
 
         $fileModel
             ->expects($this->once())
@@ -376,14 +376,14 @@ class TaskFileModelTest extends Base
         $this->assertEquals(4, $files[0]['size']);
     }
 
-    public function testRemove()
+    public function testRemove(): void
     {
         $fileModel = new TaskFileModel($this->container);
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'test')));
-        $this->assertEquals(1, $taskCreationModel->create(array('project_id' => 1, 'title' => 'test')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'test']));
+        $this->assertEquals(1, $taskCreationModel->create(['project_id' => 1, 'title' => 'test']));
         $this->assertEquals(1, $fileModel->create(1, 'test', 'tmp/foo', 10));
 
         $this->container['objectStorage']
@@ -394,14 +394,14 @@ class TaskFileModelTest extends Base
         $this->assertTrue($fileModel->remove(1));
     }
 
-    public function testRemoveWithObjectStorageError()
+    public function testRemoveWithObjectStorageError(): void
     {
         $fileModel = new TaskFileModel($this->container);
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'test')));
-        $this->assertEquals(1, $taskCreationModel->create(array('project_id' => 1, 'title' => 'test')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'test']));
+        $this->assertEquals(1, $taskCreationModel->create(['project_id' => 1, 'title' => 'test']));
         $this->assertEquals(1, $fileModel->create(1, 'test', 'tmp/foo', 10));
 
         $this->container['objectStorage']
@@ -413,20 +413,20 @@ class TaskFileModelTest extends Base
         $this->assertFalse($fileModel->remove(1));
     }
 
-    public function testRemoveImage()
+    public function testRemoveImage(): void
     {
         $fileModel = new TaskFileModel($this->container);
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'test')));
-        $this->assertEquals(1, $taskCreationModel->create(array('project_id' => 1, 'title' => 'test')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'test']));
+        $this->assertEquals(1, $taskCreationModel->create(['project_id' => 1, 'title' => 'test']));
         $this->assertEquals(1, $fileModel->create(1, 'image.gif', 'tmp/image.gif', 10));
 
         $this->container['objectStorage']
             ->expects($this->exactly(2))
             ->method('remove')
-            ->willReturnCallback(function ($path) {
+            ->willReturnCallback(function ($path): void {
                 static $calls = 0;
                 $calls++;
                 $expected = $calls === 1 ? 'tmp/image.gif' : 'thumbnails'.DIRECTORY_SEPARATOR.'tmp/image.gif';
@@ -436,14 +436,14 @@ class TaskFileModelTest extends Base
         $this->assertTrue($fileModel->remove(1));
     }
 
-    public function testRemoveAll()
+    public function testRemoveAll(): void
     {
         $fileModel = new TaskFileModel($this->container);
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'test')));
-        $this->assertEquals(1, $taskCreationModel->create(array('project_id' => 1, 'title' => 'test')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'test']));
+        $this->assertEquals(1, $taskCreationModel->create(['project_id' => 1, 'title' => 'test']));
         $this->assertEquals(1, $fileModel->create(1, 'test', 'tmp/foo', 10));
         $this->assertEquals(2, $fileModel->create(1, 'test', 'tmp/foo', 10));
 
@@ -455,14 +455,14 @@ class TaskFileModelTest extends Base
         $this->assertTrue($fileModel->removeAll(1));
     }
 
-    public function testGetProjectId()
+    public function testGetProjectId(): void
     {
         $projectModel = new ProjectModel($this->container);
         $fileModel = new TaskFileModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'test')));
-        $this->assertEquals(1, $taskCreationModel->create(array('project_id' => 1, 'title' => 'test')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'test']));
+        $this->assertEquals(1, $taskCreationModel->create(['project_id' => 1, 'title' => 'test']));
         $this->assertEquals(1, $fileModel->create(1, 'test', '/tmp/foobar', 10));
         $this->assertEquals(1, $fileModel->getProjectId(1));
         $this->assertEquals(0, $fileModel->getProjectId(2));

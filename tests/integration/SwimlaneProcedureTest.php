@@ -7,7 +7,7 @@ class SwimlaneProcedureTest extends BaseProcedureTest
     protected $projectName = 'My project to test swimlanes';
     private $swimlaneId = 0;
 
-    public function testAll()
+    public function testAll(): void
     {
         $this->assertCreateTeamProject();
         $this->assertAddSwimlane();
@@ -21,21 +21,21 @@ class SwimlaneProcedureTest extends BaseProcedureTest
         $this->assertChangePosition();
     }
 
-    public function assertAddSwimlane()
+    public function assertAddSwimlane(): void
     {
         $this->swimlaneId = $this->app->addSwimlane($this->projectId, 'Swimlane 1');
         $this->assertNotFalse($this->swimlaneId);
         $this->assertNotFalse($this->app->addSwimlane($this->projectId, 'Swimlane 2'));
     }
 
-    public function assertGetSwimlane()
+    public function assertGetSwimlane(): void
     {
         $swimlane = $this->app->getSwimlane($this->swimlaneId);
         $this->assertIsArray($swimlane);
         $this->assertEquals('Swimlane 1', $swimlane['name']);
     }
 
-    public function assertUpdateSwimlane()
+    public function assertUpdateSwimlane(): void
     {
         $this->assertTrue($this->app->updateSwimlane($this->projectId, $this->swimlaneId, 'Another swimlane'));
 
@@ -43,7 +43,7 @@ class SwimlaneProcedureTest extends BaseProcedureTest
         $this->assertEquals('Another swimlane', $swimlane['name']);
     }
 
-    public function assertDisableSwimlane()
+    public function assertDisableSwimlane(): void
     {
         $this->assertTrue($this->app->disableSwimlane($this->projectId, $this->swimlaneId));
 
@@ -51,7 +51,7 @@ class SwimlaneProcedureTest extends BaseProcedureTest
         $this->assertEquals(0, $swimlane['is_active']);
     }
 
-    public function assertEnableSwimlane()
+    public function assertEnableSwimlane(): void
     {
         $this->assertTrue($this->app->enableSwimlane($this->projectId, $this->swimlaneId));
 
@@ -59,7 +59,7 @@ class SwimlaneProcedureTest extends BaseProcedureTest
         $this->assertEquals(1, $swimlane['is_active']);
     }
 
-    public function assertGetAllSwimlanes()
+    public function assertGetAllSwimlanes(): void
     {
         $swimlanes = $this->app->getAllSwimlanes($this->projectId);
         $this->assertCount(3, $swimlanes);
@@ -68,7 +68,7 @@ class SwimlaneProcedureTest extends BaseProcedureTest
         $this->assertEquals('Another swimlane', $swimlanes[2]['name']);
     }
 
-    public function assertGetActiveSwimlane()
+    public function assertGetActiveSwimlane(): void
     {
         $this->assertTrue($this->app->disableSwimlane($this->projectId, $this->swimlaneId));
 
@@ -78,12 +78,12 @@ class SwimlaneProcedureTest extends BaseProcedureTest
         $this->assertEquals('Swimlane 2', $swimlanes[1]['name']);
     }
 
-    public function assertRemoveSwimlane()
+    public function assertRemoveSwimlane(): void
     {
         $this->assertTrue($this->app->removeSwimlane($this->projectId, $this->swimlaneId));
     }
 
-    public function assertChangePosition()
+    public function assertChangePosition(): void
     {
         $swimlaneId1 = $this->app->addSwimlane($this->projectId, 'Swimlane A');
         $this->assertNotFalse($this->app->addSwimlane($this->projectId, 'Swimlane B'));
@@ -94,17 +94,17 @@ class SwimlaneProcedureTest extends BaseProcedureTest
         $this->assertTrue($this->app->changeSwimlanePosition($this->projectId, $swimlaneId1, 3));
     }
 
-    public function testUpdateSwimlaneCannotModifySwimlaneFromAnotherProjectWithForgedProjectId()
+    public function testUpdateSwimlaneCannotModifySwimlaneFromAnotherProjectWithForgedProjectId(): void
     {
-        $projectIdA = $this->manager->createProject(array(
+        $projectIdA = $this->manager->createProject([
             'name' => 'Project A',
             'owner_id' => $this->managerUserId,
-        ));
+        ]);
 
-        $projectIdB = $this->manager->createProject(array(
+        $projectIdB = $this->manager->createProject([
             'name' => 'Project B',
             'owner_id' => $this->managerUserId,
-        ));
+        ]);
 
         $this->assertNotFalse($projectIdA);
         $this->assertNotFalse($projectIdB);
@@ -119,17 +119,17 @@ class SwimlaneProcedureTest extends BaseProcedureTest
         $this->assertEquals('Project B swimlane', $swimlane['name']);
     }
 
-    public function testRemoveSwimlaneCannotRemoveSwimlaneFromAnotherProjectWithForgedProjectId()
+    public function testRemoveSwimlaneCannotRemoveSwimlaneFromAnotherProjectWithForgedProjectId(): void
     {
-        $projectIdA = $this->manager->createProject(array(
+        $projectIdA = $this->manager->createProject([
             'name' => 'Project A',
             'owner_id' => $this->managerUserId,
-        ));
+        ]);
 
-        $projectIdB = $this->manager->createProject(array(
+        $projectIdB = $this->manager->createProject([
             'name' => 'Project B',
             'owner_id' => $this->managerUserId,
-        ));
+        ]);
 
         $this->assertNotFalse($projectIdA);
         $this->assertNotFalse($projectIdB);
@@ -142,17 +142,17 @@ class SwimlaneProcedureTest extends BaseProcedureTest
         $this->assertNotEmpty($this->manager->getSwimlaneById($swimlaneIdB));
     }
 
-    public function testChangeSwimlanePositionCannotModifySwimlaneFromAnotherProjectWithForgedProjectId()
+    public function testChangeSwimlanePositionCannotModifySwimlaneFromAnotherProjectWithForgedProjectId(): void
     {
-        $projectIdA = $this->manager->createProject(array(
+        $projectIdA = $this->manager->createProject([
             'name' => 'Project A',
             'owner_id' => $this->managerUserId,
-        ));
+        ]);
 
-        $projectIdB = $this->manager->createProject(array(
+        $projectIdB = $this->manager->createProject([
             'name' => 'Project B',
             'owner_id' => $this->managerUserId,
-        ));
+        ]);
 
         $this->assertNotFalse($projectIdA);
         $this->assertNotFalse($projectIdB);

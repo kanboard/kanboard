@@ -14,20 +14,18 @@ class ProjectEditController extends BaseController
      * Edit project
      *
      * @access public
-     * @param array $values
-     * @param array $errors
      */
-    public function show(array $values = array(), array $errors = array())
+    public function show(array $values = [], array $errors = [])
     {
         $project = $this->getProject();
 
-        $this->response->html($this->helper->layout->project('project_edit/show', array(
+        $this->response->html($this->helper->layout->project('project_edit/show', [
             'owners' => $this->projectUserRoleModel->getAssignableUsersList($project['id'], true),
             'values' => empty($values) ? $project : $values,
             'errors' => $errors,
             'project' => $project,
             'title' => t('Edit project')
-        )));
+        ]));
     }
 
     /**
@@ -37,6 +35,8 @@ class ProjectEditController extends BaseController
      */
     public function update()
     {
+        $this->checkCSRFForm();
+
         $project = $this->getProject();
         $values = $this->request->getValues();
 
@@ -46,7 +46,7 @@ class ProjectEditController extends BaseController
         if ($valid) {
             if ($this->projectModel->update($values)) {
                 $this->flash->success(t('Project updated successfully.'));
-                return $this->response->redirect($this->helper->url->to('ProjectEditController', 'show', array('project_id' => $project['id'])), true);
+                return $this->response->redirect($this->helper->url->to('ProjectEditController', 'show', ['project_id' => $project['id']]), true);
             } else {
                 $this->flash->failure(t('Unable to update this project.'));
             }
@@ -59,8 +59,6 @@ class ProjectEditController extends BaseController
      * Prepare form values
      *
      * @access private
-     * @param  array  $project
-     * @param  array  $values
      * @return array
      */
     private function prepareValues(array $project, array $values)
@@ -73,7 +71,7 @@ class ProjectEditController extends BaseController
             }
         } elseif ($project['is_private'] == 1 && ! isset($values['is_private'])) {
             if ($this->helper->user->hasProjectAccess('ProjectCreationController', 'create', $project['id'])) {
-                $values += array('is_private' => 0);
+                $values += ['is_private' => 0];
             }
         }
 

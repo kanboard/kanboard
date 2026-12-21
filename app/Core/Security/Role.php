@@ -27,11 +27,11 @@ class Role
      */
     public function getApplicationRoles()
     {
-        return array(
+        return [
             self::APP_ADMIN => t('Administrator'),
             self::APP_MANAGER => t('Manager'),
             self::APP_USER => t('User'),
-        );
+        ];
     }
 
     /**
@@ -42,11 +42,11 @@ class Role
      */
     public function getProjectRoles()
     {
-        return array(
+        return [
             self::PROJECT_MANAGER => t('Project Manager'),
             self::PROJECT_MEMBER => t('Project Member'),
             self::PROJECT_VIEWER => t('Project Viewer'),
-        );
+        ];
     }
 
     /**
@@ -71,6 +71,6 @@ class Role
     public function getRoleName($role)
     {
         $roles = $this->getApplicationRoles() + $this->getProjectRoles();
-        return isset($roles[$role]) ? $roles[$role] : t('Unknown');
+        return $roles[$role] ?? t('Unknown');
     }
 }

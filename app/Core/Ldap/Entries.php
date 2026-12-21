@@ -16,13 +16,12 @@ class Entries
      * @access protected
      * @var array
      */
-    protected $entries = array();
+    protected $entries = [];
 
     /**
      * Constructor
      *
      * @access public
-     * @param  array $entries
      */
     public function __construct(array $entries)
     {
@@ -37,7 +36,7 @@ class Entries
      */
     public function getAll()
     {
-        $entities = array();
+        $entities = [];
 
         if (! isset($this->entries['count'])) {
             return $entities;
@@ -58,6 +57,6 @@ class Entries
      */
     public function getFirstEntry()
     {
-        return new Entry(isset($this->entries[0]) ? $this->entries[0] : array());
+        return new Entry($this->entries[0] ?? []);
     }
 }

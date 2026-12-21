@@ -14,23 +14,23 @@ class OAuth2Test extends Base
 
         $this->container['httpClient'] = $this
             ->getMockBuilder('\Kanboard\Core\Http\Client')
-            ->setConstructorArgs(array($this->container))
-            ->onlyMethods(array('get', 'getJson', 'postJson', 'postJsonAsync', 'postForm', 'postFormAsync'))
+            ->setConstructorArgs([$this->container])
+            ->onlyMethods(['get', 'getJson', 'postJson', 'postJsonAsync', 'postForm', 'postFormAsync'])
             ->getMock();
     }
 
-    public function testAuthUrl()
+    public function testAuthUrl(): void
     {
         $oauth = new OAuth2($this->container);
-        $oauth->createService('A', 'B', 'C', 'D', 'E', array('f', 'g'));
+        $oauth->createService('A', 'B', 'C', 'D', 'E', ['f', 'g']);
         $state = $oauth->getState();
         $this->assertEquals('D?response_type=code&client_id=A&redirect_uri=C&scope=f+g&state='.$state, $oauth->getAuthorizationUrl());
     }
 
-    public function testAuthHeader()
+    public function testAuthHeader(): void
     {
         $oauth = new OAuth2($this->container);
-        $oauth->createService('A', 'B', 'C', 'D', 'E', array('f', 'g'));
+        $oauth->createService('A', 'B', 'C', 'D', 'E', ['f', 'g']);
 
         $oauth->setAccessToken('foobar', 'BeaRer');
         $this->assertEquals('Authorization: Bearer foobar', $oauth->getAuthorizationHeader());
@@ -39,31 +39,31 @@ class OAuth2Test extends Base
         $this->assertEquals('', $oauth->getAuthorizationHeader());
     }
 
-    public function testAccessToken()
+    public function testAccessToken(): void
     {
         $oauth = new OAuth2($this->container);
 
-        $params = array(
+        $params = [
             'code' => 'something',
             'client_id' => 'A',
             'client_secret' => 'B',
             'redirect_uri' => 'C',
             'grant_type' => 'authorization_code',
             'state' => $oauth->getState(),
-        );
+        ];
 
-        $response = json_encode(array(
+        $response = json_encode([
             'token_type' => 'bearer',
             'access_token' => 'plop',
-        ));
+        ]);
 
         $this->container['httpClient']
             ->expects($this->once())
             ->method('postForm')
-            ->with('E', $params, array('Accept: application/json'))
+            ->with('E', $params, ['Accept: application/json'])
             ->willReturn($response);
 
-        $oauth->createService('A', 'B', 'C', 'D', 'E', array('f', 'g'));
+        $oauth->createService('A', 'B', 'C', 'D', 'E', ['f', 'g']);
         $oauth->getAccessToken('something');
     }
 }

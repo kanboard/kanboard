@@ -27,7 +27,7 @@ class TaskEventBuilder extends BaseEventBuilder
      * @access protected
      * @var array
      */
-    protected $task = array();
+    protected $task = [];
 
     /**
      * Extra values
@@ -35,7 +35,7 @@ class TaskEventBuilder extends BaseEventBuilder
      * @access protected
      * @var array
      */
-    protected $values = array();
+    protected $values = [];
 
     /**
      * Changed values
@@ -43,7 +43,7 @@ class TaskEventBuilder extends BaseEventBuilder
      * @access protected
      * @var array
      */
-    protected $changes = array();
+    protected $changes = [];
 
     /**
      * Set TaskId
@@ -60,7 +60,6 @@ class TaskEventBuilder extends BaseEventBuilder
     /**
      * Set task
      *
-     * @param  array $task
      * @return $this
      */
     public function withTask(array $task)
@@ -72,7 +71,6 @@ class TaskEventBuilder extends BaseEventBuilder
     /**
      * Set values
      *
-     * @param  array $values
      * @return $this
      */
     public function withValues(array $values)
@@ -84,7 +82,6 @@ class TaskEventBuilder extends BaseEventBuilder
     /**
      * Set changes
      *
-     * @param  array $changes
      * @return $this
      */
     public function withChanges(array $changes)
@@ -101,7 +98,7 @@ class TaskEventBuilder extends BaseEventBuilder
      */
     public function buildEvent()
     {
-        $eventData = array();
+        $eventData = [];
         $eventData['task_id'] = $this->taskId;
         $eventData['task'] = $this->taskFinderModel->getDetails($this->taskId);
 
@@ -128,7 +125,6 @@ class TaskEventBuilder extends BaseEventBuilder
      * @access public
      * @param  string $author
      * @param  string $eventName
-     * @param  array  $eventData
      * @return string
      */
     public function buildTitleWithAuthor($author, $eventName, array $eventData)
@@ -197,7 +193,6 @@ class TaskEventBuilder extends BaseEventBuilder
      *
      * @access public
      * @param  string $eventName
-     * @param  array  $eventData
      * @return string
      */
     public function buildTitleWithoutAuthor($eventName, array $eventData)

@@ -12,14 +12,14 @@ use Kanboard\Model\TaskModel;
 
 class TaskAssignDueDateOnCreationTest extends Base
 {
-    public function testAction()
+    public function testAction(): void
     {
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
         $taskFinderModel = new TaskFinderModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'test1')));
-        $this->assertEquals(1, $taskCreationModel->create(array('project_id' => 1, 'title' => 'test')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'test1']));
+        $this->assertEquals(1, $taskCreationModel->create(['project_id' => 1, 'title' => 'test']));
 
         $event = TaskEventBuilder::getInstance($this->container)
             ->withTaskId(1)

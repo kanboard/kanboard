@@ -20,7 +20,6 @@ class UserProfile extends Base
      *
      * @access public
      * @param  integer                $userId
-     * @param  UserProviderInterface  $user
      * @return boolean
      */
     public function assign($userId, UserProviderInterface $user)
@@ -43,7 +42,6 @@ class UserProfile extends Base
      * Synchronize user properties with the local database and create the user session
      *
      * @access public
-     * @param  UserProviderInterface $user
      * @return boolean
      */
     public function initialize(UserProviderInterface $user)

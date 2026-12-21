@@ -50,8 +50,6 @@ interface ExternalTaskProviderInterface
      *
      * @throws \Kanboard\Core\ExternalTask\ExternalTaskException
      * @param  string $uri
-     * @param  array  $formValues
-     * @param  array  $formErrors
      * @return bool
      */
     public function save($uri, array $formValues, array &$formErrors);
@@ -87,7 +85,6 @@ interface ExternalTaskProviderInterface
     /**
      * Build external task URI based on import form values
      *
-     * @param  array $formValues
      * @return string
      */
     public function buildTaskUri(array $formValues);

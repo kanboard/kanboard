@@ -17,8 +17,8 @@ class UserSession extends Base
      * Refresh current session if necessary
      *
      * The credentials fingerprint is preserved: an ordinary refresh must never revalidate
-     * a session opened before the password changed. Only the session that changed the
-     * password gets the new fingerprint.
+     * a session opened before the credentials changed. Only the session that changed the
+     * credentials gets the new fingerprint.
      *
      * @access public
      * @param integer $user_id
@@ -31,7 +31,7 @@ class UserSession extends Base
             $this->initialize($this->userModel->getById($user_id));
 
             if (! $renewCredentialsFingerprint) {
-                session_merge('user', array('credentials_fingerprint' => $fingerprint));
+                session_merge('user', ['credentials_fingerprint' => $fingerprint]);
             }
         }
     }
@@ -40,14 +40,13 @@ class UserSession extends Base
      * Update user session
      *
      * @access public
-     * @param  array  $user
      */
     public function initialize(array $user)
     {
-        // Keep a fingerprint of the password to invalidate the session when the credentials change
-        $fingerprint = hash('sha256', isset($user['password']) ? $user['password'] : '');
+        // Keep a fingerprint of the credentials to invalidate the session when they change
+        $fingerprint = $this->userModel->getCredentialsFingerprint($user);
 
-        foreach (array('password', 'is_admin', 'is_project_admin', 'twofactor_secret') as $column) {
+        foreach (['password', 'is_admin', 'is_project_admin', 'twofactor_secret'] as $column) {
             if (isset($user[$column])) {
                 unset($user[$column]);
             }
@@ -55,8 +54,8 @@ class UserSession extends Base
 
         $user['id'] = (int) $user['id'];
         $user['credentials_fingerprint'] = $fingerprint;
-        $user['is_ldap_user'] = isset($user['is_ldap_user']) ? (bool) $user['is_ldap_user'] : false;
-        $user['twofactor_activated'] = isset($user['twofactor_activated']) ? (bool) $user['twofactor_activated'] : false;
+        $user['is_ldap_user'] = isset($user['is_ldap_user']) && (bool) $user['is_ldap_user'];
+        $user['twofactor_activated'] = isset($user['twofactor_activated']) && (bool) $user['twofactor_activated'];
 
         if (session_status() === PHP_SESSION_ACTIVE) {
             // Note: Do not delete the old session to avoid possible race condition and a PHP warning.
@@ -79,7 +78,7 @@ class UserSession extends Base
     public function getCredentialsFingerprint()
     {
         $user = session_get('user');
-        return isset($user['credentials_fingerprint']) ? $user['credentials_fingerprint'] : '';
+        return $user['credentials_fingerprint'] ?? '';
     }
 
     /**

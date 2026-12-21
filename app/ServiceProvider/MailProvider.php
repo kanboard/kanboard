@@ -16,12 +16,10 @@ class MailProvider implements ServiceProviderInterface
 {
     /**
      * Registers services on the given container.
-     *
-     * @param Container $container
      */
     public function register(Container $container)
     {
-        $container['emailClient'] = function ($container) {
+        $container['emailClient'] = function ($container): EmailClient {
             $mailer = new EmailClient($container);
             $mailer->setTransport('smtp', '\Kanboard\Core\Mail\Transport\Smtp');
             $mailer->setTransport('sendmail', '\Kanboard\Core\Mail\Transport\Sendmail');

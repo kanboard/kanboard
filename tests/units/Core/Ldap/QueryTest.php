@@ -46,17 +46,17 @@ class QueryTest extends Base
 
         self::$functions = $this
             ->getMockBuilder(QueryFunctionsProxy::class)
-            ->onlyMethods(array(
+            ->onlyMethods([
                 'ldap_search',
                 'ldap_get_entries',
-            ))
+            ])
             ->getMock();
 
         $this->client = $this
             ->getMockBuilder('\Kanboard\Core\Ldap\Client')
-            ->onlyMethods(array(
+            ->onlyMethods([
                 'getConnection',
-            ))
+            ])
             ->getMock();
     }
 
@@ -66,26 +66,26 @@ class QueryTest extends Base
         self::$functions = null;
     }
 
-    public function testExecuteQuerySuccessfully()
+    public function testExecuteQuerySuccessfully(): void
     {
-        $entries = array(
+        $entries = [
             'count' => 1,
-            0 => array(
+            0 => [
                 'count' => 2,
                 'dn' => 'uid=my_user,ou=People,dc=kanboard,dc=local',
-                'displayname' => array(
+                'displayname' => [
                     'count' => 1,
                     0 => 'My user',
-                ),
-                'mail' => array(
+                ],
+                'mail' => [
                     'count' => 2,
                     0 => 'user1@localhost',
                     1 => 'user2@localhost',
-                ),
+                ],
                 0 => 'displayname',
                 1 => 'mail',
-            )
-        );
+            ]
+        ];
 
         $this->client
             ->method('getConnection')
@@ -98,7 +98,7 @@ class QueryTest extends Base
                 $this->equalTo('my_ldap_resource'),
                 $this->equalTo('ou=People,dc=kanboard,dc=local'),
                 $this->equalTo('uid=my_user'),
-                $this->equalTo(array('displayname'))
+                $this->equalTo(['displayname'])
             )
             ->willReturn('search_resource');
 
@@ -112,7 +112,7 @@ class QueryTest extends Base
             ->willReturn($entries);
 
         $query = new Query($this->client);
-        $query->execute('ou=People,dc=kanboard,dc=local', 'uid=my_user', array('displayname'));
+        $query->execute('ou=People,dc=kanboard,dc=local', 'uid=my_user', ['displayname']);
         $this->assertTrue($query->hasResult());
 
         $this->assertEquals('My user', $query->getEntries()->getFirstEntry()->getFirstValue('displayname'));
@@ -123,7 +123,7 @@ class QueryTest extends Base
         $this->assertEquals('', $query->getEntries()->getFirstEntry()->getFirstValue('missing'));
     }
 
-    public function testExecuteQueryNotFound()
+    public function testExecuteQueryNotFound(): void
     {
         $this->client
             ->method('getConnection')
@@ -136,7 +136,7 @@ class QueryTest extends Base
                 $this->equalTo('my_ldap_resource'),
                 $this->equalTo('ou=People,dc=kanboard,dc=local'),
                 $this->equalTo('uid=my_user'),
-                $this->equalTo(array('displayname'))
+                $this->equalTo(['displayname'])
             )
             ->willReturn('search_resource');
 
@@ -147,14 +147,14 @@ class QueryTest extends Base
                 $this->equalTo('my_ldap_resource'),
                 $this->equalTo('search_resource')
             )
-            ->willReturn(array());
+            ->willReturn([]);
 
         $query = new Query($this->client);
-        $query->execute('ou=People,dc=kanboard,dc=local', 'uid=my_user', array('displayname'));
+        $query->execute('ou=People,dc=kanboard,dc=local', 'uid=my_user', ['displayname']);
         $this->assertFalse($query->hasResult());
     }
 
-    public function testExecuteQueryFailed()
+    public function testExecuteQueryFailed(): void
     {
         $this->client
             ->expects($this->once())
@@ -168,12 +168,12 @@ class QueryTest extends Base
                 $this->equalTo('my_ldap_resource'),
                 $this->equalTo('ou=People,dc=kanboard,dc=local'),
                 $this->equalTo('uid=my_user'),
-                $this->equalTo(array('displayname'))
+                $this->equalTo(['displayname'])
             )
             ->willReturn(false);
 
         $query = new Query($this->client);
-        $query->execute('ou=People,dc=kanboard,dc=local', 'uid=my_user', array('displayname'));
+        $query->execute('ou=People,dc=kanboard,dc=local', 'uid=my_user', ['displayname']);
         $this->assertFalse($query->hasResult());
     }
 }

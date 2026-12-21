@@ -7,14 +7,14 @@ use Kanboard\Helper\FileHelper;
 
 class FileHelperTest extends Base
 {
-    public function testIcon()
+    public function testIcon(): void
     {
         $helper = new FileHelper($this->container);
         $this->assertEquals('fa-file-image-o', $helper->icon('test.png'));
         $this->assertEquals('fa-file-o', $helper->icon('test'));
     }
 
-    public function testGetMimeType()
+    public function testGetMimeType(): void
     {
         $helper = new FileHelper($this->container);
 
@@ -26,7 +26,7 @@ class FileHelperTest extends Base
         $this->assertEquals('image/jpeg', $helper->getImageMimeType('My File'));
     }
 
-    public function testGetPreviewType()
+    public function testGetPreviewType(): void
     {
         $helper = new FileHelper($this->container);
         $this->assertEquals('text', $helper->getPreviewType('test.txt'));
@@ -35,7 +35,7 @@ class FileHelperTest extends Base
         $this->assertEquals(null, $helper->getPreviewType('test.doc'));
     }
 
-    public function testGetBrowserViewType()
+    public function testGetBrowserViewType(): void
     {
         $fileHelper = new FileHelper($this->container);
         $this->assertSame('application/pdf', $fileHelper->getBrowserViewType('SomeFile.PDF'));

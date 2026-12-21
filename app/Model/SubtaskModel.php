@@ -63,11 +63,11 @@ class SubtaskModel extends Base
      */
     public function getStatusList()
     {
-        return array(
+        return [
             self::STATUS_TODO       => 'Todo',
             self::STATUS_INPROGRESS => 'In progress',
             self::STATUS_DONE       => 'Done',
-        );
+        ];
     }
 
     /**
@@ -124,13 +124,12 @@ class SubtaskModel extends Base
     /**
      * Get subtasks for a list of tasks
      *
-     * @param array $taskIds
      * @return array
      */
     public function getAllByTaskIds(array $taskIds)
     {
         if (empty($taskIds)) {
-            return array();
+            return [];
         }
 
         return $this->subtaskListFormatter
@@ -141,14 +140,13 @@ class SubtaskModel extends Base
     /**
      * Get subtasks for a list of tasks and a given assignee
      *
-     * @param  array   $taskIds
      * @param  integer $userId
      * @return array
      */
     public function getAllByTaskIdsAndAssignee(array $taskIds, $userId)
     {
         if (empty($taskIds)) {
-            return array();
+            return [];
         }
 
         return $this->subtaskListFormatter
@@ -207,19 +205,23 @@ class SubtaskModel extends Base
      * Create a new subtask
      *
      * @access public
-     * @param  array    $values    Form values
+     * @param  array    $values                   Form values
+     * @param  bool     $updateTaskTimeTracking   Update parent task time tracking
      * @return bool|integer
      */
-    public function create(array $values)
+    public function create(array $values, $updateTaskTimeTracking = true)
     {
         $this->prepareCreation($values);
         $subtaskId = $this->db->table(self::TABLE)->persist($values);
 
         if ($subtaskId !== false) {
-            $this->subtaskTimeTrackingModel->updateTaskTimeTracking($values['task_id']);
+            if ($updateTaskTimeTracking) {
+                $this->subtaskTimeTrackingModel->updateTaskTimeTracking($values['task_id']);
+            }
+
             $this->queueManager->push($this->subtaskEventJob->withParams(
                 $subtaskId,
-                array(self::EVENT_CREATE_UPDATE, self::EVENT_CREATE)
+                [self::EVENT_CREATE_UPDATE, self::EVENT_CREATE]
             ));
         }
 
@@ -230,7 +232,6 @@ class SubtaskModel extends Base
      * Update a subtask
      *
      * @access public
-     * @param  array $values
      * @param  bool  $fireEvent
      * @return bool
      */
@@ -248,7 +249,7 @@ class SubtaskModel extends Base
             if ($fireEvent) {
                 $this->queueManager->push($this->subtaskEventJob->withParams(
                     $subtask['id'],
-                    array(self::EVENT_CREATE_UPDATE, self::EVENT_UPDATE),
+                    [self::EVENT_CREATE_UPDATE, self::EVENT_UPDATE],
                     $values
                 ));
             }
@@ -266,7 +267,7 @@ class SubtaskModel extends Base
      */
     public function remove($subtaskId)
     {
-        $this->subtaskEventJob->execute($subtaskId, array(self::EVENT_DELETE));
+        $this->subtaskEventJob->execute($subtaskId, [self::EVENT_DELETE]);
 
         $subtask = $this->getById($subtaskId);
         $result = $this->db->table(self::TABLE)->eq('id', $subtaskId)->remove();
@@ -312,8 +313,8 @@ class SubtaskModel extends Base
      */
     protected function prepare(array &$values)
     {
-        $this->helper->model->removeFields($values, array('another_subtask'));
-        $this->helper->model->resetFields($values, array('time_estimated', 'time_spent'));
+        $this->helper->model->removeFields($values, ['another_subtask']);
+        $this->helper->model->resetFields($values, ['time_estimated', 'time_spent']);
         $this->hook->reference('model:subtask:modification:prepare', $values);
     }
 
@@ -328,10 +329,10 @@ class SubtaskModel extends Base
         $this->prepare($values);
 
         $values['position'] = $this->getLastPosition($values['task_id']) + 1;
-        $values['status'] = isset($values['status']) ? $values['status'] : self::STATUS_TODO;
-        $values['time_estimated'] = isset($values['time_estimated']) ? $values['time_estimated'] : 0;
-        $values['time_spent'] = isset($values['time_spent']) ? $values['time_spent'] : 0;
-        $values['user_id'] = isset($values['user_id']) ? $values['user_id'] : 0;
+        $values['status'] ??= self::STATUS_TODO;
+        $values['time_estimated'] ??= 0;
+        $values['time_spent'] ??= 0;
+        $values['user_id'] ??= 0;
         $this->hook->reference('model:subtask:creation:prepare', $values);
     }
 }

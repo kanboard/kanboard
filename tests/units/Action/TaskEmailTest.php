@@ -20,26 +20,26 @@ class TaskEmailTest extends Base
 
         $this->container['emailClient'] = $this
             ->getMockBuilder('\Kanboard\Core\Mail\Client')
-            ->setConstructorArgs(array($this->container))
-            ->onlyMethods(array('send'))
+            ->setConstructorArgs([$this->container])
+            ->onlyMethods(['send'])
             ->getMock();
     }
 
-    public function testSuccess()
+    public function testSuccess(): void
     {
         $userModel = new UserModel($this->container);
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
         $taskFinderModel = new TaskFinderModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'test1')));
-        $this->assertEquals(1, $taskCreationModel->create(array('project_id' => 1, 'title' => 'test')));
-        $this->assertTrue($userModel->update(array('id' => 1, 'email' => 'admin@localhost')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'test1']));
+        $this->assertEquals(1, $taskCreationModel->create(['project_id' => 1, 'title' => 'test']));
+        $this->assertTrue($userModel->update(['id' => 1, 'email' => 'admin@localhost']));
 
-        $event = new TaskEvent(array(
+        $event = new TaskEvent([
             'task_id' => 1,
             'task' => $taskFinderModel->getDetails(1)
-        ));
+        ]);
 
         $action = new TaskEmail($this->container);
         $action->setProjectId(1);
@@ -59,19 +59,19 @@ class TaskEmailTest extends Base
         $this->assertTrue($action->execute($event, TaskModel::EVENT_CLOSE));
     }
 
-    public function testWithWrongColumn()
+    public function testWithWrongColumn(): void
     {
         $projectModel = new ProjectModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'test1')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'test1']));
 
-        $event = new TaskEvent(array(
+        $event = new TaskEvent([
             'task_id' => 1,
-            'task' => array(
+            'task' => [
                 'project_id' => 1,
                 'column_id' => 3,
-            )
-        ));
+            ]
+        ]);
 
         $action = new TaskEmail($this->container);
         $action->setProjectId(1);

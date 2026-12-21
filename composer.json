@@ -26,15 +26,20 @@
         "ext-ctype": "*",
         "ext-filter": "*",
         "ext-session": "*",
-        "christian-riesen/otp": "1.4.3",
         "pimple/pimple": "3.6.2",
-        "psr/log": "1.1.4",
-        "symfony/console": "5.4.41",
-        "symfony/event-dispatcher-contracts": "^2",
-        "symfony/finder": "5.4.45",
-        "symfony/service-contracts": "2.5.4",
-        "symfony/string": "^5.1",
-        "symfony/deprecation-contracts": "2.5.4"
+        "psr/log": "3.0.2",
+        "symfony/console": "6.4.51",
+        "symfony/event-dispatcher": "6.4.44",
+        "symfony/event-dispatcher-contracts": "^3",
+        "symfony/service-contracts": "3.8.1",
+        "symfony/string": "^6.4",
+        "symfony/deprecation-contracts": "3.8.1"
+    },
+    "replace": {
+        "symfony/polyfill-ctype": "*",
+        "symfony/polyfill-mbstring": "*",
+        "symfony/polyfill-php73": "*",
+        "symfony/polyfill-php80": "*"
     },
     "autoload": {
         "classmap": [
@@ -43,17 +48,11 @@
         "psr-4": {
             "Kanboard\\": "app/",
             "KanboardTests\\": "tests/",
-            "MatthiasMullie\\Minify\\": "libs/minify/src/",
-            "MatthiasMullie\\PathConverter\\": "libs/path-converter/src/",
-            "Gregwar\\Captcha\\": "libs/Captcha",
-            "Eluceo\\iCal\\": "libs/ical",
             "SimpleQueue\\": "libs/SimpleQueue",
-            "SimpleValidator\\": "libs/SimpleValidator",
-            "Symfony\\Component\\EventDispatcher\\": "libs/event-dispatcher"
+            "SimpleValidator\\": "libs/SimpleValidator"
         },
         "psr-0": {
             "JsonRPC": "libs/jsonrpc/src",
-            "PHPQRCode": "libs/phpqrcode/lib",
             "PicoDb": "libs/picodb/lib",
             "Parsedown": "libs/erusev/parsedown/"
         },
@@ -63,8 +62,7 @@
         ]
     },
     "require-dev": {
-        "doctrine/instantiator": "2.0.0",
-        "symfony/stopwatch": "^7.4",
-        "phpunit/phpunit": "^12.0"
+        "phpunit/phpunit": "^12.0",
+        "matthiasmullie/minify": "1.3.76"
     }
 }

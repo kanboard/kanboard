@@ -8,8 +8,8 @@
     <h3><?= t('New comment') ?></h3>
 <?php endif ?>
 
-<?= $this->text->markdown($comment['comment'], true) ?>
+<?= $this->text->markdown($comment['comment'], true, $task['project_id']) ?>
 
-<?= $this->render('notification/footer', array('task' => $task)) ?>
+<?= $this->render('notification/footer', ['task' => $task]) ?>
 </body>
 </html>

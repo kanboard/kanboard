@@ -8,19 +8,24 @@ use Kanboard\Core\Security\Token;
 use Kanboard\Core\Security\Role;
 use PDO;
 
-const VERSION = 128;
+const VERSION = 129;
 
-function version_128(PDO $pdo)
+function version_129(PDO $pdo): void
+{
+    $pdo->exec('ALTER TABLE invites ADD COLUMN date_expiration INTEGER NOT NULL DEFAULT 0');
+}
+
+function version_128(PDO $pdo): void
 {
     $pdo->exec("ALTER TABLE comments ADD COLUMN visibility VARCHAR(25) NOT NULL DEFAULT '".Role::APP_USER."'");
 }
 
-function version_127(PDO $pdo)
+function version_127(PDO $pdo): void
 {
     $pdo->exec("ALTER TABLE users ADD COLUMN theme TEXT DEFAULT 'light' NOT NULL");
 }
 
-function version_126(PDO $pdo)
+function version_126(PDO $pdo): void
 {
     $pdo->exec('ALTER TABLE subtask_time_tracking RENAME TO subtask_time_tracking_old');
     
@@ -43,7 +48,7 @@ function version_126(PDO $pdo)
     $pdo->exec('DROP TABLE subtask_time_tracking_old');
 }
 
-function version_125(PDO $pdo)
+function version_125(PDO $pdo): void
 {
     $pdo->exec("
       CREATE TABLE tasks_new
@@ -88,42 +93,42 @@ function version_125(PDO $pdo)
     $pdo->exec('ALTER TABLE tasks_new RENAME TO tasks');
 }
 
-function version_124(PDO $pdo)
+function version_124(PDO $pdo): void
 {
     $pdo->exec('ALTER TABLE projects ADD COLUMN enable_global_tags INTEGER DEFAULT 1 NOT NULL');
 }
 
-function version_123(PDO $pdo)
+function version_123(PDO $pdo): void
 {
     $pdo->exec('ALTER TABLE swimlanes ADD COLUMN task_limit INTEGER DEFAULT 0');
 }
 
-function version_122(PDO $pdo)
+function version_122(PDO $pdo): void
 {
     $pdo->exec('ALTER TABLE projects ADD COLUMN task_limit INTEGER DEFAULT 0');
 }
 
-function version_121(PDO $pdo)
+function version_121(PDO $pdo): void
 {
     $pdo->exec('ALTER TABLE projects ADD COLUMN per_swimlane_task_limits INTEGER DEFAULT 0 NOT NULL');
 }
 
-function version_120(PDO $pdo)
+function version_120(PDO $pdo): void
 {
     $pdo->exec('ALTER TABLE tags ADD COLUMN color_id TEXT DEFAULT NULL');
 }
 
-function version_119(PDO $pdo)
+function version_119(PDO $pdo): void
 {
     $pdo->exec('ALTER TABLE project_has_categories ADD COLUMN color_id TEXT DEFAULT NULL');
 }
 
-function version_118(PDO $pdo)
+function version_118(PDO $pdo): void
 {
     $pdo->exec('ALTER TABLE users ADD COLUMN filter TEXT');
 }
 
-function version_117(PDO $pdo)
+function version_117(PDO $pdo): void
 {
     $pdo->exec("CREATE TABLE sessions (
         id TEXT PRIMARY KEY,
@@ -132,7 +137,7 @@ function version_117(PDO $pdo)
     )");
 }
 
-function version_116(PDO $pdo)
+function version_116(PDO $pdo): void
 {
     $pdo->exec('CREATE TABLE predefined_task_descriptions (
         id INTEGER PRIMARY KEY,
@@ -143,17 +148,17 @@ function version_116(PDO $pdo)
     )');
 }
 
-function version_115(PDO $pdo)
+function version_115(PDO $pdo): void
 {
     $pdo->exec('ALTER TABLE projects ADD COLUMN predefined_email_subjects TEXT');
 }
 
-function version_114(PDO $pdo)
+function version_114(PDO $pdo): void
 {
     $pdo->exec('ALTER TABLE column_has_move_restrictions ADD COLUMN only_assigned INTEGER DEFAULT 0');
 }
 
-function version_113(PDO $pdo)
+function version_113(PDO $pdo): void
 {
     $pdo->exec(
         'ALTER TABLE project_activities RENAME TO project_activities_bak'
@@ -180,17 +185,17 @@ function version_113(PDO $pdo)
     );
 }
 
-function version_112(PDO $pdo)
+function version_112(PDO $pdo): void
 {
     migrate_default_swimlane($pdo);
 }
 
-function version_111(PDO $pdo)
+function version_111(PDO $pdo): void
 {
     $pdo->exec('ALTER TABLE "projects" ADD COLUMN email TEXT');
 }
 
-function version_110(PDO $pdo)
+function version_110(PDO $pdo): void
 {
     $pdo->exec("
         CREATE TABLE invites (
@@ -204,24 +209,24 @@ function version_110(PDO $pdo)
     $pdo->exec("DELETE FROM settings WHERE \"option\"='application_datetime_format'");
 }
 
-function version_109(PDO $pdo)
+function version_109(PDO $pdo): void
 {
     $pdo->exec('ALTER TABLE comments ADD COLUMN date_modification INTEGER');
     $pdo->exec('UPDATE comments SET date_modification = date_creation WHERE date_modification IS NULL;');
 }
 
-function version_108(PDO $pdo)
+function version_108(PDO $pdo): void
 {
     $pdo->exec('ALTER TABLE users ADD COLUMN api_access_token VARCHAR(255) DEFAULT NULL');
 }
 
-function version_107(PDO $pdo)
+function version_107(PDO $pdo): void
 {
     $pdo->exec("ALTER TABLE tasks ADD COLUMN external_provider TEXT");
     $pdo->exec("ALTER TABLE tasks ADD COLUMN external_uri TEXT");
 }
 
-function version_106(PDO $pdo)
+function version_106(PDO $pdo): void
 {
     $pdo->exec("
         CREATE TABLE column_has_restrictions (
@@ -238,7 +243,7 @@ function version_106(PDO $pdo)
     ");
 }
 
-function version_105(PDO $pdo)
+function version_105(PDO $pdo): void
 {
     $pdo->exec("
         CREATE TABLE project_role_has_restrictions (
@@ -253,7 +258,7 @@ function version_105(PDO $pdo)
     ");
 }
 
-function version_104(PDO $pdo)
+function version_104(PDO $pdo): void
 {
     $pdo->exec("
         CREATE TABLE project_has_roles (
@@ -281,12 +286,12 @@ function version_104(PDO $pdo)
     ");
 }
 
-function version_103(PDO $pdo)
+function version_103(PDO $pdo): void
 {
     $pdo->exec("ALTER TABLE columns ADD COLUMN hide_in_dashboard INTEGER DEFAULT 0 NOT NULL");
 }
 
-function version_102(PDO $pdo)
+function version_102(PDO $pdo): void
 {
     $pdo->exec("
         CREATE TABLE tags (
@@ -308,12 +313,12 @@ function version_102(PDO $pdo)
     ");
 }
 
-function version_101(PDO $pdo)
+function version_101(PDO $pdo): void
 {
     $pdo->exec("ALTER TABLE users ADD COLUMN avatar_path TEXT");
 }
 
-function version_100(PDO $pdo)
+function version_100(PDO $pdo): void
 {
     $pdo->exec("ALTER TABLE user_has_metadata ADD COLUMN changed_by INTEGER DEFAULT 0 NOT NULL");
     $pdo->exec("ALTER TABLE user_has_metadata ADD COLUMN changed_on INTEGER DEFAULT 0 NOT NULL");
@@ -329,12 +334,12 @@ function version_100(PDO $pdo)
 
 }
 
-function version_99(PDO $pdo)
+function version_99(PDO $pdo): void
 {
     $pdo->exec("UPDATE project_activities SET event_name='task.file.create' WHERE event_name='file.create'");
 }
 
-function version_98(PDO $pdo)
+function version_98(PDO $pdo): void
 {
     $pdo->exec('ALTER TABLE files RENAME TO task_has_files');
 
@@ -354,12 +359,12 @@ function version_98(PDO $pdo)
     );
 }
 
-function version_97(PDO $pdo)
+function version_97(PDO $pdo): void
 {
     $pdo->exec("ALTER TABLE users ADD COLUMN is_active INTEGER DEFAULT 1");
 }
 
-function version_96(PDO $pdo)
+function version_96(PDO $pdo): void
 {
     $pdo->exec("
         CREATE TABLE task_has_external_links (
@@ -377,7 +382,7 @@ function version_96(PDO $pdo)
     ");
 }
 
-function version_95(PDO $pdo)
+function version_95(PDO $pdo): void
 {
     $pdo->exec("ALTER TABLE projects ADD COLUMN priority_default INTEGER DEFAULT 0");
     $pdo->exec("ALTER TABLE projects ADD COLUMN priority_start INTEGER DEFAULT 0");
@@ -385,12 +390,12 @@ function version_95(PDO $pdo)
     $pdo->exec("ALTER TABLE tasks ADD COLUMN priority INTEGER DEFAULT 0");
 }
 
-function version_94(PDO $pdo)
+function version_94(PDO $pdo): void
 {
     $pdo->exec("ALTER TABLE projects ADD COLUMN owner_id INTEGER DEFAULT 0");
 }
 
-function version_93(PDO $pdo)
+function version_93(PDO $pdo): void
 {
     $pdo->exec("
         CREATE TABLE password_reset (
@@ -408,11 +413,11 @@ function version_93(PDO $pdo)
     $pdo->exec("INSERT INTO settings VALUES ('password_reset', '1')");
 }
 
-function version_92(PDO $pdo)
+function version_92(PDO $pdo): void
 {
     $rq = $pdo->prepare('SELECT * FROM actions');
     $rq->execute();
-    $rows = $rq->fetchAll(PDO::FETCH_ASSOC) ?: array();
+    $rows = $rq->fetchAll(PDO::FETCH_ASSOC) ?: [];
 
     $rq = $pdo->prepare('UPDATE actions SET action_name=? WHERE id=?');
 
@@ -427,17 +432,17 @@ function version_92(PDO $pdo)
             $row['action_name'] = '\Kanboard\Action\\'.$row['action_name'];
         }
 
-        $rq->execute(array($row['action_name'], $row['id']));
+        $rq->execute([$row['action_name'], $row['id']]);
     }
 }
 
-function version_91(PDO $pdo)
+function version_91(PDO $pdo): void
 {
     $pdo->exec("ALTER TABLE users ADD COLUMN role TEXT NOT NULL DEFAULT '".Role::APP_USER."'");
 
     $rq = $pdo->prepare('SELECT * FROM users');
     $rq->execute();
-    $rows = $rq->fetchAll(PDO::FETCH_ASSOC) ?: array();
+    $rows = $rq->fetchAll(PDO::FETCH_ASSOC) ?: [];
 
     $rq = $pdo->prepare('UPDATE users SET "role"=? WHERE "id"=?');
 
@@ -450,11 +455,11 @@ function version_91(PDO $pdo)
             $role = Role::APP_MANAGER;
         }
 
-        $rq->execute(array($role, $row['id']));
+        $rq->execute([$role, $row['id']]);
     }
 }
 
-function version_90(PDO $pdo)
+function version_90(PDO $pdo): void
 {
     $pdo->exec("
         CREATE TABLE project_has_groups (
@@ -471,19 +476,19 @@ function version_90(PDO $pdo)
 
     $rq = $pdo->prepare('SELECT * FROM project_has_users');
     $rq->execute();
-    $rows = $rq->fetchAll(PDO::FETCH_ASSOC) ?: array();
+    $rows = $rq->fetchAll(PDO::FETCH_ASSOC) ?: [];
 
     $rq = $pdo->prepare('UPDATE project_has_users SET "role"=? WHERE "user_id"=?');
 
     foreach ($rows as $row) {
-        $rq->execute(array(
+        $rq->execute([
             $row['is_owner'] == 1 ? Role::PROJECT_MANAGER : Role::PROJECT_MEMBER,
             $row['user_id'],
-        ));
+        ]);
     }
 }
 
-function version_89(PDO $pdo)
+function version_89(PDO $pdo): void
 {
     $pdo->exec("
         CREATE TABLE groups (
@@ -504,7 +509,7 @@ function version_89(PDO $pdo)
     ");
 }
 
-function version_88(PDO $pdo)
+function version_88(PDO $pdo): void
 {
     $pdo->exec("
         CREATE TABLE user_has_metadata (
@@ -554,7 +559,7 @@ function version_88(PDO $pdo)
     $pdo->exec("DELETE FROM settings WHERE \"option\"='integration_slack_webhook_channel'");
 }
 
-function version_87(PDO $pdo)
+function version_87(PDO $pdo): void
 {
     $pdo->exec("
         CREATE TABLE project_has_notification_types (
@@ -567,12 +572,12 @@ function version_87(PDO $pdo)
     ");
 }
 
-function version_86(PDO $pdo)
+function version_86(PDO $pdo): void
 {
     $pdo->exec("ALTER TABLE custom_filters ADD COLUMN append INTEGER DEFAULT 0");
 }
 
-function version_85(PDO $pdo)
+function version_85(PDO $pdo): void
 {
     $pdo->exec("
         CREATE TABLE user_has_unread_notifications (
@@ -603,11 +608,11 @@ function version_85(PDO $pdo)
 
     foreach ($user_ids as $user_id) {
         $rq = $pdo->prepare('INSERT INTO user_has_notification_types (user_id, notification_type) VALUES (?, ?)');
-        $rq->execute(array($user_id, 'email'));
+        $rq->execute([$user_id, 'email']);
     }
 }
 
-function version_84(PDO $pdo)
+function version_84(PDO $pdo): void
 {
     $pdo->exec("
         CREATE TABLE custom_filters (
@@ -621,7 +626,7 @@ function version_84(PDO $pdo)
     ");
 }
 
-function version_83(PDO $pdo)
+function version_83(PDO $pdo): void
 {
     $pdo->exec("
         CREATE TABLE plugin_schema_versions (
@@ -631,45 +636,45 @@ function version_83(PDO $pdo)
     ");
 }
 
-function version_82(PDO $pdo)
+function version_82(PDO $pdo): void
 {
     $pdo->exec("ALTER TABLE swimlanes ADD COLUMN description TEXT");
 }
 
-function version_81(PDO $pdo)
+function version_81(PDO $pdo): void
 {
     $pdo->exec("ALTER TABLE users ADD COLUMN gitlab_id INTEGER");
 }
 
-function version_80(PDO $pdo)
+function version_80(PDO $pdo): void
 {
     $pdo->exec("ALTER TABLE projects ADD COLUMN start_date TEXT DEFAULT ''");
     $pdo->exec("ALTER TABLE projects ADD COLUMN end_date TEXT DEFAULT ''");
 }
 
-function version_79(PDO $pdo)
+function version_79(PDO $pdo): void
 {
     $pdo->exec("ALTER TABLE users ADD COLUMN is_project_admin INTEGER DEFAULT 0");
 }
 
-function version_78(PDO $pdo)
+function version_78(PDO $pdo): void
 {
     $pdo->exec("ALTER TABLE users ADD COLUMN nb_failed_login INTEGER DEFAULT 0");
     $pdo->exec("ALTER TABLE users ADD COLUMN lock_expiration_date INTEGER DEFAULT 0");
 }
 
-function version_77(PDO $pdo)
+function version_77(PDO $pdo): void
 {
     $pdo->exec("INSERT INTO settings VALUES ('subtask_time_tracking', '1')");
     $pdo->exec("INSERT INTO settings VALUES ('cfd_include_closed_tasks', '1')");
 }
 
-function version_76(PDO $pdo)
+function version_76(PDO $pdo): void
 {
     $pdo->exec("INSERT INTO settings VALUES ('default_color', 'yellow')");
 }
 
-function version_75(PDO $pdo)
+function version_75(PDO $pdo): void
 {
     $pdo->exec("
         CREATE TABLE project_daily_stats (
@@ -687,18 +692,18 @@ function version_75(PDO $pdo)
     $pdo->exec('ALTER TABLE project_daily_summaries RENAME TO project_daily_column_stats');
 }
 
-function version_74(PDO $pdo)
+function version_74(PDO $pdo): void
 {
     $pdo->exec("ALTER TABLE project_integrations ADD COLUMN slack_webhook_channel TEXT DEFAULT ''");
     $pdo->exec("INSERT INTO settings VALUES ('integration_slack_webhook_channel', '')");
 }
 
-function version_73(PDO $pdo)
+function version_73(PDO $pdo): void
 {
     $pdo->exec("DELETE FROM settings WHERE option='subtask_time_tracking'");
 }
 
-function version_72(PDO $pdo)
+function version_72(PDO $pdo): void
 {
     $pdo->exec(
         'ALTER TABLE comments RENAME TO comments_bak'
@@ -725,45 +730,45 @@ function version_72(PDO $pdo)
     );
 }
 
-function version_71(PDO $pdo)
+function version_71(PDO $pdo): void
 {
     $pdo->exec("ALTER TABLE users ADD COLUMN notifications_filter INTEGER DEFAULT 4");
 }
 
-function version_70(PDO $pdo)
+function version_70(PDO $pdo): void
 {
     $rq = $pdo->prepare('INSERT INTO settings VALUES (?, ?)');
-    $rq->execute(array('webhook_url', ''));
+    $rq->execute(['webhook_url', '']);
 
     $pdo->exec("DELETE FROM settings WHERE option='webhook_url_task_creation'");
     $pdo->exec("DELETE FROM settings WHERE option='webhook_url_task_modification'");
 }
 
-function version_69(PDO $pdo)
+function version_69(PDO $pdo): void
 {
     $pdo->exec("ALTER TABLE users ADD COLUMN token TEXT DEFAULT ''");
 }
 
-function version_68(PDO $pdo)
+function version_68(PDO $pdo): void
 {
     $rq = $pdo->prepare('INSERT INTO settings VALUES (?, ?)');
-    $rq->execute(array('calendar_user_subtasks_time_tracking', 0));
-    $rq->execute(array('calendar_user_tasks', 'date_started'));
-    $rq->execute(array('calendar_project_tasks', 'date_started'));
+    $rq->execute(['calendar_user_subtasks_time_tracking', 0]);
+    $rq->execute(['calendar_user_tasks', 'date_started']);
+    $rq->execute(['calendar_project_tasks', 'date_started']);
 
     $pdo->exec("DELETE FROM settings WHERE option='subtask_forecast'");
 }
 
-function version_67(PDO $pdo)
+function version_67(PDO $pdo): void
 {
     $rq = $pdo->prepare('INSERT INTO settings VALUES (?, ?)');
-    $rq->execute(array('integration_jabber', '0'));
-    $rq->execute(array('integration_jabber_server', ''));
-    $rq->execute(array('integration_jabber_domain', ''));
-    $rq->execute(array('integration_jabber_username', ''));
-    $rq->execute(array('integration_jabber_password', ''));
-    $rq->execute(array('integration_jabber_nickname', 'kanboard'));
-    $rq->execute(array('integration_jabber_room', ''));
+    $rq->execute(['integration_jabber', '0']);
+    $rq->execute(['integration_jabber_server', '']);
+    $rq->execute(['integration_jabber_domain', '']);
+    $rq->execute(['integration_jabber_username', '']);
+    $rq->execute(['integration_jabber_password', '']);
+    $rq->execute(['integration_jabber_nickname', 'kanboard']);
+    $rq->execute(['integration_jabber_room', '']);
 
     $pdo->exec("ALTER TABLE project_integrations ADD COLUMN jabber INTEGER DEFAULT '0'");
     $pdo->exec("ALTER TABLE project_integrations ADD COLUMN jabber_server TEXT DEFAULT ''");
@@ -774,7 +779,7 @@ function version_67(PDO $pdo)
     $pdo->exec("ALTER TABLE project_integrations ADD COLUMN jabber_room TEXT DEFAULT ''");
 }
 
-function version_66(PDO $pdo)
+function version_66(PDO $pdo): void
 {
     $pdo->exec('ALTER TABLE tasks ADD COLUMN recurrence_status INTEGER NOT NULL DEFAULT 0');
     $pdo->exec('ALTER TABLE tasks ADD COLUMN recurrence_trigger INTEGER NOT NULL DEFAULT 0');
@@ -785,12 +790,12 @@ function version_66(PDO $pdo)
     $pdo->exec('ALTER TABLE tasks ADD COLUMN recurrence_child INTEGER');
 }
 
-function version_65(PDO $pdo)
+function version_65(PDO $pdo): void
 {
     $pdo->exec("ALTER TABLE projects ADD COLUMN identifier TEXT DEFAULT ''");
 }
 
-function version_64(PDO $pdo)
+function version_64(PDO $pdo): void
 {
     $pdo->exec("
         CREATE TABLE project_integrations (
@@ -807,60 +812,60 @@ function version_64(PDO $pdo)
     ");
 }
 
-function version_63(PDO $pdo)
+function version_63(PDO $pdo): void
 {
     $pdo->exec('ALTER TABLE project_daily_summaries ADD COLUMN score INTEGER NOT NULL DEFAULT 0');
 }
 
-function version_62(PDO $pdo)
+function version_62(PDO $pdo): void
 {
     $pdo->exec('ALTER TABLE project_has_categories ADD COLUMN description TEXT');
 }
 
-function version_61(PDO $pdo)
+function version_61(PDO $pdo): void
 {
     $pdo->exec('ALTER TABLE files ADD COLUMN "date" INTEGER NOT NULL DEFAULT 0');
     $pdo->exec('ALTER TABLE files ADD COLUMN "user_id" INTEGER NOT NULL DEFAULT 0');
     $pdo->exec('ALTER TABLE files ADD COLUMN "size" INTEGER NOT NULL DEFAULT 0');
 }
 
-function version_60(PDO $pdo)
+function version_60(PDO $pdo): void
 {
     $pdo->exec('ALTER TABLE users ADD COLUMN twofactor_activated INTEGER DEFAULT 0');
     $pdo->exec('ALTER TABLE users ADD COLUMN twofactor_secret TEXT');
 }
 
-function version_59(PDO $pdo)
+function version_59(PDO $pdo): void
 {
     $rq = $pdo->prepare('INSERT INTO settings VALUES (?, ?)');
-    $rq->execute(array('integration_gravatar', '0'));
+    $rq->execute(['integration_gravatar', '0']);
 }
 
-function version_58(PDO $pdo)
+function version_58(PDO $pdo): void
 {
     $rq = $pdo->prepare('INSERT INTO settings VALUES (?, ?)');
-    $rq->execute(array('integration_hipchat', '0'));
-    $rq->execute(array('integration_hipchat_api_url', 'https://api.hipchat.com'));
-    $rq->execute(array('integration_hipchat_room_id', ''));
-    $rq->execute(array('integration_hipchat_room_token', ''));
+    $rq->execute(['integration_hipchat', '0']);
+    $rq->execute(['integration_hipchat_api_url', 'https://api.hipchat.com']);
+    $rq->execute(['integration_hipchat_room_id', '']);
+    $rq->execute(['integration_hipchat_room_token', '']);
 }
 
-function version_57(PDO $pdo)
+function version_57(PDO $pdo): void
 {
     $rq = $pdo->prepare('INSERT INTO settings VALUES (?, ?)');
-    $rq->execute(array('integration_slack_webhook', '0'));
-    $rq->execute(array('integration_slack_webhook_url', ''));
+    $rq->execute(['integration_slack_webhook', '0']);
+    $rq->execute(['integration_slack_webhook_url', '']);
 }
 
-function version_56(PDO $pdo)
+function version_56(PDO $pdo): void
 {
     $pdo->exec('CREATE TABLE currencies ("currency" TEXT NOT NULL UNIQUE, "rate" REAL DEFAULT 0)');
 
     $rq = $pdo->prepare('INSERT INTO settings VALUES (?, ?)');
-    $rq->execute(array('application_currency', 'USD'));
+    $rq->execute(['application_currency', 'USD']);
 }
 
-function version_55(PDO $pdo)
+function version_55(PDO $pdo): void
 {
     $pdo->exec('CREATE TABLE transitions (
         "id" INTEGER PRIMARY KEY,
@@ -883,24 +888,24 @@ function version_55(PDO $pdo)
     $pdo->exec("CREATE INDEX transitions_user_index ON transitions(user_id)");
 }
 
-function version_54(PDO $pdo)
+function version_54(PDO $pdo): void
 {
     $rq = $pdo->prepare('INSERT INTO settings VALUES (?, ?)');
-    $rq->execute(array('subtask_forecast', '0'));
+    $rq->execute(['subtask_forecast', '0']);
 }
 
-function version_53(PDO $pdo)
+function version_53(PDO $pdo): void
 {
     $rq = $pdo->prepare('INSERT INTO settings VALUES (?, ?)');
-    $rq->execute(array('application_stylesheet', ''));
+    $rq->execute(['application_stylesheet', '']);
 }
 
-function version_52(PDO $pdo)
+function version_52(PDO $pdo): void
 {
     $pdo->exec("ALTER TABLE subtask_time_tracking ADD COLUMN time_spent REAL DEFAULT 0");
 }
 
-function version_48(PDO $pdo)
+function version_48(PDO $pdo): void
 {
     $pdo->exec('ALTER TABLE subtasks ADD COLUMN position INTEGER DEFAULT 1');
 
@@ -919,23 +924,23 @@ function version_48(PDO $pdo)
             $task_id = $subtask['task_id'];
         }
 
-        $urq->execute(array($position, $subtask['id']));
+        $urq->execute([$position, $subtask['id']]);
         $position++;
     }
 }
 
-function version_47(PDO $pdo)
+function version_47(PDO $pdo): void
 {
     $pdo->exec('ALTER TABLE task_has_files RENAME TO files');
     $pdo->exec('ALTER TABLE task_has_subtasks RENAME TO subtasks');
 }
 
-function version_46(PDO $pdo)
+function version_46(PDO $pdo): void
 {
     $pdo->exec('ALTER TABLE projects ADD COLUMN description TEXT');
 }
 
-function version_45(PDO $pdo)
+function version_45(PDO $pdo): void
 {
     $pdo->exec("CREATE TABLE links (
         id INTEGER PRIMARY KEY,
@@ -958,20 +963,20 @@ function version_45(PDO $pdo)
     $pdo->exec("CREATE UNIQUE INDEX task_has_links_unique ON task_has_links(link_id, task_id, opposite_task_id)");
 
     $rq = $pdo->prepare('INSERT INTO links (label, opposite_id) VALUES (?, ?)');
-    $rq->execute(array('relates to', 0));
-    $rq->execute(array('blocks', 3));
-    $rq->execute(array('is blocked by', 2));
-    $rq->execute(array('duplicates', 5));
-    $rq->execute(array('is duplicated by', 4));
-    $rq->execute(array('is a child of', 7));
-    $rq->execute(array('is a parent of', 6));
-    $rq->execute(array('targets milestone', 9));
-    $rq->execute(array('is a milestone of', 8));
-    $rq->execute(array('fixes', 11));
-    $rq->execute(array('is fixed by', 10));
+    $rq->execute(['relates to', 0]);
+    $rq->execute(['blocks', 3]);
+    $rq->execute(['is blocked by', 2]);
+    $rq->execute(['duplicates', 5]);
+    $rq->execute(['is duplicated by', 4]);
+    $rq->execute(['is a child of', 7]);
+    $rq->execute(['is a parent of', 6]);
+    $rq->execute(['targets milestone', 9]);
+    $rq->execute(['is a milestone of', 8]);
+    $rq->execute(['fixes', 11]);
+    $rq->execute(['is fixed by', 10]);
 }
 
-function version_44(PDO $pdo)
+function version_44(PDO $pdo): void
 {
     $pdo->exec('ALTER TABLE tasks ADD COLUMN date_moved INTEGER DEFAULT 0');
 
@@ -1004,16 +1009,16 @@ function version_44(PDO $pdo)
     $pdo->exec("UPDATE tasks SET date_moved = date_creation WHERE date_moved IS NULL OR date_moved = 0");
 }
 
-function version_43(PDO $pdo)
+function version_43(PDO $pdo): void
 {
     $pdo->exec('ALTER TABLE users ADD COLUMN disable_login_form INTEGER DEFAULT 0');
 }
 
-function version_42(PDO $pdo)
+function version_42(PDO $pdo): void
 {
     $rq = $pdo->prepare('INSERT INTO settings VALUES (?, ?)');
-    $rq->execute(array('subtask_restriction', '0'));
-    $rq->execute(array('subtask_time_tracking', '0'));
+    $rq->execute(['subtask_restriction', '0']);
+    $rq->execute(['subtask_time_tracking', '0']);
 
     $pdo->exec("
         CREATE TABLE subtask_time_tracking (
@@ -1028,18 +1033,18 @@ function version_42(PDO $pdo)
     ");
 }
 
-function version_41(PDO $pdo)
+function version_41(PDO $pdo): void
 {
     $pdo->exec('ALTER TABLE columns ADD COLUMN description TEXT');
 }
 
-function version_40(PDO $pdo)
+function version_40(PDO $pdo): void
 {
     $pdo->exec('ALTER TABLE users ADD COLUMN timezone TEXT');
     $pdo->exec('ALTER TABLE users ADD COLUMN language TEXT');
 }
 
-function version_39(PDO $pdo)
+function version_39(PDO $pdo): void
 {
     // Avoid some full table scans
     $pdo->exec('CREATE INDEX users_admin_idx ON users(is_admin)');
@@ -1059,17 +1064,17 @@ function version_39(PDO $pdo)
     $rq = $pdo->prepare('UPDATE project_has_users SET is_owner=1 WHERE project_id=?');
 
     foreach ($project_ids as $project_id) {
-        $rq->execute(array($project_id));
+        $rq->execute([$project_id]);
     }
 }
 
-function version_38(PDO $pdo)
+function version_38(PDO $pdo): void
 {
     $rq = $pdo->prepare('INSERT INTO settings VALUES (?, ?)');
-    $rq->execute(array('project_categories', ''));
+    $rq->execute(['project_categories', '']);
 }
 
-function version_37(PDO $pdo)
+function version_37(PDO $pdo): void
 {
     $pdo->exec("
         CREATE TABLE swimlanes (
@@ -1088,12 +1093,12 @@ function version_37(PDO $pdo)
     $pdo->exec("ALTER TABLE projects ADD COLUMN show_default_swimlane INTEGER DEFAULT 1");
 }
 
-function version_36(PDO $pdo)
+function version_36(PDO $pdo): void
 {
     $pdo->exec('ALTER TABLE project_has_users ADD COLUMN is_owner INTEGER DEFAULT "0"');
 }
 
-function version_35(PDO $pdo)
+function version_35(PDO $pdo): void
 {
     $pdo->exec("
         CREATE TABLE project_daily_summaries (
@@ -1110,12 +1115,12 @@ function version_35(PDO $pdo)
     $pdo->exec('CREATE UNIQUE INDEX project_daily_column_stats_idx ON project_daily_summaries(day, project_id, column_id)');
 }
 
-function version_34(PDO $pdo)
+function version_34(PDO $pdo): void
 {
     $pdo->exec('ALTER TABLE projects ADD COLUMN is_everybody_allowed INTEGER DEFAULT "0"');
 }
 
-function version_33(PDO $pdo)
+function version_33(PDO $pdo): void
 {
     $pdo->exec("
         CREATE TABLE project_activities (
@@ -1137,25 +1142,25 @@ function version_33(PDO $pdo)
     $pdo->exec('DROP TABLE subtask_has_events');
 }
 
-function version_32(PDO $pdo)
+function version_32(PDO $pdo): void
 {
     $pdo->exec("ALTER TABLE tasks ADD COLUMN date_started INTEGER");
     $pdo->exec("ALTER TABLE tasks ADD COLUMN time_spent NUMERIC DEFAULT 0");
     $pdo->exec("ALTER TABLE tasks ADD COLUMN time_estimated NUMERIC DEFAULT 0");
 }
 
-function version_31(PDO $pdo)
+function version_31(PDO $pdo): void
 {
     $pdo->exec('ALTER TABLE projects ADD COLUMN is_private INTEGER DEFAULT "0"');
 }
 
-function version_30(PDO $pdo)
+function version_30(PDO $pdo): void
 {
     $rq = $pdo->prepare('INSERT INTO settings VALUES (?, ?)');
-    $rq->execute(array('application_date_format', 'm/d/Y'));
+    $rq->execute(['application_date_format', 'm/d/Y']);
 }
 
-function version_29(PDO $pdo)
+function version_29(PDO $pdo): void
 {
     $pdo->exec("
         CREATE TABLE settings (
@@ -1170,22 +1175,22 @@ function version_29(PDO $pdo)
     $parameters = $rq->fetch(PDO::FETCH_ASSOC);
 
     $rq = $pdo->prepare('INSERT INTO settings VALUES (?, ?)');
-    $rq->execute(array('board_highlight_period', defined('RECENT_TASK_PERIOD') ? RECENT_TASK_PERIOD : 48*60*60));
-    $rq->execute(array('board_public_refresh_interval', defined('BOARD_PUBLIC_CHECK_INTERVAL') ? BOARD_PUBLIC_CHECK_INTERVAL : 60));
-    $rq->execute(array('board_private_refresh_interval', defined('BOARD_CHECK_INTERVAL') ? BOARD_CHECK_INTERVAL : 10));
-    $rq->execute(array('board_columns', $parameters['default_columns']));
-    $rq->execute(array('webhook_url_task_creation', $parameters['webhooks_url_task_creation']));
-    $rq->execute(array('webhook_url_task_modification', $parameters['webhooks_url_task_modification']));
-    $rq->execute(array('webhook_token', $parameters['webhooks_token']));
-    $rq->execute(array('api_token', $parameters['api_token']));
-    $rq->execute(array('application_language', $parameters['language']));
-    $rq->execute(array('application_timezone', $parameters['timezone']));
-    $rq->execute(array('application_url', defined('KANBOARD_URL') ? KANBOARD_URL : ''));
+    $rq->execute(['board_highlight_period', defined('RECENT_TASK_PERIOD') ? RECENT_TASK_PERIOD : 48*60*60]);
+    $rq->execute(['board_public_refresh_interval', defined('BOARD_PUBLIC_CHECK_INTERVAL') ? BOARD_PUBLIC_CHECK_INTERVAL : 60]);
+    $rq->execute(['board_private_refresh_interval', defined('BOARD_CHECK_INTERVAL') ? BOARD_CHECK_INTERVAL : 10]);
+    $rq->execute(['board_columns', $parameters['default_columns']]);
+    $rq->execute(['webhook_url_task_creation', $parameters['webhooks_url_task_creation']]);
+    $rq->execute(['webhook_url_task_modification', $parameters['webhooks_url_task_modification']]);
+    $rq->execute(['webhook_token', $parameters['webhooks_token']]);
+    $rq->execute(['api_token', $parameters['api_token']]);
+    $rq->execute(['application_language', $parameters['language']]);
+    $rq->execute(['application_timezone', $parameters['timezone']]);
+    $rq->execute(['application_url', defined('KANBOARD_URL') ? KANBOARD_URL : '']);
 
     $pdo->exec('DROP TABLE config');
 }
 
-function version_28(PDO $pdo)
+function version_28(PDO $pdo): void
 {
     $pdo->exec("ALTER TABLE tasks ADD COLUMN reference TEXT DEFAULT ''");
     $pdo->exec("ALTER TABLE comments ADD COLUMN reference TEXT DEFAULT ''");
@@ -1194,17 +1199,17 @@ function version_28(PDO $pdo)
     $pdo->exec('CREATE INDEX comments_reference_idx ON comments(reference)');
 }
 
-function version_27(PDO $pdo)
+function version_27(PDO $pdo): void
 {
     $pdo->exec('CREATE UNIQUE INDEX users_username_idx ON users(username)');
 }
 
-function version_26(PDO $pdo)
+function version_26(PDO $pdo): void
 {
     $pdo->exec("ALTER TABLE config ADD COLUMN default_columns TEXT DEFAULT ''");
 }
 
-function version_25(PDO $pdo)
+function version_25(PDO $pdo): void
 {
     $pdo->exec("
         CREATE TABLE task_has_events (
@@ -1256,12 +1261,12 @@ function version_25(PDO $pdo)
     ");
 }
 
-function version_24(PDO $pdo)
+function version_24(PDO $pdo): void
 {
     $pdo->exec('ALTER TABLE projects ADD COLUMN is_public INTEGER DEFAULT "0"');
 }
 
-function version_23(PDO $pdo)
+function version_23(PDO $pdo): void
 {
     $pdo->exec("ALTER TABLE users ADD COLUMN notifications_enabled INTEGER DEFAULT '0'");
 
@@ -1276,30 +1281,30 @@ function version_23(PDO $pdo)
     ");
 }
 
-function version_22(PDO $pdo)
+function version_22(PDO $pdo): void
 {
     $pdo->exec("ALTER TABLE config ADD COLUMN webhooks_url_task_modification TEXT");
     $pdo->exec("ALTER TABLE config ADD COLUMN webhooks_url_task_creation TEXT");
 }
 
-function version_21(PDO $pdo)
+function version_21(PDO $pdo): void
 {
     $pdo->exec("ALTER TABLE tasks ADD COLUMN creator_id INTEGER DEFAULT '0'");
     $pdo->exec("ALTER TABLE tasks ADD COLUMN date_modification INTEGER DEFAULT '0'");
 }
 
-function version_20(PDO $pdo)
+function version_20(PDO $pdo): void
 {
     $pdo->exec("ALTER TABLE users ADD COLUMN github_id TEXT");
 }
 
-function version_19(PDO $pdo)
+function version_19(PDO $pdo): void
 {
     $pdo->exec("ALTER TABLE config ADD COLUMN api_token TEXT DEFAULT ''");
     $pdo->exec("UPDATE config SET api_token='".Token::getToken()."'");
 }
 
-function version_18(PDO $pdo)
+function version_18(PDO $pdo): void
 {
     $pdo->exec(
         "
@@ -1316,7 +1321,7 @@ function version_18(PDO $pdo)
     );
 }
 
-function version_17(PDO $pdo)
+function version_17(PDO $pdo): void
 {
     $pdo->exec(
         "
@@ -1331,7 +1336,7 @@ function version_17(PDO $pdo)
     );
 }
 
-function version_16(PDO $pdo)
+function version_16(PDO $pdo): void
 {
     $pdo->exec(
         "
@@ -1347,24 +1352,24 @@ function version_16(PDO $pdo)
     $pdo->exec("ALTER TABLE tasks ADD COLUMN category_id INTEGER DEFAULT 0");
 }
 
-function version_15(PDO $pdo)
+function version_15(PDO $pdo): void
 {
     $pdo->exec("ALTER TABLE projects ADD COLUMN last_modified INTEGER DEFAULT 0");
 }
 
-function version_14(PDO $pdo)
+function version_14(PDO $pdo): void
 {
     $pdo->exec("ALTER TABLE users ADD COLUMN name TEXT");
     $pdo->exec("ALTER TABLE users ADD COLUMN email TEXT");
     $pdo->exec("ALTER TABLE users ADD COLUMN google_id TEXT");
 }
 
-function version_13(PDO $pdo)
+function version_13(PDO $pdo): void
 {
     $pdo->exec("ALTER TABLE users ADD COLUMN is_ldap_user INTEGER DEFAULT 0");
 }
 
-function version_12(PDO $pdo)
+function version_12(PDO $pdo): void
 {
     $pdo->exec(
         'CREATE TABLE remember_me (
@@ -1395,7 +1400,7 @@ function version_12(PDO $pdo)
     $pdo->exec('CREATE INDEX last_logins_user_idx ON last_logins(user_id)');
 }
 
-function version_11(PDO $pdo)
+function version_11(PDO $pdo): void
 {
     $pdo->exec(
         'ALTER TABLE comments RENAME TO comments_bak'
@@ -1422,7 +1427,7 @@ function version_11(PDO $pdo)
     );
 }
 
-function version_10(PDO $pdo)
+function version_10(PDO $pdo): void
 {
     $pdo->exec(
         'CREATE TABLE actions (
@@ -1445,12 +1450,12 @@ function version_10(PDO $pdo)
     );
 }
 
-function version_9(PDO $pdo)
+function version_9(PDO $pdo): void
 {
     $pdo->exec("ALTER TABLE tasks ADD COLUMN date_due INTEGER");
 }
 
-function version_8(PDO $pdo)
+function version_8(PDO $pdo): void
 {
     $pdo->exec(
         'CREATE TABLE comments (
@@ -1465,7 +1470,7 @@ function version_8(PDO $pdo)
     );
 }
 
-function version_7(PDO $pdo)
+function version_7(PDO $pdo): void
 {
     $pdo->exec("
         CREATE TABLE project_has_users (
@@ -1478,33 +1483,33 @@ function version_7(PDO $pdo)
     ");
 }
 
-function version_6(PDO $pdo)
+function version_6(PDO $pdo): void
 {
     $pdo->exec("ALTER TABLE columns ADD COLUMN task_limit INTEGER DEFAULT '0'");
 }
 
-function version_5(PDO $pdo)
+function version_5(PDO $pdo): void
 {
     $pdo->exec("ALTER TABLE tasks ADD COLUMN score INTEGER");
 }
 
-function version_4(PDO $pdo)
+function version_4(PDO $pdo): void
 {
     $pdo->exec("ALTER TABLE config ADD COLUMN timezone TEXT DEFAULT 'UTC'");
 }
 
-function version_3(PDO $pdo)
+function version_3(PDO $pdo): void
 {
     $pdo->exec('ALTER TABLE projects ADD COLUMN token TEXT');
 }
 
-function version_2(PDO $pdo)
+function version_2(PDO $pdo): void
 {
     $pdo->exec('ALTER TABLE tasks ADD COLUMN date_completed INTEGER');
     $pdo->exec('UPDATE tasks SET date_completed=date_creation WHERE is_active=0');
 }
 
-function version_1(PDO $pdo)
+function version_1(PDO $pdo): void
 {
     $pdo->exec("
         CREATE TABLE config (

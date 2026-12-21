@@ -4,7 +4,7 @@ namespace KanboardTests\integration;
 
 class LinkProcedureTest extends BaseProcedureTest
 {
-    public function testGetAllLinks()
+    public function testGetAllLinks(): void
     {
         $links = $this->app->getAllLinks();
         $this->assertNotEmpty($links);
@@ -13,7 +13,7 @@ class LinkProcedureTest extends BaseProcedureTest
         $this->assertArrayHasKey('opposite_id', $links[0]);
     }
 
-    public function testGetOppositeLink()
+    public function testGetOppositeLink(): void
     {
         $link = $this->app->getOppositeLinkId(1);
         $this->assertEquals(1, $link);
@@ -22,7 +22,7 @@ class LinkProcedureTest extends BaseProcedureTest
         $this->assertEquals(3, $link);
     }
 
-    public function testGetLinkByLabel()
+    public function testGetLinkByLabel(): void
     {
         $link = $this->app->getLinkByLabel('blocks');
         $this->assertNotEmpty($link);
@@ -30,7 +30,7 @@ class LinkProcedureTest extends BaseProcedureTest
         $this->assertEquals(3, $link['opposite_id']);
     }
 
-    public function testGetLinkById()
+    public function testGetLinkById(): void
     {
         $link = $this->app->getLinkById(4);
         $this->assertNotEmpty($link);
@@ -39,18 +39,18 @@ class LinkProcedureTest extends BaseProcedureTest
         $this->assertEquals('duplicates', $link['label']);
     }
 
-    public function testCreateLink()
+    public function testCreateLink(): void
     {
-        $link_id = $this->app->createLink(array('label' => 'test'));
+        $link_id = $this->app->createLink(['label' => 'test']);
         $this->assertNotFalse($link_id);
         $this->assertIsInt($link_id);
 
-        $link_id = $this->app->createLink(array('label' => 'foo', 'opposite_label' => 'bar'));
+        $link_id = $this->app->createLink(['label' => 'foo', 'opposite_label' => 'bar']);
         $this->assertNotFalse($link_id);
         $this->assertIsInt($link_id);
     }
 
-    public function testUpdateLink()
+    public function testUpdateLink(): void
     {
         $link1 = $this->app->getLinkByLabel('bar');
         $this->assertNotEmpty($link1);

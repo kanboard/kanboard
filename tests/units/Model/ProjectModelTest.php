@@ -26,7 +26,7 @@ class ProjectModelTest extends Base
         parent::tearDown();
     }
 
-    public function testCreationForAllLanguages()
+    public function testCreationForAllLanguages(): void
     {
         if ('odbc' === DB_DRIVER) {
             $this->markTestSkipped('Bug in pdo_odbc: <https://github.com/php/php-src/issues/9498>');
@@ -37,17 +37,17 @@ class ProjectModelTest extends Base
         foreach ($this->container['languageModel']->getLanguages() as $locale => $language) {
             Translator::unload();
             Translator::load($locale);
-            $this->assertNotFalse($projectModel->create(array('name' => 'UnitTest '.$locale)), 'Unable to create project with '.$locale.':'.$language);
+            $this->assertNotFalse($projectModel->create(['name' => 'UnitTest '.$locale]), 'Unable to create project with '.$locale.':'.$language);
         }
 
         Translator::unload();
     }
 
-    public function testCreation()
+    public function testCreation(): void
     {
         $projectModel = new ProjectModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'UnitTest')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'UnitTest']));
 
         $project = $projectModel->getById(1);
         $this->assertNotEmpty($project);
@@ -62,61 +62,61 @@ class ProjectModelTest extends Base
         $this->assertEmpty($project['end_date']);
     }
 
-    public function testCreationWithUserId()
+    public function testCreationWithUserId(): void
     {
         $projectModel = new ProjectModel($this->container);
 
-        $this->assertFalse($projectModel->create(array('name' => 'UnitTest'), 3));
+        $this->assertFalse($projectModel->create(['name' => 'UnitTest'], 3));
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'UnitTest'), 1));
+        $this->assertEquals(1, $projectModel->create(['name' => 'UnitTest'], 1));
         $project = $projectModel->getById(1);
         $this->assertEquals(1, $project['owner_id']);
 
-        $this->assertEquals(2, $projectModel->create(array('name' => 'UnitTest'), 0));
+        $this->assertEquals(2, $projectModel->create(['name' => 'UnitTest'], 0));
         $project = $projectModel->getById(2);
         $this->assertEquals(0, $project['owner_id']);
     }
 
-    public function testCreationWithTaskLimit()
+    public function testCreationWithTaskLimit(): void
     {
         $projectModel = new ProjectModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'UnitTest', 'task_limit' => 3)));
+        $this->assertEquals(1, $projectModel->create(['name' => 'UnitTest', 'task_limit' => 3]));
 
         $project = $projectModel->getById(1);
         $this->assertNotEmpty($project);
         $this->assertEquals(3, $project['task_limit']);
     }
 
-    public function testProjectDate()
+    public function testProjectDate(): void
     {
         $projectModel = new ProjectModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'UnitTest')));
-        $this->assertTrue($projectModel->update(array(
+        $this->assertEquals(1, $projectModel->create(['name' => 'UnitTest']));
+        $this->assertTrue($projectModel->update([
             'id' => 1,
             'start_date' => '2016-08-31',
             'end_date' => '08/31/2016',
-        )));
+        ]));
 
         $project = $projectModel->getById(1);
         $this->assertEquals('2016-08-31', $project['start_date']);
         $this->assertEquals('2016-08-31', $project['end_date']);
     }
 
-    public function testCreationWithDuplicateName()
+    public function testCreationWithDuplicateName(): void
     {
         $projectModel = new ProjectModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'UnitTest')));
-        $this->assertEquals(2, $projectModel->create(array('name' => 'UnitTest')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'UnitTest']));
+        $this->assertEquals(2, $projectModel->create(['name' => 'UnitTest']));
     }
 
-    public function testCreationWithStartAndDate()
+    public function testCreationWithStartAndDate(): void
     {
         $projectModel = new ProjectModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'UnitTest', 'start_date' => '2015-01-01', 'end_date' => '2015-12-31')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'UnitTest', 'start_date' => '2015-01-01', 'end_date' => '2015-12-31']));
 
         $project = $projectModel->getById(1);
         $this->assertNotEmpty($project);
@@ -124,7 +124,7 @@ class ProjectModelTest extends Base
         $this->assertEquals('2015-12-31', $project['end_date']);
     }
 
-    public function testCreationWithDefaultCategories()
+    public function testCreationWithDefaultCategories(): void
     {
         $projectModel = new ProjectModel($this->container);
         $configModel = new ConfigModel($this->container);
@@ -132,8 +132,8 @@ class ProjectModelTest extends Base
 
         // Multiple categories correctly formatted
 
-        $this->assertTrue($configModel->save(array('project_categories' => 'Test1, Test2')));
-        $this->assertEquals(1, $projectModel->create(array('name' => 'UnitTest1')));
+        $this->assertTrue($configModel->save(['project_categories' => 'Test1, Test2']));
+        $this->assertEquals(1, $projectModel->create(['name' => 'UnitTest1']));
 
         $project = $projectModel->getById(1);
         $this->assertNotEmpty($project);
@@ -146,9 +146,9 @@ class ProjectModelTest extends Base
 
         // Single category
 
-        $this->assertTrue($configModel->save(array('project_categories' => 'Test1')));
+        $this->assertTrue($configModel->save(['project_categories' => 'Test1']));
         $this->container['memoryCache']->flush();
-        $this->assertEquals(2, $projectModel->create(array('name' => 'UnitTest2')));
+        $this->assertEquals(2, $projectModel->create(['name' => 'UnitTest2']));
 
         $project = $projectModel->getById(2);
         $this->assertNotEmpty($project);
@@ -160,9 +160,9 @@ class ProjectModelTest extends Base
 
         // Multiple categories badly formatted
 
-        $this->assertTrue($configModel->save(array('project_categories' => 'ABC, , DEF 3,  ')));
+        $this->assertTrue($configModel->save(['project_categories' => 'ABC, , DEF 3,  ']));
         $this->container['memoryCache']->flush();
-        $this->assertEquals(3, $projectModel->create(array('name' => 'UnitTest3')));
+        $this->assertEquals(3, $projectModel->create(['name' => 'UnitTest3']));
 
         $project = $projectModel->getById(3);
         $this->assertNotEmpty($project);
@@ -174,9 +174,9 @@ class ProjectModelTest extends Base
         $this->assertEquals('DEF 3', $categories[1]['name']);
 
         // No default categories
-        $this->assertTrue($configModel->save(array('project_categories' => '  ')));
+        $this->assertTrue($configModel->save(['project_categories' => '  ']));
         $this->container['memoryCache']->flush();
-        $this->assertEquals(4, $projectModel->create(array('name' => 'UnitTest4')));
+        $this->assertEquals(4, $projectModel->create(['name' => 'UnitTest4']));
 
         $project = $projectModel->getById(4);
         $this->assertNotEmpty($project);
@@ -185,18 +185,18 @@ class ProjectModelTest extends Base
         $this->assertEmpty($categories);
     }
 
-    public function testCreationWithBlankTaskLimit()
+    public function testCreationWithBlankTaskLimit(): void
     {
         $projectModel = new ProjectModel($this->container);
-        $this->assertEquals(1, $projectModel->create(array('name' => 'UnitTest1', 'task_limit' => '')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'UnitTest1', 'task_limit' => '']));
         $project = $projectModel->getById(1);
         $this->assertEquals(0, $project['task_limit']);
     }
 
-    public function testUpdateLastModifiedDate()
+    public function testUpdateLastModifiedDate(): void
     {
         $projectModel = new ProjectModel($this->container);
-        $this->assertEquals(1, $projectModel->create(array('name' => 'UnitTest')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'UnitTest']));
 
         $now = time();
 
@@ -212,73 +212,73 @@ class ProjectModelTest extends Base
         $this->assertGreaterThan($now, $project['last_modified']);
     }
 
-    public function testUpdateOwnerId()
+    public function testUpdateOwnerId(): void
     {
         $projectModel = new ProjectModel($this->container);
-        $this->assertEquals(1, $projectModel->create(array('name' => 'UnitTest')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'UnitTest']));
 
-        $this->assertFalse($projectModel->update(array('id'=> 1, 'name' => 'test', 'owner_id' => 2)));
+        $this->assertFalse($projectModel->update(['id'=> 1, 'name' => 'test', 'owner_id' => 2]));
 
-        $this->assertTrue($projectModel->update(array('id'=> 1, 'name' => 'test', 'owner_id' => 1)));
+        $this->assertTrue($projectModel->update(['id'=> 1, 'name' => 'test', 'owner_id' => 1]));
 
         $project = $projectModel->getById(1);
         $this->assertNotEmpty($project);
         $this->assertEquals(1, $project['owner_id']);
 
-        $this->assertTrue($projectModel->update(array('id'=> 1, 'name' => 'test', 'owner_id' => 0)));
+        $this->assertTrue($projectModel->update(['id'=> 1, 'name' => 'test', 'owner_id' => 0]));
 
         $project = $projectModel->getById(1);
         $this->assertNotEmpty($project);
         $this->assertEquals(0, $project['owner_id']);
     }
 
-    public function testUpdatePerSwimlaneTaskLimits()
+    public function testUpdatePerSwimlaneTaskLimits(): void
     {
         $projectModel = new ProjectModel($this->container);
-        $this->assertEquals(1, $projectModel->create(array('name' => 'UnitTest')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'UnitTest']));
 
         $project = $projectModel->getById(1);
         $this->assertEquals(0, $project['per_swimlane_task_limits']);
 
-        $this->assertTrue($projectModel->update(array('id'=> 1, 'per_swimlane_task_limits' => 1)));
+        $this->assertTrue($projectModel->update(['id'=> 1, 'per_swimlane_task_limits' => 1]));
 
         $project = $projectModel->getById(1);
         $this->assertEquals(1, $project['per_swimlane_task_limits']);
     }
 
-    public function testUpdateTaskLimit()
+    public function testUpdateTaskLimit(): void
     {
         $projectModel = new ProjectModel($this->container);
-        $this->assertEquals(1, $projectModel->create(array('name' => 'UnitTest')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'UnitTest']));
 
         $project = $projectModel->getById(1);
         $this->assertEquals(0, $project['task_limit']);
 
-        $this->assertTrue($projectModel->update(array('id'=> 1, 'task_limit' => 1)));
+        $this->assertTrue($projectModel->update(['id'=> 1, 'task_limit' => 1]));
 
         $project = $projectModel->getById(1);
         $this->assertEquals(1, $project['task_limit']);
     }
 
-    public function testGetAllIds()
+    public function testGetAllIds(): void
     {
         $projectModel = new ProjectModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'UnitTest')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'UnitTest']));
 
-        $this->assertEmpty($projectModel->getAllByIds(array()));
-        $this->assertNotEmpty($projectModel->getAllByIds(array(1, 2)));
-        $this->assertCount(1, $projectModel->getAllByIds(array(1)));
+        $this->assertEmpty($projectModel->getAllByIds([]));
+        $this->assertNotEmpty($projectModel->getAllByIds([1, 2]));
+        $this->assertCount(1, $projectModel->getAllByIds([1]));
     }
 
-    public function testIsLastModified()
+    public function testIsLastModified(): void
     {
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
 
         $now = time();
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'UnitTest')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'UnitTest']));
 
         $project = $projectModel->getById(1);
         $this->assertNotEmpty($project);
@@ -287,9 +287,9 @@ class ProjectModelTest extends Base
         sleep(1);
 
         $listener = new ProjectModificationDateSubscriber($this->container);
-        $this->container['dispatcher']->addListener(TaskModel::EVENT_CREATE_UPDATE, array($listener, 'execute'));
+        $this->container['dispatcher']->addListener(TaskModel::EVENT_CREATE_UPDATE, [$listener, 'execute']);
 
-        $this->assertEquals(1, $taskCreationModel->create(array('title' => 'Task #1', 'project_id' => 1)));
+        $this->assertEquals(1, $taskCreationModel->create(['title' => 'Task #1', 'project_id' => 1]));
 
         $called = $this->container['dispatcher']->getCalledListeners();
         $this->assertCount(1, $called);
@@ -300,21 +300,21 @@ class ProjectModelTest extends Base
         $this->assertTrue($projectModel->isModifiedSince(1, $now));
     }
 
-    public function testRemove()
+    public function testRemove(): void
     {
         $projectModel = new ProjectModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'UnitTest')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'UnitTest']));
         $this->assertTrue($projectModel->remove(1));
         $this->assertFalse($projectModel->remove(1234));
     }
 
-    public function testRemoveTagsOnProjectRemove()
+    public function testRemoveTagsOnProjectRemove(): void
     {
         $projectModel = new ProjectModel($this->container);
         $tagModel = new TagModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'UnitTest')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'UnitTest']));
         $this->assertNotFalse($tagModel->create(1, 'TestTag'));
 
         $this->assertCount(1, $tagModel->getAllByProject(1));
@@ -324,12 +324,12 @@ class ProjectModelTest extends Base
         $this->assertCount(0, $tagModel->getAllByProject(1));
     }
 
-    public function testRemoveSwimlaneOnProjectRemove()
+    public function testRemoveSwimlaneOnProjectRemove(): void
     {
         $projectModel = new ProjectModel($this->container);
         $swimlaneModel = new SwimlaneModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'UnitTest')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'UnitTest']));
 
         $swimlaneId = $swimlaneModel->create(1, 'TestSwimlane');
         $this->assertNotFalse($swimlaneId);
@@ -338,12 +338,12 @@ class ProjectModelTest extends Base
         $this->assertNull($swimlaneModel->getById($swimlaneId));
     }
 
-    public function testRemoveColumnOnProjectRemove()
+    public function testRemoveColumnOnProjectRemove(): void
     {
         $projectModel = new ProjectModel($this->container);
         $columnModel = new ColumnModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'UnitTest')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'UnitTest']));
 
         $columnId = $columnModel->create(1, 'TestColumn');
         $this->assertNotFalse($columnId);
@@ -352,7 +352,7 @@ class ProjectModelTest extends Base
         $this->assertNull($columnModel->getById($columnId));
     }
 
-    public function testRemovePermissionOnProjectRemove()
+    public function testRemovePermissionOnProjectRemove(): void
     {
         $projectModel = new ProjectModel($this->container);
         $userModel = new UserModel($this->container);
@@ -360,10 +360,10 @@ class ProjectModelTest extends Base
         $permissionModel = new ProjectPermissionModel($this->container);
         $permissionProcedure = new ProjectPermissionProcedure($this->container);
 
-        $userId = $userModel->create(array('username' => 'user1'));
+        $userId = $userModel->create(['username' => 'user1']);
         $this->assertNotFalse($userId);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'UnitTest')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'UnitTest']));
         $permissionProcedure->addProjectUser(1, $userId, Role::PROJECT_MEMBER);
 
         $this->assertTrue($permissionModel->isUserAllowed(1, $userId));
@@ -371,11 +371,11 @@ class ProjectModelTest extends Base
         $this->assertFalse($permissionModel->isUserAllowed(1, $userId));
     }
 
-    public function testEnable()
+    public function testEnable(): void
     {
         $projectModel = new ProjectModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'UnitTest')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'UnitTest']));
         $this->assertTrue($projectModel->disable(1));
 
         $project = $projectModel->getById(1);
@@ -385,11 +385,11 @@ class ProjectModelTest extends Base
         $this->assertFalse($projectModel->disable(1111));
     }
 
-    public function testDisable()
+    public function testDisable(): void
     {
         $projectModel = new ProjectModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'UnitTest')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'UnitTest']));
         $this->assertTrue($projectModel->disable(1));
         $this->assertTrue($projectModel->enable(1));
 
@@ -400,11 +400,11 @@ class ProjectModelTest extends Base
         $this->assertFalse($projectModel->enable(1234567));
     }
 
-    public function testEnablePublicAccess()
+    public function testEnablePublicAccess(): void
     {
         $projectModel = new ProjectModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'UnitTest')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'UnitTest']));
         $this->assertTrue($projectModel->enablePublicAccess(1));
 
         $project = $projectModel->getById(1);
@@ -415,11 +415,11 @@ class ProjectModelTest extends Base
         $this->assertFalse($projectModel->enablePublicAccess(123));
     }
 
-    public function testDisablePublicAccess()
+    public function testDisablePublicAccess(): void
     {
         $projectModel = new ProjectModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'UnitTest')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'UnitTest']));
         $this->assertTrue($projectModel->enablePublicAccess(1));
         $this->assertTrue($projectModel->disablePublicAccess(1));
 
@@ -431,13 +431,13 @@ class ProjectModelTest extends Base
         $this->assertFalse($projectModel->disablePublicAccess(123));
     }
 
-    public function testIdentifier()
+    public function testIdentifier(): void
     {
         $projectModel = new ProjectModel($this->container);
 
         // Creation
-        $this->assertEquals(1, $projectModel->create(array('name' => 'UnitTest1', 'identifier' => 'test1')));
-        $this->assertEquals(2, $projectModel->create(array('name' => 'UnitTest2')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'UnitTest1', 'identifier' => 'test1']));
+        $this->assertEquals(2, $projectModel->create(['name' => 'UnitTest2']));
 
         $project = $projectModel->getById(1);
         $this->assertNotEmpty($project);
@@ -448,7 +448,7 @@ class ProjectModelTest extends Base
         $this->assertEquals('', $project['identifier']);
 
         // Update
-        $this->assertTrue($projectModel->update(array('id' => '2', 'identifier' => 'test2')));
+        $this->assertTrue($projectModel->update(['id' => '2', 'identifier' => 'test2']));
 
         $project = $projectModel->getById(2);
         $this->assertNotEmpty($project);
@@ -462,13 +462,13 @@ class ProjectModelTest extends Base
         $this->assertFalse($project);
     }
 
-    public function testEmail()
+    public function testEmail(): void
     {
         $projectModel = new ProjectModel($this->container);
 
         // Creation
-        $this->assertEquals(1, $projectModel->create(array('name' => 'UnitTest1', 'email' => 'test1@localhost')));
-        $this->assertEquals(2, $projectModel->create(array('name' => 'UnitTest2')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'UnitTest1', 'email' => 'test1@localhost']));
+        $this->assertEquals(2, $projectModel->create(['name' => 'UnitTest2']));
 
         $project = $projectModel->getById(1);
         $this->assertNotEmpty($project);
@@ -479,7 +479,7 @@ class ProjectModelTest extends Base
         $this->assertEquals('', $project['email']);
 
         // Update
-        $this->assertTrue($projectModel->update(array('id' => '1', 'email' => 'test1@here')));
+        $this->assertTrue($projectModel->update(['id' => '1', 'email' => 'test1@here']));
 
         $project = $projectModel->getById(1);
         $this->assertNotEmpty($project);
@@ -495,17 +495,17 @@ class ProjectModelTest extends Base
         $this->assertFalse($project);
     }
 
-    public function testThatProjectCreatorAreAlsoOwner()
+    public function testThatProjectCreatorAreAlsoOwner(): void
     {
         $projectModel = new ProjectModel($this->container);
         $userModel = new UserModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
 
-        $this->assertEquals(2, $userModel->create(array('username' => 'user1', 'name' => 'Me')));
-        $this->assertEquals(1, $projectModel->create(array('name' => 'My project 1'), 2));
-        $this->assertEquals(2, $projectModel->create(array('name' => 'My project 2')));
-        $this->assertEquals(1, $taskCreationModel->create(array('title' => 'Task #1', 'project_id' => 1)));
-        $this->assertEquals(2, $taskCreationModel->create(array('title' => 'Task #2', 'project_id' => 1)));
+        $this->assertEquals(2, $userModel->create(['username' => 'user1', 'name' => 'Me']));
+        $this->assertEquals(1, $projectModel->create(['name' => 'My project 1'], 2));
+        $this->assertEquals(2, $projectModel->create(['name' => 'My project 2']));
+        $this->assertEquals(1, $taskCreationModel->create(['title' => 'Task #1', 'project_id' => 1]));
+        $this->assertEquals(2, $taskCreationModel->create(['title' => 'Task #2', 'project_id' => 1]));
 
         $project = $projectModel->getByIdWithOwnerAndTaskCount(1);
         $this->assertNotEmpty($project);
@@ -524,16 +524,16 @@ class ProjectModelTest extends Base
         $this->assertEquals(0, $project['nb_active_tasks']);
     }
 
-    public function testGetList()
+    public function testGetList(): void
     {
         $projectModel = new ProjectModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'Project B'), 1));
-        $this->assertEquals(2, $projectModel->create(array('name' => 'Project A', 'is_private' => 1), 1));
+        $this->assertEquals(1, $projectModel->create(['name' => 'Project B'], 1));
+        $this->assertEquals(2, $projectModel->create(['name' => 'Project A', 'is_private' => 1], 1));
 
-        $this->assertEquals(array(0 => 'None', 1 => 'Project B'), $projectModel->getList());
-        $this->assertEquals(array(1 => 'Project B'), $projectModel->getList(false));
-        $this->assertEquals(array(2 => 'Project A', 1 => 'Project B'), $projectModel->getList(false, false));
-        $this->assertEquals(array(0 => 'None', 2 => 'Project A', 1 => 'Project B'), $projectModel->getList(true, false));
+        $this->assertEquals([0 => 'None', 1 => 'Project B'], $projectModel->getList());
+        $this->assertEquals([1 => 'Project B'], $projectModel->getList(false));
+        $this->assertEquals([2 => 'Project A', 1 => 'Project B'], $projectModel->getList(false, false));
+        $this->assertEquals([0 => 'None', 2 => 'Project A', 1 => 'Project B'], $projectModel->getList(true, false));
     }
 }

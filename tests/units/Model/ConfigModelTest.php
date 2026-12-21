@@ -7,7 +7,7 @@ use Kanboard\Model\ConfigModel;
 
 class ConfigModelTest extends Base
 {
-    public function testRegenerateToken()
+    public function testRegenerateToken(): void
     {
         $configModel = new ConfigModel($this->container);
         $token = $configModel->getOption('api_token');
@@ -15,13 +15,43 @@ class ConfigModelTest extends Base
         $this->assertNotEquals($token, $configModel->getOption('api_token'));
     }
 
-    public function testCRUDOperations()
+    public function testGenerateMissingTokens(): void
+    {
+        $configModel = new ConfigModel($this->container);
+        $this->assertTrue($configModel->save(['api_token' => '']));
+        $this->assertTrue($this->container['db']->table('settings')->eq('option', 'webhook_token')->remove());
+        $this->assertSame('', $configModel->get('api_token'));
+        $this->assertSame('', $configModel->get('webhook_token'));
+
+        $configModel->generateMissingTokens();
+
+        $this->assertMatchesRegularExpression('/^[0-9a-f]{60}$/', $configModel->get('api_token'));
+        $this->assertMatchesRegularExpression('/^[0-9a-f]{60}$/', $configModel->get('webhook_token'));
+        $this->assertSame($configModel->get('api_token'), $configModel->getOption('api_token'));
+        $this->assertSame($configModel->get('webhook_token'), $configModel->getOption('webhook_token'));
+    }
+
+    public function testGenerateMissingTokensKeepsExistingTokens(): void
+    {
+        $configModel = new ConfigModel($this->container);
+        $apiToken = $configModel->getOption('api_token');
+        $webhookToken = $configModel->getOption('webhook_token');
+        $this->assertNotEmpty($apiToken);
+        $this->assertNotEmpty($webhookToken);
+
+        $configModel->generateMissingTokens();
+
+        $this->assertSame($apiToken, $configModel->getOption('api_token'));
+        $this->assertSame($webhookToken, $configModel->getOption('webhook_token'));
+    }
+
+    public function testCRUDOperations(): void
     {
         $configModel = new ConfigModel($this->container);
 
-        $this->assertTrue($configModel->save(array('key1' => 'value1')));
-        $this->assertTrue($configModel->save(array('key1' => 'value2')));
-        $this->assertTrue($configModel->save(array('key2' => 'value2')));
+        $this->assertTrue($configModel->save(['key1' => 'value1']));
+        $this->assertTrue($configModel->save(['key1' => 'value2']));
+        $this->assertTrue($configModel->save(['key2' => 'value2']));
 
         $this->assertEquals('value2', $configModel->getOption('key1'));
         $this->assertEquals('value2', $configModel->getOption('key2'));
@@ -31,7 +61,7 @@ class ConfigModelTest extends Base
         $this->assertTrue($configModel->exists('key1'));
         $this->assertFalse($configModel->exists('key3'));
 
-        $this->assertTrue($configModel->save(array('key1' => 'value1')));
+        $this->assertTrue($configModel->save(['key1' => 'value1']));
 
         $this->assertArrayHasKey('key1', $configModel->getAll());
         $this->assertArrayHasKey('key2', $configModel->getAll());
@@ -40,21 +70,21 @@ class ConfigModelTest extends Base
         $this->assertContains('value2', $configModel->getAll());
     }
 
-    public function testSaveApplicationUrl()
+    public function testSaveApplicationUrl(): void
     {
         $configModel = new ConfigModel($this->container);
 
-        $this->assertTrue($configModel->save(array('application_url' => 'http://localhost/')));
+        $this->assertTrue($configModel->save(['application_url' => 'http://localhost/']));
         $this->assertEquals('http://localhost/', $configModel->getOption('application_url'));
 
-        $this->assertTrue($configModel->save(array('application_url' => 'http://localhost')));
+        $this->assertTrue($configModel->save(['application_url' => 'http://localhost']));
         $this->assertEquals('http://localhost/', $configModel->getOption('application_url'));
 
-        $this->assertTrue($configModel->save(array('application_url' => '')));
+        $this->assertTrue($configModel->save(['application_url' => '']));
         $this->assertEquals('', $configModel->getOption('application_url'));
     }
 
-    public function testDefaultValues()
+    public function testDefaultValues(): void
     {
         $configModel = new ConfigModel($this->container);
 
@@ -91,7 +121,7 @@ class ConfigModelTest extends Base
         $this->assertNotEmpty($configModel->getOption('api_token'));
     }
 
-    public function testGetOption()
+    public function testGetOption(): void
     {
         $configModel = new ConfigModel($this->container);
 
@@ -100,12 +130,12 @@ class ConfigModelTest extends Base
         $this->assertEquals(0, $configModel->getOption('board_columns', 0));
     }
 
-    public function testGetWithCaching()
+    public function testGetWithCaching(): void
     {
         $configModel = new ConfigModel($this->container);
 
         $this->assertEquals('UTC', $configModel->get('application_timezone'));
-        $this->assertTrue($configModel->save(array('application_timezone' => 'Europe/Paris')));
+        $this->assertTrue($configModel->save(['application_timezone' => 'Europe/Paris']));
 
         $this->assertEquals('UTC', $configModel->get('application_timezone')); // cached value
         $this->assertEquals('Europe/Paris', $configModel->getOption('application_timezone'));
@@ -115,12 +145,29 @@ class ConfigModelTest extends Base
         $this->assertEquals('test', $configModel->get('empty_value', 'test'));
     }
 
-    public function testValueLength()
+    public function testValueLength(): void
     {
         $configModel = new ConfigModel($this->container);
         $string = str_repeat('a', 65535);
 
-        $this->assertTrue($configModel->save(array('application_stylesheet' => $string)));
+        $this->assertTrue($configModel->save(['application_stylesheet' => $string]));
         $this->assertSame($string, $configModel->getOption('application_stylesheet'));
+    }
+
+    public function testUploadDatabaseRejectsFileThatIsNotSqlite(): void
+    {
+        $configModel = new ConfigModel($this->container);
+        $file = tempnam(sys_get_temp_dir(), 'kb');
+
+        foreach (['not a database', gzencode('not a database'), "\x1f\x8b corrupted gzip"] as $content) {
+            file_put_contents($file, $content);
+            $this->assertFalse($configModel->uploadDatabase($file));
+        }
+
+        unlink($file);
+
+        // The current database connection is left untouched
+        $this->assertTrue($configModel->save(['application_language' => 'fr_FR']));
+        $this->assertSame('fr_FR', $configModel->getOption('application_language'));
     }
 }

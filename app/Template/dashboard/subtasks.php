@@ -1,5 +1,5 @@
 <div class="page-header">
-    <h2><?= $this->url->link(t('My subtasks'), 'DashboardController', 'subtasks', array('user_id' => $user['id'])) ?> (<?= $nb_subtasks ?>)</h2>
+    <h2><?= $this->url->link(t('My subtasks'), 'DashboardController', 'subtasks', ['user_id' => $user['id']]) ?> (<?= $nb_subtasks ?>)</h2>
 </div>
 <?php if ($nb_subtasks == 0): ?>
     <p class="alert"><?= t('There is nothing assigned to you.') ?></p>
@@ -33,14 +33,14 @@
 
         <?php foreach ($paginator->getCollection() as $task): ?>
             <div class="table-list-row color-<?= $this->text->e($task['color_id']) ?>">
-                <?= $this->render('task_list/task_title', array(
+                <?= $this->render('task_list/task_title', [
                     'task' => $task,
-                )) ?>
+                ]) ?>
 
-                <?= $this->render('task_list/task_subtasks', array(
+                <?= $this->render('task_list/task_subtasks', [
                     'task' => $task,
                     'user_id' => $user['id'],
-                )) ?>
+                ]) ?>
             </div>
         <?php endforeach ?>
     </div>

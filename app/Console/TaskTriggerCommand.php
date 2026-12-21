@@ -30,10 +30,10 @@ class TaskTriggerCommand extends BaseCommand
         return 0;
     }
 
-    private function getProjectIds()
+    private function getProjectIds(): array
     {
         $listeners = $this->dispatcher->getListeners(TaskModel::EVENT_DAILY_CRONJOB);
-        $project_ids = array();
+        $project_ids = [];
 
         foreach ($listeners as $listener) {
             $project_ids[] = $listener[0]->getProjectId();
@@ -42,9 +42,9 @@ class TaskTriggerCommand extends BaseCommand
         return array_unique($project_ids);
     }
 
-    private function sendEvent(array &$tasks, $project_id)
+    private function sendEvent(array &$tasks, $project_id): void
     {
-        $event = new TaskListEvent(array('project_id' => $project_id));
+        $event = new TaskListEvent(['project_id' => $project_id]);
         $event->setTasks($tasks);
 
         $this->dispatcher->dispatch($event, TaskModel::EVENT_DAILY_CRONJOB);

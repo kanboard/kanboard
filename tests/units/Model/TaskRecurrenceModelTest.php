@@ -13,7 +13,7 @@ use Kanboard\Model\TaskTagModel;
 
 class TaskRecurrenceModelTest extends Base
 {
-    public function testRecurrenceSettings()
+    public function testRecurrenceSettings(): void
     {
         $taskRecurrenceModel = new TaskRecurrenceModel($this->container);
 
@@ -41,44 +41,65 @@ class TaskRecurrenceModelTest extends Base
         $this->assertArrayHasKey(TaskModel::RECURRING_TIMEFRAME_YEARS, $timeframes);
     }
 
-    public function testCalculateRecurringTaskDueDate()
+    public function testCalculateRecurringTaskDueDate(): void
     {
         $taskRecurrenceModel = new TaskRecurrenceModel($this->container);
 
-        $values = array('date_due' => 0);
+        $values = ['date_due' => 0];
         $taskRecurrenceModel->calculateRecurringTaskDueDate($values);
         $this->assertEquals(0, $values['date_due']);
 
-        $values = array('date_due' => 0, 'recurrence_factor' => 0, 'recurrence_basedate' => TaskModel::RECURRING_BASEDATE_TRIGGERDATE, 'recurrence_timeframe' => TaskModel::RECURRING_TIMEFRAME_DAYS);
+        $values = ['date_due' => 0, 'recurrence_factor' => 0, 'recurrence_basedate' => TaskModel::RECURRING_BASEDATE_TRIGGERDATE, 'recurrence_timeframe' => TaskModel::RECURRING_TIMEFRAME_DAYS];
         $taskRecurrenceModel->calculateRecurringTaskDueDate($values);
         $this->assertEquals(0, $values['date_due']);
 
-        $values = array('date_due' => 1431291376, 'recurrence_factor' => 1, 'recurrence_basedate' => TaskModel::RECURRING_BASEDATE_TRIGGERDATE, 'recurrence_timeframe' => TaskModel::RECURRING_TIMEFRAME_DAYS);
+        $values = ['date_due' => 1431291376, 'recurrence_factor' => 1, 'recurrence_basedate' => TaskModel::RECURRING_BASEDATE_TRIGGERDATE, 'recurrence_timeframe' => TaskModel::RECURRING_TIMEFRAME_DAYS];
         $taskRecurrenceModel->calculateRecurringTaskDueDate($values);
         $this->assertEqualsWithDelta(time() + 86400, $values['date_due'], 1, '');
 
-        $values = array('date_due' => 1431291376, 'recurrence_factor' => -2, 'recurrence_basedate' => TaskModel::RECURRING_BASEDATE_TRIGGERDATE, 'recurrence_timeframe' => TaskModel::RECURRING_TIMEFRAME_DAYS);
+        $values = ['date_due' => 1431291376, 'recurrence_factor' => -2, 'recurrence_basedate' => TaskModel::RECURRING_BASEDATE_TRIGGERDATE, 'recurrence_timeframe' => TaskModel::RECURRING_TIMEFRAME_DAYS];
         $taskRecurrenceModel->calculateRecurringTaskDueDate($values);
         $this->assertEqualsWithDelta(time() - 2 * 86400, $values['date_due'], 1, '');
 
-        $values = array('date_due' => 1431291376, 'recurrence_factor' => 1, 'recurrence_basedate' => TaskModel::RECURRING_BASEDATE_DUEDATE, 'recurrence_timeframe' => TaskModel::RECURRING_TIMEFRAME_DAYS);
+        $values = ['date_due' => 1431291376, 'recurrence_factor' => 1, 'recurrence_basedate' => TaskModel::RECURRING_BASEDATE_DUEDATE, 'recurrence_timeframe' => TaskModel::RECURRING_TIMEFRAME_DAYS];
         $taskRecurrenceModel->calculateRecurringTaskDueDate($values);
         $this->assertEqualsWithDelta(1431291376 + 86400, $values['date_due'], 1, '');
 
-        $values = array('date_due' => 1431291376, 'recurrence_factor' => -1, 'recurrence_basedate' => TaskModel::RECURRING_BASEDATE_DUEDATE, 'recurrence_timeframe' => TaskModel::RECURRING_TIMEFRAME_DAYS);
+        $values = ['date_due' => 1431291376, 'recurrence_factor' => -1, 'recurrence_basedate' => TaskModel::RECURRING_BASEDATE_DUEDATE, 'recurrence_timeframe' => TaskModel::RECURRING_TIMEFRAME_DAYS];
         $taskRecurrenceModel->calculateRecurringTaskDueDate($values);
         $this->assertEqualsWithDelta(1431291376 - 86400, $values['date_due'], 1, '');
 
-        $values = array('date_due' => 1431291376, 'recurrence_factor' => 2, 'recurrence_basedate' => TaskModel::RECURRING_BASEDATE_DUEDATE, 'recurrence_timeframe' => TaskModel::RECURRING_TIMEFRAME_MONTHS);
+        $values = ['date_due' => 1431291376, 'recurrence_factor' => 2, 'recurrence_basedate' => TaskModel::RECURRING_BASEDATE_DUEDATE, 'recurrence_timeframe' => TaskModel::RECURRING_TIMEFRAME_MONTHS];
         $taskRecurrenceModel->calculateRecurringTaskDueDate($values);
         $this->assertEqualsWithDelta(1436561776, $values['date_due'], 1, '');
 
-        $values = array('date_due' => 1431291376, 'recurrence_factor' => 2, 'recurrence_basedate' => TaskModel::RECURRING_BASEDATE_DUEDATE, 'recurrence_timeframe' => TaskModel::RECURRING_TIMEFRAME_YEARS);
+        $values = ['date_due' => 1431291376, 'recurrence_factor' => 2, 'recurrence_basedate' => TaskModel::RECURRING_BASEDATE_DUEDATE, 'recurrence_timeframe' => TaskModel::RECURRING_TIMEFRAME_YEARS];
         $taskRecurrenceModel->calculateRecurringTaskDueDate($values);
         $this->assertEqualsWithDelta(1494449776, $values['date_due'], 1, '');
     }
 
-    public function testDuplicateRecurringTask()
+    public function testCalculateRecurringTaskDueDateAtEndOfMonth(): void
+    {
+        $taskRecurrenceModel = new TaskRecurrenceModel($this->container);
+
+        $cases = [
+            ['2019-01-31 17:00', 1, TaskModel::RECURRING_TIMEFRAME_MONTHS, '2019-02-28 17:00'],
+            ['2020-01-31 17:00', 1, TaskModel::RECURRING_TIMEFRAME_MONTHS, '2020-02-29 17:00'],
+            ['2019-03-31 17:00', -1, TaskModel::RECURRING_TIMEFRAME_MONTHS, '2019-02-28 17:00'],
+            ['2019-01-31 17:00', 3, TaskModel::RECURRING_TIMEFRAME_MONTHS, '2019-04-30 17:00'],
+            ['2019-12-31 17:00', 2, TaskModel::RECURRING_TIMEFRAME_MONTHS, '2020-02-29 17:00'],
+            ['2020-02-29 17:00', 1, TaskModel::RECURRING_TIMEFRAME_YEARS, '2021-02-28 17:00'],
+            ['2020-02-29 17:00', -1, TaskModel::RECURRING_TIMEFRAME_YEARS, '2019-02-28 17:00'],
+        ];
+
+        foreach ($cases as list($date, $factor, $timeframe, $expected)) {
+            $values = ['date_due' => strtotime($date), 'recurrence_factor' => $factor, 'recurrence_basedate' => TaskModel::RECURRING_BASEDATE_DUEDATE, 'recurrence_timeframe' => $timeframe];
+            $taskRecurrenceModel->calculateRecurringTaskDueDate($values);
+            $this->assertEquals($expected, date('Y-m-d H:i', $values['date_due']), $date.' '.$factor);
+        }
+    }
+
+    public function testDuplicateRecurringTask(): void
     {
         $taskRecurrenceModel = new TaskRecurrenceModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
@@ -87,9 +108,9 @@ class TaskRecurrenceModelTest extends Base
         $dateParser = new DateParser($this->container);
         $taskTagModel = new TaskTagModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'test1')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'test1']));
 
-        $this->assertEquals(1, $taskCreationModel->create(array(
+        $this->assertEquals(1, $taskCreationModel->create([
             'title' => 'test',
             'project_id' => 1,
             'date_due' => 1436561776,
@@ -98,8 +119,8 @@ class TaskRecurrenceModelTest extends Base
             'recurrence_factor' => 2,
             'recurrence_timeframe' => TaskModel::RECURRING_TIMEFRAME_DAYS,
             'recurrence_basedate' => TaskModel::RECURRING_BASEDATE_TRIGGERDATE,
-            'tags' => array('T1', 'T2'),
-        )));
+            'tags' => ['T1', 'T2'],
+        ]));
 
         $this->assertEquals(2, $taskRecurrenceModel->duplicateRecurringTask(1));
 

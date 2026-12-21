@@ -35,13 +35,12 @@ class UserModel extends Base
      *
      * @var string[]
      */
-    const PRIVATE_COLUMNS = array('password', 'twofactor_secret', 'api_access_token', 'token');
+    const PRIVATE_COLUMNS = ['password', 'twofactor_secret', 'api_access_token', 'token'];
 
     /**
      * Remove sensitive columns from a user row
      *
      * @access public
-     * @param  array $user
      * @return array
      */
     public function removePrivateColumns(array $user)
@@ -68,7 +67,7 @@ class UserModel extends Base
     public function isValidSession($userID, $sessionRole, $credentialsFingerprint = '')
     {
         $user = $this->db->table(self::TABLE)
-            ->columns('password')
+            ->columns('password', 'twofactor_secret')
             ->eq('id', $userID)
             ->eq('is_active', 1)
             ->eq('role', $sessionRole)
@@ -78,8 +77,19 @@ class UserModel extends Base
             return false;
         }
 
-        // Sessions opened before the last password change are no longer valid
-        return $credentialsFingerprint === hash('sha256', (string) $user['password']);
+        // Sessions opened before the last credentials change are no longer valid
+        return $credentialsFingerprint === $this->getCredentialsFingerprint($user);
+    }
+
+    /**
+     * Get a fingerprint of the user credentials: the password and the two factor secret
+     *
+     * @access public
+     * @return string
+     */
+    public function getCredentialsFingerprint(array $user)
+    {
+        return hash('sha256', ($user['password'] ?? '') . ($user['twofactor_secret'] ?? ''));
     }
 
     public function has2FA($username)
@@ -271,7 +281,7 @@ class UserModel extends Base
         $listing = $this->prepareList($users);
 
         if ($prepend) {
-            return array(UserModel::EVERYBODY_ID => t('Everybody')) + $listing;
+            return [UserModel::EVERYBODY_ID => t('Everybody')] + $listing;
         }
 
         return $listing;
@@ -286,7 +296,7 @@ class UserModel extends Base
      */
     public function prepareList(array $users)
     {
-        $result = array();
+        $result = [];
 
         foreach ($users as $user) {
             $result[$user['id']] = $this->helper->user->getFullname($user);
@@ -317,10 +327,10 @@ class UserModel extends Base
             $values['username'] = trim($values['username']);
         }
 
-        $this->helper->model->removeFields($values, array('confirmation', 'current_password'));
-        $this->helper->model->resetFields($values, array('is_ldap_user', 'disable_login_form'));
-        $this->helper->model->convertNullFields($values, array('gitlab_id'));
-        $this->helper->model->convertIntegerFields($values, array('gitlab_id'));
+        $this->helper->model->removeFields($values, ['confirmation', 'current_password']);
+        $this->helper->model->resetFields($values, ['is_ldap_user', 'disable_login_form']);
+        $this->helper->model->convertNullFields($values, ['gitlab_id']);
+        $this->helper->model->convertIntegerFields($values, ['gitlab_id']);
     }
 
     /**
@@ -351,13 +361,13 @@ class UserModel extends Base
         $result = $this->db->table(self::TABLE)->eq('id', $values['id'])->update($updates);
 
         // prepare() removed the field if no new password was submitted
-        $passwordChanged = $result && isset($values['password']);
+        $credentialsChanged = $result && (isset($values['password']) || isset($values['twofactor_secret']));
 
-        if ($passwordChanged) {
+        if ($credentialsChanged) {
             $this->rememberMeSessionModel->removeAll($values['id']);
         }
 
-        $this->userSession->refresh($values['id'], $passwordChanged);
+        $this->userSession->refresh($values['id'], $credentialsChanged);
         return $result;
     }
 
@@ -371,11 +381,11 @@ class UserModel extends Base
     public function disable($user_id)
     {
         $this->db->startTransaction();
-        $result1 = $this->db->table(self::TABLE)->eq('id', $user_id)->update(array(
+        $result1 = $this->db->table(self::TABLE)->eq('id', $user_id)->update([
             'is_active' => 0,
             'token' => '',
-        ));
-        $result2 = $this->db->table(ProjectModel::TABLE)->eq('is_private', 1)->eq('owner_id', $user_id)->update(array('is_active' => 0));
+        ]);
+        $result2 = $this->db->table(ProjectModel::TABLE)->eq('is_private', 1)->eq('owner_id', $user_id)->update(['is_active' => 0]);
         $this->db->closeTransaction();
         return $result1 && $result2;
     }
@@ -389,7 +399,7 @@ class UserModel extends Base
      */
     public function enable($user_id)
     {
-        return $this->db->table(self::TABLE)->eq('id', $user_id)->update(array('is_active' => 1));
+        return $this->db->table(self::TABLE)->eq('id', $user_id)->update(['is_active' => 1]);
     }
 
     /**
@@ -406,17 +416,17 @@ class UserModel extends Base
         return $this->db->transaction(function (Database $db) use ($user_id) {
 
             // All assigned tasks are now unassigned (no foreign key)
-            if (! $db->table(TaskModel::TABLE)->eq('owner_id', $user_id)->update(array('owner_id' => 0))) {
+            if (! $db->table(TaskModel::TABLE)->eq('owner_id', $user_id)->update(['owner_id' => 0])) {
                 return false;
             }
 
             // All assigned subtasks are now unassigned (no foreign key)
-            if (! $db->table(SubtaskModel::TABLE)->eq('user_id', $user_id)->update(array('user_id' => 0))) {
+            if (! $db->table(SubtaskModel::TABLE)->eq('user_id', $user_id)->update(['user_id' => 0])) {
                 return false;
             }
 
             // All comments are not assigned anymore (no foreign key)
-            if (! $db->table(CommentModel::TABLE)->eq('user_id', $user_id)->update(array('user_id' => 0))) {
+            if (! $db->table(CommentModel::TABLE)->eq('user_id', $user_id)->update(['user_id' => 0])) {
                 return false;
             }
 
@@ -450,7 +460,7 @@ class UserModel extends Base
         return $this->db
                     ->table(self::TABLE)
                     ->eq('id', $user_id)
-                    ->save(array('token' => Token::getToken()));
+                    ->save(['token' => Token::getToken()]);
     }
 
     /**
@@ -465,7 +475,7 @@ class UserModel extends Base
         return $this->db
                     ->table(self::TABLE)
                     ->eq('id', $user_id)
-                    ->save(array('token' => ''));
+                    ->save(['token' => '']);
     }
 
     /**
@@ -475,7 +485,7 @@ class UserModel extends Base
      * @param  string    $name                Full name
      * @param  string    $externalIdColumn    Column name for the external id (e.g. google_id, github_id, etc.)
      * @param  string    $externalId          External id (e.g. Google id, GitHub id, etc.)
-     * @return integer                        User id
+     * @return integer                        User id, 0 when a local account already uses this username
      */
     public function getOrCreateExternalUserId($username, $name, $externalIdColumn, $externalId)
     {
@@ -483,17 +493,39 @@ class UserModel extends Base
             throw new InvalidArgumentException('Invalid external id column name');
         }
 
-        $userId = $this->db->table(self::TABLE)->eq($externalIdColumn, $externalId)->findOneColumn('id');
+        $user = $this->db->table(self::TABLE)->columns('id', 'is_ldap_user')->eq($externalIdColumn, $externalId)->findOne();
 
-        if (empty($userId)) {
-            $userId = $this->create(array(
-                'username' => $username,
-                'name' => $name,
-                'is_ldap_user' => 1,
-                $externalIdColumn => $externalId,
-            ));
+        if (! empty($user)) {
+            if ($this->isLocalUserConflict($externalIdColumn, $user)) {
+                $this->logger->error('External user "'.$externalId.'" not linked: a local account already uses this username, mark it as a remote user to link it');
+                return 0;
+            }
+
+            return $user['id'];
         }
 
-        return $userId;
+        return $this->create([
+            'username' => $username,
+            'name' => $name,
+            'is_ldap_user' => 1,
+            $externalIdColumn => $externalId,
+        ]);
+    }
+
+    /**
+     * Return true if an external user matched by username would take over a local account
+     *
+     * Anyone allowed to create a local account chooses its username, so a matching username
+     * does not prove that the local account belongs to the remote identity.
+     * Administrators link such an account by marking it as a remote user.
+     *
+     * @access public
+     * @param  string  $externalIdColumn    Column used to match the external user
+     * @param  array   $user                Local user found with this column
+     * @return boolean
+     */
+    public function isLocalUserConflict($externalIdColumn, array $user)
+    {
+        return $externalIdColumn === 'username' && empty($user['is_ldap_user']);
     }
 }

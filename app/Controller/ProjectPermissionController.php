@@ -36,11 +36,9 @@ class ProjectPermissionController extends BaseController
      * Show all permissions
      *
      * @access public
-     * @param array $values
-     * @param array $errors
      * @throws AccessForbiddenException
      */
-    public function index(array $values = array(), array $errors = array())
+    public function index(array $values = [], array $errors = [])
     {
         $project = $this->getProject();
 
@@ -48,7 +46,7 @@ class ProjectPermissionController extends BaseController
             $values['role'] = Role::PROJECT_MEMBER;
         }
 
-        $this->response->html($this->helper->layout->project('project_permission/index', array(
+        $this->response->html($this->helper->layout->project('project_permission/index', [
             'project' => $project,
             'users' => $this->projectUserRoleModel->getUsers($project['id']),
             'groups' => $this->projectGroupRoleModel->getGroups($project['id']),
@@ -56,7 +54,7 @@ class ProjectPermissionController extends BaseController
             'values' => $values,
             'errors' => $errors,
             'title' => t('Project Permissions'),
-        )));
+        ]));
     }
 
     /**
@@ -71,8 +69,8 @@ class ProjectPermissionController extends BaseController
         $project = $this->getProject();
         $values = $this->request->getValues();
 
-        if (empty($values['user_id']) && ! empty($values['external_id']) && ! empty($values['external_id_column'])) {
-            $values['user_id'] = $this->userModel->getOrCreateExternalUserId($values['username'], $values['name'], $values['external_id_column'], $values['external_id']);
+        if (empty($values['user_id']) && ! empty($values['username']) && ! empty($values['external_id'])) {
+            $values['user_id'] = $this->getExternalUserId($values['username'], $values['external_id']);
         }
 
         if (empty($values['user_id'])) {
@@ -83,7 +81,26 @@ class ProjectPermissionController extends BaseController
             $this->flash->failure(t('Unable to update this project.'));
         }
 
-        $this->response->redirect($this->helper->url->to('ProjectPermissionController', 'index', array('project_id' => $project['id'])));
+        $this->response->redirect($this->helper->url->to('ProjectPermissionController', 'index', ['project_id' => $project['id']]));
+    }
+
+    /**
+     * Get or create the local user of an external user returned by the user backends
+     *
+     * @access private
+     * @param  string  $username
+     * @param  string  $externalId
+     * @return integer
+     */
+    private function getExternalUserId($username, $externalId)
+    {
+        foreach ($this->userManager->find($username) as $user) {
+            if ($user->getExternalIdColumn() !== '' && $user->getUsername() === $username && (string) $user->getExternalId() === $externalId) {
+                return $this->userModel->getOrCreateExternalUserId($user->getUsername(), $user->getName(), $user->getExternalIdColumn(), $user->getExternalId());
+            }
+        }
+
+        return 0;
     }
 
     /**
@@ -103,7 +120,7 @@ class ProjectPermissionController extends BaseController
             $this->flash->failure(t('Unable to update this project.'));
         }
 
-        $this->response->redirect($this->helper->url->to('ProjectPermissionController', 'index', array('project_id' => $project['id'])));
+        $this->response->redirect($this->helper->url->to('ProjectPermissionController', 'index', ['project_id' => $project['id']]));
     }
 
     /**
@@ -117,7 +134,7 @@ class ProjectPermissionController extends BaseController
         $project = $this->getProject();
 
         if (! $this->request->isAjax()) {
-            $this->response->json(array('status' => 'error'), 400);
+            $this->response->json(['status' => 'error'], 400);
             return;
         }
 
@@ -126,7 +143,7 @@ class ProjectPermissionController extends BaseController
         if (empty($project) ||
             empty($values)
         ) {
-            $this->response->json(array('status' => 'error'), 500);
+            $this->response->json(['status' => 'error'], 500);
             return;
         }
 
@@ -137,13 +154,13 @@ class ProjectPermissionController extends BaseController
             $values['role'] !== 'project-manager' &&
             count($usersGroupedByRole['project-manager']) <= 1
         ) {
-            $this->response->json(array('status' => 'error'), 500);
+            $this->response->json(['status' => 'error'], 500);
             return;
         }
 
         $this->projectUserRoleModel->changeUserRole($project['id'], $values['id'], $values['role']);
 
-        $this->response->json(array('status' => 'ok'));
+        $this->response->json(['status' => 'ok']);
     }
 
     /**
@@ -158,8 +175,8 @@ class ProjectPermissionController extends BaseController
         $project = $this->getProject();
         $values = $this->request->getValues();
 
-        if (empty($values['group_id']) && ! empty($values['external_id'])) {
-            $values['group_id'] = $this->groupModel->getOrCreateExternalGroupId($values['name'], $values['external_id']);
+        if (empty($values['group_id']) && ! empty($values['name']) && ! empty($values['external_id'])) {
+            $values['group_id'] = $this->getExternalGroupId($values['name'], $values['external_id']);
         }
 
         if (empty($values['group_id'])) {
@@ -172,7 +189,26 @@ class ProjectPermissionController extends BaseController
             }
         }
 
-        $this->response->redirect($this->helper->url->to('ProjectPermissionController', 'index', array('project_id' => $project['id'])));
+        $this->response->redirect($this->helper->url->to('ProjectPermissionController', 'index', ['project_id' => $project['id']]));
+    }
+
+    /**
+     * Get or create the local group of an external group returned by the group backends
+     *
+     * @access private
+     * @param  string  $name
+     * @param  string  $externalId
+     * @return integer
+     */
+    private function getExternalGroupId($name, $externalId)
+    {
+        foreach ($this->groupManager->find($name) as $group) {
+            if ($group->getName() === $name && (string) $group->getExternalId() === $externalId) {
+                return $this->groupModel->getOrCreateExternalGroupId($group->getName(), $group->getExternalId());
+            }
+        }
+
+        return 0;
     }
 
     /**
@@ -192,7 +228,7 @@ class ProjectPermissionController extends BaseController
             $this->flash->failure(t('Unable to update this project.'));
         }
 
-        $this->response->redirect($this->helper->url->to('ProjectPermissionController', 'index', array('project_id' => $project['id'])));
+        $this->response->redirect($this->helper->url->to('ProjectPermissionController', 'index', ['project_id' => $project['id']]));
     }
 
     /**
@@ -206,16 +242,16 @@ class ProjectPermissionController extends BaseController
         $project = $this->getProject();
 
         if (! $this->request->isAjax()) {
-            $this->response->json(array('status' => 'error'), 400);
+            $this->response->json(['status' => 'error'], 400);
             return;
         }
 
         $values = $this->request->getJson();
 
         if (! empty($project) && ! empty($values) && $this->projectGroupRoleModel->changeGroupRole($project['id'], $values['id'], $values['role'])) {
-            $this->response->json(array('status' => 'ok'));
+            $this->response->json(['status' => 'ok']);
         } else {
-            $this->response->json(array('status' => 'error'));
+            $this->response->json(['status' => 'error']);
         }
     }
 }

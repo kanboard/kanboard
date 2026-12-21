@@ -4,20 +4,19 @@ namespace Kanboard\Core\Session;
 
 use PicoDb\Database;
 use SessionHandlerInterface;
+use SessionIdInterface;
+use SessionUpdateTimestampHandlerInterface;
 
 /**
  * Class SessionHandler
  *
  * @package Kanboard\Core\Session
  */
-class SessionHandler implements SessionHandlerInterface
+class SessionHandler implements SessionHandlerInterface, SessionIdInterface, SessionUpdateTimestampHandlerInterface
 {
     const TABLE = 'sessions';
 
-    /**
-     * @var Database
-     */
-    private $db;
+    private ?Database $db = null;
 
     public function __construct(Database $db)
     {
@@ -28,6 +27,13 @@ class SessionHandler implements SessionHandlerInterface
     public function close()
     {
         return true;
+    }
+
+    #[\ReturnTypeWillChange]
+    public function create_sid()
+    {
+        // Same format as PHP's default session IDs. Calling session_create_id() here would call this method again.
+        return bin2hex(random_bytes(16));
     }
 
     #[\ReturnTypeWillChange]
@@ -77,12 +83,37 @@ class SessionHandler implements SessionHandlerInterface
     }
 
     #[\ReturnTypeWillChange]
+    public function updateTimestamp($sessionID, $data)
+    {
+        return $this->write($sessionID, $data);
+    }
+
+    #[\ReturnTypeWillChange]
+    public function validateId($sessionID)
+    {
+        // Used by session.use_strict_mode: only accept sessions that read() can load.
+        return $this->read($sessionID) !== '';
+    }
+
+    #[\ReturnTypeWillChange]
     public function write($sessionID, $data)
     {
         if (SESSION_DURATION > 0) {
             $lifetime = time() + SESSION_DURATION;
         } else {
             $lifetime = time() + (ini_get('session.gc_maxlifetime') ?: 1440);
+        }
+
+        if (DB_DRIVER === 'sqlite') {
+            // On SQLite, use a single `INSERT OR REPLACE` statement to better handle concurrent requests that
+            // are each saving their sessions at the same time. Unlike `INSERT ... ON CONFLICT DO UPDATE`,
+            // which requires SQLite 3.24, this syntax is supported by all SQLite 3 versions.
+            $this->db->execute(
+                'INSERT OR REPLACE INTO '.self::TABLE.' (id, expire_at, data) VALUES (?, ?, ?)',
+                [$sessionID, $lifetime, $data]
+            );
+
+            return true;
         }
 
         $this->db->startTransaction();

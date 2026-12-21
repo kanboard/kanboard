@@ -6,7 +6,7 @@ use PHPUnit\Framework\TestCase;
 
 class DefaultConfigFileTest extends TestCase
 {
-    public function testThatFileCanBeImported()
+    public function testThatFileCanBeImported(): void
     {
         $this->assertNotFalse(include __DIR__.'/../../config.default.php');
     }

@@ -30,11 +30,49 @@ class TaskBulkChangePropertyController extends BaseController
         $values = $this->request->getValues();
         $taskIDs = explode(',', $values['task_ids']);
 
+        if (isset($values['change_assignee']) && $values['change_assignee'] == 1) {
+            list($valid, ) = $this->taskValidator->validateAssignee(['project_id' => $project['id'], 'owner_id' => $values['owner_id'] ?? 0]);
+
+            if (! $valid) {
+                throw new AccessForbiddenException(t('This user cannot be assigned to tasks of this project'));
+            }
+        }
+
+        if (isset($values['change_category']) && $values['change_category'] == 1 && ! $this->taskModel->hasValidProjectReferences($project['id'], ['category_id' => $values['category_id'] ?? 0])) {
+            throw new AccessForbiddenException();
+        }
+
+        if (isset($values['change_internallink']) && $values['change_internallink'] == 1) {
+            $opposite_task = $this->taskFinderModel->getById($values['opposite_task_id']);
+
+            if (empty($opposite_task) || ! $this->projectPermissionModel->isUserAllowed($opposite_task['project_id'], $this->userSession->getId())) {
+                throw new AccessForbiddenException();
+            }
+        }
+
+        // Check every task before changing anything to avoid partial updates
+        $tasks = [];
+
         foreach ($taskIDs as $taskID) {
-            if ($this->taskFinderModel->getProjectId($taskID) != $project['id']) {
+            $task = $this->taskFinderModel->getById($taskID);
+
+            if (empty($task) || (int) $task['project_id'] !== (int) $project['id']) {
                 throw new AccessForbiddenException();
             }
 
+            if (! $this->helper->projectRole->canUpdateTask($task)) {
+                throw new AccessForbiddenException(t('You are not allowed to update tasks assigned to someone else.'));
+            }
+
+            if (isset($values['change_assignee']) && $values['change_assignee'] == 1 && ($values['owner_id'] ?? 0) != $task['owner_id'] && ! $this->helper->projectRole->canChangeAssignee($task)) {
+                throw new AccessForbiddenException(t('You are not allowed to change the assignee.'));
+            }
+
+            $tasks[] = $task;
+        }
+
+        foreach ($tasks as $task) {
+            $taskID = $task['id'];
             $changes = [];
 
             if (isset($values['change_color']) && $values['change_color'] == 1) {

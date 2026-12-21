@@ -24,7 +24,6 @@ abstract class BaseDateFilter extends BaseFilter
      * Set DateParser object
      *
      * @access public
-     * @param  DateParser $dateParser
      * @return $this
      */
     public function setDateParser(DateParser $dateParser)
@@ -41,15 +40,15 @@ abstract class BaseDateFilter extends BaseFilter
      */
     protected function parseOperator()
     {
-        $operators = array(
+        $operators = [
             '<=' => 'lte',
             '>=' => 'gte',
             '<' => 'lt',
             '>' => 'gt',
-        );
+        ];
 
         foreach ($operators as $operator => $method) {
-            if (strpos($this->value, $operator) === 0) {
+            if (str_starts_with($this->value, $operator)) {
                 $this->value = substr($this->value, strlen($operator));
                 return $method;
             }
@@ -73,7 +72,7 @@ abstract class BaseDateFilter extends BaseFilter
             $this->query->$method($field, $this->getTimestampFromOperator($method, $timestamp));
         } else {
             $this->query->gte($field, $timestamp);
-            $this->query->lte($field, $timestamp + 86399);
+            $this->query->lt($field, strtotime('tomorrow', $timestamp));
         }
     }
 
@@ -89,13 +88,11 @@ abstract class BaseDateFilter extends BaseFilter
     {
         switch ($method) {
             case 'lte':
-                return $timestamp + 86399;
+            case 'gt':
+                return strtotime('tomorrow', $timestamp) - 1;
             case 'lt':
-                return $timestamp;
             case 'gte':
                 return $timestamp;
-            case 'gt':
-                return $timestamp + 86400;
         }
 
         return $timestamp;

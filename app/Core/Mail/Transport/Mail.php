@@ -34,7 +34,7 @@ class Mail extends Base implements ClientInterface
             $message = Swift_Message::newInstance()
                 ->setSubject($subject)
                 ->setFrom($this->helper->mail->getMailSenderAddress(), $authorName)
-                ->setTo(array($recipientEmail => $recipientName));
+                ->setTo([$recipientEmail => $recipientName]);
 
             if (! empty(MAIL_BCC)) {
                 $message->setBcc(MAIL_BCC);

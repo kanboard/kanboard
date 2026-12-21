@@ -18,13 +18,12 @@ abstract class OAuthUserProvider implements UserProviderInterface
      * @access protected
      * @var array
      */
-    protected $user = array();
+    protected $user = [];
 
     /**
      * Constructor
      *
      * @access public
-     * @param  array $user
      */
     public function __construct(array $user)
     {
@@ -61,7 +60,7 @@ abstract class OAuthUserProvider implements UserProviderInterface
      */
     public function getExternalId()
     {
-        return isset($this->user['id']) ? $this->user['id'] : '';
+        return $this->user['id'] ?? '';
     }
 
     /**
@@ -94,7 +93,7 @@ abstract class OAuthUserProvider implements UserProviderInterface
      */
     public function getName()
     {
-        return isset($this->user['name']) ? $this->user['name'] : '';
+        return $this->user['name'] ?? '';
     }
 
     /**
@@ -105,7 +104,7 @@ abstract class OAuthUserProvider implements UserProviderInterface
      */
     public function getEmail()
     {
-        return isset($this->user['email']) ? $this->user['email'] : '';
+        return $this->user['email'] ?? '';
     }
 
     /**
@@ -116,7 +115,7 @@ abstract class OAuthUserProvider implements UserProviderInterface
      */
     public function getExternalGroupIds()
     {
-        return array();
+        return [];
     }
 
     /**
@@ -127,6 +126,6 @@ abstract class OAuthUserProvider implements UserProviderInterface
      */
     public function getExtraAttributes()
     {
-        return array();
+        return [];
     }
 }

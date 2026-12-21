@@ -12,10 +12,10 @@ use Kanboard\Core\ExternalLink\ExternalLinkProviderInterface;
  */
 class FileLinkProvider extends BaseLinkProvider implements ExternalLinkProviderInterface
 {
-    protected $excludedPrefixes= array(
+    protected $excludedPrefixes= [
         'http',
         'ftp',
-    );
+    ];
 
     /**
      * Get provider name
@@ -47,9 +47,9 @@ class FileLinkProvider extends BaseLinkProvider implements ExternalLinkProviderI
      */
     public function getDependencies()
     {
-        return array(
+        return [
             'related' => t('Related'),
-        );
+        ];
     }
 
     /**
@@ -60,12 +60,12 @@ class FileLinkProvider extends BaseLinkProvider implements ExternalLinkProviderI
      */
     public function match()
     {
-        if (strpos($this->userInput, '://') === false) {
+        if (!str_contains($this->userInput, '://')) {
             return false;
         }
 
         foreach ($this->excludedPrefixes as $prefix) {
-            if (strpos($this->userInput, $prefix) === 0) {
+            if (str_starts_with($this->userInput, $prefix)) {
                 return false;
             }
         }

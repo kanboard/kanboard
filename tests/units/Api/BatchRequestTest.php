@@ -9,7 +9,7 @@ use PHPUnit\Framework\TestCase;
 
 class BatchRequestTest extends TestCase
 {
-    public function testForbiddenProcedureOnlyFailsItsOwnRequest()
+    public function testForbiddenProcedureOnlyFailsItsOwnRequest(): void
     {
         $server = new Server('[
             {"jsonrpc": "2.0", "method": "getVersion", "id": 1},
@@ -17,11 +17,11 @@ class BatchRequestTest extends TestCase
             {"jsonrpc": "2.0", "method": "getVersion", "id": 3}
         ]');
 
-        $server->register('getVersion', function () {
+        $server->register('getVersion', function (): string {
             return '1.2.3';
         });
 
-        $server->register('getProjectById', function () {
+        $server->register('getProjectById', function (): never {
             throw new AccessDeniedException('Forbidden');
         });
 
@@ -35,18 +35,18 @@ class BatchRequestTest extends TestCase
         );
     }
 
-    public function testWrongCredentialsStillFailTheWholeBatch()
+    public function testWrongCredentialsStillFailTheWholeBatch(): void
     {
         $server = new Server('[
             {"jsonrpc": "2.0", "method": "getVersion", "id": 1},
             {"jsonrpc": "2.0", "method": "getProjectById", "id": 2}
         ]');
 
-        $server->register('getVersion', function () {
+        $server->register('getVersion', function (): string {
             return '1.2.3';
         });
 
-        $server->register('getProjectById', function () {
+        $server->register('getProjectById', function (): never {
             throw new AuthenticationFailureException('Wrong credentials');
         });
 

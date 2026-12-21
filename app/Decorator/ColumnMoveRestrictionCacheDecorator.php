@@ -27,9 +27,6 @@ class ColumnMoveRestrictionCacheDecorator
 
     /**
      * ColumnMoveRestrictionDecorator constructor.
-     *
-     * @param CacheInterface             $cache
-     * @param ColumnMoveRestrictionModel $columnMoveRestrictionModel
      */
     public function __construct(CacheInterface $cache, ColumnMoveRestrictionModel $columnMoveRestrictionModel)
     {

@@ -2,6 +2,8 @@
 
 namespace Kanboard\Controller;
 
+use Kanboard\Core\Controller\PageNotFoundException;
+
 /**
  * Project File Controller
  *
@@ -19,10 +21,10 @@ class ProjectFileController extends BaseController
     {
         $project = $this->getProject();
 
-        $this->response->html($this->template->render('project_file/create', array(
+        $this->response->html($this->template->render('project_file/create', [
             'project' => $project,
             'max_size' => get_upload_max_size(),
-        )));
+        ]));
     }
 
     /**
@@ -38,16 +40,16 @@ class ProjectFileController extends BaseController
 
         if ($this->request->isAjax()) {
             if (! $result) {
-                $this->response->json(array('message' => t('Unable to upload files, check the permissions of your data folder.')), 500);
+                $this->response->json(['message' => t('Unable to upload files, check the permissions of your data folder.')], 500);
             } else {
-                $this->response->json(array('message' => 'OK'));
+                $this->response->json(['message' => 'OK']);
             }
         } else {
             if (! $result) {
                 $this->flash->failure(t('Unable to upload files, check the permissions of your data folder.'));
             }
 
-            $this->response->redirect($this->helper->url->to('ProjectOverviewController', 'show', array('project_id' => $project['id'])), true);
+            $this->response->redirect($this->helper->url->to('ProjectOverviewController', 'show', ['project_id' => $project['id']]), true);
         }
     }
 
@@ -60,7 +62,7 @@ class ProjectFileController extends BaseController
     {
         $this->checkCSRFParam();
         $project = $this->getProject();
-        $file = $this->getFile();
+        $file = $this->getProjectFile($project);
 
         if ($this->projectFileModel->remove($file['id'])) {
             $this->flash->success(t('File removed successfully.'));
@@ -68,7 +70,7 @@ class ProjectFileController extends BaseController
             $this->flash->failure(t('Unable to remove this file.'));
         }
 
-        $this->response->redirect($this->helper->url->to('ProjectOverviewController', 'show', array('project_id' => $project['id'])));
+        $this->response->redirect($this->helper->url->to('ProjectOverviewController', 'show', ['project_id' => $project['id']]));
     }
 
     /**
@@ -79,11 +81,22 @@ class ProjectFileController extends BaseController
     public function confirm()
     {
         $project = $this->getProject();
-        $file = $this->getFile();
+        $file = $this->getProjectFile($project);
 
-        $this->response->html($this->template->render('project_file/remove', array(
+        $this->response->html($this->template->render('project_file/remove', [
             'project' => $project,
             'file' => $file,
-        )));
+        ]));
+    }
+
+    protected function getProjectFile(array $project)
+    {
+        $file = $this->projectFileModel->getById($this->request->getIntegerParam('file_id'));
+
+        if (empty($file) || $file['project_id'] != $project['id']) {
+            throw new PageNotFoundException();
+        }
+
+        return $file;
     }
 }

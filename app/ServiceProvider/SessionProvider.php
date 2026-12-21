@@ -19,16 +19,15 @@ class SessionProvider implements ServiceProviderInterface
      * Register providers
      *
      * @access public
-     * @param  \Pimple\Container $container
      * @return \Pimple\Container
      */
     public function register(Container $container)
     {
-        $container['sessionManager'] = function ($c) {
+        $container['sessionManager'] = function ($c): SessionManager {
             return new SessionManager($c);
         };
 
-        $container['flash'] = function ($c) {
+        $container['flash'] = function ($c): FlashMessage {
             return new FlashMessage($c);
         };
 

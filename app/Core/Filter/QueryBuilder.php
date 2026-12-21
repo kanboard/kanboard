@@ -36,7 +36,6 @@ class QueryBuilder
      * Set the query
      *
      * @access public
-     * @param  Table $query
      * @return QueryBuilder
      */
     public function withQuery(Table $query)
@@ -49,7 +48,6 @@ class QueryBuilder
      * Set a filter
      *
      * @access public
-     * @param  FilterInterface $filter
      * @return QueryBuilder
      */
     public function withFilter(FilterInterface $filter)
@@ -62,7 +60,6 @@ class QueryBuilder
      * Set a criteria
      *
      * @access public
-     * @param  CriteriaInterface $criteria
      * @return QueryBuilder
      */
     public function withCriteria(CriteriaInterface $criteria)
@@ -75,7 +72,6 @@ class QueryBuilder
      * Set a formatter
      *
      * @access public
-     * @param  FormatterInterface $formatter
      * @return string|array
      */
     public function format(FormatterInterface $formatter)

@@ -39,12 +39,12 @@ abstract class BaseProcedure extends Base
 
     protected function filterUsers($users)
     {
-        return is_array($users) ? array_map(array($this, 'filterUser'), $users) : $users;
+        return is_array($users) ? array_map([$this, 'filterUser'], $users) : $users;
     }
 
     protected function getClassName()
     {
-        $reflection = new ReflectionClass(get_called_class());
+        $reflection = new ReflectionClass(static::class);
         return $reflection->getShortName();
     }
 }

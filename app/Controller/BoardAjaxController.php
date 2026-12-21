@@ -29,12 +29,13 @@ class BoardAjaxController extends BaseController
         }
 
         $values = $this->request->getJson();
+        $task = $this->taskFinderModel->getById($values['task_id']);
 
-        if ($this->taskFinderModel->getProjectId($values['task_id']) !== $project_id) {
+        if (empty($task) || (int) $task['project_id'] !== $project_id) {
             throw new AccessForbiddenException(e("You don't have the permission to move this task"));
         }
 
-        if (! $this->helper->projectRole->canMoveTask($project_id, $values['src_column_id'], $values['dst_column_id'])) {
+        if (! $this->helper->projectRole->canMoveTask($project_id, $task['column_id'], $values['dst_column_id'], $task['owner_id'])) {
             throw new AccessForbiddenException(e("You don't have the permission to move this task"));
         }
 
@@ -121,7 +122,7 @@ class BoardAjaxController extends BaseController
      * @access private
      * @param  int $mode
      */
-    private function changeDisplayMode($mode)
+    private function changeDisplayMode(int $mode): void
     {
         $this->checkReusableGETCSRFParam();
         $project_id = $this->request->getIntegerParam('project_id');
@@ -130,7 +131,7 @@ class BoardAjaxController extends BaseController
         if ($this->request->isAjax()) {
             $this->response->html($this->renderBoard($project_id));
         } else {
-            $this->response->redirect($this->helper->url->to('BoardViewController', 'show', array('project_id' => $project_id)));
+            $this->response->redirect($this->helper->url->to('BoardViewController', 'show', ['project_id' => $project_id]));
         }
     }
 
@@ -143,13 +144,13 @@ class BoardAjaxController extends BaseController
      */
     protected function renderBoard($project_id)
     {
-        return $this->template->render('board/table_container', array(
+        return $this->template->render('board/table_container', [
             'project' => $this->projectModel->getById($project_id),
             'board_private_refresh_interval' => $this->configModel->get('board_private_refresh_interval'),
             'board_highlight_period' => $this->configModel->get('board_highlight_period'),
             'swimlanes' => $this->taskLexer
                 ->build($this->userSession->getFilters($project_id))
                 ->format($this->boardFormatter->withProjectId($project_id))
-        ));
+        ]);
     }
 }

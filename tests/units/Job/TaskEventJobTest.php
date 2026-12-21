@@ -16,110 +16,110 @@ use Kanboard\Model\TaskStatusModel;
 #[\PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations]
 class TaskEventJobTest extends Base
 {
-    public function testJobParams()
+    public function testJobParams(): void
     {
         $taskEventJob = new TaskEventJob($this->container);
-        $taskEventJob->withParams(123, array('foobar'), array('k' => 'v'), array('k1' => 'v1'), array('k2' => 'v2'));
+        $taskEventJob->withParams(123, ['foobar'], ['k' => 'v'], ['k1' => 'v1'], ['k2' => 'v2']);
 
         $this->assertSame(
-            array(123, array('foobar'), array('k' => 'v'), array('k1' => 'v1'), array('k2' => 'v2')),
+            [123, ['foobar'], ['k' => 'v'], ['k1' => 'v1'], ['k2' => 'v2']],
             $taskEventJob->getJobParams()
         );
     }
 
-    public function testWithMissingTask()
+    public function testWithMissingTask(): void
     {
-        $this->container['dispatcher']->addListener(TaskModel::EVENT_CREATE, function () {
+        $this->container['dispatcher']->addListener(TaskModel::EVENT_CREATE, function (): void {
         });
 
         $taskEventJob = new TaskEventJob($this->container);
-        $taskEventJob->execute(42, array(TaskModel::EVENT_CREATE));
+        $taskEventJob->execute(42, [TaskModel::EVENT_CREATE]);
 
         $called = $this->container['dispatcher']->getCalledListeners();
         $this->assertEmpty($called);
     }
 
-    public function testTriggerCreateEvent()
+    public function testTriggerCreateEvent(): void
     {
-        $this->container['dispatcher']->addListener(TaskModel::EVENT_CREATE, function () {
+        $this->container['dispatcher']->addListener(TaskModel::EVENT_CREATE, function (): void {
         });
-        $this->container['dispatcher']->addListener(TaskModel::EVENT_CREATE_UPDATE, function () {
+        $this->container['dispatcher']->addListener(TaskModel::EVENT_CREATE_UPDATE, function (): void {
         });
 
         $taskCreationModel = new TaskCreationModel($this->container);
         $projectModel = new ProjectModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'test1')));
-        $this->assertEquals(1, $taskCreationModel->create(array('title' => 'test', 'project_id' => 1)));
+        $this->assertEquals(1, $projectModel->create(['name' => 'test1']));
+        $this->assertEquals(1, $taskCreationModel->create(['title' => 'test', 'project_id' => 1]));
 
         $called = $this->container['dispatcher']->getCalledListeners();
         $this->assertCount(2, $called);
     }
 
-    public function testTriggerUpdateEvent()
+    public function testTriggerUpdateEvent(): void
     {
-        $this->container['dispatcher']->addListener(TaskModel::EVENT_UPDATE, function () {
+        $this->container['dispatcher']->addListener(TaskModel::EVENT_UPDATE, function (): void {
         });
-        $this->container['dispatcher']->addListener(TaskModel::EVENT_CREATE_UPDATE, function () {
+        $this->container['dispatcher']->addListener(TaskModel::EVENT_CREATE_UPDATE, function (): void {
         });
 
         $taskCreationModel = new TaskCreationModel($this->container);
         $taskModificationModel = new TaskModificationModel($this->container);
         $projectModel = new ProjectModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'test1')));
-        $this->assertEquals(1, $taskCreationModel->create(array('title' => 'test', 'project_id' => 1)));
-        $this->assertTrue($taskModificationModel->update(array('id' => 1, 'title' => 'new title')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'test1']));
+        $this->assertEquals(1, $taskCreationModel->create(['title' => 'test', 'project_id' => 1]));
+        $this->assertTrue($taskModificationModel->update(['id' => 1, 'title' => 'new title']));
 
         $called = $this->container['dispatcher']->getCalledListeners();
         $this->assertCount(3, $called);
     }
 
-    public function testTriggerAssigneeChangeEvent()
+    public function testTriggerAssigneeChangeEvent(): void
     {
-        $this->container['dispatcher']->addListener(TaskModel::EVENT_ASSIGNEE_CHANGE, function () {
+        $this->container['dispatcher']->addListener(TaskModel::EVENT_ASSIGNEE_CHANGE, function (): void {
         });
 
         $taskCreationModel = new TaskCreationModel($this->container);
         $taskModificationModel = new TaskModificationModel($this->container);
         $projectModel = new ProjectModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'test1')));
-        $this->assertEquals(1, $taskCreationModel->create(array('title' => 'test', 'project_id' => 1)));
-        $this->assertTrue($taskModificationModel->update(array('id' => 1, 'owner_id' => 1)));
+        $this->assertEquals(1, $projectModel->create(['name' => 'test1']));
+        $this->assertEquals(1, $taskCreationModel->create(['title' => 'test', 'project_id' => 1]));
+        $this->assertTrue($taskModificationModel->update(['id' => 1, 'owner_id' => 1]));
 
         $called = $this->container['dispatcher']->getCalledListeners();
         $this->assertCount(1, $called);
     }
 
-    public function testTriggerCloseEvent()
+    public function testTriggerCloseEvent(): void
     {
-        $this->container['dispatcher']->addListener(TaskModel::EVENT_CLOSE, function () {
+        $this->container['dispatcher']->addListener(TaskModel::EVENT_CLOSE, function (): void {
         });
 
         $taskCreationModel = new TaskCreationModel($this->container);
         $taskStatusModel = new TaskStatusModel($this->container);
         $projectModel = new ProjectModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'test1')));
-        $this->assertEquals(1, $taskCreationModel->create(array('title' => 'test', 'project_id' => 1)));
+        $this->assertEquals(1, $projectModel->create(['name' => 'test1']));
+        $this->assertEquals(1, $taskCreationModel->create(['title' => 'test', 'project_id' => 1]));
         $this->assertTrue($taskStatusModel->close(1));
 
         $called = $this->container['dispatcher']->getCalledListeners();
         $this->assertCount(1, $called);
     }
 
-    public function testTriggerOpenEvent()
+    public function testTriggerOpenEvent(): void
     {
-        $this->container['dispatcher']->addListener(TaskModel::EVENT_OPEN, function () {
+        $this->container['dispatcher']->addListener(TaskModel::EVENT_OPEN, function (): void {
         });
 
         $taskCreationModel = new TaskCreationModel($this->container);
         $taskStatusModel = new TaskStatusModel($this->container);
         $projectModel = new ProjectModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'test1')));
-        $this->assertEquals(1, $taskCreationModel->create(array('title' => 'test', 'project_id' => 1)));
+        $this->assertEquals(1, $projectModel->create(['name' => 'test1']));
+        $this->assertEquals(1, $taskCreationModel->create(['title' => 'test', 'project_id' => 1]));
         $this->assertTrue($taskStatusModel->close(1));
         $this->assertTrue($taskStatusModel->open(1));
 
@@ -127,44 +127,44 @@ class TaskEventJobTest extends Base
         $this->assertCount(1, $called);
     }
 
-    public function testTriggerMovePositionEvent()
+    public function testTriggerMovePositionEvent(): void
     {
-        $this->container['dispatcher']->addListener(TaskModel::EVENT_MOVE_POSITION, function () {
+        $this->container['dispatcher']->addListener(TaskModel::EVENT_MOVE_POSITION, function (): void {
         });
 
         $taskCreationModel = new TaskCreationModel($this->container);
         $taskPositionModel = new TaskPositionModel($this->container);
         $projectModel = new ProjectModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'test1')));
-        $this->assertEquals(1, $taskCreationModel->create(array('title' => 'test 1', 'project_id' => 1)));
-        $this->assertEquals(2, $taskCreationModel->create(array('title' => 'test 2', 'project_id' => 1)));
+        $this->assertEquals(1, $projectModel->create(['name' => 'test1']));
+        $this->assertEquals(1, $taskCreationModel->create(['title' => 'test 1', 'project_id' => 1]));
+        $this->assertEquals(2, $taskCreationModel->create(['title' => 'test 2', 'project_id' => 1]));
         $this->assertTrue($taskPositionModel->movePosition(1, 1, 1, 2));
 
         $called = $this->container['dispatcher']->getCalledListeners();
         $this->assertCount(1, $called);
     }
 
-    public function testTriggerMoveColumnEvent()
+    public function testTriggerMoveColumnEvent(): void
     {
-        $this->container['dispatcher']->addListener(TaskModel::EVENT_MOVE_COLUMN, function () {
+        $this->container['dispatcher']->addListener(TaskModel::EVENT_MOVE_COLUMN, function (): void {
         });
 
         $taskCreationModel = new TaskCreationModel($this->container);
         $taskPositionModel = new TaskPositionModel($this->container);
         $projectModel = new ProjectModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'test1')));
-        $this->assertEquals(1, $taskCreationModel->create(array('title' => 'test 1', 'project_id' => 1)));
+        $this->assertEquals(1, $projectModel->create(['name' => 'test1']));
+        $this->assertEquals(1, $taskCreationModel->create(['title' => 'test 1', 'project_id' => 1]));
         $this->assertTrue($taskPositionModel->movePosition(1, 1, 2, 2));
 
         $called = $this->container['dispatcher']->getCalledListeners();
         $this->assertCount(1, $called);
     }
 
-    public function testTriggerMoveSwimlaneEvent()
+    public function testTriggerMoveSwimlaneEvent(): void
     {
-        $this->container['dispatcher']->addListener(TaskModel::EVENT_MOVE_SWIMLANE, function () {
+        $this->container['dispatcher']->addListener(TaskModel::EVENT_MOVE_SWIMLANE, function (): void {
         });
 
         $taskCreationModel = new TaskCreationModel($this->container);
@@ -172,51 +172,51 @@ class TaskEventJobTest extends Base
         $projectModel = new ProjectModel($this->container);
         $swimlaneModel = new SwimlaneModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'test1')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'test1']));
         $this->assertEquals(2, $swimlaneModel->create(1, 'S1'));
-        $this->assertEquals(1, $taskCreationModel->create(array('title' => 'test 1', 'project_id' => 1)));
+        $this->assertEquals(1, $taskCreationModel->create(['title' => 'test 1', 'project_id' => 1]));
         $this->assertTrue($taskPositionModel->movePosition(1, 1, 1, 1, 2));
 
         $called = $this->container['dispatcher']->getCalledListeners();
         $this->assertCount(1, $called);
     }
 
-    public function testTriggerMoveProjectEvent()
+    public function testTriggerMoveProjectEvent(): void
     {
-        $this->container['dispatcher']->addListener(TaskModel::EVENT_MOVE_PROJECT, function () {
+        $this->container['dispatcher']->addListener(TaskModel::EVENT_MOVE_PROJECT, function (): void {
         });
 
         $taskCreationModel = new TaskCreationModel($this->container);
         $projectModel = new ProjectModel($this->container);
         $taskProjectMoveModel = new TaskProjectMoveModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'test1')));
-        $this->assertEquals(2, $projectModel->create(array('name' => 'test2')));
-        $this->assertEquals(1, $taskCreationModel->create(array('title' => 'test 1', 'project_id' => 1)));
+        $this->assertEquals(1, $projectModel->create(['name' => 'test1']));
+        $this->assertEquals(2, $projectModel->create(['name' => 'test2']));
+        $this->assertEquals(1, $taskCreationModel->create(['title' => 'test 1', 'project_id' => 1]));
         $this->assertTrue($taskProjectMoveModel->moveToProject(1, 1));
 
         $called = $this->container['dispatcher']->getCalledListeners();
         $this->assertCount(1, $called);
     }
 
-    public function testThatUserMentionJobIsCalled()
+    public function testThatUserMentionJobIsCalled(): void
     {
         $description = 'something';
 
         $this->container['queueManager'] = $this
             ->getMockBuilder('\Kanboard\Core\Queue\QueueManager')
-            ->setConstructorArgs(array($this->container))
-            ->onlyMethods(array(
+            ->setConstructorArgs([$this->container])
+            ->onlyMethods([
                 'push',
-            ))
+            ])
             ->getMock();
 
         $this->container['userMentionJob'] = $this
             ->getMockBuilder('\Kanboard\Job\UserMentionJob')
-            ->setConstructorArgs(array($this->container))
-            ->onlyMethods(array(
+            ->setConstructorArgs([$this->container])
+            ->onlyMethods([
                 'withParams',
-            ))
+            ])
             ->getMock();
 
         $this->container['queueManager']
@@ -232,9 +232,9 @@ class TaskEventJobTest extends Base
         $projectModel = new ProjectModel($this->container);
         $taskEventJob = new TaskEventJob($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'test1')));
-        $this->assertEquals(1, $taskCreationModel->create(array('title' => 'test', 'description' => $description, 'project_id' => 1)));
+        $this->assertEquals(1, $projectModel->create(['name' => 'test1']));
+        $this->assertEquals(1, $taskCreationModel->create(['title' => 'test', 'description' => $description, 'project_id' => 1]));
 
-        $taskEventJob->execute(1, array(TaskModel::EVENT_CREATE));
+        $taskEventJob->execute(1, [TaskModel::EVENT_CREATE]);
     }
 }

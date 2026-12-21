@@ -39,7 +39,7 @@ class TaskExternalLinkModel extends Base
 
         foreach ($links as &$link) {
             $link['dependency_label'] = $this->externalLinkManager->getDependencyLabel($link['link_type'], $link['dependency']);
-            $link['type'] = isset($types[$link['link_type']]) ? $types[$link['link_type']] : t('Unknown');
+            $link['type'] = $types[$link['link_type']] ?? t('Unknown');
         }
 
         return $links;

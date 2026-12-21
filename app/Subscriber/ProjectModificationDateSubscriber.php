@@ -11,7 +11,7 @@ class ProjectModificationDateSubscriber extends BaseSubscriber implements EventS
 {
     public static function getSubscribedEvents()
     {
-        return array(
+        return [
             TaskModel::EVENT_CREATE_UPDATE    => 'execute',
             TaskModel::EVENT_CLOSE            => 'execute',
             TaskModel::EVENT_OPEN             => 'execute',
@@ -22,7 +22,7 @@ class ProjectModificationDateSubscriber extends BaseSubscriber implements EventS
             TaskModel::EVENT_ASSIGNEE_CHANGE  => 'execute',
             SubtaskModel::EVENT_CREATE_UPDATE => 'execute',
             SubtaskModel::EVENT_DELETE        => 'execute',
-        );
+        ];
     }
 
     public function execute(GenericEvent $event)

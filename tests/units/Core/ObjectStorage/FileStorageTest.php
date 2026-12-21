@@ -8,8 +8,8 @@ use Kanboard\Core\ObjectStorage\ObjectStorageException;
 
 class FileStorageTest extends Base
 {
-    private $tempDir;
-    private $storage;
+    private ?string $tempDir = null;
+    private ?FileStorage $storage = null;
 
     protected function setUp(): void
     {
@@ -23,15 +23,16 @@ class FileStorageTest extends Base
     {
         // Clean up temporary directory after tests
         $this->removeDirectory($this->tempDir);
+        $this->removeDirectory($this->tempDir . '_sibling');
     }
 
-    private function removeDirectory($dir)
+    private function removeDirectory($dir): void
     {
         if (!file_exists($dir)) {
             return;
         }
 
-        $files = array_diff(scandir($dir), array('.', '..'));
+        $files = array_diff(scandir($dir), ['.', '..']);
         foreach ($files as $file) {
             $path = $dir . DIRECTORY_SEPARATOR . $file;
             is_dir($path) ? $this->removeDirectory($path) : unlink($path);
@@ -39,13 +40,13 @@ class FileStorageTest extends Base
         rmdir($dir);
     }
 
-    public function testConstructorWithInvalidDirectory()
+    public function testConstructorWithInvalidDirectory(): void
     {
         $this->expectException(ObjectStorageException::class);
         new FileStorage('/path/that/does/not/exist');
     }
 
-    public function testPutAndGet()
+    public function testPutAndGet(): void
     {
         $key = 'test.txt';
         $content = 'Hello World';
@@ -56,7 +57,7 @@ class FileStorageTest extends Base
         $this->assertEquals($content, $this->storage->get($key));
     }
 
-    public function testPutAndGetWithSubdirectory()
+    public function testPutAndGetWithSubdirectory(): void
     {
         $key = 'subdir/test.txt';
         $content = 'Hello World';
@@ -67,13 +68,13 @@ class FileStorageTest extends Base
         $this->assertEquals($content, $this->storage->get($key));
     }
 
-    public function testGetNonExistentFile()
+    public function testGetNonExistentFile(): void
     {
         $this->expectException(ObjectStorageException::class);
         $this->storage->get('nonexistent.txt');
     }
 
-    public function testMoveFile()
+    public function testMoveFile(): void
     {
         $sourceFile = $this->tempDir . DIRECTORY_SEPARATOR . 'source.txt';
         $key = 'destination.txt';
@@ -87,7 +88,7 @@ class FileStorageTest extends Base
         $this->assertEquals('Test Content', file_get_contents($this->tempDir . DIRECTORY_SEPARATOR . $key));
     }
 
-    public function testRemoveFile()
+    public function testRemoveFile(): void
     {
         $key = 'test.txt';
         $content = 'Hello World';
@@ -97,7 +98,7 @@ class FileStorageTest extends Base
         $this->assertFileDoesNotExist($this->tempDir . DIRECTORY_SEPARATOR . $key);
     }
 
-    public function testRemoveFileWithEmptyDirectory()
+    public function testRemoveFileWithEmptyDirectory(): void
     {
         $key = 'subdir/test.txt';
         $content = 'Hello World';
@@ -110,7 +111,7 @@ class FileStorageTest extends Base
         $this->assertDirectoryDoesNotExist($this->tempDir . DIRECTORY_SEPARATOR . 'subdir');
     }
 
-    public function testOutput()
+    public function testOutput(): void
     {
         $key = 'test.txt';
         $content = 'Hello World';
@@ -124,19 +125,34 @@ class FileStorageTest extends Base
         $this->assertEquals($content, $output);
     }
 
-    public function testPathTraversal()
+    public function testPathTraversal(): void
     {
         $this->expectException(ObjectStorageException::class);
         $this->storage->get('../outside.txt');
     }
 
-    public function testSanitizePathOutsideBaseDir()
+    public function testGetRejectsSiblingFolderWithSamePrefix(): void
+    {
+        mkdir($this->tempDir . '_sibling');
+        file_put_contents($this->tempDir . '_sibling' . DIRECTORY_SEPARATOR . 'file.txt', 'secret');
+
+        $this->expectException(ObjectStorageException::class);
+        $this->storage->get('../' . basename($this->tempDir) . '_sibling/file.txt');
+    }
+
+    public function testSanitizePathRejectsSiblingFolderWithSamePrefix(): void
+    {
+        $this->expectException(ObjectStorageException::class);
+        $this->storage->getSanitizedFilePath('../' . basename($this->tempDir) . '_sibling/file.txt');
+    }
+
+    public function testSanitizePathOutsideBaseDir(): void
     {
         $this->expectException(ObjectStorageException::class);
         $this->assertEquals($this->tempDir . DIRECTORY_SEPARATOR . 'outside.txt', $this->storage->getSanitizedFilePath('../outside.txt'));
     }
 
-    public function testGetSanitizedFilePath()
+    public function testGetSanitizedFilePath(): void
     {
         $this->assertEquals($this->tempDir . DIRECTORY_SEPARATOR . 'subdir' . DIRECTORY_SEPARATOR . 'file.txt', $this->storage->getSanitizedFilePath('subdir/file.txt'));
         $this->assertEquals($this->tempDir . DIRECTORY_SEPARATOR . 'file.txt', $this->storage->getSanitizedFilePath('file.txt'));

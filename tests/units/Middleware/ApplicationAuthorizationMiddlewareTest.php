@@ -8,10 +8,7 @@ use stdClass;
 
 class ApplicationAuthorizationMiddlewareTest extends Base
 {
-    /**
-     * @var ApplicationAuthorizationMiddleware
-     */
-    private $middleware;
+    private ?ApplicationAuthorizationMiddleware $middleware = null;
     private $nextMiddleware;
 
     protected function setUp(): void
@@ -22,21 +19,21 @@ class ApplicationAuthorizationMiddlewareTest extends Base
 
         $this->container['helper']->user = $this
             ->getMockBuilder('Kanboard\Helper\UserHelper')
-            ->setConstructorArgs(array($this->container))
-            ->onlyMethods(array('hasAccess'))
+            ->setConstructorArgs([$this->container])
+            ->onlyMethods(['hasAccess'])
             ->getMock();
 
         $this->nextMiddleware = $this
             ->getMockBuilder('Kanboard\Middleware\ApplicationAuthorizationMiddleware')
-            ->setConstructorArgs(array($this->container))
-            ->onlyMethods(array('execute'))
+            ->setConstructorArgs([$this->container])
+            ->onlyMethods(['execute'])
             ->getMock();
 
         $this->middleware = new ApplicationAuthorizationMiddleware($this->container);
         $this->middleware->setNextMiddleware($this->nextMiddleware);
     }
 
-    public function testWithAccessDenied()
+    public function testWithAccessDenied(): void
     {
         $this->container['helper']->user
             ->expects($this->once())
@@ -51,7 +48,7 @@ class ApplicationAuthorizationMiddlewareTest extends Base
         $this->middleware->execute();
     }
 
-    public function testWithAccessGranted()
+    public function testWithAccessGranted(): void
     {
         $this->container['helper']->user
             ->expects($this->once())

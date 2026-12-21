@@ -9,16 +9,16 @@ use Kanboard\Core\Http\Request;
 
 class UrlHelperTest extends Base
 {
-    public function testPluginLink()
+    public function testPluginLink(): void
     {
         $h = new UrlHelper($this->container);
         $this->assertEquals(
             '<a href="?controller=a&amp;action=b&amp;d=e&amp;plugin=something" class="f" title=\'g\' target="_blank">label</a>',
-            $h->link('label', 'a', 'b', array('d' => 'e', 'plugin' => 'something'), false, 'f', 'g', true)
+            $h->link('label', 'a', 'b', ['d' => 'e', 'plugin' => 'something'], false, 'f', 'g', true)
         );
     }
 
-    public function testPluginLinkWithRouteDefined()
+    public function testPluginLinkWithRouteDefined(): void
     {
         $this->container['route']->enable();
         $this->container['route']->addRoute('/myplugin/something/:d', 'a', 'b', 'something');
@@ -26,45 +26,45 @@ class UrlHelperTest extends Base
         $h = new UrlHelper($this->container);
         $this->assertEquals(
             '<a href="myplugin/something/e" class="f" title=\'g\' target="_blank">label</a>',
-            $h->link('label', 'a', 'b', array('d' => 'e', 'plugin' => 'something'), false, 'f', 'g', true)
+            $h->link('label', 'a', 'b', ['d' => 'e', 'plugin' => 'something'], false, 'f', 'g', true)
         );
     }
 
-    public function testAppLink()
+    public function testAppLink(): void
     {
         $h = new UrlHelper($this->container);
         $this->assertEquals(
             '<a href="?controller=a&amp;action=b&amp;d=e" class="f" title=\'g\' target="_blank">label</a>',
-            $h->link('label', 'a', 'b', array('d' => 'e'), false, 'f', 'g', true)
+            $h->link('label', 'a', 'b', ['d' => 'e'], false, 'f', 'g', true)
         );
     }
 
-    public function testHref()
+    public function testHref(): void
     {
         $h = new UrlHelper($this->container);
         $this->assertEquals(
             '?controller=a&amp;action=b&amp;d=e',
-            $h->href('a', 'b', array('d' => 'e'))
+            $h->href('a', 'b', ['d' => 'e'])
         );
     }
 
-    public function testTo()
+    public function testTo(): void
     {
         $h = new UrlHelper($this->container);
         $this->assertEquals(
             '?controller=a&action=b&d=e',
-            $h->to('a', 'b', array('d' => 'e'))
+            $h->to('a', 'b', ['d' => 'e'])
         );
     }
 
-    public function testDir()
+    public function testDir(): void
     {
         $this->container['request'] = new Request(
             $this->container,
-            array(
+            [
                 'PHP_SELF' => '/kanboard/index.php',
                 'REQUEST_METHOD' => 'GET'
-            )
+            ]
         );
 
         $h = new UrlHelper($this->container);
@@ -72,23 +72,23 @@ class UrlHelperTest extends Base
 
         $this->container['request'] = new Request(
             $this->container,
-            array(
+            [
                 'PHP_SELF' => '/index.php',
                 'REQUEST_METHOD' => 'GET'
-            )
+            ]
         );
 
         $h = new UrlHelper($this->container);
         $this->assertEquals('/', $h->dir());
     }
 
-    public function testBase()
+    public function testBase(): void
     {
         $h = new UrlHelper($this->container);
         $this->assertEquals('http://localhost/', $h->base());
 
         $c = new ConfigModel($this->container);
-        $c->save(array('application_url' => 'https://mykanboard/'));
+        $c->save(['application_url' => 'https://mykanboard/']);
         $this->container['memoryCache']->flush();
 
         $h = new UrlHelper($this->container);

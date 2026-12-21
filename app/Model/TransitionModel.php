@@ -24,14 +24,13 @@ class TransitionModel extends Base
      *
      * @access public
      * @param  integer $user_id
-     * @param  array   $task_event
      * @return bool
      */
     public function save($user_id, array $task_event)
     {
         $time = time();
 
-        return $this->db->table(self::TABLE)->insert(array(
+        return $this->db->table(self::TABLE)->insert([
             'user_id' => $user_id,
             'project_id' => $task_event['project_id'],
             'task_id' => $task_event['task_id'],
@@ -39,7 +38,7 @@ class TransitionModel extends Base
             'dst_column_id' => $task_event['dst_column_id'],
             'date' => $time,
             'time_spent' => $time - $task_event['date_moved']
-        ));
+        ]);
     }
 
     /**

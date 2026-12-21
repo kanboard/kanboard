@@ -21,11 +21,11 @@ class ActionCreationController extends BaseController
     {
         $project = $this->getProject();
 
-        $this->response->html($this->template->render('action_creation/create', array(
+        $this->response->html($this->template->render('action_creation/create', [
             'project' => $project,
-            'values' => array('project_id' => $project['id']),
+            'values' => ['project_id' => $project['id']],
             'available_actions' => $this->actionManager->getAvailableActions(),
-        )));
+        ]));
     }
 
     /**
@@ -43,12 +43,12 @@ class ActionCreationController extends BaseController
             return $this->create();
         }
 
-        return $this->response->html($this->template->render('action_creation/event', array(
+        return $this->response->html($this->template->render('action_creation/event', [
             'values' => $values,
             'project' => $project,
             'available_actions' => $this->actionManager->getAvailableActions(),
             'events' => $this->actionManager->getCompatibleEvents($values['action_name']),
-        )));
+        ]));
     }
 
     /**
@@ -71,13 +71,18 @@ class ActionCreationController extends BaseController
         $action_params = $action->getActionRequiredParameters();
 
         if (empty($action_params)) {
-            $this->doCreation($project, $values + array('params' => array()));
+            $this->doCreation($project, $values + ['params' => []]);
         }
 
         $projects_list = $this->projectUserRoleModel->getActiveProjectsByUser($this->userSession->getId());
         unset($projects_list[$project['id']]);
 
-        $this->response->html($this->template->render('action_creation/params', array(
+        // Offer only the destination projects that save() accepts
+        $projects_list = array_filter($projects_list, function ($project_id) {
+            return $this->actionValidator->validateDestinationProjects($this->userSession->getId(), ['project_id' => $project_id]);
+        }, ARRAY_FILTER_USE_KEY);
+
+        $this->response->html($this->template->render('action_creation/params', [
             'values' => $values,
             'action_params' => $action_params,
             'columns_list' => $this->columnModel->getList($project['id']),
@@ -91,7 +96,7 @@ class ActionCreationController extends BaseController
             'available_actions' => $this->actionManager->getAvailableActions(),
             'swimlane_list' => $this->swimlaneModel->getList($project['id']),
             'events' => $this->actionManager->getCompatibleEvents($values['action_name']),
-        )));
+        ]));
     }
 
     /**
@@ -112,10 +117,10 @@ class ActionCreationController extends BaseController
      * @param  array     $values    Form values
      * @throws AccessForbiddenException
      */
-    private function doCreation(array $project, array $values)
+    private function doCreation(array $project, array $values): void
     {
         $values['project_id'] = $project['id'];
-        $params = isset($values['params']) && is_array($values['params']) ? $values['params'] : array();
+        $params = isset($values['params']) && is_array($values['params']) ? $values['params'] : [];
 
         if (! $this->actionValidator->validateParameters($project['id'], $this->userSession->getId(), $params)) {
             throw new AccessForbiddenException();
@@ -131,6 +136,6 @@ class ActionCreationController extends BaseController
             }
         }
 
-        $this->response->redirect($this->helper->url->to('ActionController', 'index', array('project_id' => $project['id'])));
+        $this->response->redirect($this->helper->url->to('ActionController', 'index', ['project_id' => $project['id']]));
     }
 }

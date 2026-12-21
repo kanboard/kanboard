@@ -13,24 +13,24 @@ use Kanboard\Action\TaskAssignColorPriority;
 
 class TaskAssignColorPriorityTest extends Base
 {
-    public function testChangeColor()
+    public function testChangeColor(): void
     {
         $categoryModel = new CategoryModel($this->container);
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
         $taskFinderModel = new TaskFinderModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'test1')));
-        $this->assertEquals(1, $taskCreationModel->create(array('project_id' => 1, 'title' => 'test')));
-        $this->assertEquals(1, $categoryModel->create(array('name' => 'c1', 'project_id' => 1)));
+        $this->assertEquals(1, $projectModel->create(['name' => 'test1']));
+        $this->assertEquals(1, $taskCreationModel->create(['project_id' => 1, 'title' => 'test']));
+        $this->assertEquals(1, $categoryModel->create(['name' => 'c1', 'project_id' => 1]));
 
-        $event = new TaskEvent(array(
+        $event = new TaskEvent([
             'task_id' => 1,
-            'task' => array(
+            'task' => [
                 'project_id' => 1,
                 'priority' => 1,
-            )
-        ));
+            ]
+        ]);
 
         $action = new TaskAssignColorPriority($this->container);
         $action->setProjectId(1);
@@ -44,21 +44,21 @@ class TaskAssignColorPriorityTest extends Base
         $this->assertEquals('red', $task['color_id']);
     }
 
-    public function testWithWrongPriority()
+    public function testWithWrongPriority(): void
     {
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'test1')));
-        $this->assertEquals(1, $taskCreationModel->create(array('project_id' => 1, 'title' => 'test')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'test1']));
+        $this->assertEquals(1, $taskCreationModel->create(['project_id' => 1, 'title' => 'test']));
 
-        $event = new TaskEvent(array(
+        $event = new TaskEvent([
             'task_id' => 1,
-            'task' => array(
+            'task' => [
                 'project_id' => 1,
                 'priority' => 2,
-            )
-        ));
+            ]
+        ]);
 
         $action = new TaskAssignColorPriority($this->container);
         $action->setProjectId(1);

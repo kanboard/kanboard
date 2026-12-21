@@ -18,20 +18,18 @@ class UserCreationController extends BaseController
      * Display a form to create a new user
      *
      * @access public
-     * @param array $values
-     * @param array $errors
      */
-    public function show(array $values = array(), array $errors = array())
+    public function show(array $values = [], array $errors = [])
     {
-        $this->response->html($this->template->render('user_creation/show', array(
+        $this->response->html($this->template->render('user_creation/show', [
             'themes' => $this->themeModel->getThemes(),
             'timezones' => $this->timezoneModel->getTimezones(true),
             'languages' => $this->languageModel->getLanguages(true),
             'roles' => $this->role->getApplicationRoles(),
             'projects' => $this->projectModel->getList(),
             'errors' => $errors,
-            'values' => $values + array('role' => Role::APP_USER),
-        )));
+            'values' => $values + ['role' => Role::APP_USER],
+        ]));
     }
 
     /**
@@ -53,8 +51,6 @@ class UserCreationController extends BaseController
 
     /**
      * Create user
-     *
-     * @param array $values
      */
     protected function createUser(array $values)
     {
@@ -75,7 +71,7 @@ class UserCreationController extends BaseController
             }
 
             $this->flash->success(t('User created successfully.'));
-            $this->response->redirect($this->helper->url->to('UserViewController', 'show', array('user_id' => $user_id)));
+            $this->response->redirect($this->helper->url->to('UserViewController', 'show', ['user_id' => $user_id]));
         } else {
             $this->flash->failure(t('Unable to create your user.'));
             $this->response->redirect($this->helper->url->to('UserListController', 'show'));

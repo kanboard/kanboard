@@ -13,7 +13,7 @@ use Kanboard\Action\TaskAssignCategoryLink;
 
 class TaskAssignCategoryLinkTest extends Base
 {
-    public function testAssignCategory()
+    public function testAssignCategory(): void
     {
         $taskCreationModel = new TaskCreationModel($this->container);
         $taskFinderModel = new TaskFinderModel($this->container);
@@ -26,10 +26,10 @@ class TaskAssignCategoryLinkTest extends Base
         $action->setParam('category_id', 1);
         $action->setParam('link_id', 2);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'P1')));
-        $this->assertEquals(1, $categoryModel->create(array('name' => 'C1', 'project_id' => 1)));
-        $this->assertEquals(1, $taskCreationModel->create(array('title' => 'T1', 'project_id' => 1)));
-        $this->assertEquals(2, $taskCreationModel->create(array('title' => 'T2', 'project_id' => 1)));
+        $this->assertEquals(1, $projectModel->create(['name' => 'P1']));
+        $this->assertEquals(1, $categoryModel->create(['name' => 'C1', 'project_id' => 1]));
+        $this->assertEquals(1, $taskCreationModel->create(['title' => 'T1', 'project_id' => 1]));
+        $this->assertEquals(2, $taskCreationModel->create(['title' => 'T2', 'project_id' => 1]));
         $this->assertEquals(1, $taskLinkModel->create(1, 2, 2));
 
         $event = TaskLinkEventBuilder::getInstance($this->container)
@@ -42,7 +42,7 @@ class TaskAssignCategoryLinkTest extends Base
         $this->assertEquals(1, $task['category_id']);
     }
 
-    public function testWhenLinkDontMatch()
+    public function testWhenLinkDontMatch(): void
     {
         $taskCreationModel = new TaskCreationModel($this->container);
         $taskFinderModel = new TaskFinderModel($this->container);
@@ -55,10 +55,10 @@ class TaskAssignCategoryLinkTest extends Base
         $action->setParam('category_id', 1);
         $action->setParam('link_id', 2);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'P1')));
-        $this->assertEquals(1, $categoryModel->create(array('name' => 'C1', 'project_id' => 1)));
-        $this->assertEquals(1, $taskCreationModel->create(array('title' => 'T1', 'project_id' => 1)));
-        $this->assertEquals(2, $taskCreationModel->create(array('title' => 'T2', 'project_id' => 1)));
+        $this->assertEquals(1, $projectModel->create(['name' => 'P1']));
+        $this->assertEquals(1, $categoryModel->create(['name' => 'C1', 'project_id' => 1]));
+        $this->assertEquals(1, $taskCreationModel->create(['title' => 'T1', 'project_id' => 1]));
+        $this->assertEquals(2, $taskCreationModel->create(['title' => 'T2', 'project_id' => 1]));
         $this->assertEquals(1, $taskLinkModel->create(1, 2, 1));
 
         $event = TaskLinkEventBuilder::getInstance($this->container)
@@ -71,7 +71,7 @@ class TaskAssignCategoryLinkTest extends Base
         $this->assertEquals(0, $task['category_id']);
     }
 
-    public function testThatExistingCategoryWillNotChange()
+    public function testThatExistingCategoryWillNotChange(): void
     {
         $taskCreationModel = new TaskCreationModel($this->container);
         $taskFinderModel = new TaskFinderModel($this->container);
@@ -84,10 +84,10 @@ class TaskAssignCategoryLinkTest extends Base
         $action->setParam('category_id', 1);
         $action->setParam('link_id', 2);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'P1')));
-        $this->assertEquals(1, $categoryModel->create(array('name' => 'C1', 'project_id' => 1)));
-        $this->assertEquals(1, $taskCreationModel->create(array('title' => 'T1', 'project_id' => 1, 'category_id' => 1)));
-        $this->assertEquals(2, $taskCreationModel->create(array('title' => 'T2', 'project_id' => 1)));
+        $this->assertEquals(1, $projectModel->create(['name' => 'P1']));
+        $this->assertEquals(1, $categoryModel->create(['name' => 'C1', 'project_id' => 1]));
+        $this->assertEquals(1, $taskCreationModel->create(['title' => 'T1', 'project_id' => 1, 'category_id' => 1]));
+        $this->assertEquals(2, $taskCreationModel->create(['title' => 'T2', 'project_id' => 1]));
         $this->assertEquals(1, $taskLinkModel->create(1, 2, 2));
 
         $event = TaskLinkEventBuilder::getInstance($this->container)

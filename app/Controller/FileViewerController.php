@@ -16,7 +16,6 @@ class FileViewerController extends BaseController
      * Get file content from object storage
      *
      * @access protected
-     * @param  array $file
      * @return string
      */
     protected function getFileContent(array $file)
@@ -36,9 +35,6 @@ class FileViewerController extends BaseController
 
     /**
      * Output file with cache
-     *
-     * @param array $file
-     * @param $mimetype
      */
     protected function renderFileWithCache(array $file, $mimetype)
     {
@@ -80,12 +76,12 @@ class FileViewerController extends BaseController
             $params['task_id'] = $file['task_id'];
         }
 
-        $this->response->html($this->template->render('file_viewer/show', array(
+        $this->response->html($this->template->render('file_viewer/show', [
             'file' => $file,
             'params' => $params,
             'type' => $type,
             'content' => $this->getFileContent($file),
-        )));
+        ]));
     }
 
     /**
@@ -107,7 +103,18 @@ class FileViewerController extends BaseController
     public function browser()
     {
         $file = $this->getFile();
-        $this->renderFileWithCache($file, $this->helper->file->getBrowserViewType($file['name']));
+        $mimetype = $this->helper->file->getBrowserViewType($file['name']);
+
+        if ($mimetype === 'image/svg+xml') {
+            $this->response->withContentSecurityPolicy([
+                'default-src' => "'none'",
+                'style-src' => "'unsafe-inline'",
+                'img-src' => 'data:',
+                'sandbox' => '',
+            ]);
+        }
+
+        $this->renderFileWithCache($file, $mimetype);
     }
 
     /**

@@ -21,15 +21,13 @@ class TaskLinkFilter extends BaseFilter implements FilterInterface
      * Database object
      *
      * @access private
-     * @var Database
      */
-    private $db;
+    private ?Database $db = null;
 
     /**
      * Set database object
      *
      * @access public
-     * @param  Database $db
      * @return TaskLinkFilter
      */
     public function setDatabase(Database $db)
@@ -46,7 +44,7 @@ class TaskLinkFilter extends BaseFilter implements FilterInterface
      */
     public function getAttributes()
     {
-        return array('link');
+        return ['link'];
     }
 
     /**

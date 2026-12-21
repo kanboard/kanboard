@@ -4,36 +4,36 @@ namespace KanboardTests\integration;
 
 class ProcedureAuthorizationTest extends BaseProcedureTest
 {
-    public function testApiCredentialDoNotHaveAccessToUserCredentialProcedure()
+    public function testApiCredentialDoNotHaveAccessToUserCredentialProcedure(): void
     {
         $this->expectException('JsonRPC\Exception\AccessDeniedException');
         $this->app->getMe();
     }
 
-    public function testUserCredentialDoNotHaveAccessToAdminProcedures()
+    public function testUserCredentialDoNotHaveAccessToAdminProcedures(): void
     {
         $this->expectException('JsonRPC\Exception\AccessDeniedException');
         $this->user->getUser(1);
     }
 
-    public function testManagerCredentialDoNotHaveAccessToAdminProcedures()
+    public function testManagerCredentialDoNotHaveAccessToAdminProcedures(): void
     {
         $this->expectException('JsonRPC\Exception\AccessDeniedException');
         $this->user->getAllProjects();
     }
 
-    public function testUserCredentialDoNotHaveAccessToManagerProcedures()
+    public function testUserCredentialDoNotHaveAccessToManagerProcedures(): void
     {
         $this->expectException('JsonRPC\Exception\AccessDeniedException');
         $this->user->createProject('Team project creation are only for app managers');
     }
 
-    public function testAppManagerCanCreateTeamProject()
+    public function testAppManagerCanCreateTeamProject(): void
     {
         $this->assertNotFalse($this->manager->createProject('Team project created by app manager'));
     }
 
-    public function testAdminManagerCanCreateTeamProject()
+    public function testAdminManagerCanCreateTeamProject(): void
     {
         $projectId = $this->admin->createProject('Team project created by admin');
         $this->assertNotFalse($projectId);
@@ -42,12 +42,12 @@ class ProcedureAuthorizationTest extends BaseProcedureTest
         $this->assertNotNull($this->manager->getProjectById($projectId));
     }
 
-    public function testProjectManagerCanUpdateHisProject()
+    public function testProjectManagerCanUpdateHisProject(): void
     {
-        $projectId = $this->manager->createProject(array(
+        $projectId = $this->manager->createProject([
             'name' => 'Team project can be updated',
             'owner_id' => $this->managerUserId,
-        ));
+        ]);
 
         $this->assertNotFalse($projectId);
         $this->assertEquals('project-manager', $this->app->getProjectUserRole($projectId, $this->managerUserId));
@@ -56,7 +56,7 @@ class ProcedureAuthorizationTest extends BaseProcedureTest
         $this->assertTrue($this->manager->updateProject($projectId, 'My team project have been updated'));
     }
 
-    public function testProjectAuthorizationForbidden()
+    public function testProjectAuthorizationForbidden(): void
     {
         $projectId = $this->manager->createProject('A team project without members');
         $this->assertNotFalse($projectId);
@@ -65,12 +65,46 @@ class ProcedureAuthorizationTest extends BaseProcedureTest
         $this->user->getProjectById($projectId);
     }
 
-    public function testProjectAuthorizationGranted()
+    public function testProjectLookupDoesNotRevealInaccessibleProjects(): void
     {
-        $projectId = $this->manager->createProject(array(
+        $projectId = $this->manager->createProject([
+            'name' => 'A hidden team project',
+            'identifier' => 'HIDDENPROJECT',
+            'email' => 'hidden-project@localhost',
+        ]);
+        $this->assertNotFalse($projectId);
+
+        $this->assertNotFalse($this->app->getProjectByName('A hidden team project'));
+        $this->assertFalse($this->user->getProjectByName('A hidden team project'));
+        $this->assertFalse($this->user->getProjectByName('An inexisting project'));
+        $this->assertFalse($this->user->getProjectByIdentifier('HIDDENPROJECT'));
+        $this->assertFalse($this->user->getProjectByIdentifier('INEXISTINGPROJECT'));
+        $this->assertFalse($this->user->getProjectByEmail('hidden-project@localhost'));
+        $this->assertFalse($this->user->getProjectByEmail('inexisting-project@localhost'));
+    }
+
+    public function testProjectLookupGranted(): void
+    {
+        $projectId = $this->manager->createProject([
+            'name' => 'A visible team project',
+            'identifier' => 'VISIBLEPROJECT',
+            'email' => 'visible-project@localhost',
+            'owner_id' => $this->managerUserId,
+        ]);
+        $this->assertNotFalse($projectId);
+        $this->assertTrue($this->manager->addProjectUser($projectId, $this->userUserId));
+
+        $this->assertEquals($projectId, $this->user->getProjectByName('A visible team project')['id']);
+        $this->assertEquals($projectId, $this->user->getProjectByIdentifier('VISIBLEPROJECT')['id']);
+        $this->assertEquals($projectId, $this->user->getProjectByEmail('visible-project@localhost')['id']);
+    }
+
+    public function testProjectAuthorizationGranted(): void
+    {
+        $projectId = $this->manager->createProject([
             'name' => 'A team project with members',
             'owner_id' => $this->managerUserId,
-        ));
+        ]);
 
         $this->assertNotFalse($projectId);
 
@@ -78,76 +112,76 @@ class ProcedureAuthorizationTest extends BaseProcedureTest
         $this->assertNotNull($this->user->getProjectById($projectId));
     }
 
-    public function testProjectMetadataAuthorizationForbiddenBecauseNotProjectManager()
+    public function testProjectMetadataAuthorizationForbiddenBecauseNotProjectManager(): void
     {
-        $projectId = $this->manager->createProject(array(
+        $projectId = $this->manager->createProject([
             'name' => 'Test Project',
             'owner_id' => $this->managerUserId,
-        ));
+        ]);
 
         $this->assertNotFalse($projectId);
         $this->assertTrue($this->manager->addProjectUser($projectId, $this->userUserId, 'project-member'));
 
         $this->expectException('JsonRPC\Exception\AccessDeniedException');
-        $this->user->saveProjectMetadata($projectId, array('key' => 'value'));
+        $this->user->saveProjectMetadata($projectId, ['key' => 'value']);
     }
 
-    public function testProjectMetadataRemovalAuthorizationForbiddenBecauseNotProjectManager()
+    public function testProjectMetadataRemovalAuthorizationForbiddenBecauseNotProjectManager(): void
     {
-        $projectId = $this->manager->createProject(array(
+        $projectId = $this->manager->createProject([
             'name' => 'Test Project',
             'owner_id' => $this->managerUserId,
-        ));
+        ]);
 
         $this->assertNotFalse($projectId);
-        $this->assertTrue($this->manager->saveProjectMetadata($projectId, array('key' => 'value')));
+        $this->assertTrue($this->manager->saveProjectMetadata($projectId, ['key' => 'value']));
         $this->assertTrue($this->manager->addProjectUser($projectId, $this->userUserId, 'project-member'));
 
         $this->expectException('JsonRPC\Exception\AccessDeniedException');
         $this->user->removeProjectMetadata($projectId, 'key');
     }
 
-    public function testProjectMetadataAuthorizationGranted()
+    public function testProjectMetadataAuthorizationGranted(): void
     {
-        $projectId = $this->manager->createProject(array(
+        $projectId = $this->manager->createProject([
             'name' => 'Test Project',
             'owner_id' => $this->managerUserId,
-        ));
+        ]);
 
         $this->assertNotFalse($projectId);
         $this->assertTrue($this->manager->addProjectUser($projectId, $this->userUserId, 'project-manager'));
-        $this->assertTrue($this->user->saveProjectMetadata($projectId, array('key' => 'value')));
+        $this->assertTrue($this->user->saveProjectMetadata($projectId, ['key' => 'value']));
         $this->assertTrue($this->user->removeProjectMetadata($projectId, 'key'));
     }
 
-    public function testActionAuthorizationForbidden()
+    public function testActionAuthorizationForbidden(): void
     {
-        $projectId = $this->manager->createProject(array(
+        $projectId = $this->manager->createProject([
             'name' => 'Test Project',
             'owner_id' => $this->managerUserId,
-        ));
+        ]);
 
         $this->assertNotFalse($projectId);
 
         $columns = $this->manager->getColumns($projectId);
-        $actionId = $this->manager->createAction($projectId, 'task.move.column', '\Kanboard\Action\TaskCloseColumn', array('column_id' => $columns[0]['id']));
+        $actionId = $this->manager->createAction($projectId, 'task.move.column', '\Kanboard\Action\TaskCloseColumn', ['column_id' => $columns[0]['id']]);
         $this->assertNotFalse($actionId);
 
         $this->expectException('JsonRPC\Exception\AccessDeniedException');
         $this->user->removeAction($projectId);
     }
 
-    public function testActionAuthorizationForbiddenBecauseNotProjectManager()
+    public function testActionAuthorizationForbiddenBecauseNotProjectManager(): void
     {
-        $projectId = $this->manager->createProject(array(
+        $projectId = $this->manager->createProject([
             'name' => 'Test Project',
             'owner_id' => $this->managerUserId,
-        ));
+        ]);
 
         $this->assertNotFalse($projectId);
 
         $columns = $this->manager->getColumns($projectId);
-        $actionId = $this->manager->createAction($projectId, 'task.move.column', '\Kanboard\Action\TaskCloseColumn', array('column_id' => $columns[0]['id']));
+        $actionId = $this->manager->createAction($projectId, 'task.move.column', '\Kanboard\Action\TaskCloseColumn', ['column_id' => $columns[0]['id']]);
         $this->assertNotFalse($actionId);
 
         $this->assertTrue($this->manager->addProjectUser($projectId, $this->userUserId, 'project-member'));
@@ -156,29 +190,29 @@ class ProcedureAuthorizationTest extends BaseProcedureTest
         $this->user->removeAction($actionId);
     }
 
-    public function testActionAuthorizationGranted()
+    public function testActionAuthorizationGranted(): void
     {
-        $projectId = $this->manager->createProject(array(
+        $projectId = $this->manager->createProject([
             'name' => 'Test Project',
             'owner_id' => $this->managerUserId,
-        ));
+        ]);
 
         $this->assertNotFalse($projectId);
 
         $columns = $this->manager->getColumns($projectId);
-        $actionId = $this->manager->createAction($projectId, 'task.move.column', '\Kanboard\Action\TaskCloseColumn', array('column_id' => $columns[0]['id']));
+        $actionId = $this->manager->createAction($projectId, 'task.move.column', '\Kanboard\Action\TaskCloseColumn', ['column_id' => $columns[0]['id']]);
         $this->assertNotFalse($actionId);
 
         $this->assertTrue($this->manager->addProjectUser($projectId, $this->userUserId, 'project-manager'));
         $this->assertTrue($this->user->removeAction($actionId));
     }
 
-    public function testCategoryAuthorizationForbidden()
+    public function testCategoryAuthorizationForbidden(): void
     {
-        $projectId = $this->manager->createProject(array(
+        $projectId = $this->manager->createProject([
             'name' => 'Test Project',
             'owner_id' => $this->managerUserId,
-        ));
+        ]);
 
         $this->assertNotFalse($projectId);
 
@@ -189,12 +223,12 @@ class ProcedureAuthorizationTest extends BaseProcedureTest
         $this->user->removeCategory($categoryId);
     }
 
-    public function testCategoryAuthorizationForbiddenBecauseNotProjectManager()
+    public function testCategoryAuthorizationForbiddenBecauseNotProjectManager(): void
     {
-        $projectId = $this->manager->createProject(array(
+        $projectId = $this->manager->createProject([
             'name' => 'Test Project',
             'owner_id' => $this->managerUserId,
-        ));
+        ]);
 
         $this->assertNotFalse($projectId);
 
@@ -206,12 +240,12 @@ class ProcedureAuthorizationTest extends BaseProcedureTest
         $this->user->removeCategory($categoryId);
     }
 
-    public function testCategoryAuthorizationGranted()
+    public function testCategoryAuthorizationGranted(): void
     {
-        $projectId = $this->manager->createProject(array(
+        $projectId = $this->manager->createProject([
             'name' => 'Test Project',
             'owner_id' => $this->managerUserId,
-        ));
+        ]);
 
         $this->assertNotFalse($projectId);
 
@@ -222,12 +256,12 @@ class ProcedureAuthorizationTest extends BaseProcedureTest
         $this->assertTrue($this->user->removeCategory($categoryId));
     }
 
-    public function testColumnAuthorizationForbidden()
+    public function testColumnAuthorizationForbidden(): void
     {
-        $projectId = $this->manager->createProject(array(
+        $projectId = $this->manager->createProject([
             'name' => 'Test Project',
             'owner_id' => $this->managerUserId,
-        ));
+        ]);
 
         $this->assertNotFalse($projectId);
 
@@ -238,12 +272,12 @@ class ProcedureAuthorizationTest extends BaseProcedureTest
         $this->user->removeColumn($columnId);
     }
 
-    public function testColumnAuthorizationForbiddenBecauseNotProjectManager()
+    public function testColumnAuthorizationForbiddenBecauseNotProjectManager(): void
     {
-        $projectId = $this->manager->createProject(array(
+        $projectId = $this->manager->createProject([
             'name' => 'Test Project',
             'owner_id' => $this->managerUserId,
-        ));
+        ]);
 
         $this->assertNotFalse($projectId);
 
@@ -255,12 +289,12 @@ class ProcedureAuthorizationTest extends BaseProcedureTest
         $this->user->removeColumn($columnId);
     }
 
-    public function testColumnAuthorizationGranted()
+    public function testColumnAuthorizationGranted(): void
     {
-        $projectId = $this->manager->createProject(array(
+        $projectId = $this->manager->createProject([
             'name' => 'Test Project',
             'owner_id' => $this->managerUserId,
-        ));
+        ]);
 
         $this->assertNotFalse($projectId);
 
@@ -271,12 +305,12 @@ class ProcedureAuthorizationTest extends BaseProcedureTest
         $this->assertTrue($this->user->removeColumn($columnId));
     }
 
-    public function testCommentAuthorizationForbidden()
+    public function testCommentAuthorizationForbidden(): void
     {
-        $projectId = $this->manager->createProject(array(
+        $projectId = $this->manager->createProject([
             'name' => 'Test Project',
             'owner_id' => $this->managerUserId,
-        ));
+        ]);
 
         $this->assertNotFalse($projectId);
         $this->assertTrue($this->manager->addProjectUser($projectId, $this->userUserId, 'project-viewer'));
@@ -291,12 +325,12 @@ class ProcedureAuthorizationTest extends BaseProcedureTest
         $this->user->updateComment($commentId, 'something else');
     }
 
-    public function testCommentAuthorizationGranted()
+    public function testCommentAuthorizationGranted(): void
     {
-        $projectId = $this->manager->createProject(array(
+        $projectId = $this->manager->createProject([
             'name' => 'Test Project',
             'owner_id' => $this->managerUserId,
-        ));
+        ]);
 
         $this->assertNotFalse($projectId);
         $this->assertTrue($this->manager->addProjectUser($projectId, $this->userUserId, 'project-member'));
@@ -310,12 +344,12 @@ class ProcedureAuthorizationTest extends BaseProcedureTest
         $this->assertTrue($this->user->updateComment($commentId, 'something else'));
     }
 
-    public function testSubtaskAuthorizationForbidden()
+    public function testSubtaskAuthorizationForbidden(): void
     {
-        $projectId = $this->manager->createProject(array(
+        $projectId = $this->manager->createProject([
             'name' => 'Test Project',
             'owner_id' => $this->managerUserId,
-        ));
+        ]);
 
         $this->assertNotFalse($projectId);
         $this->assertTrue($this->manager->addProjectUser($projectId, $this->userUserId, 'project-viewer'));
@@ -330,12 +364,12 @@ class ProcedureAuthorizationTest extends BaseProcedureTest
         $this->user->removeSubtask($subtaskId);
     }
 
-    public function testSubtaskAuthorizationGranted()
+    public function testSubtaskAuthorizationGranted(): void
     {
-        $projectId = $this->manager->createProject(array(
+        $projectId = $this->manager->createProject([
             'name' => 'Test Project',
             'owner_id' => $this->managerUserId,
-        ));
+        ]);
 
         $this->assertNotFalse($projectId);
         $this->assertTrue($this->manager->addProjectUser($projectId, $this->userUserId, 'project-member'));

@@ -7,7 +7,7 @@ class TaskExternalLinkProcedureTest extends BaseProcedureTest
     protected $projectName = 'My project to test external links';
     private $linkId = 0;
 
-    public function testAll()
+    public function testAll(): void
     {
         $this->assertCreateTeamProject();
         $this->assertCreateTask();
@@ -20,36 +20,36 @@ class TaskExternalLinkProcedureTest extends BaseProcedureTest
         $this->assertRemoveExternalTaskLink();
     }
 
-    public function assertGetExternalTaskLinkTypes()
+    public function assertGetExternalTaskLinkTypes(): void
     {
-        $expected = array(
+        $expected = [
             'auto' => 'Auto',
             'attachment' => 'Attachment',
             'file' => 'Local File',
             'weblink' => 'Web Link',
-        );
+        ];
 
         $types = $this->app->getExternalTaskLinkTypes();
         $this->assertEquals($expected, $types);
     }
 
-    public function assertGetExternalTaskLinkProviderDependencies()
+    public function assertGetExternalTaskLinkProviderDependencies(): void
     {
-        $expected = array(
+        $expected = [
             'related' => 'Related',
-        );
+        ];
 
         $dependencies = $this->app->getExternalTaskLinkProviderDependencies('weblink');
 
         $this->assertEquals($expected, $dependencies);
     }
 
-    public function assertGetExternalTaskLinkProviderDependenciesWithProviderNotFound()
+    public function assertGetExternalTaskLinkProviderDependenciesWithProviderNotFound(): void
     {
         $this->assertFalse($this->app->getExternalTaskLinkProviderDependencies('foobar'));
     }
 
-    public function assertCreateExternalTaskLink()
+    public function assertCreateExternalTaskLink(): void
     {
         $url = 'http://localhost/document.pdf';
         $this->linkId = $this->app->createExternalTaskLink($this->taskId, $url, 'related', 'attachment');
@@ -64,13 +64,13 @@ class TaskExternalLinkProcedureTest extends BaseProcedureTest
         $this->assertEquals(0, $link['creator_id']);
     }
 
-    public function assertUpdateExternalTaskLink()
+    public function assertUpdateExternalTaskLink(): void
     {
-        $this->assertTrue($this->app->updateExternalTaskLink(array(
+        $this->assertTrue($this->app->updateExternalTaskLink([
             'task_id' => $this->taskId,
             'link_id' => $this->linkId,
             'title' => 'New title',
-        )));
+        ]));
 
         $link = $this->app->getExternalTaskLinkById($this->taskId, $this->linkId);
         $this->assertEquals($this->linkId, $link['id']);
@@ -80,7 +80,7 @@ class TaskExternalLinkProcedureTest extends BaseProcedureTest
         $this->assertEquals(0, $link['creator_id']);
     }
 
-    public function assertGetAllExternalTaskLinks()
+    public function assertGetAllExternalTaskLinks(): void
     {
         $links = $this->app->getAllExternalTaskLinks($this->taskId);
         $this->assertCount(1, $links);
@@ -91,7 +91,7 @@ class TaskExternalLinkProcedureTest extends BaseProcedureTest
         $this->assertEquals(0, $links[0]['creator_id']);
     }
 
-    public function assertRemoveExternalTaskLink()
+    public function assertRemoveExternalTaskLink(): void
     {
         $this->assertTrue($this->app->removeExternalTaskLink($this->taskId, $this->linkId));
     }

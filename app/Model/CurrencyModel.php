@@ -27,7 +27,7 @@ class CurrencyModel extends Base
      */
     public function getCurrencies()
     {
-        return array(
+        return [
             'ARS' => t('ARS - Argentine Peso'),
             'AUD' => t('AUD - Australian Dollar'),
             'BAM' => t('BAM - Konvertible Mark'),
@@ -54,7 +54,7 @@ class CurrencyModel extends Base
             'USD' => t('USD - US Dollar'),
             'VBL' => t('VES - Venezuelan Bolívar'),
             'XBT' => t('XBT - Bitcoin'),
-        );
+        ];
     }
 
     /**
@@ -82,8 +82,8 @@ class CurrencyModel extends Base
         $reference = $this->configModel->get('application_currency', 'USD');
 
         if ($reference !== $currency) {
-            $rates = $rates === null ? $this->db->hashtable(self::TABLE)->getAll('currency', 'rate') : $rates;
-            $rate = isset($rates[$currency]) ? $rates[$currency] : 1;
+            $rates ??= $this->db->hashtable(self::TABLE)->getAll('currency', 'rate');
+            $rate = $rates[$currency] ?? 1;
 
             return $rate * $price;
         }
@@ -105,7 +105,7 @@ class CurrencyModel extends Base
             return $this->update($currency, $rate);
         }
 
-        return $this->db->table(self::TABLE)->insert(array('currency' => $currency, 'rate' => $rate));
+        return $this->db->table(self::TABLE)->insert(['currency' => $currency, 'rate' => $rate]);
     }
 
     /**
@@ -118,6 +118,6 @@ class CurrencyModel extends Base
      */
     public function update($currency, $rate)
     {
-        return $this->db->table(self::TABLE)->eq('currency', $currency)->update(array('rate' => $rate));
+        return $this->db->table(self::TABLE)->eq('currency', $currency)->update(['rate' => $rate]);
     }
 }

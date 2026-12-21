@@ -12,26 +12,26 @@ use Kanboard\Action\TaskMoveColumnUnAssigned;
 
 class TaskMoveColumnUnAssignedTest extends Base
 {
-    public function testSuccess()
+    public function testSuccess(): void
     {
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
         $taskFinderModel = new TaskFinderModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'test1')));
-        $this->assertEquals(2, $projectModel->create(array('name' => 'test2')));
-        $this->assertEquals(1, $taskCreationModel->create(array('project_id' => 1, 'title' => 'test')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'test1']));
+        $this->assertEquals(2, $projectModel->create(['name' => 'test2']));
+        $this->assertEquals(1, $taskCreationModel->create(['project_id' => 1, 'title' => 'test']));
 
-        $event = new TaskEvent(array(
+        $event = new TaskEvent([
             'task_id' => 1,
-            'task' => array(
+            'task' => [
                 'project_id' => 1,
                 'column_id' => 1,
                 'owner_id' => 0,
                 'position' => 1,
                 'swimlane_id' => 0,
-            )
-        ));
+            ]
+        ]);
 
         $action = new TaskMoveColumnUnAssigned($this->container);
         $action->setProjectId(1);
@@ -46,21 +46,21 @@ class TaskMoveColumnUnAssignedTest extends Base
         $this->assertEquals(2, $task['column_id']);
     }
 
-    public function testWithWrongColumn()
+    public function testWithWrongColumn(): void
     {
         $projectModel = new ProjectModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'test1')));
-        $this->assertEquals(2, $projectModel->create(array('name' => 'test2')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'test1']));
+        $this->assertEquals(2, $projectModel->create(['name' => 'test2']));
 
-        $event = new TaskEvent(array(
+        $event = new TaskEvent([
             'task_id' => 1,
-            'task' => array(
+            'task' => [
                 'project_id' => 1,
                 'column_id' => 2,
                 'owner_id' => 0,
-            )
-        ));
+            ]
+        ]);
 
         $action = new TaskMoveColumnUnAssigned($this->container);
         $action->setProjectId(1);
@@ -70,21 +70,21 @@ class TaskMoveColumnUnAssignedTest extends Base
         $this->assertFalse($action->execute($event, TaskModel::EVENT_ASSIGNEE_CHANGE));
     }
 
-    public function testWithWrongUser()
+    public function testWithWrongUser(): void
     {
         $projectModel = new ProjectModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'test1')));
-        $this->assertEquals(2, $projectModel->create(array('name' => 'test2')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'test1']));
+        $this->assertEquals(2, $projectModel->create(['name' => 'test2']));
 
-        $event = new TaskEvent(array(
+        $event = new TaskEvent([
             'task_id' => 1,
-            'task' => array(
+            'task' => [
                 'project_id' => 1,
                 'column_id' => 1,
                 'owner_id' => 1,
-            )
-        ));
+            ]
+        ]);
 
         $action = new TaskMoveColumnUnAssigned($this->container);
         $action->setProjectId(1);

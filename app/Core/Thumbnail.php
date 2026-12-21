@@ -11,7 +11,7 @@ namespace Kanboard\Core;
 class Thumbnail
 {
     protected $compression = -1;
-    protected $metadata = array();
+    protected $metadata = [];
     protected $srcImage;
     protected $dstImage;
 
@@ -143,8 +143,6 @@ class Thumbnail
     public function toFile($filename)
     {
         imagepng($this->dstImage, $filename, $this->compression);
-        imagedestroy($this->dstImage);
-        imagedestroy($this->srcImage);
         return $this;
     }
 
@@ -158,8 +156,6 @@ class Thumbnail
     {
         ob_start();
         imagepng($this->dstImage, null, $this->compression);
-        imagedestroy($this->dstImage);
-        imagedestroy($this->srcImage);
         return ob_get_clean();
     }
 
@@ -171,7 +167,5 @@ class Thumbnail
     public function toOutput()
     {
         imagepng($this->dstImage, null, $this->compression);
-        imagedestroy($this->dstImage);
-        imagedestroy($this->srcImage);
     }
 }

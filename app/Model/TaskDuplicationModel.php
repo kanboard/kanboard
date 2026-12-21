@@ -18,7 +18,7 @@ class TaskDuplicationModel extends Base
      * @access protected
      * @var string[]
      */
-    protected $fieldsToDuplicate = array(
+    protected $fieldsToDuplicate = [
         'title',
         'description',
         'date_due',
@@ -39,7 +39,7 @@ class TaskDuplicationModel extends Base
         'external_provider',
         'external_uri',
         'reference',
-    );
+    ];
 
     /**
      * Duplicate a task to the same project
@@ -82,7 +82,6 @@ class TaskDuplicationModel extends Base
      * Check if the assignee and the category are available in the destination project
      *
      * @access public
-     * @param  array      $values
      * @return array
      */
     public function checkDestinationProjectValues(array &$values)
@@ -112,12 +111,7 @@ class TaskDuplicationModel extends Base
 
         // Check if the column exists for the destination project
         if ($values['column_id'] > 0) {
-            $values['column_id'] = $this->columnModel->getColumnIdByTitle(
-                $values['project_id'],
-                $this->columnModel->getColumnTitleById($values['column_id'])
-            );
-
-            $values['column_id'] = $values['column_id'] ?: $this->columnModel->getFirstColumnId($values['project_id']);
+            $values['column_id'] = $this->getDestinationColumnId($values['project_id'], $values['column_id']);
         }
 
         // Check if priority exists for destination project
@@ -130,6 +124,26 @@ class TaskDuplicationModel extends Base
     }
 
     /**
+     * Get the column of the destination project that matches the title of the given column
+     *
+     * Falls back to the first column of the destination project when no title matches.
+     *
+     * @access public
+     * @param  integer $project_id Destination project id
+     * @param  integer $column_id  Column id from any project
+     * @return integer
+     */
+    public function getDestinationColumnId($project_id, $column_id)
+    {
+        $destination_column_id = $this->columnModel->getColumnIdByTitle(
+            $project_id,
+            $this->columnModel->getColumnTitleById($column_id)
+        );
+
+        return $destination_column_id ?: $this->columnModel->getFirstColumnId($project_id);
+    }
+
+    /**
      * Duplicate fields for the new task
      *
      * @access protected
@@ -139,7 +153,7 @@ class TaskDuplicationModel extends Base
     protected function copyFields($task_id)
     {
         $task = $this->taskFinderModel->getById($task_id);
-        $values = array();
+        $values = [];
 
         foreach ($this->fieldsToDuplicate as $field) {
             $values[$field] = $task[$field];

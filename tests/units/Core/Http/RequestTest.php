@@ -7,139 +7,139 @@ use Kanboard\Core\Http\Request;
 
 class RequestTest extends Base
 {
-    public function testGetStringParam()
+    public function testGetStringParam(): void
     {
-        $request = new Request($this->container, array(), array(), array(), array(), array());
+        $request = new Request($this->container, [], [], [], [], []);
         $this->assertEquals('', $request->getStringParam('myvar'));
 
-        $request = new Request($this->container, array(), array(), array(), array(), array());
+        $request = new Request($this->container, [], [], [], [], []);
         $this->assertEquals('default', $request->getStringParam('myvar', 'default'));
 
-        $request = new Request($this->container, array(), array('myvar' => 'myvalue'), array(), array(), array());
+        $request = new Request($this->container, [], ['myvar' => 'myvalue'], [], [], []);
         $this->assertEquals('myvalue', $request->getStringParam('myvar'));
     }
 
-    public function testGetIntegerParam()
+    public function testGetIntegerParam(): void
     {
-        $request = new Request($this->container, array(), array(), array(), array(), array());
+        $request = new Request($this->container, [], [], [], [], []);
         $this->assertEquals(0, $request->getIntegerParam('myvar'));
 
-        $request = new Request($this->container, array(), array(), array(), array(), array());
+        $request = new Request($this->container, [], [], [], [], []);
         $this->assertEquals(5, $request->getIntegerParam('myvar', 5));
 
-        $request = new Request($this->container, array(), array('myvar' => 'myvalue'), array(), array(), array());
+        $request = new Request($this->container, [], ['myvar' => 'myvalue'], [], [], []);
         $this->assertEquals(0, $request->getIntegerParam('myvar'));
 
-        $request = new Request($this->container, array(), array('myvar' => '123'), array(), array(), array());
+        $request = new Request($this->container, [], ['myvar' => '123'], [], [], []);
         $this->assertEquals(123, $request->getIntegerParam('myvar'));
     }
 
-    public function testGetValues()
+    public function testGetValues(): void
     {
-        $request = new Request($this->container, array(), array(), array('myvar' => 'myvalue'), array(), array());
+        $request = new Request($this->container, [], [], ['myvar' => 'myvalue'], [], []);
         $this->assertEmpty($request->getValue('myvar'));
 
-        $request = new Request($this->container, array(), array(), array('myvar' => 'myvalue', 'csrf_token' => $this->container['token']->getCSRFToken()), array(), array());
+        $request = new Request($this->container, [], [], ['myvar' => 'myvalue', 'csrf_token' => $this->container['token']->getCSRFToken()], [], []);
         $this->assertEquals('myvalue', $request->getValue('myvar'));
 
-        $request = new Request($this->container, array(), array(), array('myvar' => 'myvalue', 'csrf_token' => $this->container['token']->getCSRFToken()), array(), array());
-        $this->assertEquals(array('myvar' => 'myvalue'), $request->getValues());
+        $request = new Request($this->container, [], [], ['myvar' => 'myvalue', 'csrf_token' => $this->container['token']->getCSRFToken()], [], []);
+        $this->assertEquals(['myvar' => 'myvalue'], $request->getValues());
 
-        $request = new Request($this->container, array(), array(), array('myvar' => 'myvalue', '-----------------------------7e1c32510025c--' => '', 'csrf_token' => $this->container['token']->getCSRFToken()), array(), array());
-        $this->assertEquals(array('myvar' => 'myvalue'), $request->getValues());
+        $request = new Request($this->container, [], [], ['myvar' => 'myvalue', '-----------------------------7e1c32510025c--' => '', 'csrf_token' => $this->container['token']->getCSRFToken()], [], []);
+        $this->assertEquals(['myvar' => 'myvalue'], $request->getValues());
     }
 
-    public function testGetFileContent()
+    public function testGetFileContent(): void
     {
-        $request = new Request($this->container, array(), array(), array(), array(), array());
+        $request = new Request($this->container, [], [], [], [], []);
         $this->assertEmpty($request->getFileContent('myfile'));
 
         $filename = tempnam(sys_get_temp_dir(), 'UnitTest');
         file_put_contents($filename, 'something');
 
-        $request = new Request($this->container, array(), array(), array(), array('myfile' => array('tmp_name' => $filename)), array());
+        $request = new Request($this->container, [], [], [], ['myfile' => ['tmp_name' => $filename]], []);
         $this->assertEquals('something', $request->getFileContent('myfile'));
 
         unlink($filename);
     }
 
-    public function testGetFilePath()
+    public function testGetFilePath(): void
     {
-        $request = new Request($this->container, array(), array(), array(), array(), array());
+        $request = new Request($this->container, [], [], [], [], []);
         $this->assertEmpty($request->getFilePath('myfile'));
 
-        $request = new Request($this->container, array(), array(), array(), array('myfile' => array('tmp_name' => 'somewhere')), array());
+        $request = new Request($this->container, [], [], [], ['myfile' => ['tmp_name' => 'somewhere']], []);
         $this->assertEquals('somewhere', $request->getFilePath('myfile'));
     }
 
-    public function testIsPost()
+    public function testIsPost(): void
     {
-        $request = new Request($this->container, array(), array(), array(), array(), array());
+        $request = new Request($this->container, [], [], [], [], []);
         $this->assertFalse($request->isPost());
 
-        $request = new Request($this->container, array('REQUEST_METHOD' => 'POST'), array(), array(), array(), array());
+        $request = new Request($this->container, ['REQUEST_METHOD' => 'POST'], [], [], [], []);
         $this->assertTrue($request->isPost());
     }
 
-    public function testIsAjax()
+    public function testIsAjax(): void
     {
-        $request = new Request($this->container, array(), array(), array(), array(), array());
+        $request = new Request($this->container, [], [], [], [], []);
         $this->assertFalse($request->isAjax());
 
-        $request = new Request($this->container, array('HTTP_X_REQUESTED_WITH' => 'XMLHttpRequest'), array(), array(), array(), array());
+        $request = new Request($this->container, ['HTTP_X_REQUESTED_WITH' => 'XMLHttpRequest'], [], [], [], []);
         $this->assertTrue($request->isAjax());
     }
 
-    public function testIsHTTPS()
+    public function testIsHTTPS(): void
     {
-        $request = new Request($this->container, array(), array(), array(), array());
+        $request = new Request($this->container, [], [], [], []);
         $this->assertFalse($request->isHTTPS());
 
-        $request = new Request($this->container, array('HTTPS' => ''), array(), array(), array(), array());
+        $request = new Request($this->container, ['HTTPS' => ''], [], [], [], []);
         $this->assertFalse($request->isHTTPS());
 
-        $request = new Request($this->container, array('HTTPS' => 'off'), array(), array(), array(), array());
+        $request = new Request($this->container, ['HTTPS' => 'off'], [], [], [], []);
         $this->assertFalse($request->isHTTPS());
 
-        $request = new Request($this->container, array('HTTPS' => 'on'), array(), array(), array(), array());
+        $request = new Request($this->container, ['HTTPS' => 'on'], [], [], [], []);
         $this->assertTrue($request->isHTTPS());
 
-        $request = new Request($this->container, array('HTTPS' => '1'), array(), array(), array(), array());
+        $request = new Request($this->container, ['HTTPS' => '1'], [], [], [], []);
         $this->assertTrue($request->isHTTPS());
 
-        $request = new Request($this->container, array('HTTP_X_FORWARDED_PROTO' => 'https'), array(), array(), array(), array());
+        $request = new Request($this->container, ['HTTP_X_FORWARDED_PROTO' => 'https'], [], [], [], []);
         $this->assertTrue($request->isHTTPS());
 
-        $request = new Request($this->container, array('HTTP_X_FORWARDED_PROTO' => 'http'), array(), array(), array(), array());
+        $request = new Request($this->container, ['HTTP_X_FORWARDED_PROTO' => 'http'], [], [], [], []);
         $this->assertFalse($request->isHTTPS());
     }
 
-    public function testGetCookie()
+    public function testGetCookie(): void
     {
-        $request = new Request($this->container, array(), array(), array(), array(), array());
+        $request = new Request($this->container, [], [], [], [], []);
         $this->assertEmpty($request->getCookie('mycookie'));
 
-        $request = new Request($this->container, array(), array(), array(), array(), array('mycookie' => 'miam'));
+        $request = new Request($this->container, [], [], [], [], ['mycookie' => 'miam']);
         $this->assertEquals('miam', $request->getCookie('mycookie'));
     }
 
-    public function testGetHeader()
+    public function testGetHeader(): void
     {
-        $request = new Request($this->container, array(), array(), array(), array(), array());
+        $request = new Request($this->container, [], [], [], [], []);
         $this->assertEmpty($request->getHeader('X-Forwarded-For'));
 
-        $request = new Request($this->container, array('HTTP_X_FORWARDED_FOR' => 'test'), array(), array(), array(), array());
+        $request = new Request($this->container, ['HTTP_X_FORWARDED_FOR' => 'test'], [], [], [], []);
         $this->assertEquals('test', $request->getHeader('X-Forwarded-For'));
     }
 
-    public function testGetRemoteUserReturnsEmptyWhenHeaderMissing()
+    public function testGetRemoteUserReturnsEmptyWhenHeaderMissing(): void
     {
         $server = ['REMOTE_ADDR' => '203.0.113.5'];
         $request = new Request($this->container, $server);
         $this->assertEmpty($request->getRemoteUser(['203.0.113.0/24']));
     }
 
-    public function testGetRemoteUserReturnsHeaderValueWhenUsingTrustedProxy()
+    public function testGetRemoteUserReturnsHeaderValueWhenUsingTrustedProxy(): void
     {
         $server = [
             'REMOTE_ADDR' => '203.0.113.5',
@@ -149,7 +149,7 @@ class RequestTest extends Base
         $this->assertEquals('test', $request->getRemoteUser(['203.0.113.0/24']));
     }
 
-    public function testGetRemoteUserReturnsEmptyWhenUsingUntrustedProxy()
+    public function testGetRemoteUserReturnsEmptyWhenUsingUntrustedProxy(): void
     {
         $server = [
             'REMOTE_ADDR' => '198.51.100.5',
@@ -159,14 +159,14 @@ class RequestTest extends Base
         $this->assertEmpty($request->getRemoteUser(['203.0.113.0/24']));
     }
 
-    public function testGetRemoteEmailReturnsEmptyWhenHeaderMissing()
+    public function testGetRemoteEmailReturnsEmptyWhenHeaderMissing(): void
     {
         $server = ['REMOTE_ADDR' => '203.0.113.5'];
         $request = new Request($this->container, $server);
         $this->assertEmpty($request->getRemoteEmail(['203.0.113.0/24']));
     }
 
-    public function testGetRemoteEmailReturnsHeaderValueWhenUsingTrustedProxy()
+    public function testGetRemoteEmailReturnsHeaderValueWhenUsingTrustedProxy(): void
     {
         $server = [
             'REMOTE_ADDR' => '203.0.113.5',
@@ -176,7 +176,7 @@ class RequestTest extends Base
         $this->assertEquals('test@example.com', $request->getRemoteEmail(['203.0.113.0/24']));
     }
 
-    public function testGetRemoteEmailReturnsEmptyWhenUsingUntrustedProxy()
+    public function testGetRemoteEmailReturnsEmptyWhenUsingUntrustedProxy(): void
     {
         $server = [
             'REMOTE_ADDR' => '198.51.100.5',
@@ -186,14 +186,14 @@ class RequestTest extends Base
         $this->assertEmpty($request->getRemoteEmail(['203.0.113.0/24']));
     }
 
-    public function testGetRemoteNameReturnsEmptyWhenHeaderMissing()
+    public function testGetRemoteNameReturnsEmptyWhenHeaderMissing(): void
     {
         $server = ['REMOTE_ADDR' => '203.0.113.5'];
         $request = new Request($this->container, $server);
         $this->assertEmpty($request->getRemoteName(['203.0.113.0/24']));
     }
 
-    public function testGetRemoteNameReturnsHeaderValueWhenUsingTrustedProxy()
+    public function testGetRemoteNameReturnsHeaderValueWhenUsingTrustedProxy(): void
     {
         $server = [
             'REMOTE_ADDR' => '203.0.113.5',
@@ -203,7 +203,7 @@ class RequestTest extends Base
         $this->assertEquals('Test Name', $request->getRemoteName(['203.0.113.0/24']));
     }
 
-    public function testGetRemoteNameReturnsEmptyWhenUsingUntrustedProxy()
+    public function testGetRemoteNameReturnsEmptyWhenUsingUntrustedProxy(): void
     {
         $server = [
             'REMOTE_ADDR' => '198.51.100.5',
@@ -213,46 +213,46 @@ class RequestTest extends Base
         $this->assertEmpty($request->getRemoteName(['203.0.113.0/24']));
     }
 
-    public function testGetQueryString()
+    public function testGetQueryString(): void
     {
-        $request = new Request($this->container, array(), array(), array(), array(), array());
+        $request = new Request($this->container, [], [], [], [], []);
         $this->assertEmpty($request->getQueryString());
 
-        $request = new Request($this->container, array('QUERY_STRING' => 'k=v'), array(), array(), array(), array());
+        $request = new Request($this->container, ['QUERY_STRING' => 'k=v'], [], [], [], []);
         $this->assertEquals('k=v', $request->getQueryString());
     }
 
-    public function testGetUri()
+    public function testGetUri(): void
     {
-        $request = new Request($this->container, array(), array(), array(), array(), array());
+        $request = new Request($this->container, [], [], [], [], []);
         $this->assertEmpty($request->getUri());
 
-        $request = new Request($this->container, array('REQUEST_URI' => '/blah'), array(), array(), array(), array());
+        $request = new Request($this->container, ['REQUEST_URI' => '/blah'], [], [], [], []);
         $this->assertEquals('/blah', $request->getUri());
     }
 
-    public function testGetUserAgent()
+    public function testGetUserAgent(): void
     {
-        $request = new Request($this->container, array(), array(), array(), array(), array());
+        $request = new Request($this->container, [], [], [], [], []);
         $this->assertEquals('Unknown', $request->getUserAgent());
 
-        $request = new Request($this->container, array('HTTP_USER_AGENT' => 'My browser'), array(), array(), array(), array());
+        $request = new Request($this->container, ['HTTP_USER_AGENT' => 'My browser'], [], [], [], []);
         $this->assertEquals('My browser', $request->getUserAgent());
     }
 
-    public function testGetIpAddressReturnsEmptyStringWhenNoRemoteAddr()
+    public function testGetIpAddressReturnsEmptyStringWhenNoRemoteAddr(): void
     {
         $request = new Request($this->container);
         $this->assertEquals('', $request->getIpAddress());
     }
 
-    public function testGetIpAddressReturnsRemoteAddrByDefault()
+    public function testGetIpAddressReturnsRemoteAddrByDefault(): void
     {
         $request = new Request($this->container, ['REMOTE_ADDR' => '203.0.113.10']);
         $this->assertEquals('203.0.113.10', $request->getIpAddress());
     }
 
-    public function testGetIpAddressUsesRightmostUntrustedForwardedAddress()
+    public function testGetIpAddressUsesRightmostUntrustedForwardedAddress(): void
     {
         $server = [
             'REMOTE_ADDR' => '203.0.113.5',
@@ -266,7 +266,7 @@ class RequestTest extends Base
         );
     }
 
-    public function testGetIpAddressIgnoresClientSuppliedLeftmostForwardedAddress()
+    public function testGetIpAddressIgnoresClientSuppliedLeftmostForwardedAddress(): void
     {
         $server = [
             'REMOTE_ADDR' => '172.17.0.1',
@@ -280,7 +280,7 @@ class RequestTest extends Base
         );
     }
 
-    public function testGetIpAddressSkipsTrustedProxyHopsInForwardedList()
+    public function testGetIpAddressSkipsTrustedProxyHopsInForwardedList(): void
     {
         $server = [
             'REMOTE_ADDR' => '10.0.0.2',
@@ -294,7 +294,7 @@ class RequestTest extends Base
         );
     }
 
-    public function testGetIpAddressTrustsSingleValueProxyHeaderOverForwardedList()
+    public function testGetIpAddressTrustsSingleValueProxyHeaderOverForwardedList(): void
     {
         $server = [
             'REMOTE_ADDR' => '10.0.0.2',
@@ -309,7 +309,7 @@ class RequestTest extends Base
         );
     }
 
-    public function testGetIpAddressKeepsProxySetSingleValueWhenItMatchesTheProxy()
+    public function testGetIpAddressKeepsProxySetSingleValueWhenItMatchesTheProxy(): void
     {
         $server = [
             'REMOTE_ADDR' => '10.0.0.2',
@@ -324,7 +324,7 @@ class RequestTest extends Base
         );
     }
 
-    public function testGetIpAddressFallsBackWhenForwardedListContainsOnlyTrustedHops()
+    public function testGetIpAddressFallsBackWhenForwardedListContainsOnlyTrustedHops(): void
     {
         $server = [
             'REMOTE_ADDR' => '10.0.0.2',
@@ -338,7 +338,7 @@ class RequestTest extends Base
         );
     }
 
-    public function testGetIpAddressSkipsTrustedIpv6ProxyHop()
+    public function testGetIpAddressSkipsTrustedIpv6ProxyHop(): void
     {
         $server = [
             'REMOTE_ADDR' => '2001:db8:1::1',
@@ -352,7 +352,7 @@ class RequestTest extends Base
         );
     }
 
-    public function testGetIpAddressFallsBackToRemoteAddrWhenHeaderInvalid()
+    public function testGetIpAddressFallsBackToRemoteAddrWhenHeaderInvalid(): void
     {
         $server = [
             'REMOTE_ADDR' => '203.0.113.5',
@@ -366,7 +366,7 @@ class RequestTest extends Base
         );
     }
 
-    public function testGetIpAddressSupportsIPv6ForwardedValues()
+    public function testGetIpAddressSupportsIPv6ForwardedValues(): void
     {
         $server = [
             'REMOTE_ADDR' => '2001:db8::10',
@@ -380,7 +380,7 @@ class RequestTest extends Base
         );
     }
 
-    public function testGetIpAddressIgnoresUntrustedProxyHeaders()
+    public function testGetIpAddressIgnoresUntrustedProxyHeaders(): void
     {
         $server = [
             'REMOTE_ADDR' => '198.51.100.1',
@@ -394,7 +394,7 @@ class RequestTest extends Base
         );
     }
 
-    public function testIsTrustedProxyWithIPv4Networks()
+    public function testIsTrustedProxyWithIPv4Networks(): void
     {
         $request = new Request($this->container, ['REMOTE_ADDR' => '203.0.113.5']);
 
@@ -402,7 +402,7 @@ class RequestTest extends Base
         $this->assertFalse($request->isTrustedProxy(['198.51.100.0/24']));
     }
 
-    public function testIsTrustedProxyWithIPv6Networks()
+    public function testIsTrustedProxyWithIPv6Networks(): void
     {
         $request = new Request($this->container, ['REMOTE_ADDR' => '2001:db8::abcd']);
 
@@ -410,7 +410,7 @@ class RequestTest extends Base
         $this->assertFalse($request->isTrustedProxy(['2001:db9::/32']));
     }
 
-    public function testIsTrustedProxyWithIPv4Loopback()
+    public function testIsTrustedProxyWithIPv4Loopback(): void
     {
         $request = new Request($this->container, ['REMOTE_ADDR' => '127.0.0.1']);
 
@@ -418,7 +418,7 @@ class RequestTest extends Base
         $this->assertFalse($request->isTrustedProxy(['10.0.0.0/8']));
     }
 
-    public function testIsTrustedProxyWithIPv6Loopback()
+    public function testIsTrustedProxyWithIPv6Loopback(): void
     {
         $request = new Request($this->container, ['REMOTE_ADDR' => '::1']);
 
@@ -426,43 +426,60 @@ class RequestTest extends Base
         $this->assertFalse($request->isTrustedProxy(['2001:db8::/128']));
     }
 
-    public function testIsSafeRedirectUriRejectsEmptyString()
+    public function testIsTrustedProxyIgnoresNetworksWithInvalidMask(): void
+    {
+        $request = new Request($this->container, ['REMOTE_ADDR' => '203.0.113.5']);
+
+        $this->assertFalse($request->isTrustedProxy(['10.0.0.0/eight']));
+        $this->assertFalse($request->isTrustedProxy(['10.0.0.0/-8']));
+        $this->assertFalse($request->isTrustedProxy(['10.0.0.0/33']));
+        $this->assertTrue($request->isTrustedProxy(['10.0.0.0/eight', '203.0.113.0/24']));
+        $this->assertTrue($request->isTrustedProxy(['0.0.0.0/0']));
+
+        $request = new Request($this->container, ['REMOTE_ADDR' => '2001:db8::abcd']);
+
+        $this->assertFalse($request->isTrustedProxy(['2001:db9::/abc']));
+        $this->assertFalse($request->isTrustedProxy(['2001:db9::/129']));
+        $this->assertTrue($request->isTrustedProxy(['2001:db9::/abc', '2001:db8::/32']));
+    }
+
+    public function testIsSafeRedirectUriRejectsEmptyString(): void
     {
         $request = new Request($this->container);
         $this->assertFalse($request->isSafeRedirectUri('   '));
     }
 
-    public function testIsSafeRedirectUriRejectsBackslashes()
+    public function testIsSafeRedirectUriRejectsBackslashes(): void
     {
         $request = new Request($this->container);
         $this->assertFalse($request->isSafeRedirectUri('/admin\\panel'));
     }
 
-    public function testIsSafeRedirectUriRejectsProtocolRelative()
+    public function testIsSafeRedirectUriRejectsProtocolRelative(): void
     {
         $request = new Request($this->container);
         $this->assertFalse($request->isSafeRedirectUri('//example.com/dashboard'));
     }
 
-    public function testIsSafeRedirectUriRejectsRelativePathsWithoutSlash()
+    public function testIsSafeRedirectUriRejectsRelativePathsWithoutSlash(): void
     {
         $request = new Request($this->container);
         $this->assertFalse($request->isSafeRedirectUri('settings'));
     }
 
-    public function testIsSafeRedirectUriRejectsAbsoluteUrls()
+    public function testIsSafeRedirectUriRejectsAbsoluteUrls(): void
     {
         $request = new Request($this->container);
         $this->assertFalse($request->isSafeRedirectUri('https://example.org/login'));
     }
 
-    public function testIsSafeRedirectUriAcceptsRelativePath()
+    public function testIsSafeRedirectUriAcceptsRelativePath(): void
     {
         $request = new Request($this->container);
         $this->assertTrue($request->isSafeRedirectUri('/board/1/tasks'));
     }
 
-    public function testIsSafeRedirectUriAcceptsQueryString()
+    public function testIsSafeRedirectUriAcceptsQueryString(): void
     {
         $request = new Request($this->container);
         $this->assertTrue($request->isSafeRedirectUri('/?redirect=1&foo=bar'));

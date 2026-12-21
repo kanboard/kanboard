@@ -10,14 +10,14 @@ use KanboardTests\units\Base;
 
 class WebNotificationControllerTest extends Base
 {
-    public function testRedirectRejectsNotificationFromAnotherUser()
+    public function testRedirectRejectsNotificationFromAnotherUser(): void
     {
         $this->createFixture();
         $this->buildRequest(3, 3);
 
         $this->container['response'] = $this->getMockBuilder(Response::class)
-            ->setConstructorArgs(array($this->container))
-            ->onlyMethods(array('html', 'redirect'))
+            ->setConstructorArgs([$this->container])
+            ->onlyMethods(['html', 'redirect'])
             ->getMock();
         $this->container['response']
             ->expects($this->once())
@@ -31,7 +31,7 @@ class WebNotificationControllerTest extends Base
         $this->assertCount(1, $this->container['userUnreadNotificationModel']->getAll(2));
     }
 
-    public function testRedirectAllowsNotificationOwner()
+    public function testRedirectAllowsNotificationOwner(): void
     {
         $this->createFixture();
         $this->buildRequest(2, 2);
@@ -42,7 +42,7 @@ class WebNotificationControllerTest extends Base
         $this->assertEmpty($this->container['userUnreadNotificationModel']->getAll(2));
     }
 
-    public function testRedirectAllowsAdministratorForRequestedUser()
+    public function testRedirectAllowsAdministratorForRequestedUser(): void
     {
         $this->createFixture();
         $this->buildRequest(1, 2);
@@ -53,43 +53,43 @@ class WebNotificationControllerTest extends Base
         $this->assertEmpty($this->container['userUnreadNotificationModel']->getAll(2));
     }
 
-    private function createFixture()
+    private function createFixture(): void
     {
-        $this->assertEquals(2, $this->container['userModel']->create(array('username' => 'victim')));
-        $this->assertEquals(3, $this->container['userModel']->create(array('username' => 'attacker')));
-        $this->assertEquals(1, $this->container['projectModel']->create(array('name' => 'Private project', 'is_private' => 1), 2, true));
-        $this->assertEquals(1, $this->container['taskCreationModel']->create(array('title' => 'Private task', 'project_id' => 1)));
+        $this->assertEquals(2, $this->container['userModel']->create(['username' => 'victim']));
+        $this->assertEquals(3, $this->container['userModel']->create(['username' => 'attacker']));
+        $this->assertEquals(1, $this->container['projectModel']->create(['name' => 'Private project', 'is_private' => 1], 2, true));
+        $this->assertEquals(1, $this->container['taskCreationModel']->create(['title' => 'Private task', 'project_id' => 1]));
 
         $this->container['userUnreadNotificationModel']->create(
             2,
             TaskModel::EVENT_CREATE,
-            array('task' => $this->container['taskFinderModel']->getDetails(1))
+            ['task' => $this->container['taskFinderModel']->getDetails(1)]
         );
     }
 
-    private function buildRequest($sessionUserId, $requestedUserId)
+    private function buildRequest(int $sessionUserId, int $requestedUserId): void
     {
         $this->container['userSession']->initialize($this->container['userModel']->getById($sessionUserId));
         $this->container['request'] = new Request(
             $this->container,
-            array('REQUEST_METHOD' => 'GET'),
-            array('notification_id' => 1, 'user_id' => $requestedUserId),
-            array(),
-            array(),
-            array()
+            ['REQUEST_METHOD' => 'GET'],
+            ['notification_id' => 1, 'user_id' => $requestedUserId],
+            [],
+            [],
+            []
         );
     }
 
-    private function expectTaskRedirect()
+    private function expectTaskRedirect(): void
     {
         $this->container['response'] = $this->getMockBuilder(Response::class)
-            ->setConstructorArgs(array($this->container))
-            ->onlyMethods(array('redirect'))
+            ->setConstructorArgs([$this->container])
+            ->onlyMethods(['redirect'])
             ->getMock();
         $this->container['response']
             ->expects($this->once())
             ->method('redirect')
-            ->with($this->callback(function ($url) {
+            ->with($this->callback(function ($url): bool {
                 return strpos($url, 'task_id=1') !== false;
             }));
     }

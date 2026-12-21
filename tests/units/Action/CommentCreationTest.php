@@ -14,7 +14,7 @@ use Kanboard\Core\Security\Role;
 
 class CommentCreationTest extends Base
 {
-    public function testSuccess()
+    public function testSuccess(): void
     {
         $userModel = new UserModel($this->container);
         $projectModel = new ProjectModel($this->container);
@@ -22,12 +22,12 @@ class CommentCreationTest extends Base
         $commentModel = new CommentModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'test1')));
-        $this->assertEquals(1, $taskCreationModel->create(array('project_id' => 1, 'title' => 'test')));
-        $this->assertEquals(2, $userModel->create(array('username' => 'user1')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'test1']));
+        $this->assertEquals(1, $taskCreationModel->create(['project_id' => 1, 'title' => 'test']));
+        $this->assertEquals(2, $userModel->create(['username' => 'user1']));
         $this->assertTrue($projectUserRoleModel->addUser(1, 2, Role::PROJECT_MEMBER));
 
-        $event = new GenericEvent(array('project_id' => 1, 'task_id' => 1, 'comment' => 'test123', 'reference' => 'ref123', 'user_id' => 2));
+        $event = new GenericEvent(['project_id' => 1, 'task_id' => 1, 'comment' => 'test123', 'reference' => 'ref123', 'user_id' => 2]);
 
         $action = new CommentCreation($this->container);
         $action->setProjectId(1);
@@ -43,18 +43,18 @@ class CommentCreationTest extends Base
         $this->assertEquals(2, $comment['user_id']);
     }
 
-    public function testWithUserNotAssignable()
+    public function testWithUserNotAssignable(): void
     {
         $userModel = new UserModel($this->container);
         $projectModel = new ProjectModel($this->container);
         $commentModel = new CommentModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'test1')));
-        $this->assertEquals(1, $taskCreationModel->create(array('project_id' => 1, 'title' => 'test')));
-        $this->assertEquals(2, $userModel->create(array('username' => 'user1')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'test1']));
+        $this->assertEquals(1, $taskCreationModel->create(['project_id' => 1, 'title' => 'test']));
+        $this->assertEquals(2, $userModel->create(['username' => 'user1']));
 
-        $event = new GenericEvent(array('project_id' => 1, 'task_id' => 1, 'comment' => 'test123', 'user_id' => 2));
+        $event = new GenericEvent(['project_id' => 1, 'task_id' => 1, 'comment' => 'test123', 'user_id' => 2]);
 
         $action = new CommentCreation($this->container);
         $action->setProjectId(1);
@@ -70,17 +70,17 @@ class CommentCreationTest extends Base
         $this->assertEquals(0, $comment['user_id']);
     }
 
-    public function testWithNoComment()
+    public function testWithNoComment(): void
     {
         $userModel = new UserModel($this->container);
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'test1')));
-        $this->assertEquals(1, $taskCreationModel->create(array('project_id' => 1, 'title' => 'test')));
-        $this->assertEquals(2, $userModel->create(array('username' => 'user1')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'test1']));
+        $this->assertEquals(1, $taskCreationModel->create(['project_id' => 1, 'title' => 'test']));
+        $this->assertEquals(2, $userModel->create(['username' => 'user1']));
 
-        $event = new GenericEvent(array('project_id' => 1, 'task_id' => 1));
+        $event = new GenericEvent(['project_id' => 1, 'task_id' => 1]);
 
         $action = new CommentCreation($this->container);
         $action->setProjectId(1);

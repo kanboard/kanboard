@@ -29,7 +29,7 @@ class ActionModel extends Base
     public function getAllByUser($user_id)
     {
         $project_ids = $this->projectPermissionModel->getActiveProjectIds($user_id);
-        $actions = array();
+        $actions = [];
 
         if (! empty($project_ids)) {
             $actions = $this->db->table(self::TABLE)->in('project_id', $project_ids)->findAll();
@@ -108,7 +108,7 @@ class ActionModel extends Base
     private function attachParamsToActions(array &$actions, array &$params)
     {
         foreach ($actions as &$action) {
-            $action['params'] = isset($params[$action['id']]) ? $params[$action['id']] : array();
+            $action['params'] = $params[$action['id']] ?? [];
         }
 
         return $actions;
@@ -137,11 +137,11 @@ class ActionModel extends Base
     {
         $this->db->startTransaction();
 
-        $action = array(
+        $action = [
             'project_id' => $values['project_id'],
             'event_name' => $values['event_name'],
             'action_name' => $values['action_name'],
-        );
+        ];
 
         if (! $this->db->table(self::TABLE)->insert($action)) {
             $this->db->cancelTransaction();
@@ -163,6 +163,8 @@ class ActionModel extends Base
     /**
      * Copy actions from a project to another one (skip actions that cannot resolve parameters)
      *
+     * Actions targeting a project where the logged user cannot create tasks are skipped as well.
+     *
      * @author Antonio Rabelo
      * @param  integer    $src_project_id      Source project id
      * @param  integer    $dst_project_id      Destination project id
@@ -173,13 +175,28 @@ class ActionModel extends Base
         $actions = $this->actionModel->getAllByProject($src_project_id);
 
         foreach ($actions as $action) {
+            if (! $this->actionValidator->validateDestinationProjects($this->userSession->getId(), $action['params'])) {
+                $this->logger->error('Action::duplicate => skip action '.$action['action_name'].' '.$action['id'].' (destination project not allowed)');
+                continue;
+            }
+
+            // Resolve the parameters before writing anything: this method can run inside
+            // another transaction (project duplication) and PicoDb does not nest transactions,
+            // so cancelling here for a skipped action would roll back the caller's work too.
+            $params = $this->actionParameterModel->resolveParameters($dst_project_id, $action['params']);
+
+            if ($params === false) {
+                $this->logger->error('Action::duplicate => skip action '.$action['action_name'].' '.$action['id']);
+                continue;
+            }
+
             $this->db->startTransaction();
 
-            $values = array(
+            $values = [
                 'project_id' => $dst_project_id,
                 'event_name' => $action['event_name'],
                 'action_name' => $action['action_name'],
-            );
+            ];
 
             if (! $this->db->table(self::TABLE)->insert($values)) {
                 $this->db->cancelTransaction();
@@ -188,8 +205,7 @@ class ActionModel extends Base
 
             $action_id = $this->db->getLastId();
 
-            if (! $this->actionParameterModel->duplicateParameters($dst_project_id, $action_id, $action['params'])) {
-                $this->logger->error('Action::duplicate => skip action '.$action['action_name'].' '.$action['id']);
+            if (! $this->actionParameterModel->create($action_id, ['params' => $params])) {
                 $this->db->cancelTransaction();
                 continue;
             }

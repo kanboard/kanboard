@@ -14,7 +14,7 @@ use Kanboard\Core\Security\Role;
  */
 class ProjectUserOverviewController extends BaseController
 {
-    private function common()
+    private function common(): array
     {
         $user_id = $this->request->getIntegerParam('user_id', UserModel::EVERYBODY_ID);
 
@@ -24,14 +24,14 @@ class ProjectUserOverviewController extends BaseController
             $project_ids = $this->projectPermissionModel->getActiveProjectIds($this->userSession->getId());
         }
 
-        return array($user_id, $project_ids, $this->userModel->getActiveUsersList(true));
+        return [$user_id, $project_ids, $this->userModel->getActiveUsersList(true)];
     }
 
-    private function role($role, $action, $title, $title_user)
+    private function role($role, string $action, $title, string $title_user): void
     {
         list($user_id, $project_ids, $users) = $this->common();
 
-        $query = $this->projectPermissionModel->getQueryByRole($project_ids, $role)->callback(array($this->projectModel, 'applyColumnStats'));
+        $query = $this->projectPermissionModel->getQueryByRole($project_ids, $role)->callback([$this->projectModel, 'applyColumnStats']);
 
         if ($user_id !== UserModel::EVERYBODY_ID && isset($users[$user_id])) {
             $query->eq(UserModel::TABLE.'.id', $user_id);
@@ -39,21 +39,21 @@ class ProjectUserOverviewController extends BaseController
         }
 
         $paginator = $this->paginator
-            ->setUrl('ProjectUserOverviewController', $action, array('user_id' => $user_id))
+            ->setUrl('ProjectUserOverviewController', $action, ['user_id' => $user_id])
             ->setMax(30)
             ->setOrder('projects.name')
             ->setQuery($query)
             ->calculate();
 
-        $this->response->html($this->helper->layout->projectUser('project_user_overview/roles', array(
+        $this->response->html($this->helper->layout->projectUser('project_user_overview/roles', [
             'paginator' => $paginator,
             'title' => $title,
             'user_id' => $user_id,
             'users' => $users,
-        )));
+        ]));
     }
 
-    private function tasks($is_active, $action, $title, $title_user)
+    private function tasks($is_active, string $action, $title, string $title_user): void
     {
         list($user_id, $project_ids, $users) = $this->common();
 
@@ -65,18 +65,18 @@ class ProjectUserOverviewController extends BaseController
         }
 
         $paginator = $this->paginator
-            ->setUrl('ProjectUserOverviewController', $action, array('user_id' => $user_id))
+            ->setUrl('ProjectUserOverviewController', $action, ['user_id' => $user_id])
             ->setMax(50)
             ->setOrder(TaskModel::TABLE.'.id')
             ->setQuery($query)
             ->calculate();
 
-        $this->response->html($this->helper->layout->projectUser('project_user_overview/tasks', array(
+        $this->response->html($this->helper->layout->projectUser('project_user_overview/tasks', [
             'paginator' => $paginator,
             'title' => $title,
             'user_id' => $user_id,
             'users' => $users,
-        )));
+        ]));
     }
 
     /**
@@ -122,9 +122,9 @@ class ProjectUserOverviewController extends BaseController
     {
         $project = $this->getProject();
 
-        $this->response->html($this->template->render('project_user_overview/tooltip_users', array(
+        $this->response->html($this->template->render('project_user_overview/tooltip_users', [
             'users' => $this->projectUserRoleModel->getAllUsersGroupedByRole($project['id']),
             'roles' => $this->projectRoleModel->getList($project['id']),
-        )));
+        ]));
     }
 }

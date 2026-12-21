@@ -11,17 +11,17 @@ use Kanboard\Model\CategoryModel;
 
 class CategoryModelTest extends Base
 {
-    public function testCreation()
+    public function testCreation(): void
     {
         $taskCreationModel = new TaskCreationModel($this->container);
         $taskFinderModel = new TaskFinderModel($this->container);
         $projectModel = new ProjectModel($this->container);
         $categoryModel = new CategoryModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'Project #1')));
-        $this->assertEquals(1, $categoryModel->create(array('name' => 'Category #1', 'project_id' => 1)));
-        $this->assertEquals(2, $categoryModel->create(array('name' => 'Category #2', 'project_id' => 1)));
-        $this->assertEquals(1, $taskCreationModel->create(array('title' => 'Task #1', 'project_id' => 1, 'category_id' => 2)));
+        $this->assertEquals(1, $projectModel->create(['name' => 'Project #1']));
+        $this->assertEquals(1, $categoryModel->create(['name' => 'Category #1', 'project_id' => 1]));
+        $this->assertEquals(2, $categoryModel->create(['name' => 'Category #2', 'project_id' => 1]));
+        $this->assertEquals(1, $taskCreationModel->create(['title' => 'Task #1', 'project_id' => 1, 'category_id' => 2]));
 
         $task = $taskFinderModel->getById(1);
         $this->assertEquals(2, $task['category_id']);
@@ -32,24 +32,24 @@ class CategoryModelTest extends Base
         $this->assertEquals(1, $category['project_id']);
     }
 
-    public function testExists()
+    public function testExists(): void
     {
         $projectModel = new ProjectModel($this->container);
         $categoryModel = new CategoryModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'Project #1')));
-        $this->assertEquals(1, $categoryModel->create(array('name' => 'Category #1', 'project_id' => 1)));
+        $this->assertEquals(1, $projectModel->create(['name' => 'Project #1']));
+        $this->assertEquals(1, $categoryModel->create(['name' => 'Category #1', 'project_id' => 1]));
         $this->assertTrue($categoryModel->exists(1));
         $this->assertFalse($categoryModel->exists(2));
     }
 
-    public function testGetById()
+    public function testGetById(): void
     {
         $projectModel = new ProjectModel($this->container);
         $categoryModel = new CategoryModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'Project #1')));
-        $this->assertEquals(1, $categoryModel->create(array('name' => 'Category #1', 'project_id' => 1, 'description' => 'test')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'Project #1']));
+        $this->assertEquals(1, $categoryModel->create(['name' => 'Category #1', 'project_id' => 1, 'description' => 'test']));
 
         $category = $categoryModel->getById(1);
         $this->assertEquals(1, $category['id']);
@@ -58,50 +58,50 @@ class CategoryModelTest extends Base
         $this->assertEquals('test', $category['description']);
     }
 
-    public function testGetNameById()
+    public function testGetNameById(): void
     {
         $projectModel = new ProjectModel($this->container);
         $categoryModel = new CategoryModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'Project #1')));
-        $this->assertEquals(1, $categoryModel->create(array('name' => 'Category #1', 'project_id' => 1, 'description' => 'test')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'Project #1']));
+        $this->assertEquals(1, $categoryModel->create(['name' => 'Category #1', 'project_id' => 1, 'description' => 'test']));
 
         $this->assertEquals('Category #1', $categoryModel->getNameById(1));
         $this->assertEquals('', $categoryModel->getNameById(2));
     }
 
-    public function testGetIdByName()
+    public function testGetIdByName(): void
     {
         $projectModel = new ProjectModel($this->container);
         $categoryModel = new CategoryModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'Project #1')));
-        $this->assertEquals(1, $categoryModel->create(array('name' => 'Category #1', 'project_id' => 1, 'description' => 'test')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'Project #1']));
+        $this->assertEquals(1, $categoryModel->create(['name' => 'Category #1', 'project_id' => 1, 'description' => 'test']));
 
         $this->assertSame(1, $categoryModel->getIdByName(1, 'Category #1'));
         $this->assertSame(0, $categoryModel->getIdByName(1, 'Category #2'));
     }
 
-    public function testGetProjectId()
+    public function testGetProjectId(): void
     {
         $projectModel = new ProjectModel($this->container);
         $categoryModel = new CategoryModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'Project #1')));
-        $this->assertEquals(1, $categoryModel->create(array('name' => 'Category #1', 'project_id' => 1, 'description' => 'test')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'Project #1']));
+        $this->assertEquals(1, $categoryModel->create(['name' => 'Category #1', 'project_id' => 1, 'description' => 'test']));
 
         $this->assertEquals(1, $categoryModel->getProjectId(1));
         $this->assertSame(0, $categoryModel->getProjectId(2));
     }
 
-    public function testGetList()
+    public function testGetList(): void
     {
         $projectModel = new ProjectModel($this->container);
         $categoryModel = new CategoryModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'Project #1')));
-        $this->assertEquals(1, $categoryModel->create(array('name' => 'Category #1', 'project_id' => 1, 'description' => 'test')));
-        $this->assertEquals(2, $categoryModel->create(array('name' => 'Category #2', 'project_id' => 1)));
+        $this->assertEquals(1, $projectModel->create(['name' => 'Project #1']));
+        $this->assertEquals(1, $categoryModel->create(['name' => 'Category #1', 'project_id' => 1, 'description' => 'test']));
+        $this->assertEquals(2, $categoryModel->create(['name' => 'Category #2', 'project_id' => 1]));
 
         $categories = $categoryModel->getList(1, false, false);
         $this->assertCount(2, $categories);
@@ -128,14 +128,14 @@ class CategoryModelTest extends Base
         $this->assertEquals('Category #2', $categories[2]);
     }
 
-    public function testGetAll()
+    public function testGetAll(): void
     {
         $projectModel = new ProjectModel($this->container);
         $categoryModel = new CategoryModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'Project #1')));
-        $this->assertEquals(1, $categoryModel->create(array('name' => 'Category #1', 'project_id' => 1, 'description' => 'test')));
-        $this->assertEquals(2, $categoryModel->create(array('name' => 'Category #2', 'project_id' => 1)));
+        $this->assertEquals(1, $projectModel->create(['name' => 'Project #1']));
+        $this->assertEquals(1, $categoryModel->create(['name' => 'Category #1', 'project_id' => 1, 'description' => 'test']));
+        $this->assertEquals(2, $categoryModel->create(['name' => 'Category #2', 'project_id' => 1]));
 
         $categories = $categoryModel->getAll(1);
         $this->assertCount(2, $categories);
@@ -151,15 +151,15 @@ class CategoryModelTest extends Base
         $this->assertEquals(2, $categories[1]['id']);
     }
 
-    public function testCreateDefaultCategories()
+    public function testCreateDefaultCategories(): void
     {
         $projectModel = new ProjectModel($this->container);
         $categoryModel = new CategoryModel($this->container);
         $configModel = new ConfigModel($this->container);
 
         // Custom categories: spaces should be trimed, no empty and no duplicates
-        $this->assertTrue($configModel->save(array('project_categories' => 'C1, C2, C2 , C3, C1,  ')));
-        $this->assertEquals(1, $projectModel->create(array('name' => 'Project #1')));
+        $this->assertTrue($configModel->save(['project_categories' => 'C1, C2, C2 , C3, C1,  ']));
+        $this->assertEquals(1, $projectModel->create(['name' => 'Project #1']));
         $this->assertTrue($categoryModel->createDefaultCategories(1));
 
         $categories = $categoryModel->getAll(1);
@@ -169,14 +169,14 @@ class CategoryModelTest extends Base
         $this->assertEquals('C3', $categories[2]['name']);
     }
 
-    public function testUpdate()
+    public function testUpdate(): void
     {
         $projectModel = new ProjectModel($this->container);
         $categoryModel = new CategoryModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'Project #1')));
-        $this->assertEquals(1, $categoryModel->create(array('name' => 'Category #1', 'project_id' => 1)));
-        $this->assertTrue($categoryModel->update(array('id' => 1, 'description' => 'test')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'Project #1']));
+        $this->assertEquals(1, $categoryModel->create(['name' => 'Category #1', 'project_id' => 1]));
+        $this->assertTrue($categoryModel->update(['id' => 1, 'description' => 'test']));
 
         $category = $categoryModel->getById(1);
         $this->assertEquals('Category #1', $category['name']);
@@ -184,17 +184,17 @@ class CategoryModelTest extends Base
         $this->assertEquals('test', $category['description']);
     }
 
-    public function testRemove()
+    public function testRemove(): void
     {
         $taskCreationModel = new TaskCreationModel($this->container);
         $taskFinderModel = new TaskFinderModel($this->container);
         $projectModel = new ProjectModel($this->container);
         $categoryModel = new CategoryModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'Project #1')));
-        $this->assertEquals(1, $categoryModel->create(array('name' => 'Category #1', 'project_id' => 1)));
-        $this->assertEquals(2, $categoryModel->create(array('name' => 'Category #2', 'project_id' => 1)));
-        $this->assertEquals(1, $taskCreationModel->create(array('title' => 'Task #1', 'project_id' => 1, 'category_id' => 2)));
+        $this->assertEquals(1, $projectModel->create(['name' => 'Project #1']));
+        $this->assertEquals(1, $categoryModel->create(['name' => 'Category #1', 'project_id' => 1]));
+        $this->assertEquals(2, $categoryModel->create(['name' => 'Category #2', 'project_id' => 1]));
+        $this->assertEquals(1, $taskCreationModel->create(['title' => 'Task #1', 'project_id' => 1, 'category_id' => 2]));
 
         $task = $taskFinderModel->getById(1);
         $this->assertEquals(2, $task['category_id']);
@@ -207,14 +207,14 @@ class CategoryModelTest extends Base
         $this->assertEquals(0, $task['category_id']);
     }
 
-    public function testDuplicate()
+    public function testDuplicate(): void
     {
         $projectModel = new ProjectModel($this->container);
         $categoryModel = new CategoryModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'Project #1')));
-        $this->assertEquals(2, $projectModel->create(array('name' => 'Project #2')));
-        $this->assertEquals(1, $categoryModel->create(array('name' => 'Category #1', 'project_id' => 1, 'description' => 'test', 'color_id' => 'blue')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'Project #1']));
+        $this->assertEquals(2, $projectModel->create(['name' => 'Project #2']));
+        $this->assertEquals(1, $categoryModel->create(['name' => 'Category #1', 'project_id' => 1, 'description' => 'test', 'color_id' => 'blue']));
 
         $this->assertTrue($categoryModel->duplicate(1, 2));
 

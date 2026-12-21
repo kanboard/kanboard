@@ -11,17 +11,17 @@ use Kanboard\Model\TaskCreationModel;
 #[\PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations]
 class CommentEventJobTest extends Base
 {
-    public function testJobParams()
+    public function testJobParams(): void
     {
         $commentEventJob = new CommentEventJob($this->container);
         $commentEventJob->withParams(123, 'foobar');
 
-        $this->assertSame(array(123, 'foobar'), $commentEventJob->getJobParams());
+        $this->assertSame([123, 'foobar'], $commentEventJob->getJobParams());
     }
 
-    public function testWithMissingComment()
+    public function testWithMissingComment(): void
     {
-        $this->container['dispatcher']->addListener(CommentModel::EVENT_CREATE, function () {
+        $this->container['dispatcher']->addListener(CommentModel::EVENT_CREATE, function (): void {
         });
 
         $commentEventJob = new CommentEventJob($this->container);
@@ -31,23 +31,23 @@ class CommentEventJobTest extends Base
         $this->assertEmpty($called);
     }
 
-    public function testTriggerEvents()
+    public function testTriggerEvents(): void
     {
-        $this->container['dispatcher']->addListener(CommentModel::EVENT_CREATE, function () {
+        $this->container['dispatcher']->addListener(CommentModel::EVENT_CREATE, function (): void {
         });
-        $this->container['dispatcher']->addListener(CommentModel::EVENT_UPDATE, function () {
+        $this->container['dispatcher']->addListener(CommentModel::EVENT_UPDATE, function (): void {
         });
-        $this->container['dispatcher']->addListener(CommentModel::EVENT_DELETE, function () {
+        $this->container['dispatcher']->addListener(CommentModel::EVENT_DELETE, function (): void {
         });
 
         $commentModel = new CommentModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
         $projectModel = new ProjectModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'test1')));
-        $this->assertEquals(1, $taskCreationModel->create(array('title' => 'test', 'project_id' => 1)));
-        $this->assertEquals(1, $commentModel->create(array('task_id' => 1, 'comment' => 'foobar', 'user_id' => 1)));
-        $this->assertTrue($commentModel->update(array('id' => 1, 'comment' => 'test')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'test1']));
+        $this->assertEquals(1, $taskCreationModel->create(['title' => 'test', 'project_id' => 1]));
+        $this->assertEquals(1, $commentModel->create(['task_id' => 1, 'comment' => 'foobar', 'user_id' => 1]));
+        $this->assertTrue($commentModel->update(['id' => 1, 'comment' => 'test']));
         $this->assertTrue($commentModel->remove(1));
 
         $called = $this->container['dispatcher']->getCalledListeners();
@@ -57,24 +57,24 @@ class CommentEventJobTest extends Base
         $this->assertEquals(CommentModel::EVENT_DELETE, $called[2]['event']);
     }
 
-    public function testThatUserMentionJobIsCalled()
+    public function testThatUserMentionJobIsCalled(): void
     {
         $comment = 'some comment';
 
         $this->container['queueManager'] = $this
             ->getMockBuilder('\Kanboard\Core\Queue\QueueManager')
-            ->setConstructorArgs(array($this->container))
-            ->onlyMethods(array(
+            ->setConstructorArgs([$this->container])
+            ->onlyMethods([
                 'push',
-            ))
+            ])
             ->getMock();
 
         $this->container['userMentionJob'] = $this
             ->getMockBuilder('\Kanboard\Job\UserMentionJob')
-            ->setConstructorArgs(array($this->container))
-            ->onlyMethods(array(
+            ->setConstructorArgs([$this->container])
+            ->onlyMethods([
                 'withParams',
-            ))
+            ])
             ->getMock();
 
         $this->container['queueManager']
@@ -91,9 +91,9 @@ class CommentEventJobTest extends Base
         $projectModel = new ProjectModel($this->container);
         $commentEventJob = new CommentEventJob($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'test1')));
-        $this->assertEquals(1, $taskCreationModel->create(array('title' => 'test', 'project_id' => 1)));
-        $this->assertEquals(1, $commentModel->create(array('task_id' => 1, 'comment' => $comment, 'user_id' => 1)));
+        $this->assertEquals(1, $projectModel->create(['name' => 'test1']));
+        $this->assertEquals(1, $taskCreationModel->create(['title' => 'test', 'project_id' => 1]));
+        $this->assertEquals(1, $commentModel->create(['task_id' => 1, 'comment' => $comment, 'user_id' => 1]));
 
         $commentEventJob->execute(1, CommentModel::EVENT_CREATE);
     }

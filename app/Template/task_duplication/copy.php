@@ -5,25 +5,25 @@
 <?php if (empty($projects_list)): ?>
     <p class="alert"><?= t('There is no destination project available.') ?></p>
     <div class="form-actions">
-        <?= $this->url->link(t('cancel'), 'TaskViewController', 'show', array('task_id' => $task['id']), false, 'js-modal-close btn') ?>
+        <?= $this->url->link(t('cancel'), 'TaskViewController', 'show', ['task_id' => $task['id']], false, 'js-modal-close btn') ?>
     </div>
 <?php else: ?>
 
-    <form method="post" action="<?= $this->url->href('TaskDuplicationController', 'copy', array('task_id' => $task['id'])) ?>" autocomplete="off">
+    <form method="post" action="<?= $this->url->href('TaskDuplicationController', 'copy', ['task_id' => $task['id']]) ?>" autocomplete="off">
         <?= $this->form->csrf() ?>
         <?= $this->form->hidden('id', $values) ?>
 
         <?= $this->form->label(t('Project'), 'project_id') ?>
-        <?= $this->app->component('select-dropdown-autocomplete', array(
+        <?= $this->app->component('select-dropdown-autocomplete', [
             'name'         => 'project_id',
             'items'        => $projects_list,
-            'defaultValue' => isset($values['project_id']) ? $values['project_id'] : null,
+            'defaultValue' => $values['project_id'] ?? null,
             'placeholder'  => t('Choose a project'),
-            'replace'      => array(
+            'replace'      => [
                 'regex' => 'PROJECT_ID',
-                'url' => $this->url->href('TaskDuplicationController', 'copy', array('task_id' => $task['id'], 'dst_project_id' => 'PROJECT_ID')),
-            )
-        )) ?>
+                'url' => $this->url->href('TaskDuplicationController', 'copy', ['task_id' => $task['id'], 'dst_project_id' => 'PROJECT_ID']),
+            ]
+        ]) ?>
 
         <?= $this->form->label(t('Swimlane'), 'swimlane_id') ?>
         <?= $this->form->select('swimlane_id', $swimlanes_list, $values) ?>
@@ -37,9 +37,11 @@
         <?= $this->form->select('category_id', $categories_list, $values) ?>
         <p class="form-help"><?= t('Current category: %s', $task['category_name'] ?: e('no category')) ?></p>
 
-        <?= $this->form->label(t('Assignee'), 'owner_id') ?>
-        <?= $this->form->select('owner_id', $users_list, $values) ?>
-        <p class="form-help"><?= t('Current assignee: %s', ($task['assignee_name'] ?: $task['assignee_username']) ?: e('not assigned')) ?></p>
+        <?php if ($can_change_assignee): ?>
+            <?= $this->form->label(t('Assignee'), 'owner_id') ?>
+            <?= $this->form->select('owner_id', $users_list, $values) ?>
+            <p class="form-help"><?= t('Current assignee: %s', ($task['assignee_name'] ?: $task['assignee_username']) ?: e('not assigned')) ?></p>
+        <?php endif ?>
 
         <?= $this->modal->submitButtons() ?>
     </form>

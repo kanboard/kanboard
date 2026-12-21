@@ -17,31 +17,27 @@ abstract class NotificationTypeModel extends Base
      * Container
      *
      * @access private
-     * @var \Pimple\Container
      */
-    private $classes;
+    private ?Container $classes = null;
 
     /**
      * Notification type labels
      *
      * @access private
-     * @var array
      */
-    private $labels = array();
+    private array $labels = [];
 
     /**
      * Hidden notification types
      *
      * @access private
-     * @var array
      */
-    private $hiddens = array();
+    private array $hiddens = [];
 
     /**
      * Constructor
      *
      * @access public
-     * @param  \Pimple\Container   $container
      */
     public function __construct(Container $container)
     {
@@ -121,7 +117,7 @@ abstract class NotificationTypeModel extends Base
     {
         $classes = $this->classes;
 
-        return array_filter($types, function ($type) use ($classes) {
+        return array_filter($types, function ($type) use ($classes): bool {
             return isset($classes[$type]);
         });
     }

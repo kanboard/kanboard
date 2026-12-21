@@ -2,12 +2,18 @@ DOCKER_IMAGE := docker.io/kanboard/kanboard
 DOCKER_TAG := main
 VERSION := $(shell git rev-parse --short HEAD)
 
-.PHONY: archive test-sqlite test-mysql test-postgres sql \
+.PHONY: archive assets test-sqlite test-mysql test-postgres sql \
 	docker-image docker-images docker-run docker-sh
 
 archive:
 	@ echo "Build archive: version=$(VERSION)"
 	@ git archive --format=zip --prefix=kanboard/ $(VERSION) -o kanboard-$(VERSION).zip
+
+assets:
+	@ composer install
+	@ ./cli css
+	@ ./cli js
+	@ composer install --no-dev
 
 test-sqlite:
 	@ ./vendor/bin/phpunit -c tests/units.sqlite.xml
@@ -20,11 +26,11 @@ test-postgres:
 
 sql:
 	@ pg_dump --schema-only --no-owner --no-privileges --quote-all-identifiers -n public --file app/Schema/Sql/postgres.sql kanboard
-	@ pg_dump -d kanboard --column-inserts --data-only --table settings >> app/Schema/Sql/postgres.sql
+	@ pg_dump -d kanboard --column-inserts --data-only --table settings | grep -vE "VALUES \('(api_token|webhook_token)'," >> app/Schema/Sql/postgres.sql
 	@ pg_dump -d kanboard --column-inserts --data-only --table links >> app/Schema/Sql/postgres.sql
 
 	@ mysqldump -uroot --quote-names --no-create-db --skip-comments --no-data --single-transaction kanboard | sed 's/ AUTO_INCREMENT=[0-9]*//g' > app/Schema/Sql/mysql.sql
-	@ mysqldump -uroot --quote-names --no-create-info --skip-comments --no-set-names kanboard settings >> app/Schema/Sql/mysql.sql
+	@ mysqldump -uroot --quote-names --no-create-info --skip-comments --no-set-names --where="\`option\` NOT IN ('api_token', 'webhook_token')" kanboard settings >> app/Schema/Sql/mysql.sql
 	@ mysqldump -uroot --quote-names --no-create-info --skip-comments --no-set-names kanboard links >> app/Schema/Sql/mysql.sql
 
 	@ let password_hash=`php -r "echo password_hash('admin', PASSWORD_DEFAULT);"` ;\

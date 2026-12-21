@@ -42,10 +42,10 @@ class ProjectFileEventBuilder extends BaseEventBuilder
             return null;
         }
 
-        return new ProjectFileEvent(array(
+        return new ProjectFileEvent([
             'file' => $file,
             'project' => $this->projectModel->getById($file['project_id']),
-        ));
+        ]);
     }
 
     /**
@@ -54,7 +54,6 @@ class ProjectFileEventBuilder extends BaseEventBuilder
      * @access public
      * @param  string $author
      * @param  string $eventName
-     * @param  array  $eventData
      * @return string
      */
     public function buildTitleWithAuthor($author, $eventName, array $eventData)
@@ -67,7 +66,6 @@ class ProjectFileEventBuilder extends BaseEventBuilder
      *
      * @access public
      * @param  string $eventName
-     * @param  array  $eventData
      * @return string
      */
     public function buildTitleWithoutAuthor($eventName, array $eventData)

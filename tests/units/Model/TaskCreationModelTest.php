@@ -3,6 +3,7 @@
 namespace KanboardTests\units\Model;
 
 use KanboardTests\units\Base;
+use Kanboard\Model\CategoryModel;
 use Kanboard\Model\ConfigModel;
 use Kanboard\Model\TaskModel;
 use Kanboard\Model\TaskCreationModel;
@@ -12,7 +13,7 @@ use Kanboard\Model\UserModel;
 
 class TaskCreationModelTest extends Base
 {
-    public function onCreate($event)
+    public function onCreate($event): void
     {
         $this->assertInstanceOf('Kanboard\Event\TaskEvent', $event);
 
@@ -22,19 +23,19 @@ class TaskCreationModelTest extends Base
         $this->assertEquals('test', $event_data['task']['title']);
     }
 
-    public function testNoTitle()
+    public function testNoTitle(): void
     {
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
         $taskFinderModel = new TaskFinderModel($this->container);
 
-        $this->container['dispatcher']->addListener(TaskModel::EVENT_CREATE_UPDATE, function () {
+        $this->container['dispatcher']->addListener(TaskModel::EVENT_CREATE_UPDATE, function (): void {
         });
-        $this->container['dispatcher']->addListener(TaskModel::EVENT_CREATE, function () {
+        $this->container['dispatcher']->addListener(TaskModel::EVENT_CREATE, function (): void {
         });
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'test')));
-        $this->assertEquals(1, $taskCreationModel->create(array('project_id' => 1)));
+        $this->assertEquals(1, $projectModel->create(['name' => 'test']));
+        $this->assertEquals(1, $taskCreationModel->create(['project_id' => 1]));
 
         $called = $this->container['dispatcher']->getCalledListeners();
         $this->assertCount(2, $called);
@@ -46,18 +47,18 @@ class TaskCreationModelTest extends Base
         $this->assertEquals(1, $task['project_id']);
     }
 
-    public function testMinimum()
+    public function testMinimum(): void
     {
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
         $finderModel = new TaskFinderModel($this->container);
 
-        $this->container['dispatcher']->addListener(TaskModel::EVENT_CREATE_UPDATE, function () {
+        $this->container['dispatcher']->addListener(TaskModel::EVENT_CREATE_UPDATE, function (): void {
         });
-        $this->container['dispatcher']->addListener(TaskModel::EVENT_CREATE, array($this, 'onCreate'));
+        $this->container['dispatcher']->addListener(TaskModel::EVENT_CREATE, [$this, 'onCreate']);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'test')));
-        $this->assertEquals(1, $taskCreationModel->create(array('project_id' => 1, 'title' => 'test')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'test']));
+        $this->assertEquals(1, $taskCreationModel->create(['project_id' => 1, 'title' => 'test']));
 
         $called = $this->container['dispatcher']->getCalledListeners();
         $this->assertCount(2, $called);
@@ -92,14 +93,14 @@ class TaskCreationModelTest extends Base
         $this->assertEquals(0, $task['score']);
     }
 
-    public function testColorId()
+    public function testColorId(): void
     {
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
         $taskFinderModel = new TaskFinderModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'test')));
-        $this->assertEquals(1, $taskCreationModel->create(array('project_id' => 1, 'title' => 'test', 'color_id' => 'blue')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'test']));
+        $this->assertEquals(1, $taskCreationModel->create(['project_id' => 1, 'title' => 'test', 'color_id' => 'blue']));
 
         $task = $taskFinderModel->getById(1);
         $this->assertNotEmpty($task);
@@ -108,14 +109,14 @@ class TaskCreationModelTest extends Base
         $this->assertEquals('blue', $task['color_id']);
     }
 
-    public function testOwnerId()
+    public function testOwnerId(): void
     {
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
         $taskFinderModel = new TaskFinderModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'test')));
-        $this->assertEquals(1, $taskCreationModel->create(array('project_id' => 1, 'title' => 'test', 'owner_id' => 1)));
+        $this->assertEquals(1, $projectModel->create(['name' => 'test']));
+        $this->assertEquals(1, $taskCreationModel->create(['project_id' => 1, 'title' => 'test', 'owner_id' => 1]));
 
         $task = $taskFinderModel->getById(1);
         $this->assertNotEmpty($task);
@@ -124,14 +125,17 @@ class TaskCreationModelTest extends Base
         $this->assertEquals(1, $task['owner_id']);
     }
 
-    public function testCategoryId()
+    public function testCategoryId(): void
     {
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
         $taskFinderModel = new TaskFinderModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'test')));
-        $this->assertEquals(1, $taskCreationModel->create(array('project_id' => 1, 'title' => 'test', 'category_id' => 1)));
+        $categoryModel = new CategoryModel($this->container);
+
+        $this->assertEquals(1, $projectModel->create(['name' => 'test']));
+        $this->assertEquals(1, $categoryModel->create(['project_id' => 1, 'name' => 'Category #1']));
+        $this->assertEquals(1, $taskCreationModel->create(['project_id' => 1, 'title' => 'test', 'category_id' => 1]));
 
         $task = $taskFinderModel->getById(1);
         $this->assertNotEmpty($task);
@@ -140,57 +144,57 @@ class TaskCreationModelTest extends Base
         $this->assertEquals(1, $task['category_id']);
     }
 
-    public function testCreatorId()
+    public function testCreatorId(): void
     {
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
         $taskFinderModel = new TaskFinderModel($this->container);
         $userModel = new UserModel($this->container);
 
-        $this->assertEquals(2, $userModel->create(array('username' => 'someone')));
-        $this->assertEquals(3, $userModel->create(array('username' => 'logged_user')));
-        $this->assertEquals(1, $projectModel->create(array('name' => 'test')));
+        $this->assertEquals(2, $userModel->create(['username' => 'someone']));
+        $this->assertEquals(3, $userModel->create(['username' => 'logged_user']));
+        $this->assertEquals(1, $projectModel->create(['name' => 'test']));
 
         // Scenario 1: creator_id is defined and no logged user
-        $this->assertEquals(1, $taskCreationModel->create(array('project_id' => 1, 'title' => 'test', 'creator_id' => 2)));
+        $this->assertEquals(1, $taskCreationModel->create(['project_id' => 1, 'title' => 'test', 'creator_id' => 2]));
         $task = $taskFinderModel->getById(1);
         $this->assertNotEmpty($task);
         $this->assertEquals(1, $task['id']);
         $this->assertEquals(2, $task['creator_id']);
 
         // Scenario 2: creator_id is not defined and no logged user
-        $this->assertEquals(2, $taskCreationModel->create(array('project_id' => 1, 'title' => 'test')));
+        $this->assertEquals(2, $taskCreationModel->create(['project_id' => 1, 'title' => 'test']));
         $task = $taskFinderModel->getById(2);
         $this->assertNotEmpty($task);
         $this->assertEquals(2, $task['id']);
         $this->assertEquals(0, $task['creator_id']);
 
         // Scenario 3: creator_id is not defined and a user is logged
-        $_SESSION['user'] = array('id' => 3);
-        $this->assertEquals(3, $taskCreationModel->create(array('project_id' => 1, 'title' => 'test')));
+        $_SESSION['user'] = ['id' => 3];
+        $this->assertEquals(3, $taskCreationModel->create(['project_id' => 1, 'title' => 'test']));
         $task = $taskFinderModel->getById(3);
         $this->assertNotEmpty($task);
         $this->assertEquals(3, $task['id']);
         $this->assertEquals(3, $task['creator_id']);
 
         // Scenario 4: creator_id is defined and it's different than the logged user
-        $this->assertEquals(4, $taskCreationModel->create(array('project_id' => 1, 'title' => 'test', 'creator_id' => 2)));
+        $this->assertEquals(4, $taskCreationModel->create(['project_id' => 1, 'title' => 'test', 'creator_id' => 2]));
         $task = $taskFinderModel->getById(4);
         $this->assertNotEmpty($task);
         $this->assertEquals(4, $task['id']);
         $this->assertEquals(2, $task['creator_id']);
     }
 
-    public function testThatCreatorIsDefined()
+    public function testThatCreatorIsDefined(): void
     {
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
         $taskFinderModel = new TaskFinderModel($this->container);
 
-        $_SESSION['user'] = array('id' => 1);
+        $_SESSION['user'] = ['id' => 1];
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'test')));
-        $this->assertEquals(1, $taskCreationModel->create(array('project_id' => 1, 'title' => 'test')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'test']));
+        $this->assertEquals(1, $taskCreationModel->create(['project_id' => 1, 'title' => 'test']));
 
         $task = $taskFinderModel->getById(1);
         $this->assertNotEmpty($task);
@@ -199,14 +203,14 @@ class TaskCreationModelTest extends Base
         $this->assertEquals(1, $task['creator_id']);
     }
 
-    public function testColumnId()
+    public function testColumnId(): void
     {
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
         $taskFinderModel = new TaskFinderModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'test')));
-        $this->assertEquals(1, $taskCreationModel->create(array('project_id' => 1, 'title' => 'test', 'column_id' => 2)));
+        $this->assertEquals(1, $projectModel->create(['name' => 'test']));
+        $this->assertEquals(1, $taskCreationModel->create(['project_id' => 1, 'title' => 'test', 'column_id' => 2]));
 
         $task = $taskFinderModel->getById(1);
         $this->assertNotEmpty($task);
@@ -216,14 +220,14 @@ class TaskCreationModelTest extends Base
         $this->assertEquals(1, $task['position']);
     }
 
-    public function testPosition()
+    public function testPosition(): void
     {
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
         $taskFinderModel = new TaskFinderModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'test')));
-        $this->assertEquals(1, $taskCreationModel->create(array('project_id' => 1, 'title' => 'test', 'column_id' => 2)));
+        $this->assertEquals(1, $projectModel->create(['name' => 'test']));
+        $this->assertEquals(1, $taskCreationModel->create(['project_id' => 1, 'title' => 'test', 'column_id' => 2]));
 
         $task = $taskFinderModel->getById(1);
         $this->assertNotEmpty($task);
@@ -232,7 +236,7 @@ class TaskCreationModelTest extends Base
         $this->assertEquals(2, $task['column_id']);
         $this->assertEquals(1, $task['position']);
 
-        $this->assertEquals(2, $taskCreationModel->create(array('project_id' => 1, 'title' => 'test', 'column_id' => 2)));
+        $this->assertEquals(2, $taskCreationModel->create(['project_id' => 1, 'title' => 'test', 'column_id' => 2]));
 
         $task = $taskFinderModel->getById(2);
         $this->assertNotEmpty($task);
@@ -242,14 +246,14 @@ class TaskCreationModelTest extends Base
         $this->assertEquals(2, $task['position']);
     }
 
-    public function testDescription()
+    public function testDescription(): void
     {
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
         $taskFinderModel = new TaskFinderModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'test')));
-        $this->assertEquals(1, $taskCreationModel->create(array('project_id' => 1, 'title' => 'test', 'description' => 'test')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'test']));
+        $this->assertEquals(1, $taskCreationModel->create(['project_id' => 1, 'title' => 'test', 'description' => 'test']));
 
         $task = $taskFinderModel->getById(1);
         $this->assertNotEmpty($task);
@@ -258,14 +262,14 @@ class TaskCreationModelTest extends Base
         $this->assertEquals('test', $task['description']);
     }
 
-    public function testReference()
+    public function testReference(): void
     {
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
         $taskFinderModel = new TaskFinderModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'test')));
-        $this->assertEquals(1, $taskCreationModel->create(array('project_id' => 1, 'title' => 'test', 'reference' => 'test')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'test']));
+        $this->assertEquals(1, $taskCreationModel->create(['project_id' => 1, 'title' => 'test', 'reference' => 'test']));
 
         $task = $taskFinderModel->getById(1);
         $this->assertNotEmpty($task);
@@ -274,7 +278,7 @@ class TaskCreationModelTest extends Base
         $this->assertEquals('test', $task['reference']);
     }
 
-    public function testDateDue()
+    public function testDateDue(): void
     {
         $date = '2014-11-23 14:30';
         $timestamp = strtotime('+2days');
@@ -282,10 +286,10 @@ class TaskCreationModelTest extends Base
         $taskCreationModel = new TaskCreationModel($this->container);
         $taskFinderModel = new TaskFinderModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'test')));
-        $this->assertEquals(1, $taskCreationModel->create(array('project_id' => 1, 'title' => 'test', 'date_due' => $date)));
-        $this->assertEquals(2, $taskCreationModel->create(array('project_id' => 1, 'title' => 'test', 'date_due' => $timestamp)));
-        $this->assertEquals(3, $taskCreationModel->create(array('project_id' => 1, 'title' => 'test', 'date_due' => '')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'test']));
+        $this->assertEquals(1, $taskCreationModel->create(['project_id' => 1, 'title' => 'test', 'date_due' => $date]));
+        $this->assertEquals(2, $taskCreationModel->create(['project_id' => 1, 'title' => 'test', 'date_due' => $timestamp]));
+        $this->assertEquals(3, $taskCreationModel->create(['project_id' => 1, 'title' => 'test', 'date_due' => '']));
 
         $task = $taskFinderModel->getById(1);
         $this->assertNotEmpty($task);
@@ -302,53 +306,53 @@ class TaskCreationModelTest extends Base
         $this->assertEquals(0, $task['date_due']);
     }
 
-    public function testDateStarted()
+    public function testDateStarted(): void
     {
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
         $taskFinderModel = new TaskFinderModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'test')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'test']));
 
         // Set only a date
-        $this->assertEquals(1, $taskCreationModel->create(array('project_id' => 1, 'title' => 'test', 'date_started' => '2014-11-24')));
+        $this->assertEquals(1, $taskCreationModel->create(['project_id' => 1, 'title' => 'test', 'date_started' => '2014-11-24']));
 
         $task = $taskFinderModel->getById(1);
         $this->assertEquals('2014-11-24 '.date('H:i'), date('Y-m-d H:i', $task['date_started']));
 
         // Set a datetime
-        $this->assertEquals(2, $taskCreationModel->create(array('project_id' => 1, 'title' => 'test', 'date_started' => '2014-11-24 16:25')));
+        $this->assertEquals(2, $taskCreationModel->create(['project_id' => 1, 'title' => 'test', 'date_started' => '2014-11-24 16:25']));
 
         $task = $taskFinderModel->getById(2);
         $this->assertEquals('2014-11-24 16:25', date('Y-m-d H:i', $task['date_started']));
 
         // Set a datetime
-        $this->assertEquals(3, $taskCreationModel->create(array('project_id' => 1, 'title' => 'test', 'date_started' => '11/24/2014 18:25')));
+        $this->assertEquals(3, $taskCreationModel->create(['project_id' => 1, 'title' => 'test', 'date_started' => '11/24/2014 18:25']));
 
         $task = $taskFinderModel->getById(3);
         $this->assertEquals('2014-11-24 18:25', date('Y-m-d H:i', $task['date_started']));
 
         // Set a timestamp
-        $this->assertEquals(4, $taskCreationModel->create(array('project_id' => 1, 'title' => 'test', 'date_started' => time())));
+        $this->assertEquals(4, $taskCreationModel->create(['project_id' => 1, 'title' => 'test', 'date_started' => time()]));
 
         $task = $taskFinderModel->getById(4);
         $this->assertEqualsWithDelta(time(), $task['date_started'], 1, '');
 
         // Set empty string
-        $this->assertEquals(5, $taskCreationModel->create(array('project_id' => 1, 'title' => 'test', 'date_started' => '')));
+        $this->assertEquals(5, $taskCreationModel->create(['project_id' => 1, 'title' => 'test', 'date_started' => '']));
         $task = $taskFinderModel->getById(5);
         $this->assertEquals(0, $task['date_started']);
     }
 
-    public function testTime()
+    public function testTime(): void
     {
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
         $taskFinderModel = new TaskFinderModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'test')));
-        $this->assertEquals(1, $taskCreationModel->create(array('project_id' => 1, 'title' => 'test', 'time_estimated' => 1.5, 'time_spent' => 2.3)));
-        $this->assertEquals(2, $taskCreationModel->create(array('project_id' => 1, 'title' => 'test', 'time_estimated' => '', 'time_spent' => '')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'test']));
+        $this->assertEquals(1, $taskCreationModel->create(['project_id' => 1, 'title' => 'test', 'time_estimated' => 1.5, 'time_spent' => 2.3]));
+        $this->assertEquals(2, $taskCreationModel->create(['project_id' => 1, 'title' => 'test', 'time_estimated' => '', 'time_spent' => '']));
 
         $task = $taskFinderModel->getById(1);
         $this->assertNotEmpty($task);
@@ -363,27 +367,27 @@ class TaskCreationModelTest extends Base
         $this->assertEquals(0, $task['time_spent']);
     }
 
-    public function testStripColumn()
+    public function testStripColumn(): void
     {
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
         $taskFinderModel = new TaskFinderModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'test')));
-        $this->assertEquals(1, $taskCreationModel->create(array('project_id' => 1, 'title' => 'test', 'another_task' => '1')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'test']));
+        $this->assertEquals(1, $taskCreationModel->create(['project_id' => 1, 'title' => 'test', 'another_task' => '1']));
 
         $task = $taskFinderModel->getById(1);
         $this->assertNotEmpty($task);
     }
 
-    public function testScore()
+    public function testScore(): void
     {
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
         $taskFinderModel = new TaskFinderModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'test')));
-        $this->assertEquals(1, $taskCreationModel->create(array('project_id' => 1, 'title' => 'test', 'score' => '3')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'test']));
+        $this->assertEquals(1, $taskCreationModel->create(['project_id' => 1, 'title' => 'test', 'score' => '3']));
 
         $task = $taskFinderModel->getById(1);
         $this->assertNotEmpty($task);
@@ -391,41 +395,60 @@ class TaskCreationModelTest extends Base
         $this->assertEquals(3, $task['score']);
     }
 
-    public function testDefaultColor()
+    public function testDefaultColor(): void
     {
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
         $taskFinderModel = new TaskFinderModel($this->container);
         $configModel = new ConfigModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'test')));
-        $this->assertEquals(1, $taskCreationModel->create(array('project_id' => 1, 'title' => 'test1')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'test']));
+        $this->assertEquals(1, $taskCreationModel->create(['project_id' => 1, 'title' => 'test1']));
 
         $task = $taskFinderModel->getById(1);
         $this->assertNotEmpty($task);
         $this->assertEquals('yellow', $task['color_id']);
 
-        $this->assertTrue($configModel->save(array('default_color' => 'orange')));
+        $this->assertTrue($configModel->save(['default_color' => 'orange']));
         $this->container['memoryCache']->flush();
 
-        $this->assertEquals(2, $taskCreationModel->create(array('project_id' => 1, 'title' => 'test2')));
+        $this->assertEquals(2, $taskCreationModel->create(['project_id' => 1, 'title' => 'test2']));
 
         $task = $taskFinderModel->getById(2);
         $this->assertNotEmpty($task);
         $this->assertEquals('orange', $task['color_id']);
     }
 
-    public function testDueDateYear2038TimestampBug()
+    public function testDueDateYear2038TimestampBug(): void
     {
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
         $taskFinderModel = new TaskFinderModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'test')));
-        $this->assertEquals(1, $taskCreationModel->create(array('project_id' => 1, 'title' => 'test', 'date_due' => strtotime('2050-01-10 12:30'))));
+        $this->assertEquals(1, $projectModel->create(['name' => 'test']));
+        $this->assertEquals(1, $taskCreationModel->create(['project_id' => 1, 'title' => 'test', 'date_due' => strtotime('2050-01-10 12:30')]));
 
         $task = $taskFinderModel->getById(1);
         $this->assertNotEmpty($task);
         $this->assertEquals('2050-01-10 12:30', date('Y-m-d H:i', $task['date_due']));
+    }
+
+    public function testRejectReferencesFromAnotherProject(): void
+    {
+        $projectModel = new ProjectModel($this->container);
+        $categoryModel = new CategoryModel($this->container);
+        $taskCreationModel = new TaskCreationModel($this->container);
+        $taskFinderModel = new TaskFinderModel($this->container);
+
+        $this->assertEquals(1, $projectModel->create(['name' => 'Project #1']));
+        $this->assertEquals(2, $projectModel->create(['name' => 'Project #2']));
+        $this->assertEquals(1, $categoryModel->create(['name' => 'Category #2', 'project_id' => 2]));
+
+        $this->assertSame(0, $taskCreationModel->create(['project_id' => 1, 'title' => 'test', 'column_id' => 5]));
+        $this->assertSame(0, $taskCreationModel->create(['project_id' => 1, 'title' => 'test', 'swimlane_id' => 2]));
+        $this->assertSame(0, $taskCreationModel->create(['project_id' => 1, 'title' => 'test', 'category_id' => 1]));
+        $this->assertSame(0, $taskFinderModel->countByProjectId(1));
+
+        $this->assertSame(1, $taskCreationModel->create(['project_id' => 1, 'title' => 'test', 'column_id' => 2, 'swimlane_id' => 1]));
     }
 }

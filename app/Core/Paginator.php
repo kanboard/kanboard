@@ -18,9 +18,8 @@ class Paginator
      * Container instance
      *
      * @access private
-     * @var \Pimple\Container
      */
-    private $container;
+    private ?Container $container = null;
 
     /**
      * Total number of items
@@ -74,17 +73,15 @@ class Paginator
      * Slice of items
      *
      * @access private
-     * @var array
      */
-    private $items = array();
+    private array $items = [];
 
     /**
      * PicoDb Table instance
      *
      * @access private
-     * @var \Picodb\Table
      */
-    private $query = null;
+    private ?Table $query = null;
 
     /**
      * Controller name
@@ -114,9 +111,8 @@ class Paginator
      * Url params
      *
      * @access private
-     * @var array
      */
-    private $params = array();
+    private array $params = [];
 
     /**
      * @var FormatterInterface
@@ -127,7 +123,6 @@ class Paginator
      * Constructor
      *
      * @access public
-     * @param  \Pimple\Container   $container
      */
     public function __construct(Container $container)
     {
@@ -138,7 +133,6 @@ class Paginator
      * Set a PicoDb query
      *
      * @access public
-     * @param  \PicoDb\Table
      * @return $this
      */
     public function setQuery(Table $query)
@@ -151,7 +145,6 @@ class Paginator
     /**
      * Set Formatter
      *
-     * @param  FormatterInterface $formatter
      * @return $this
      */
     public function setFormatter(FormatterInterface $formatter)
@@ -187,7 +180,7 @@ class Paginator
             }
         }
 
-        return array();
+        return [];
     }
 
     /**
@@ -196,11 +189,10 @@ class Paginator
      * @access public
      * @param  string      $controller
      * @param  string      $action
-     * @param  array       $params
      * @param  string      $anchor
      * @return $this
      */
-    public function setUrl($controller, $action, array $params = array(), $anchor = '')
+    public function setUrl($controller, $action, array $params = [], $anchor = '')
     {
         $this->controller = $controller;
         $this->action = $action;
@@ -213,7 +205,6 @@ class Paginator
      * Add manually items
      *
      * @access public
-     * @param  array       $items
      * @return $this
      */
     public function setCollection(array $items)
@@ -389,11 +380,11 @@ class Paginator
      */
     public function getUrlParams($page, $order, $direction)
     {
-        $params = array(
+        $params = [
             'page' => $page,
             'order' => $order,
             'direction' => $direction,
-        );
+        ];
 
         return array_merge($this->params, $params);
     }

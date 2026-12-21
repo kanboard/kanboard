@@ -10,22 +10,22 @@ use Kanboard\Model\UserModel;
 
 class TextHelperTest extends Base
 {
-    public function testImplode()
+    public function testImplode(): void
     {
         $textHelper = new TextHelper($this->container);
         $html = '&lt;img src=x onerror=alert(0)&gt;';
-        $this->assertEquals($html, $textHelper->implode(', ', array('<img src=x onerror=alert(0)>')));
+        $this->assertEquals($html, $textHelper->implode(', ', ['<img src=x onerror=alert(0)>']));
     }
 
-    public function testMarkdownTaskLink()
+    public function testMarkdownTaskLink(): void
     {
         $textHelper = new TextHelper($this->container);
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'Project #1')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'Project #1']));
         $this->assertTrue($projectModel->enablePublicAccess(1));
-        $this->assertEquals(1, $taskCreationModel->create(array('title' => 'Task #1', 'project_id' => 1)));
+        $this->assertEquals(1, $taskCreationModel->create(['title' => 'Task #1', 'project_id' => 1]));
         $project = $projectModel->getById(1);
 
         $this->assertEquals('<p>Test</p>', $textHelper->markdown('Test'));
@@ -52,6 +52,11 @@ class TextHelperTest extends Base
 
         $this->assertEquals(
             '<p>Task <a href="http://localhost/?controller=TaskViewController&amp;action=readonly&amp;token='.$project['token'].'&amp;task_id=1">#1</a></p>',
+            $textHelper->markdown('Task #1', true, 1)
+        );
+
+        $this->assertEquals(
+            '<p>Task #1</p>',
             $textHelper->markdown('Task #1', true)
         );
 
@@ -75,12 +80,34 @@ class TextHelperTest extends Base
         );
     }
 
-    public function testMarkdownUserLink()
+    public function testMarkdownPublicTaskLinkFromAnotherProject(): void
+    {
+        $textHelper = new TextHelper($this->container);
+        $projectModel = new ProjectModel($this->container);
+        $taskCreationModel = new TaskCreationModel($this->container);
+
+        $this->assertEquals(1, $projectModel->create(['name' => 'Project A']));
+        $this->assertEquals(2, $projectModel->create(['name' => 'Project B']));
+        $this->assertTrue($projectModel->enablePublicAccess(1));
+        $this->assertTrue($projectModel->enablePublicAccess(2));
+        $this->assertEquals(1, $taskCreationModel->create(['title' => 'Task A', 'project_id' => 1]));
+        $this->assertEquals(2, $taskCreationModel->create(['title' => 'Task B', 'project_id' => 2]));
+        $projectB = $projectModel->getById(2);
+
+        $this->assertEquals('<p>See #2</p>', $textHelper->markdown('See #2', true, 1));
+
+        $this->assertEquals(
+            '<p>See <a href="http://localhost/?controller=TaskViewController&amp;action=readonly&amp;token='.$projectB['token'].'&amp;task_id=2">#2</a></p>',
+            $textHelper->markdown('See #2', true, 2)
+        );
+    }
+
+    public function testMarkdownUserLink(): void
     {
         $textHelper = new TextHelper($this->container);
         $userModel = new UserModel($this->container);
 
-        $this->assertEquals(2, $userModel->create(array('username' => 'firstname.lastname', 'name' => 'Firstname Lastname')));
+        $this->assertEquals(2, $userModel->create(['username' => 'firstname.lastname', 'name' => 'Firstname Lastname']));
 
         $this->assertEquals(
             '<p>Text <a href="?controller=UserViewController&amp;action=profile&amp;user_id=1" class="user-mention-link" title="admin" aria-label="admin">@admin</a> @notfound</p>',
@@ -132,7 +159,7 @@ class TextHelperTest extends Base
         );
     }
 
-    public function testMarkdownRejectsJavascriptScheme()
+    public function testMarkdownRejectsJavascriptScheme(): void
     {
         $textHelper = new TextHelper($this->container);
 
@@ -142,7 +169,7 @@ class TextHelperTest extends Base
         );
     }
 
-    public function testFormatBytes()
+    public function testFormatBytes(): void
     {
         $textHelper = new TextHelper($this->container);
 
@@ -151,7 +178,7 @@ class TextHelperTest extends Base
         $this->assertEquals('33.71k', $textHelper->bytes(34520));
     }
 
-    public function testContains()
+    public function testContains(): void
     {
         $textHelper = new TextHelper($this->container);
 
@@ -159,14 +186,16 @@ class TextHelperTest extends Base
         $this->assertFalse($textHelper->contains('abc', 'd'));
     }
 
-    public function testInList()
+    public function testInList(): void
     {
         $textHelper = new TextHelper($this->container);
-        $this->assertEquals('?', $textHelper->in('a', array('b' => 'c')));
-        $this->assertEquals('c', $textHelper->in('b', array('b' => 'c')));
+        $this->assertEquals('?', $textHelper->in('a', ['b' => 'c']));
+        $this->assertEquals('c', $textHelper->in('b', ['b' => 'c']));
+        $this->assertEquals('Default', $textHelper->in(null, ['' => 'Default']));
+        $this->assertEquals('?', $textHelper->in(null, ['b' => 'c']));
     }
 
-    public function testFormatReply()
+    public function testFormatReply(): void
     {
         $textHelper = new TextHelper($this->container);
         $this->assertEquals(

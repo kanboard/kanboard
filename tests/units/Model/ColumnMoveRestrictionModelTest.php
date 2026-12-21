@@ -9,38 +9,38 @@ use Kanboard\Model\ProjectRoleModel;
 
 class ColumnMoveRestrictionModelTest extends Base
 {
-    public function testCreation()
+    public function testCreation(): void
     {
         $projectModel = new ProjectModel($this->container);
         $projectRoleModel = new ProjectRoleModel($this->container);
         $columnMoveRestrictionModel = new ColumnMoveRestrictionModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'Test')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'Test']));
         $this->assertEquals(1, $projectRoleModel->create(1, 'Custom Role'));
         $this->assertEquals(1, $columnMoveRestrictionModel->create(1, 1, 2, 3));
         $this->assertFalse($columnMoveRestrictionModel->create(1, 1, 2, 3));
     }
 
-    public function testRemove()
+    public function testRemove(): void
     {
         $projectModel = new ProjectModel($this->container);
         $projectRoleModel = new ProjectRoleModel($this->container);
         $columnMoveRestrictionModel = new ColumnMoveRestrictionModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'Test')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'Test']));
         $this->assertEquals(1, $projectRoleModel->create(1, 'Custom Role'));
         $this->assertEquals(1, $columnMoveRestrictionModel->create(1, 1, 2, 3));
         $this->assertTrue($columnMoveRestrictionModel->remove(1, 1));
     }
 
-    public function testRemoveFromAnotherProject()
+    public function testRemoveFromAnotherProject(): void
     {
         $projectModel = new ProjectModel($this->container);
         $projectRoleModel = new ProjectRoleModel($this->container);
         $columnMoveRestrictionModel = new ColumnMoveRestrictionModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'Project A')));
-        $this->assertEquals(2, $projectModel->create(array('name' => 'Project B')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'Project A']));
+        $this->assertEquals(2, $projectModel->create(['name' => 'Project B']));
         $this->assertEquals(1, $projectRoleModel->create(1, 'Custom Role'));
         $this->assertEquals(1, $columnMoveRestrictionModel->create(1, 1, 2, 3));
 
@@ -52,14 +52,14 @@ class ColumnMoveRestrictionModelTest extends Base
         $this->assertTrue($columnMoveRestrictionModel->remove(1, 1));
     }
 
-    public function testGetById()
+    public function testGetById(): void
     {
         $projectModel = new ProjectModel($this->container);
         $projectRoleModel = new ProjectRoleModel($this->container);
         $columnMoveRestrictionModel = new ColumnMoveRestrictionModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'Test')));
-        $this->assertEquals(2, $projectModel->create(array('name' => 'Test')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'Test']));
+        $this->assertEquals(2, $projectModel->create(['name' => 'Test']));
         $this->assertEquals(1, $projectRoleModel->create(1, 'Role A'));
         $this->assertEquals(1, $columnMoveRestrictionModel->create(1, 1, 2, 3));
 
@@ -74,14 +74,14 @@ class ColumnMoveRestrictionModelTest extends Base
         $this->assertEquals(3, $restriction['dst_column_id']);
     }
 
-    public function testGetAll()
+    public function testGetAll(): void
     {
         $projectModel = new ProjectModel($this->container);
         $projectRoleModel = new ProjectRoleModel($this->container);
         $columnMoveRestrictionModel = new ColumnMoveRestrictionModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'Test')));
-        $this->assertEquals(2, $projectModel->create(array('name' => 'Test')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'Test']));
+        $this->assertEquals(2, $projectModel->create(['name' => 'Test']));
 
         $this->assertEquals(1, $projectRoleModel->create(1, 'Role A'));
         $this->assertEquals(2, $projectRoleModel->create(1, 'Role B'));

@@ -14,15 +14,13 @@ class GroupCreationController extends BaseController
      * Display a form to create a new group
      *
      * @access public
-     * @param array $values
-     * @param array $errors
      */
-    public function show(array $values = array(), array $errors = array())
+    public function show(array $values = [], array $errors = [])
     {
-        $this->response->html($this->template->render('group_creation/show', array(
+        $this->response->html($this->template->render('group_creation/show', [
             'errors' => $errors,
             'values' => $values,
-        )));
+        ]));
     }
 
     /**

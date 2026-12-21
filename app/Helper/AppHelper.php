@@ -41,10 +41,9 @@ class AppHelper extends Base
      * Render Javascript component
      *
      * @param  string $name
-     * @param  array  $params
      * @return string
      */
-    public function component($name, array $params = array())
+    public function component($name, array $params = [])
     {
         return '<div class="js-'.$name.'" data-params=\''.json_encode($params, JSON_HEX_APOS).'\'></div>';
     }
@@ -152,9 +151,8 @@ class AppHelper extends Base
         $format = $this->dateParser->getUserDateFormat();
         $format = str_replace('m', 'mm', $format);
         $format = str_replace('Y', 'yy', $format);
-        $format = str_replace('d', 'dd', $format);
 
-        return $format;
+        return str_replace('d', 'dd', $format);
     }
 
     /**
@@ -169,9 +167,8 @@ class AppHelper extends Base
         $format = str_replace('H', 'HH', $format);
         $format = str_replace('i', 'mm', $format);
         $format = str_replace('g', 'h', $format);
-        $format = str_replace('a', 'tt', $format);
 
-        return $format;
+        return str_replace('a', 'tt', $format);
     }
 
     /**

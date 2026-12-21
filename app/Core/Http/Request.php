@@ -29,14 +29,8 @@ class Request extends Base
      * Constructor
      *
      * @access public
-     * @param \Pimple\Container $container
-     * @param array $server
-     * @param array $get
-     * @param array $post
-     * @param array $files
-     * @param array $cookies
      */
-    public function __construct(Container $container, array $server = array(), array $get = array(), array $post = array(), array $files = array(), array $cookies = array())
+    public function __construct(Container $container, array $server = [], array $get = [], array $post = [], array $files = [], array $cookies = [])
     {
         parent::__construct($container);
         $this->server = empty($server) ? $_SERVER : $server;
@@ -48,8 +42,6 @@ class Request extends Base
 
     /**
      * Set GET parameters
-     *
-     * @param array $params
      */
     public function setParams(array $params)
     {
@@ -66,7 +58,7 @@ class Request extends Base
      */
     public function getStringParam($name, $default_value = '')
     {
-        return isset($this->get[$name]) ? $this->get[$name] : $default_value;
+        return $this->get[$name] ?? $default_value;
     }
 
     /**
@@ -92,7 +84,7 @@ class Request extends Base
     public function getValue($name)
     {
         $values = $this->getValues();
-        return isset($values[$name]) ? $values[$name] : null;
+        return $values[$name] ?? null;
     }
 
     /**
@@ -108,7 +100,7 @@ class Request extends Base
             return $this->filterValues($this->post);
         }
 
-        return array();
+        return [];
     }
 
     /**
@@ -124,12 +116,11 @@ class Request extends Base
     /**
      * Get POST value without modification
      *
-     * @param  $name
      * @return mixed|null
      */
     public function getRawValue($name)
     {
-        return isset($this->post[$name]) ? $this->post[$name] : null;
+        return $this->post[$name] ?? null;
     }
 
     /**
@@ -153,10 +144,10 @@ class Request extends Base
     public function getJson($enforceContentType = true)
     {
         if ($enforceContentType && ! $this->isJsonContentType()) {
-            return array();
+            return [];
         }
 
-        return json_decode($this->getBody(), true) ?: array();
+        return json_decode($this->getBody(), true) ?: [];
     }
 
     /**
@@ -184,7 +175,7 @@ class Request extends Base
      */
     public function getFilePath($name)
     {
-        return isset($this->files[$name]['tmp_name']) ? $this->files[$name]['tmp_name'] : '';
+        return $this->files[$name]['tmp_name'] ?? '';
     }
 
     /**
@@ -196,7 +187,7 @@ class Request extends Base
      */
     public function getFileInfo($name)
     {
-        return isset($this->files[$name]) ? $this->files[$name] : array();
+        return $this->files[$name] ?? [];
     }
 
     /**
@@ -275,7 +266,7 @@ class Request extends Base
      */
     public function getCookie($name)
     {
-        return isset($this->cookies[$name]) ? $this->cookies[$name] : '';
+        return $this->cookies[$name] ?? '';
     }
 
     /**
@@ -295,7 +286,6 @@ class Request extends Base
      * Get remote user
      *
      * @access public
-     * @param  array $trustedProxyNetworks
      * @return string
      */
     public function getRemoteUser(array $trustedProxyNetworks = [])
@@ -310,7 +300,6 @@ class Request extends Base
      * Get remote email
      *
      * @access public
-     * @param  array $trustedProxyNetworks
      * @return string
      */
     public function getRemoteEmail(array $trustedProxyNetworks = [])
@@ -325,7 +314,6 @@ class Request extends Base
      * Get remote user full name
      *
      * @access public
-     * @param  array $trustedProxyNetworks
      * @return string
      */
     public function getRemoteName(array $trustedProxyNetworks = [])
@@ -467,7 +455,6 @@ class Request extends Base
      *
      * @access protected
      * @param  string $header
-     * @param  array  $trustedProxyNetworks
      * @return string
      */
     protected function resolveForwardedClientIp($header, array $trustedProxyNetworks)
@@ -516,7 +503,7 @@ class Request extends Base
      */
     public function getServerVariable($variable)
     {
-        return isset($this->server[$variable]) ? $this->server[$variable] : '';
+        return $this->server[$variable] ?? '';
     }
 
     protected function filterValues(array $values)
@@ -524,7 +511,7 @@ class Request extends Base
         foreach ($values as $key => $value) {
 
             // IE11 Workaround when submitting multipart/form-data
-            if (strpos($key, '-----------------------------') === 0) {
+            if (str_starts_with($key, '-----------------------------')) {
                 unset($values[$key]);
             }
         }
@@ -536,7 +523,6 @@ class Request extends Base
      * Check if an IP address belongs to a trusted proxy network
      *
      * @access public
-     * @param  array       $trustedProxyNetworks
      * @return bool
      */
     public function isTrustedProxy(array $trustedProxyNetworks = [])
@@ -561,7 +547,6 @@ class Request extends Base
      *
      * @access protected
      * @param string $ipAddress
-     * @param array $networks
      * @return bool
      */
     protected function isIpInNetworks($ipAddress, array $networks)
@@ -578,7 +563,7 @@ class Request extends Base
             }
 
             $mask = null;
-            if (strpos($network, '/') !== false) {
+            if (str_contains($network, '/')) {
                 list($networkAddress, $mask) = explode('/', $network, 2);
             } else {
                 $networkAddress = $network;
@@ -595,7 +580,13 @@ class Request extends Base
             }
 
             $maxMask = strlen($networkBinary) * 8;
-            $mask = ($mask === null || $mask === '') ? $maxMask : max(0, min((int) $mask, $maxMask));
+            if ($mask === null || $mask === '') {
+                $mask = $maxMask;
+            } elseif (ctype_digit($mask) && (int) $mask <= $maxMask) {
+                $mask = (int) $mask;
+            } else {
+                continue;
+            }
 
             if ($this->ipMatchesNetwork($ipBinary, $networkBinary, $mask)) {
                 return true;

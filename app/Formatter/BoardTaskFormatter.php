@@ -12,8 +12,8 @@ use Kanboard\Core\Filter\FormatterInterface;
  */
 class BoardTaskFormatter extends BaseFormatter implements FormatterInterface
 {
-    protected $tasks = array();
-    protected $tags = array();
+    protected $tasks = [];
+    protected $tags = [];
     protected $columnId = 0;
     protected $swimlaneId = 0;
 
@@ -21,7 +21,6 @@ class BoardTaskFormatter extends BaseFormatter implements FormatterInterface
      * Set tags
      *
      * @access public
-     * @param  array $tags
      * @return $this
      */
     public function withTags(array $tags)
@@ -34,7 +33,6 @@ class BoardTaskFormatter extends BaseFormatter implements FormatterInterface
      * Set tasks
      *
      * @access public
-     * @param  array $tasks
      * @return $this
      */
     public function withTasks(array $tasks)
@@ -77,7 +75,7 @@ class BoardTaskFormatter extends BaseFormatter implements FormatterInterface
      */
     public function format()
     {
-        $tasks = array_values(array_filter($this->tasks, array($this, 'filterTasks')));
+        $tasks = array_values(array_filter($this->tasks, [$this, 'filterTasks']));
         array_merge_relation($tasks, $this->tags, 'tags', 'id');
 
         foreach ($tasks as &$task) {
@@ -91,7 +89,6 @@ class BoardTaskFormatter extends BaseFormatter implements FormatterInterface
      * Keep only tasks of the given column and swimlane
      *
      * @access protected
-     * @param  array $task
      * @return bool
      */
     protected function filterTasks(array $task)

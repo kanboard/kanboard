@@ -3,6 +3,7 @@
 namespace Kanboard\Model;
 
 use Kanboard\Core\Base;
+use Kanboard\Core\Security\Role;
 use Kanboard\Core\Translator;
 
 /**
@@ -18,7 +19,6 @@ class UserNotificationModel extends Base
      *
      * @access public
      * @param  string $event_name
-     * @param  array  $event_data
      */
     public function sendNotifications($event_name, array $event_data)
     {
@@ -37,10 +37,13 @@ class UserNotificationModel extends Base
      * @access public
      * @param  array     $user        User
      * @param  string    $event_name
-     * @param  array     $event_data
      */
     public function sendUserNotification(array $user, $event_name, array $event_data)
     {
+        if (isset($event_data['comment']) && ! $this->canSeeComment($user, $event_data['comment'])) {
+            return;
+        }
+
         $loadedLocales = Translator::$locales;
         Translator::unload();
 
@@ -60,6 +63,26 @@ class UserNotificationModel extends Base
     }
 
     /**
+     * Return true if the application role of the user allows to see the comment
+     *
+     * @access private
+     */
+    private function canSeeComment(array $user, array $comment): bool
+    {
+        $visibility = $comment['visibility'] ?? Role::APP_USER;
+        $role = $user['role'] ?? '';
+
+        switch ($visibility) {
+            case Role::APP_USER:
+                return true;
+            case Role::APP_MANAGER:
+                return $role === Role::APP_MANAGER || $role === Role::APP_ADMIN;
+            default:
+                return $role === Role::APP_ADMIN;
+        }
+    }
+
+    /**
      * Get a list of people with notifications enabled
      *
      * @access public
@@ -69,14 +92,12 @@ class UserNotificationModel extends Base
      */
     public function getUsersWithNotificationEnabled($project_id, $exclude_user_id = 0)
     {
-        $users = array();
+        $users = [];
         $members = $this->getProjectUserMembersWithNotificationEnabled($project_id, $exclude_user_id);
         $groups = $this->getProjectGroupMembersWithNotificationEnabled($project_id, $exclude_user_id);
 
         foreach (array_merge($members, $groups) as $user) {
-            if (! isset($users[$user['id']])) {
-                $users[$user['id']] = $user;
-            }
+            $users[$user['id']] ??= $user;
         }
 
         return array_values($users);
@@ -91,7 +112,7 @@ class UserNotificationModel extends Base
      */
     public function enableNotification($user_id)
     {
-        return $this->db->table(UserModel::TABLE)->eq('id', $user_id)->update(array('notifications_enabled' => 1));
+        return $this->db->table(UserModel::TABLE)->eq('id', $user_id)->update(['notifications_enabled' => 1]);
     }
 
     /**
@@ -103,7 +124,7 @@ class UserNotificationModel extends Base
      */
     public function disableNotification($user_id)
     {
-        return $this->db->table(UserModel::TABLE)->eq('id', $user_id)->update(array('notifications_enabled' => 0));
+        return $this->db->table(UserModel::TABLE)->eq('id', $user_id)->update(['notifications_enabled' => 0]);
     }
 
     /**
@@ -115,7 +136,7 @@ class UserNotificationModel extends Base
      */
     public function saveSettings($user_id, array $values)
     {
-        $types = empty($values['notification_types']) ? array() : array_keys($values['notification_types']);
+        $types = empty($values['notification_types']) ? [] : array_keys($values['notification_types']);
 
         if (! empty($types)) {
             $this->enableNotification($user_id);
@@ -124,7 +145,7 @@ class UserNotificationModel extends Base
         }
 
         $filter = empty($values['notifications_filter']) ? UserNotificationFilterModel::FILTER_BOTH : $values['notifications_filter'];
-        $project_ids = empty($values['notification_projects']) ? array() : array_keys($values['notification_projects']);
+        $project_ids = empty($values['notification_projects']) ? [] : array_keys($values['notification_projects']);
 
         $this->userNotificationFilterModel->saveFilter($user_id, $filter);
         $this->userNotificationFilterModel->saveSelectedProjects($user_id, $project_ids);
@@ -158,7 +179,7 @@ class UserNotificationModel extends Base
     {
         return $this->db
             ->table(ProjectUserRoleModel::TABLE)
-            ->columns(UserModel::TABLE.'.id', UserModel::TABLE.'.username', UserModel::TABLE.'.name', UserModel::TABLE.'.email', UserModel::TABLE.'.language', UserModel::TABLE.'.notifications_filter')
+            ->columns(UserModel::TABLE.'.id', UserModel::TABLE.'.username', UserModel::TABLE.'.name', UserModel::TABLE.'.email', UserModel::TABLE.'.language', UserModel::TABLE.'.notifications_filter', UserModel::TABLE.'.role')
             ->join(UserModel::TABLE, 'id', 'user_id')
             ->eq(ProjectUserRoleModel::TABLE.'.project_id', $project_id)
             ->eq(UserModel::TABLE.'.notifications_enabled', '1')
@@ -171,7 +192,7 @@ class UserNotificationModel extends Base
     {
         return $this->db
             ->table(ProjectGroupRoleModel::TABLE)
-            ->columns(UserModel::TABLE.'.id', UserModel::TABLE.'.username', UserModel::TABLE.'.name', UserModel::TABLE.'.email', UserModel::TABLE.'.language', UserModel::TABLE.'.notifications_filter')
+            ->columns(UserModel::TABLE.'.id', UserModel::TABLE.'.username', UserModel::TABLE.'.name', UserModel::TABLE.'.email', UserModel::TABLE.'.language', UserModel::TABLE.'.notifications_filter', UserModel::TABLE.'.role')
             ->join(GroupMemberModel::TABLE, 'group_id', 'group_id', ProjectGroupRoleModel::TABLE)
             ->join(UserModel::TABLE, 'id', 'user_id', GroupMemberModel::TABLE)
             ->eq(ProjectGroupRoleModel::TABLE.'.project_id', $project_id)

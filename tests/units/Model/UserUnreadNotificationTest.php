@@ -11,34 +11,34 @@ use Kanboard\Model\UserUnreadNotificationModel;
 
 class UserUnreadNotificationTest extends Base
 {
-    public function testHasNotification()
+    public function testHasNotification(): void
     {
         $wn = new UserUnreadNotificationModel($this->container);
         $p = new ProjectModel($this->container);
         $tf = new TaskFinderModel($this->container);
         $tc = new TaskCreationModel($this->container);
 
-        $this->assertEquals(1, $p->create(array('name' => 'test')));
-        $this->assertEquals(1, $tc->create(array('title' => 'test', 'project_id' => 1)));
+        $this->assertEquals(1, $p->create(['name' => 'test']));
+        $this->assertEquals(1, $tc->create(['title' => 'test', 'project_id' => 1]));
 
         $this->assertFalse($wn->hasNotifications(1));
 
-        $wn->create(1, TaskModel::EVENT_CREATE, array('task' => $tf->getDetails(1)));
+        $wn->create(1, TaskModel::EVENT_CREATE, ['task' => $tf->getDetails(1)]);
 
         $this->assertTrue($wn->hasNotifications(1));
     }
 
-    public function testMarkAllAsRead()
+    public function testMarkAllAsRead(): void
     {
         $wn = new UserUnreadNotificationModel($this->container);
         $p = new ProjectModel($this->container);
         $tf = new TaskFinderModel($this->container);
         $tc = new TaskCreationModel($this->container);
 
-        $this->assertEquals(1, $p->create(array('name' => 'test')));
-        $this->assertEquals(1, $tc->create(array('title' => 'test', 'project_id' => 1)));
+        $this->assertEquals(1, $p->create(['name' => 'test']));
+        $this->assertEquals(1, $tc->create(['title' => 'test', 'project_id' => 1]));
 
-        $wn->create(1, TaskModel::EVENT_CREATE, array('task' => $tf->getDetails(1)));
+        $wn->create(1, TaskModel::EVENT_CREATE, ['task' => $tf->getDetails(1)]);
 
         $this->assertTrue($wn->hasNotifications(1));
         $this->assertTrue($wn->markAllAsRead(1));
@@ -47,17 +47,17 @@ class UserUnreadNotificationTest extends Base
         $this->assertFalse($wn->markAllAsRead(1));
     }
 
-    public function testMarkAsRead()
+    public function testMarkAsRead(): void
     {
         $wn = new UserUnreadNotificationModel($this->container);
         $p = new ProjectModel($this->container);
         $tf = new TaskFinderModel($this->container);
         $tc = new TaskCreationModel($this->container);
 
-        $this->assertEquals(1, $p->create(array('name' => 'test')));
-        $this->assertEquals(1, $tc->create(array('title' => 'test', 'project_id' => 1)));
+        $this->assertEquals(1, $p->create(['name' => 'test']));
+        $this->assertEquals(1, $tc->create(['title' => 'test', 'project_id' => 1]));
 
-        $wn->create(1, TaskModel::EVENT_CREATE, array('task' => $tf->getDetails(1)));
+        $wn->create(1, TaskModel::EVENT_CREATE, ['task' => $tf->getDetails(1)]);
 
         $this->assertTrue($wn->hasNotifications(1));
 
@@ -68,18 +68,18 @@ class UserUnreadNotificationTest extends Base
         $this->assertFalse($wn->markAsRead(1, 1));
     }
 
-    public function testGetAll()
+    public function testGetAll(): void
     {
         $wn = new UserUnreadNotificationModel($this->container);
         $p = new ProjectModel($this->container);
         $tf = new TaskFinderModel($this->container);
         $tc = new TaskCreationModel($this->container);
 
-        $this->assertEquals(1, $p->create(array('name' => 'test')));
-        $this->assertEquals(1, $tc->create(array('title' => 'test', 'project_id' => 1)));
+        $this->assertEquals(1, $p->create(['name' => 'test']));
+        $this->assertEquals(1, $tc->create(['title' => 'test', 'project_id' => 1]));
 
-        $wn->create(1, TaskModel::EVENT_CREATE, array('task' => $tf->getDetails(1)));
-        $wn->create(1, TaskModel::EVENT_CREATE, array('task' => $tf->getDetails(1)));
+        $wn->create(1, TaskModel::EVENT_CREATE, ['task' => $tf->getDetails(1)]);
+        $wn->create(1, TaskModel::EVENT_CREATE, ['task' => $tf->getDetails(1)]);
 
         $this->assertEmpty($wn->getAll(2));
 
@@ -89,17 +89,17 @@ class UserUnreadNotificationTest extends Base
         $this->assertTrue(is_array($notifications[0]['event_data']));
     }
 
-    public function testGetOneByUser()
+    public function testGetOneByUser(): void
     {
         $wn = new UserUnreadNotificationModel($this->container);
         $p = new ProjectModel($this->container);
         $tf = new TaskFinderModel($this->container);
         $tc = new TaskCreationModel($this->container);
 
-        $this->assertEquals(1, $p->create(array('name' => 'test')));
-        $this->assertEquals(1, $tc->create(array('title' => 'test', 'project_id' => 1)));
+        $this->assertEquals(1, $p->create(['name' => 'test']));
+        $this->assertEquals(1, $tc->create(['title' => 'test', 'project_id' => 1]));
 
-        $wn->create(1, TaskModel::EVENT_CREATE, array('task' => $tf->getDetails(1)));
+        $wn->create(1, TaskModel::EVENT_CREATE, ['task' => $tf->getDetails(1)]);
 
         $this->assertEmpty($wn->getByIdAndUser(1, 2));
 

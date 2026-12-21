@@ -7,29 +7,29 @@ use Kanboard\Job\ProjectMetricJob;
 
 class ProjectMetricJobTest extends Base
 {
-    public function testJobParams()
+    public function testJobParams(): void
     {
         $projectMetricJob = new ProjectMetricJob($this->container);
         $projectMetricJob->withParams(123);
 
         $this->assertSame(
-            array(123),
+            [123],
             $projectMetricJob->getJobParams()
         );
     }
 
-    public function testJob()
+    public function testJob(): void
     {
         $this->container['projectDailyColumnStatsModel'] = $this
             ->getMockBuilder('\Kanboard\Model\ProjectDailyColumnStatsModel')
-            ->setConstructorArgs(array($this->container))
-            ->onlyMethods(array('updateTotals'))
+            ->setConstructorArgs([$this->container])
+            ->onlyMethods(['updateTotals'])
             ->getMock();
 
         $this->container['projectDailyStatsModel'] = $this
             ->getMockBuilder('\Kanboard\Model\ProjectDailyStatsModel')
-            ->setConstructorArgs(array($this->container))
-            ->onlyMethods(array('updateTotals'))
+            ->setConstructorArgs([$this->container])
+            ->onlyMethods(['updateTotals'])
             ->getMock();
 
         $this->container['projectDailyColumnStatsModel']

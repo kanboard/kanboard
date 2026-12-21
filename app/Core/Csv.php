@@ -32,9 +32,8 @@ class Csv
      * CSV/SQL columns
      *
      * @access private
-     * @var array
      */
-    private $columns = array();
+    private array $columns = [];
 
     /**
      * Constructor
@@ -58,12 +57,12 @@ class Csv
      */
     public static function getDelimiters()
     {
-        return array(
+        return [
             ',' => t('Comma'),
             ';' => t('Semi-colon'),
             '\t' => t('Tab'),
             '|' => t('Vertical bar'),
-        );
+        ];
     }
 
     /**
@@ -75,11 +74,11 @@ class Csv
      */
     public static function getEnclosures()
     {
-        return array(
+        return [
             '"' => t('Double Quote'),
             "'" => t('Single Quote'),
             '' => t('None'),
-        );
+        ];
     }
 
     /**
@@ -105,7 +104,6 @@ class Csv
      *
      * @static
      * @access public
-     * @param  array  $rows
      * @param  bool   $addBOM
      */
     public static function output(array $rows, $addBOM = false)
@@ -118,7 +116,6 @@ class Csv
      * Define column mapping between CSV and SQL columns
      *
      * @access public
-     * @param  array $columns
      * @return Csv
      */
     public function setColumnMapping(array $columns)
@@ -146,7 +143,7 @@ class Csv
             $row = $this->filterRow($row);
 
             if (! empty($row) && $line_number > 0) {
-                call_user_func_array($callback, array($this->associateColumns($row), $line_number));
+                call_user_func_array($callback, [$this->associateColumns($row), $line_number]);
             }
 
             $line_number++;
@@ -160,7 +157,6 @@ class Csv
      *
      * @access public
      * @param  string    $filename
-     * @param  array     $rows
      * @param  bool      $addBOM
      * @return Csv
      */
@@ -174,7 +170,7 @@ class Csv
             }
 
             foreach ($rows as $row) {
-                $row = array_map(array($this, 'neutralizeFormula'), $row);
+                $row = array_map([$this, 'neutralizeFormula'], $row);
                 fputcsv($fp, $row, $this->delimiter, $this->enclosure, '\\');
             }
 
@@ -204,12 +200,11 @@ class Csv
      * Associate columns header with row values
      *
      * @access private
-     * @param  array $row
      * @return array
      */
-    private function associateColumns(array $row)
+    private function associateColumns(array $row): array
     {
-        $line = array();
+        $line = [];
         $index = 0;
 
         foreach ($this->columns as $sql_name => $csv_name) {
@@ -229,10 +224,9 @@ class Csv
      * Filter empty rows
      *
      * @access private
-     * @param  array $row
      * @return array
      */
-    private function filterRow(array $row)
+    private function filterRow(array $row): array
     {
         return array_filter($row);
     }

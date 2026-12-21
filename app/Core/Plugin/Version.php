@@ -19,15 +19,15 @@ class Version
      */
     public static function isCompatible($pluginCompatibleVersion, $appVersion = APP_VERSION)
     {
-        if (strpos($appVersion, 'master') !== false || strpos($appVersion, 'main') !== false) {
+        if (str_contains($appVersion, 'master') || str_contains($appVersion, 'main')) {
             return true;
         }
 
         $appVersion = str_replace('v', '', $appVersion);
         $pluginCompatibleVersion = str_replace('v', '', $pluginCompatibleVersion);
 
-        foreach (array('>=', '>', '<=', '<') as $operator) {
-            if (strpos($pluginCompatibleVersion, $operator) === 0) {
+        foreach (['>=', '>', '<=', '<'] as $operator) {
+            if (str_starts_with($pluginCompatibleVersion, $operator)) {
                 $pluginVersion = substr($pluginCompatibleVersion, strlen($operator));
                 return version_compare($appVersion, $pluginVersion, $operator);
             }

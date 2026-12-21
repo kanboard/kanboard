@@ -16,13 +16,12 @@ class GroupManager
      * @access protected
      * @var array
      */
-    protected $providers = array();
+    protected $providers = [];
 
     /**
      * Register a new group backend provider
      *
      * @access public
-     * @param  GroupBackendProviderInterface $provider
      * @return GroupManager
      */
     public function register(GroupBackendProviderInterface $provider)
@@ -40,7 +39,7 @@ class GroupManager
      */
     public function find($input)
     {
-        $groups = array();
+        $groups = [];
 
         foreach ($this->providers as $provider) {
             $groups = array_merge($groups, $provider->find($input));
@@ -53,12 +52,11 @@ class GroupManager
      * Remove duplicated groups
      *
      * @access protected
-     * @param  array $groups
      * @return GroupProviderInterface[]
      */
     protected function removeDuplicates(array $groups)
     {
-        $result = array();
+        $result = [];
 
         foreach ($groups as $group) {
             if (! isset($result[$group->getName()])) {

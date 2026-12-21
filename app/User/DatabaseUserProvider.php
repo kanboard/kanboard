@@ -18,13 +18,12 @@ class DatabaseUserProvider implements UserProviderInterface
      * @access protected
      * @var array
      */
-    protected $user = array();
+    protected $user = [];
 
     /**
      * Constructor
      *
      * @access public
-     * @param  array $user
      */
     public function __construct(array $user)
     {
@@ -127,7 +126,7 @@ class DatabaseUserProvider implements UserProviderInterface
      */
     public function getExternalGroupIds()
     {
-        return array();
+        return [];
     }
 
     /**
@@ -138,6 +137,6 @@ class DatabaseUserProvider implements UserProviderInterface
      */
     public function getExtraAttributes()
     {
-        return array();
+        return [];
     }
 }

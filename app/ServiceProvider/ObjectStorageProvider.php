@@ -17,7 +17,7 @@ class ObjectStorageProvider implements ServiceProviderInterface
 {
     public function register(Container $container)
     {
-        $container['objectStorage'] = function () {
+        $container['objectStorage'] = function (): FileStorage {
             if (file_exists(FILES_DIR)) {
                 if (! is_writable(FILES_DIR)) {
                     $stat = stat(FILES_DIR);

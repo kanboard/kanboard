@@ -10,7 +10,7 @@
                 <legend><?= t('Profile') ?></legend>
 
                 <?= $this->form->label(t('Username'), 'username') ?>
-                <?= $this->form->text('username', $values, $errors, array('autofocus', 'required', 'maxlength="191"', 'autocomplete="username"')) ?>
+                <?= $this->form->text('username', $values, $errors, ['autofocus', 'required', 'maxlength="191"', 'autocomplete="username"']) ?>
 
                 <?= $this->form->label(t('Name'), 'name') ?>
                 <?= $this->form->text('name', $values, $errors, ['autocomplete="name"']) ?>
@@ -57,7 +57,7 @@
                 <?php if ($this->app->config('notifications_enabled') == 1): ?>
                     <input type="hidden" name="notifications_enabled" value="1">
                 <?php else: ?>
-                    <?= $this->form->checkbox('notifications_enabled', t('Enable email notifications'), 1, isset($values['notifications_enabled']) && $values['notifications_enabled'] == 1 ? true : false) ?>
+                    <?= $this->form->checkbox('notifications_enabled', t('Enable email notifications'), 1, isset($values['notifications_enabled']) && $values['notifications_enabled'] == 1) ?>
                 <?php endif; ?>
             </fieldset>
 

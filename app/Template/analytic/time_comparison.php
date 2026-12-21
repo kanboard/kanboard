@@ -17,13 +17,13 @@
     <?php if ($paginator->isEmpty()): ?>
         <p class="alert"><?= t('No tasks found.') ?></p>
     <?php elseif (! $paginator->isEmpty()): ?>
-        <?= $this->app->component('chart-project-time-comparison', array(
+        <?= $this->app->component('chart-project-time-comparison', [
             'metrics' => $metrics,
             'labelSpent' => t('Hours Spent'),
             'labelEstimated' => t('Hours Estimated'),
             'labelClosed' => t('Closed'),
             'labelOpen' => t('Open'),
-        )) ?>
+        ]) ?>
 
         <table class="table-fixed table-small table-scrolling">
             <tr>
@@ -36,10 +36,10 @@
             <?php foreach ($paginator->getCollection() as $task): ?>
             <tr>
                 <td class="task-table color-<?= $this->text->e($task['color_id']) ?>">
-                    <?= $this->url->link('#'.$this->text->e($task['id']), 'TaskViewController', 'show', array('task_id' => $task['id']), false, '', t('View this task')) ?>
+                    <?= $this->url->link('#'.$this->text->e($task['id']), 'TaskViewController', 'show', ['task_id' => $task['id']], false, '', t('View this task')) ?>
                 </td>
                 <td>
-                    <?= $this->url->link($this->text->e($task['title']), 'TaskViewController', 'show', array('task_id' => $task['id']), false, '', t('View this task')) ?>
+                    <?= $this->url->link($this->text->e($task['title']), 'TaskViewController', 'show', ['task_id' => $task['id']], false, '', t('View this task')) ?>
                 </td>
                 <td>
                     <?php if ($task['is_active'] == \Kanboard\Model\TaskModel::STATUS_OPEN): ?>

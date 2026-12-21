@@ -10,17 +10,17 @@ use Kanboard\Model\TaskFileModel;
 
 class TaskFileEventJobTest extends Base
 {
-    public function testJobParams()
+    public function testJobParams(): void
     {
         $taskFileEventJob = new TaskFileEventJob($this->container);
         $taskFileEventJob->withParams(123, 'foobar');
 
-        $this->assertSame(array(123, 'foobar'), $taskFileEventJob->getJobParams());
+        $this->assertSame([123, 'foobar'], $taskFileEventJob->getJobParams());
     }
 
-    public function testWithMissingFile()
+    public function testWithMissingFile(): void
     {
-        $this->container['dispatcher']->addListener(TaskFileModel::EVENT_CREATE, function () {
+        $this->container['dispatcher']->addListener(TaskFileModel::EVENT_CREATE, function (): void {
         });
 
         $taskFileEventJob = new TaskFileEventJob($this->container);
@@ -30,17 +30,17 @@ class TaskFileEventJobTest extends Base
         $this->assertEmpty($called);
     }
 
-    public function testTriggerEvents()
+    public function testTriggerEvents(): void
     {
-        $this->container['dispatcher']->addListener(TaskFileModel::EVENT_CREATE, function () {
+        $this->container['dispatcher']->addListener(TaskFileModel::EVENT_CREATE, function (): void {
         });
 
         $taskFileModel = new TaskFileModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
         $projectModel = new ProjectModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'test1')));
-        $this->assertEquals(1, $taskCreationModel->create(array('title' => 'test', 'project_id' => 1)));
+        $this->assertEquals(1, $projectModel->create(['name' => 'test1']));
+        $this->assertEquals(1, $taskCreationModel->create(['title' => 'test', 'project_id' => 1]));
         $this->assertEquals(1, $taskFileModel->create(1, 'Test', '/tmp/test', 123));
 
         $called = $this->container['dispatcher']->getCalledListeners();

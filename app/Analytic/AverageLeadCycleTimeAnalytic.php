@@ -22,13 +22,13 @@ class AverageLeadCycleTimeAnalytic extends Base
      */
     public function build($project_id)
     {
-        $stats = array(
+        $stats = [
             'count' => 0,
             'total_lead_time' => 0,
             'total_cycle_time' => 0,
             'avg_lead_time' => 0,
             'avg_cycle_time' => 0,
-        );
+        ];
 
         $tasks = $this->getTasks($project_id);
 
@@ -52,7 +52,7 @@ class AverageLeadCycleTimeAnalytic extends Base
      * @param  string $field
      * @return float
      */
-    private function calculateAverage(array &$stats, $field)
+    private function calculateAverage(array &$stats, string $field): int
     {
         if ($stats['count'] > 0) {
             return (int) ($stats[$field] / $stats['count']);
@@ -83,7 +83,7 @@ class AverageLeadCycleTimeAnalytic extends Base
      * @param  array  &$task
      * @return integer
      */
-    private function calculateCycleTime(array &$task)
+    private function calculateCycleTime(array &$task): int
     {
         $end = (int) $task['date_completed'] ?: time();
         $start = (int) $task['date_started'];

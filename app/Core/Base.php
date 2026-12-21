@@ -227,7 +227,6 @@ abstract class Base
      * Constructor
      *
      * @access public
-     * @param  \Pimple\Container   $container
      */
     public function __construct(Container $container)
     {
@@ -251,7 +250,6 @@ abstract class Base
      *
      * @static
      * @access public
-     * @param  Container $container
      * @return static
      */
     public static function getInstance(Container $container)

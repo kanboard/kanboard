@@ -41,8 +41,7 @@ class SubtaskTimeTrackingModel extends Base
         // in SubtaskModel::getQuery()
         $sql = substr_replace($sql, $user_id, strpos($sql, '?'), 1);
         $sql = substr_replace($sql, 0, strpos($sql, '?'), 1);
-        $sql = substr_replace($sql, SubtaskModel::TABLE.'.id', strpos($sql, '?'), 1);
-        return $sql;
+        return substr_replace($sql, SubtaskModel::TABLE.'.id', strpos($sql, '?'), 1);
     }
 
     /**
@@ -167,7 +166,24 @@ class SubtaskTimeTrackingModel extends Base
             ! $this->hasTimer($subtask_id, $user_id) &&
             $this->db
                 ->table(self::TABLE)
-                ->insert(array('subtask_id' => $subtask_id, 'user_id' => $user_id, 'start' => time(), 'end' => 0));
+                ->insert(['subtask_id' => $subtask_id, 'user_id' => $user_id, 'start' => time(), 'end' => 0]);
+    }
+
+    /**
+     * Stop all running timers for the subtasks of a task.
+     */
+    public function stopTimersForTask($task_id): void
+    {
+        $timers = $this->db->table(self::TABLE)
+            ->columns(self::TABLE.'.subtask_id', self::TABLE.'.user_id')
+            ->join(SubtaskModel::TABLE, 'id', 'subtask_id')
+            ->eq(SubtaskModel::TABLE.'.task_id', $task_id)
+            ->eq($this->db->escapeIdentifier('end', self::TABLE), 0)
+            ->findAll();
+
+        foreach ($timers as $timer) {
+            $this->logEndTime($timer['subtask_id'], $timer['user_id']);
+        }
     }
 
     /**
@@ -191,10 +207,10 @@ class SubtaskTimeTrackingModel extends Base
                     ->eq('subtask_id', $subtask_id)
                     ->eq('user_id', $user_id)
                     ->eq('end', 0)
-                    ->update(array(
+                    ->update([
                         'end' => time(),
                         'time_spent' => $time_spent,
-                    ));
+                    ]);
     }
 
     /**
@@ -224,11 +240,11 @@ class SubtaskTimeTrackingModel extends Base
         $start->setTimestamp($start_time);
 
         if ($this->hook->exists($hook)) {
-            return $this->hook->first($hook, array(
+            return $this->hook->first($hook, [
                 'user_id' => $user_id,
                 'start' => $start,
                 'end' => $end,
-            ));
+            ]);
         }
 
         return $this->dateParser->getHours($start, $end);
@@ -246,11 +262,11 @@ class SubtaskTimeTrackingModel extends Base
     {
         $subtask = $this->subtaskModel->getById($subtask_id);
 
-        return $this->subtaskModel->update(array(
+        return $this->subtaskModel->update([
             'id' => $subtask['id'],
             'time_spent' => $subtask['time_spent'] + $time_spent,
             'task_id' => $subtask['task_id'],
-        ), false);
+        ], false);
     }
 
     /**

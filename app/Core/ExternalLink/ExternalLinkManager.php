@@ -25,7 +25,7 @@ class ExternalLinkManager extends Base
      * @access private
      * @var ExternalLinkProviderInterface[]
      */
-    private $providers = array();
+    private array $providers = [];
 
     /**
      * Type chosen by the user
@@ -49,7 +49,6 @@ class ExternalLinkManager extends Base
      * Providers are registered in a LIFO queue
      *
      * @access public
-     * @param  ExternalLinkProviderInterface $provider
      * @return ExternalLinkManager
      */
     public function register(ExternalLinkProviderInterface $provider)
@@ -85,7 +84,7 @@ class ExternalLinkManager extends Base
      */
     public function getTypes()
     {
-        $types = array();
+        $types = [];
 
         foreach ($this->providers as $provider) {
             $types[$provider->getType()] = $provider->getName();
@@ -93,7 +92,7 @@ class ExternalLinkManager extends Base
 
         asort($types);
 
-        return array(self::TYPE_AUTO => t('Auto')) + $types;
+        return [self::TYPE_AUTO => t('Auto')] + $types;
     }
 
     /**
@@ -108,7 +107,7 @@ class ExternalLinkManager extends Base
     {
         $provider = $this->getProvider($type);
         $dependencies = $provider->getDependencies();
-        return isset($dependencies[$dependency]) ? $dependencies[$dependency] : $dependency;
+        return $dependencies[$dependency] ?? $dependency;
     }
 
     /**
@@ -142,7 +141,6 @@ class ExternalLinkManager extends Base
      * Set form values
      *
      * @access public
-     * @param  array $values
      * @return ExternalLinkManager
      */
     public function setUserInput(array $values)

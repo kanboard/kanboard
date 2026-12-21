@@ -35,7 +35,6 @@ class ActionParameterModel extends Base
      * Get all params for a list of actions
      *
      * @access public
-     * @param  array $action_ids
      * @return array
      */
     public function getAllByActions(array $action_ids)
@@ -48,12 +47,11 @@ class ActionParameterModel extends Base
      * Build params dictionary
      *
      * @access private
-     * @param  array  $params
      * @return array
      */
-    private function toDictionary(array $params)
+    private function toDictionary(array $params): array
     {
-        $result = array();
+        $result = [];
 
         foreach ($params as $param) {
             $result[$param['action_id']][$param['name']] = $param['value'];
@@ -79,17 +77,16 @@ class ActionParameterModel extends Base
      *
      * @access public
      * @param  integer $action_id
-     * @param  array  $values
      * @return boolean
      */
     public function create($action_id, array $values)
     {
         foreach ($values['params'] as $name => $value) {
-            $param = array(
+            $param = [
                 'action_id' => $action_id,
                 'name' => $name,
                 'value' => $value,
-            );
+            ];
 
             if (! $this->db->table(self::TABLE)->save($param)) {
                 return false;
@@ -105,31 +102,43 @@ class ActionParameterModel extends Base
      * @access public
      * @param  integer  $project_id
      * @param  integer  $action_id
-     * @param  array    $params
      * @return boolean
      */
     public function duplicateParameters($project_id, $action_id, array $params)
     {
-        foreach ($params as $name => $value) {
-            $value = $this->resolveParameter($project_id, $name, $value);
+        $params = $this->resolveParameters($project_id, $params);
 
-            if ($value === false) {
-                $this->logger->error('ActionParameter::duplicateParameters => unable to resolve '.$name.'='.$value);
-                return false;
-            }
-
-            $values = array(
-                'action_id' => $action_id,
-                'name' => $name,
-                'value' => $value,
-            );
-
-            if (! $this->db->table(self::TABLE)->insert($values)) {
-                return false;
-            }
+        if ($params === false) {
+            return false;
         }
 
-        return true;
+        return $this->create($action_id, ['params' => $params]);
+    }
+
+    /**
+     * Resolve all action parameters according to another project
+     *
+     * @access public
+     * @param  integer  $project_id
+     * @param  array    $params
+     * @return array|false
+     */
+    public function resolveParameters($project_id, array $params)
+    {
+        $values = [];
+
+        foreach ($params as $name => $value) {
+            $resolved = $this->resolveParameter($project_id, $name, $value);
+
+            if ($resolved === false) {
+                $this->logger->error('ActionParameter::resolveParameters => unable to resolve '.$name.'='.$value);
+                return false;
+            }
+
+            $values[$name] = $resolved;
+        }
+
+        return $values;
     }
 
     /**
@@ -163,6 +172,7 @@ class ActionParameterModel extends Base
                     return 0;
                 }
                 return $this->projectPermissionModel->isAssignable($project_id, $value) ? $value : false;
+            case 'dest_swimlane_id':
             case 'swimlane_id':
                 $column = $this->swimlaneModel->getById($value);
                 return empty($column) ? false : ($this->swimlaneModel->getIdByName($project_id, $column['name']) ?: false);

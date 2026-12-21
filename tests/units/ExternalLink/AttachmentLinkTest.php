@@ -7,7 +7,7 @@ use Kanboard\ExternalLink\AttachmentLink;
 
 class AttachmentLinkTest extends Base
 {
-    public function testGetTitleFromUrl()
+    public function testGetTitleFromUrl(): void
     {
         $url = 'https://kanboard.org/folder/document.pdf';
 

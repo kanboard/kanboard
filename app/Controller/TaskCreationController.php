@@ -14,33 +14,51 @@ use Kanboard\Core\Controller\PageNotFoundException;
 class TaskCreationController extends BaseController
 {
     /**
+     * Task fields that cannot be submitted with the creation form
+     *
+     * @var string[]
+     */
+    const PROTECTED_FIELDS = [
+        'id',
+        'creator_id',
+        'is_active',
+        'position',
+        'date_creation',
+        'date_completed',
+        'date_modification',
+        'date_moved',
+        'recurrence_parent',
+        'recurrence_child',
+        'external_provider',
+        'external_uri',
+    ];
+
+    /**
      * Display a form to create a new task
      *
      * @access public
-     * @param  array $values
-     * @param  array $errors
      * @throws PageNotFoundException
      */
-    public function show(array $values = array(), $screenshot = '', array $files = array(), array $errors = array())
+    public function show(array $values = [], $screenshot = '', array $files = [], array $errors = [])
     {
         $project = $this->getProject();
         $swimlanesList = $this->swimlaneModel->getList($project['id'], false, true);
         $values += $this->prepareValues($project['is_private'], $swimlanesList);
 
-        $values = $this->hook->merge('controller:task:form:default', $values, array('default_values' => $values));
-        $values = $this->hook->merge('controller:task-creation:form:default', $values, array('default_values' => $values));
+        $values = $this->hook->merge('controller:task:form:default', $values, ['default_values' => $values]);
+        $values = $this->hook->merge('controller:task-creation:form:default', $values, ['default_values' => $values]);
 
-        $this->response->html($this->template->render('task_creation/show', array(
+        $this->response->html($this->template->render('task_creation/show', [
             'project' => $project,
             'errors' => $errors,
-            'values' => $values + array('project_id' => $project['id']),
+            'values' => $values + ['project_id' => $project['id']],
             'columns_list' => $this->columnModel->getList($project['id']),
             'users_list' => $this->projectUserRoleModel->getAssignableUsersList($project['id'], true, false, $project['is_private'] == 1),
             'categories_list' => $this->categoryModel->getList($project['id']),
             'swimlanes_list' => $swimlanesList,
             'screenshot' => $screenshot,
             'files' => $files,
-        )));
+        ]));
     }
 
     /**
@@ -52,7 +70,15 @@ class TaskCreationController extends BaseController
     {
         $project = $this->getProject();
         $values = $this->request->getValues();
+        $this->helper->model->removeFields($values, self::PROTECTED_FIELDS);
         $values['project_id'] = $project['id'];
+
+        if (! $this->helper->projectRole->canChangeAssignee($values)) {
+            unset($values['owner_id']);
+        }
+
+        $this->checkRecurringTaskCreation($project['id'], $values);
+
         $files = $this->request->getFileInfo('files');
 
         $screenshot = null;
@@ -66,14 +92,14 @@ class TaskCreationController extends BaseController
         if (! $valid) {
             $this->flash->failure(t('Unable to create your task.'));
             $this->show($values, $screenshot, $files, $errors);
-        } elseif (! $this->helper->projectRole->canCreateTaskInColumn($project['id'], $values['column_id'])) {
+        } elseif (! $this->helper->projectRole->canCreateTaskInColumn($project['id'], $values['column_id'] ?? 0)) {
             $this->flash->failure(t('You cannot create tasks in this column.'));
-            $this->response->redirect($this->helper->url->to('BoardViewController', 'show', array('project_id' => $project['id'])), true);
+            $this->response->redirect($this->helper->url->to('BoardViewController', 'show', ['project_id' => $project['id']]), true);
         } else {
             $task_id = $this->taskCreationModel->create($values);
             if ($task_id === 0) {
                 $this->flash->failure(t('Unable to create this task.'));
-                $this->response->redirect($this->helper->url->to('BoardViewController', 'show', array('project_id' => $project['id'])), true);
+                $this->response->redirect($this->helper->url->to('BoardViewController', 'show', ['project_id' => $project['id']]), true);
                 return;
             }
 
@@ -106,7 +132,7 @@ class TaskCreationController extends BaseController
         $values = $this->request->getValues();
 
         if (empty($values['task_id']) || empty($values['project_ids']) || !is_array($values['project_ids'])) {
-            $this->response->redirect($this->helper->url->to('BoardViewController', 'show', array('project_id' => $project['id'])), true);
+            $this->response->redirect($this->helper->url->to('BoardViewController', 'show', ['project_id' => $project['id']]), true);
             return;
         }
 
@@ -125,25 +151,25 @@ class TaskCreationController extends BaseController
             throw new AccessForbiddenException();
         }
 
-        foreach ($values['project_ids'] as $project_id) {
-            $project_id = (int) $project_id;
-            if ($project_id <= 0) {
-                continue;
-            }
-            if (! $this->projectPermissionModel->isUserAllowed($project_id, $this->userSession->getId())) {
-                throw new AccessForbiddenException();
-            }
+        $project_ids = array_filter(array_map('intval', $values['project_ids']), function ($project_id): bool {
+            return $project_id > 0;
+        });
+
+        // Check every destination before duplicating, so a forbidden project does not leave partial copies
+        foreach ($project_ids as $project_id) {
+            $this->checkDestinationTaskCreation($project_id, $sourceTask['column_id']);
+        }
+
+        foreach ($project_ids as $project_id) {
             $this->taskProjectDuplicationModel->duplicateToProject($sourceTaskId, $project_id);
         }
 
-        $this->response->redirect($this->helper->url->to('BoardViewController', 'show', array('project_id' => $project['id'])), true);
+        $this->response->redirect($this->helper->url->to('BoardViewController', 'show', ['project_id' => $project['id']]), true);
     }
 
     /**
      * Executed after the task is saved
      *
-     * @param array   $project
-     * @param array   $values
      * @param integer $task_id
      */
     protected function afterSave(array $project, array &$values, $task_id)
@@ -151,16 +177,16 @@ class TaskCreationController extends BaseController
         if (isset($values['duplicate_multiple_projects']) && $values['duplicate_multiple_projects'] == 1) {
             $this->chooseProjects($project, $task_id);
         } elseif (isset($values['another_task']) && $values['another_task'] == 1) {
-            $this->show(array(
-                'owner_id' => $values['owner_id'],
+            $this->show([
+                'owner_id' => $values['owner_id'] ?? 0,
                 'color_id' => $values['color_id'],
-                'category_id' => isset($values['category_id']) ? $values['category_id'] : 0,
+                'category_id' => $values['category_id'] ?? 0,
                 'column_id' => $values['column_id'],
-                'swimlane_id' => isset($values['swimlane_id']) ? $values['swimlane_id'] : 0,
+                'swimlane_id' => $values['swimlane_id'] ?? 0,
                 'another_task' => 1,
-            ));
+            ]);
         } else {
-            $this->response->redirect($this->helper->url->to('BoardViewController', 'show', array('project_id' => $project['id'])), true);
+            $this->response->redirect($this->helper->url->to('BoardViewController', 'show', ['project_id' => $project['id']]), true);
         }
     }
 
@@ -169,16 +195,15 @@ class TaskCreationController extends BaseController
      *
      * @access protected
      * @param  bool  $isPrivateProject
-     * @param  array $swimlanesList
      * @return array
      */
     protected function prepareValues($isPrivateProject, array $swimlanesList)
     {
-        $values = array(
+        $values = [
             'swimlane_id' => $this->request->getIntegerParam('swimlane_id', key($swimlanesList)),
             'column_id'   => $this->request->getIntegerParam('column_id'),
             'color_id'    => $this->colorModel->getDefaultColor(),
-        );
+        ];
 
         if ($isPrivateProject) {
             $values['owner_id'] = $this->userSession->getId();
@@ -190,7 +215,6 @@ class TaskCreationController extends BaseController
     /**
      * Choose projects
      *
-     * @param array $project
      * @param integer $task_id
      */
     protected function chooseProjects(array $project, $task_id)
@@ -199,11 +223,16 @@ class TaskCreationController extends BaseController
         $projects = $this->projectUserRoleModel->getActiveProjectsByUser($this->userSession->getId());
         unset($projects[$project['id']]);
 
-        $this->response->html($this->template->render('task_creation/duplicate_projects', array(
+        // Offer only the projects that duplicateProjects() accepts for this task
+        $projects = array_filter($projects, function ($project_id) use ($task) {
+            return $this->canCreateTaskInDestination($project_id, $task['column_id']);
+        }, ARRAY_FILTER_USE_KEY);
+
+        $this->response->html($this->template->render('task_creation/duplicate_projects', [
             'project' => $project,
             'task' => $task,
             'projects_list' => $projects,
-            'values' => array('task_id' => $task['id'])
-        )));
+            'values' => ['task_id' => $task['id']]
+        ]));
     }
 }

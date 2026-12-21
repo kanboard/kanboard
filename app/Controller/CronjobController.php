@@ -19,9 +19,9 @@ class CronjobController extends BaseController
     {
         $this->checkWebhookToken();
 
-        $input = new ArrayInput(array(
+        $input = new ArrayInput([
             'command' => 'cronjob',
-        ));
+        ]);
         $output = new NullOutput();
 
         $this->cli->setAutoExit(false);

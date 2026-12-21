@@ -7,7 +7,7 @@ class ProjectFileProcedureTest extends BaseProcedureTest
     protected $projectName = 'My project to test project files';
     protected $fileId;
 
-    public function testAll()
+    public function testAll(): void
     {
         $this->assertCreateTeamProject();
         $this->assertCreateProjectFile();
@@ -18,13 +18,13 @@ class ProjectFileProcedureTest extends BaseProcedureTest
         $this->assertRemoveAllProjectFiles();
     }
 
-    public function assertCreateProjectFile()
+    public function assertCreateProjectFile(): void
     {
         $this->fileId = $this->app->createProjectFile($this->projectId, 'My file.txt', base64_encode('plain text file'));
         $this->assertNotFalse($this->fileId);
     }
 
-    public function testCreateProjectFileWithCreator()
+    public function testCreateProjectFileWithCreator(): void
     {
         $this->assertCreateTeamProject();
         $this->assertTrue($this->app->addProjectUser($this->projectId, $this->userUserId, 'project-member'));
@@ -36,28 +36,28 @@ class ProjectFileProcedureTest extends BaseProcedureTest
         $this->assertFalse($this->app->createProjectFile($this->projectId, 'My file.txt', base64_encode('plain text file'), $this->adminUserId));
     }
 
-    public function assertGetProjectFile()
+    public function assertGetProjectFile(): void
     {
         $file = $this->app->getProjectFile($this->projectId, $this->fileId);
         $this->assertNotEmpty($file);
         $this->assertEquals('My file.txt', $file['name']);
     }
 
-    public function assertDownloadProjectFile()
+    public function assertDownloadProjectFile(): void
     {
         $content = $this->app->downloadProjectFile($this->projectId, $this->fileId);
         $this->assertNotEmpty($content);
         $this->assertEquals('plain text file', base64_decode($content));
     }
 
-    public function assertGetAllFiles()
+    public function assertGetAllFiles(): void
     {
         $files = $this->app->getAllProjectFiles($this->projectId);
         $this->assertCount(1, $files);
         $this->assertEquals('My file.txt', $files[0]['name']);
     }
 
-    public function assertRemoveProjectFile()
+    public function assertRemoveProjectFile(): void
     {
         $this->assertTrue($this->app->removeProjectFile($this->projectId, $this->fileId));
 
@@ -65,7 +65,7 @@ class ProjectFileProcedureTest extends BaseProcedureTest
         $this->assertEmpty($files);
     }
 
-    public function assertRemoveAllProjectFiles()
+    public function assertRemoveAllProjectFiles(): void
     {
         $this->assertCreateProjectFile();
         $this->assertCreateProjectFile();

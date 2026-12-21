@@ -20,9 +20,8 @@ class TaskTagFilter extends BaseFilter implements FilterInterface
      * Database object
      *
      * @access private
-     * @var Database
      */
-    private $db;
+    private ?Database $db = null;
 
     /**
      * Get search attribute
@@ -32,14 +31,13 @@ class TaskTagFilter extends BaseFilter implements FilterInterface
      */
     public function getAttributes()
     {
-        return array('tag');
+        return ['tag'];
     }
 
     /**
      * Set database object
      *
      * @access public
-     * @param  Database $db
      * @return $this
      */
     public function setDatabase(Database $db)

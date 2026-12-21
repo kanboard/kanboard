@@ -16,31 +16,27 @@ class ProjectCreationController extends BaseController
      * Display a form to create a new project
      *
      * @access public
-     * @param array $values
-     * @param array $errors
      */
-    public function create(array $values = array(), array $errors = array())
+    public function create(array $values = [], array $errors = [])
     {
         $is_private = isset($values['is_private']) && $values['is_private'] == 1;
-        $projects_list = array(0 => t('Do not duplicate anything')) + $this->projectUserRoleModel->getActiveProjectsByUser($this->userSession->getId());
+        $projects_list = [0 => t('Do not duplicate anything')] + $this->projectUserRoleModel->getActiveProjectsByUser($this->userSession->getId());
 
-        $this->response->html($this->helper->layout->app('project_creation/create', array(
+        $this->response->html($this->helper->layout->app('project_creation/create', [
             'values' => $values,
             'errors' => $errors,
             'is_private' => $is_private,
             'projects_list' => $projects_list,
             'title' => $is_private ? t('New personal project') : t('New project'),
-        )));
+        ]));
     }
 
     /**
      * Display a form to create a private project
      *
      * @access public
-     * @param array $values
-     * @param array $errors
      */
-    public function createPrivate(array $values = array(), array $errors = array())
+    public function createPrivate(array $values = [], array $errors = [])
     {
         $this->checkPrivateProjectCreationAllowed();
 
@@ -75,7 +71,7 @@ class ProjectCreationController extends BaseController
 
             if ($project_id > 0) {
                 $this->flash->success(t('Your project has been created successfully.'));
-                return $this->response->redirect($this->helper->url->to('ProjectViewController', 'show', array('project_id' => $project_id)));
+                return $this->response->redirect($this->helper->url->to('ProjectViewController', 'show', ['project_id' => $project_id]));
             }
 
             $this->flash->failure(t('Unable to create your project.'));
@@ -91,7 +87,6 @@ class ProjectCreationController extends BaseController
      * the form does not ask for a personal project.
      *
      * @access private
-     * @param  array $values
      * @return boolean
      */
     private function isDestinationProjectPrivate(array $values)
@@ -114,7 +109,7 @@ class ProjectCreationController extends BaseController
      * @param  integer $projectId
      * @throws AccessForbiddenException
      */
-    private function checkSourceProjectAccessAllowed($projectId)
+    private function checkSourceProjectAccessAllowed($projectId): void
     {
         if (! $this->projectPermissionModel->isUserAllowed($projectId, $this->userSession->getId())) {
             throw new AccessForbiddenException();
@@ -127,7 +122,7 @@ class ProjectCreationController extends BaseController
      * @access private
      * @throws AccessForbiddenException
      */
-    private function checkTeamProjectCreationAllowed()
+    private function checkTeamProjectCreationAllowed(): void
     {
         if (! $this->helper->user->hasAccess('ProjectCreationController', 'create')) {
             throw new AccessForbiddenException();
@@ -140,7 +135,7 @@ class ProjectCreationController extends BaseController
      * @access private
      * @throws AccessForbiddenException
      */
-    private function checkPrivateProjectCreationAllowed()
+    private function checkPrivateProjectCreationAllowed(): void
     {
         if ($this->configModel->get('disable_private_project', 0) == 1) {
             throw new AccessForbiddenException();
@@ -151,7 +146,6 @@ class ProjectCreationController extends BaseController
      * Create or duplicate a project
      *
      * @access private
-     * @param  array  $values
      * @return boolean|integer
      */
     private function createOrDuplicate(array $values)
@@ -167,18 +161,17 @@ class ProjectCreationController extends BaseController
      * Save a new project
      *
      * @access private
-     * @param  array  $values
      * @return boolean|integer
      */
     private function createNewProject(array $values)
     {
-        $project = array(
+        $project = [
             'name' => $values['name'],
             'is_private' => $values['is_private'],
             'identifier' => $values['identifier'],
             'per_swimlane_task_limits' => array_key_exists('per_swimlane_task_limits', $values) ? $values['per_swimlane_task_limits'] : 0,
             'task_limit' => $values['task_limit'],
-        );
+        ];
 
         return $this->projectModel->create($project, $this->userSession->getId(), true);
     }
@@ -187,12 +180,11 @@ class ProjectCreationController extends BaseController
      * Create from another project
      *
      * @access private
-     * @param  array  $values
      * @return boolean|integer
      */
     private function duplicateNewProject(array $values)
     {
-        $selection = array();
+        $selection = [];
 
         foreach ($this->projectDuplicationModel->getOptionalSelection() as $item) {
             if (isset($values[$item]) && $values[$item] == 1) {
@@ -206,7 +198,30 @@ class ProjectCreationController extends BaseController
             $this->userSession->getId(),
             $values['name'],
             $values['is_private'] == 1,
-            $values['identifier']
+            $values['identifier'],
+            $this->getTaskLimitOverrides($values)
         );
+    }
+
+    /**
+     * Task limit fields of the creation form that were filled in; empty ones keep the source project values
+     *
+     * @access private
+     * @param  array $values
+     * @return array
+     */
+    private function getTaskLimitOverrides(array $values)
+    {
+        $overrides = [];
+
+        if (isset($values['task_limit']) && $values['task_limit'] !== '') {
+            $overrides['task_limit'] = $values['task_limit'];
+        }
+
+        if (! empty($values['per_swimlane_task_limits'])) {
+            $overrides['per_swimlane_task_limits'] = 1;
+        }
+
+        return $overrides;
     }
 }

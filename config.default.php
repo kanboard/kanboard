@@ -260,6 +260,9 @@ define('SESSION_DURATION', 0);
 // Session handler: db or php
 define('SESSION_HANDLER', 'db');
 
+// SameSite attribute of the session and remember-me cookies: Lax, Strict or None (None requires HTTPS)
+define('SESSION_COOKIE_SAMESITE', 'Lax');
+
 // HTTP client proxy
 define('HTTP_PROXY_HOSTNAME', '');
 define('HTTP_PROXY_PORT', '3128');
@@ -269,6 +272,9 @@ define('HTTP_PROXY_EXCLUDE', 'localhost');
 
 // Set to false to allow self-signed certificates
 define('HTTP_VERIFY_SSL_CERTIFICATE', true);
+
+// HTTP client backend: 'curl' or 'socket' ('curl' falls back to 'socket' when the cURL extension is missing)
+define('HTTP_CLIENT_BACKEND', 'curl');
 
 // TOTP (2FA) issuer name
 define('TOTP_ISSUER', 'Kanboard');

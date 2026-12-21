@@ -10,23 +10,23 @@ use Kanboard\Model\TaskCreationModel;
 
 class SubtaskEventBuilderTest extends Base
 {
-    public function testWithMissingSubtask()
+    public function testWithMissingSubtask(): void
     {
         $subtaskEventBuilder = new SubtaskEventBuilder($this->container);
         $subtaskEventBuilder->withSubtaskId(42);
         $this->assertNull($subtaskEventBuilder->buildEvent());
     }
 
-    public function testBuildWithoutChanges()
+    public function testBuildWithoutChanges(): void
     {
         $subtaskModel = new SubtaskModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
         $projectModel = new ProjectModel($this->container);
         $subtaskEventBuilder = new SubtaskEventBuilder($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'test1')));
-        $this->assertEquals(1, $taskCreationModel->create(array('title' => 'test', 'project_id' => 1)));
-        $this->assertEquals(1, $subtaskModel->create(array('task_id' => 1, 'title' => 'test')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'test1']));
+        $this->assertEquals(1, $taskCreationModel->create(['title' => 'test', 'project_id' => 1]));
+        $this->assertEquals(1, $subtaskModel->create(['task_id' => 1, 'title' => 'test']));
 
         $event = $subtaskEventBuilder->withSubtaskId(1)->buildEvent();
 
@@ -36,20 +36,20 @@ class SubtaskEventBuilderTest extends Base
         $this->assertArrayNotHasKey('changes', $event);
     }
 
-    public function testBuildWithChanges()
+    public function testBuildWithChanges(): void
     {
         $subtaskModel = new SubtaskModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
         $projectModel = new ProjectModel($this->container);
         $subtaskEventBuilder = new SubtaskEventBuilder($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'test1')));
-        $this->assertEquals(1, $taskCreationModel->create(array('title' => 'test', 'project_id' => 1)));
-        $this->assertEquals(1, $subtaskModel->create(array('task_id' => 1, 'title' => 'test')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'test1']));
+        $this->assertEquals(1, $taskCreationModel->create(['title' => 'test', 'project_id' => 1]));
+        $this->assertEquals(1, $subtaskModel->create(['task_id' => 1, 'title' => 'test']));
 
         $event = $subtaskEventBuilder
             ->withSubtaskId(1)
-            ->withValues(array('title' => 'new title', 'user_id' => 1))
+            ->withValues(['title' => 'new title', 'user_id' => 1])
             ->buildEvent();
 
         $this->assertInstanceOf('Kanboard\Event\SubtaskEvent', $event);

@@ -10,13 +10,13 @@ class ProjectDailySummarySubscriber extends BaseSubscriber implements EventSubsc
 {
     public static function getSubscribedEvents()
     {
-        return array(
+        return [
             TaskModel::EVENT_CREATE_UPDATE => 'execute',
             TaskModel::EVENT_CLOSE         => 'execute',
             TaskModel::EVENT_OPEN          => 'execute',
             TaskModel::EVENT_MOVE_COLUMN   => 'execute',
             TaskModel::EVENT_MOVE_SWIMLANE => 'execute',
-        );
+        ];
     }
 
     public function execute(TaskEvent $event)

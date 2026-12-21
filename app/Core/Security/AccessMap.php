@@ -22,17 +22,15 @@ class AccessMap
      * Role hierarchy
      *
      * @access private
-     * @var array
      */
-    private $hierarchy = array();
+    private array $hierarchy = [];
 
     /**
      * Access map
      *
      * @access private
-     * @var array
      */
-    private $map = array();
+    private array $map = [];
 
     /**
      * Define the default role when nothing match
@@ -52,7 +50,6 @@ class AccessMap
      *
      * @access public
      * @param  string $role
-     * @param  array  $subroles
      * @return AccessMap
      */
     public function setRoleHierarchy($role, array $subroles)
@@ -61,7 +58,7 @@ class AccessMap
             if (isset($this->hierarchy[$subrole])) {
                 $this->hierarchy[$subrole][] = $role;
             } else {
-                $this->hierarchy[$subrole] = array($role);
+                $this->hierarchy[$subrole] = [$role];
             }
         }
 
@@ -77,7 +74,7 @@ class AccessMap
      */
     public function getRoleHierarchy($role)
     {
-        $roles = array($role);
+        $roles = [$role];
 
         if (isset($this->hierarchy[$role])) {
             $roles = array_merge($roles, $this->hierarchy[$role]);
@@ -90,12 +87,11 @@ class AccessMap
      * Get the highest role from a list
      *
      * @access public
-     * @param  array  $roles
      * @return string
      */
     public function getHighestRole(array $roles)
     {
-        $rank = array();
+        $rank = [];
 
         foreach ($roles as $role) {
             $rank[$role] = count($this->getRoleHierarchy($role));
@@ -135,16 +131,14 @@ class AccessMap
      * @param  string $controller
      * @param  string $method
      * @param  string $role
-     * @return AccessMap
+     * @return static
      */
-    private function addRule($controller, $method, $role)
+    private function addRule($controller, $method, $role): static
     {
         $controller = strtolower($controller);
         $method = strtolower($method);
 
-        if (! isset($this->map[$controller])) {
-            $this->map[$controller] = array();
-        }
+        $this->map[$controller] ??= [];
 
         $this->map[$controller][$method] = $role;
 
@@ -164,7 +158,7 @@ class AccessMap
         $controller = strtolower($controller);
         $method = strtolower($method);
 
-        foreach (array($method, '*') as $key) {
+        foreach ([$method, '*'] as $key) {
             if (isset($this->map[$controller][$key])) {
                 return $this->getRoleHierarchy($this->map[$controller][$key]);
             }

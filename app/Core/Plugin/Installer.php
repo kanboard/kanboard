@@ -133,7 +133,6 @@ class Installer extends \Kanboard\Core\Base
      * Remove archive file
      *
      * @access protected
-     * @param ZipArchive $zip
      */
     protected function cleanupArchive(ZipArchive $zip)
     {

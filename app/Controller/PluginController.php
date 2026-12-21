@@ -22,12 +22,12 @@ class PluginController extends BaseController
      */
     public function show()
     {
-        $this->response->html($this->helper->layout->plugin('plugin/show', array(
+        $this->response->html($this->helper->layout->plugin('plugin/show', [
             'plugins' => $this->pluginLoader->getPlugins(),
             'incompatible_plugins' => $this->pluginLoader->getIncompatiblePlugins(),
             'title' => t('Installed Plugins'),
             'is_configured' => Installer::isConfigured(),
-        )));
+        ]));
     }
 
     /**
@@ -47,12 +47,12 @@ class PluginController extends BaseController
             $availablePlugins = Directory::getInstance($this->container)->getAvailablePlugins();
         }
 
-        $this->response->html($this->helper->layout->plugin('plugin/directory', array(
+        $this->response->html($this->helper->layout->plugin('plugin/directory', [
             'installed_plugins' => $installedPlugins,
             'available_plugins' => $availablePlugins,
             'title' => t('Plugin Directory'),
             'is_configured' => $isConfigured,
-        )));
+        ]));
     }
 
     /**
@@ -70,6 +70,7 @@ class PluginController extends BaseController
         $pluginArchiveUrl = urldecode($this->request->getStringParam('archive_url'));
 
         try {
+            $this->checkArchiveUrl($pluginArchiveUrl);
             $installer = new Installer($this->container);
             $installer->install($pluginArchiveUrl);
             $this->flash->success(t('Plugin installed successfully.'));
@@ -95,6 +96,7 @@ class PluginController extends BaseController
         $pluginArchiveUrl = urldecode($this->request->getStringParam('archive_url'));
 
         try {
+            $this->checkArchiveUrl($pluginArchiveUrl);
             $installer = new Installer($this->container);
             $installer->update($pluginArchiveUrl);
             $this->flash->success(t('Plugin updated successfully.'));
@@ -120,10 +122,10 @@ class PluginController extends BaseController
             $this->pluginLoader->getIncompatiblePlugins()
         );
 
-        $this->response->html($this->template->render('plugin/remove', array(
+        $this->response->html($this->template->render('plugin/remove', [
             'plugin_id' => $pluginId,
             'plugin' => $plugins[$pluginId],
-        )));
+        ]));
     }
 
     /**
@@ -149,5 +151,18 @@ class PluginController extends BaseController
         }
 
         $this->response->redirect($this->helper->url->to('PluginController', 'show'));
+    }
+
+    /**
+     * Ensure the archive URL is listed in the plugin directory
+     *
+     * @param  string $archiveUrl
+     * @throws PluginInstallerException
+     */
+    private function checkArchiveUrl(string $archiveUrl): void
+    {
+        if (! Directory::getInstance($this->container)->isAvailableArchiveUrl($archiveUrl)) {
+            throw new PluginInstallerException(t('This URL is invalid'));
+        }
     }
 }

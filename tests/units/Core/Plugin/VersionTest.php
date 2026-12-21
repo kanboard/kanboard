@@ -7,7 +7,7 @@ use Kanboard\Core\Plugin\Version;
 
 class VersionTest extends Base
 {
-    public function testIsCompatible()
+    public function testIsCompatible(): void
     {
         $this->assertFalse(Version::isCompatible('1.0.29', '1.0.28'));
         $this->assertTrue(Version::isCompatible('1.0.28', '1.0.28'));

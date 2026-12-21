@@ -46,7 +46,7 @@ class TaskListSubtaskAssigneeFormatter extends TaskListFormatter
         array_merge_relation($tasks, $subtasks, 'subtasks', 'id');
 
         if ($this->withoutEmptyTasks) {
-            $tasks = array_filter($tasks, function (array $task) {
+            $tasks = array_filter($tasks, function (array $task): bool {
                 return count($task['subtasks']) > 0;
             });
         }

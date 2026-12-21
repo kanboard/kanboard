@@ -19,7 +19,6 @@ class TaskAutoCompleteFormatter extends BaseFormatter implements FormatterInterf
     /**
      * Limit number of results
      *
-     * @param  $limit
      * @return $this
      */
     public function withLimit($limit)

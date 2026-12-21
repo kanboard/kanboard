@@ -150,9 +150,9 @@ class FileStorage implements ObjectStorageInterface
         return $result;
     }
 
-    private function createFolder(string $key)
+    private function createFolder(string $key): void
     {
-        $folder = strpos($key, DIRECTORY_SEPARATOR) !== false ? $this->baseDir.DIRECTORY_SEPARATOR.dirname($key) : $this->baseDir;
+        $folder = str_contains($key, DIRECTORY_SEPARATOR) ? $this->baseDir.DIRECTORY_SEPARATOR.dirname($key) : $this->baseDir;
 
         if (! is_dir($folder) && ! mkdir($folder, 0o755, true)) {
             throw new ObjectStorageException('Unable to create folder: '.$folder);
@@ -188,9 +188,9 @@ class FileStorage implements ObjectStorageInterface
         return $sanitizedKey;
     }
 
-    private function validateBasePath(string $filePath)
+    private function validateBasePath(string $filePath): void
     {
-        if (strpos($filePath, $this->baseDir) !== 0) {
+        if (!str_starts_with($filePath, rtrim($this->baseDir, DIRECTORY_SEPARATOR).DIRECTORY_SEPARATOR)) {
             throw new ObjectStorageException('File '.$filePath.' is not in base directory: '.$this->baseDir);
         }
     }

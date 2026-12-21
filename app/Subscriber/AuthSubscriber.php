@@ -25,18 +25,17 @@ class AuthSubscriber extends BaseSubscriber implements EventSubscriberInterface
      */
     public static function getSubscribedEvents()
     {
-        return array(
+        return [
             AuthenticationManager::EVENT_SUCCESS => 'afterLogin',
             AuthenticationManager::EVENT_FAILURE => 'onLoginFailure',
             SessionManager::EVENT_DESTROY => 'afterLogout',
-        );
+        ];
     }
 
     /**
      * After Login callback
      *
      * @access public
-     * @param  AuthSuccessEvent $event
      */
     public function afterLogin(AuthSuccessEvent $event)
     {
@@ -44,8 +43,13 @@ class AuthSubscriber extends BaseSubscriber implements EventSubscriberInterface
 
         $userAgent = $this->request->getUserAgent();
         $ipAddress = $this->request->getIpAddress();
+        $isRememberMe = $event->getAuthType() === 'RememberMe';
 
-        $this->userLockingModel->resetFailedLogin($this->userSession->getUsername());
+        // With two factor authentication, the counter is reset only when the code is validated
+        if ($isRememberMe || ! $this->userSession->hasPostAuthentication()) {
+            $this->userLockingModel->resetFailedLogin($this->userSession->getUsername());
+        }
+
         $this->captchaModel->resetFailedLogin($ipAddress);
 
         $this->lastLoginModel->create(
@@ -55,7 +59,7 @@ class AuthSubscriber extends BaseSubscriber implements EventSubscriberInterface
             $userAgent
         );
 
-        if ($event->getAuthType() === 'RememberMe') {
+        if ($isRememberMe) {
             $this->userSession->setPostAuthenticationAsValidated();
         }
 
@@ -90,7 +94,6 @@ class AuthSubscriber extends BaseSubscriber implements EventSubscriberInterface
      * Increment failed login counter
      *
      * @access public
-     * @param AuthFailureEvent $event
      */
     public function onLoginFailure(AuthFailureEvent $event)
     {

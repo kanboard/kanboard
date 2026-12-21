@@ -7,9 +7,9 @@ use Symfony\Contracts\EventDispatcher\Event as BaseEvent;
 
 class GenericEvent extends BaseEvent implements ArrayAccess
 {
-    protected $container = array();
+    protected $container = [];
 
-    public function __construct(array $values = array())
+    public function __construct(array $values = [])
     {
         $this->container = $values;
     }
@@ -20,20 +20,12 @@ class GenericEvent extends BaseEvent implements ArrayAccess
             return $this->container['task']['id'];
         }
 
-        if (isset($this->container['task_id'])) {
-            return $this->container['task_id'];
-        }
-
-        return null;
+        return $this->container['task_id'] ?? null;
     }
 
     public function getProjectId()
     {
-        if (isset($this->container['task']['project_id'])) {
-            return $this->container['task']['project_id'];
-        }
-
-        return null;
+        return $this->container['task']['project_id'] ?? null;
     }
 
     public function getAll()
@@ -66,6 +58,6 @@ class GenericEvent extends BaseEvent implements ArrayAccess
     #[\ReturnTypeWillChange]
     public function offsetGet($offset)
     {
-        return isset($this->container[$offset]) ? $this->container[$offset] : null;
+        return $this->container[$offset] ?? null;
     }
 }

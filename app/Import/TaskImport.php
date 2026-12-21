@@ -6,6 +6,7 @@ use Kanboard\Core\Base;
 use Kanboard\Core\Csv;
 use Kanboard\Core\ExternalLink\ExternalLinkManager;
 use Kanboard\Core\ExternalLink\ExternalLinkProviderNotFound;
+use Kanboard\Model\TaskModel;
 use SimpleValidator\Validator;
 use SimpleValidator\Validators;
 
@@ -33,7 +34,7 @@ class TaskImport extends Base
 
     public function getColumnMapping()
     {
-        return array(
+        return [
             'reference'         => e('Reference'),
             'title'             => e('Title'),
             'description'       => e('Description'),
@@ -52,7 +53,7 @@ class TaskImport extends Base
             'is_active'         => e('Status'),
             'tags'              => e('Tags'),
             'external_link'     => e('External Link'),
-        );
+        ];
     }
 
     public function importTask(array $row, $lineNumber)
@@ -83,23 +84,23 @@ class TaskImport extends Base
 
     public function prepareTask(array $row)
     {
-        $values = array();
+        $values = [];
         $values['project_id'] = $this->projectId;
         $values['reference'] = $row['reference'];
         $values['title'] = $row['title'];
         $values['description'] = $row['description'];
-        $values['is_active'] = Csv::getBooleanValue($row['is_active']) == 1 ? 0 : 1;
+        $values['is_active'] = $this->isClosedStatus($row['is_active']) ? TaskModel::STATUS_CLOSED : TaskModel::STATUS_OPEN;
         $values['score'] = (int) $row['score'];
         $values['priority'] = (int) $row['priority'];
         $values['time_estimated'] = (float) $row['time_estimated'];
         $values['time_spent'] = (float) $row['time_spent'];
 
         if (! empty($row['assignee'])) {
-            $values['owner_id'] = $this->userModel->getIdByUsername($row['assignee']);
+            $values['owner_id'] = $this->getAssignableUserId($row['assignee']);
         }
 
         if (! empty($row['creator'])) {
-            $values['creator_id'] = $this->userModel->getIdByUsername($row['creator']);
+            $values['creator_id'] = $this->getAssignableUserId($row['creator']);
         }
 
         if (! empty($row['color'])) {
@@ -128,21 +129,54 @@ class TaskImport extends Base
 
         $this->helper->model->removeEmptyFields(
             $values,
-            array('owner_id', 'creator_id', 'color_id', 'column_id', 'category_id', 'swimlane_id', 'date_due', 'date_started', 'priority')
+            ['owner_id', 'creator_id', 'color_id', 'column_id', 'category_id', 'swimlane_id', 'date_due', 'date_started', 'priority']
         );
 
         return $values;
     }
 
+    private function isClosedStatus($status): bool
+    {
+        $label = mb_strtolower(trim((string) $status));
+
+        // Match exported labels first, since some translations of Open start with "t".
+        if ($label === 'open' || $label === mb_strtolower(e('Open'))) {
+            return false;
+        }
+
+        if ($label === 'closed' || $label === mb_strtolower(e('Closed'))) {
+            return true;
+        }
+
+        return Csv::getBooleanValue($status) == 1;
+    }
+
+    /**
+     * Get the user id from a username, only if the user can be assigned to tasks of the project
+     *
+     * @param  string $username
+     * @return integer
+     */
+    protected function getAssignableUserId($username)
+    {
+        $userId = (int) $this->userModel->getIdByUsername($username);
+
+        if ($userId > 0 && $this->projectPermissionModel->isAssignable($this->projectId, $userId)) {
+            return $userId;
+        }
+
+        return 0;
+    }
+
     protected function validateCreation(array $values)
     {
-        $v = new Validator($values, array(
+        $v = new Validator($values, [
             new Validators\Integer('project_id', t('This value must be an integer')),
             new Validators\Required('project_id', t('The project is required')),
             new Validators\Required('title', t('The title is required')),
             new Validators\MaxLength('title', t('The maximum length is %d characters', 65535), 65535),
             new Validators\MaxLength('reference', t('The maximum length is %d characters', 255), 255),
-        ));
+        ]);
 
         return $v->execute();
     }
@@ -157,13 +191,13 @@ class TaskImport extends Base
 
             $link = $provider->getLink();
             $dependencies = $provider->getDependencies();
-            $values = array(
+            $values = [
                 'task_id' => $taskId,
                 'title' => $link->getTitle() ?: $link->getUrl(),
                 'url' => $link->getUrl(),
                 'link_type' => $provider->getType(),
                 'dependency' => key($dependencies),
-            );
+            ];
 
             list($valid, $errors) = $this->externalLinkValidator->validateCreation($values);
 

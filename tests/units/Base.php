@@ -2,6 +2,17 @@
 
 namespace KanboardTests\units;
 
+if (defined('DB_DRIVER') && DB_DRIVER === 'sqlite' && ! defined('DB_FILENAME')) {
+    $filename = tempnam(sys_get_temp_dir(), 'kanboard-');
+    if ($filename === false) {
+        throw new \RuntimeException('Cannot create temporary SQLite database');
+    }
+    define('DB_FILENAME', $filename);
+    define('DB_WAL_MODE', false); // Keep the entire fixture in one file.
+    define('SQLITE_TEST_FIXTURE', true);
+    register_shutdown_function('unlink', $filename);
+}
+
 require __DIR__.'/../../app/constants.php';
 
 use Composer\Autoload\ClassLoader;
@@ -23,9 +34,6 @@ use PDO;
 use PHPUnit\Framework\TestCase;
 use Pimple\Container;
 use Symfony\Component\Console\Application;
-use Symfony\Component\EventDispatcher\EventDispatcher;
-use Symfony\Component\EventDispatcher\Debug\TraceableEventDispatcher;
-use Symfony\Component\Stopwatch\Stopwatch;
 use Kanboard\Core\Session\FlashMessage;
 use Kanboard\ServiceProvider\ActionProvider;
 
@@ -34,16 +42,16 @@ abstract class Base extends TestCase
     protected $container;
 
     /**
-     * @var EventDispatcher
+     * @var RecordingEventDispatcher
      */
     protected $dispatcher;
 
     protected function setUp(): void
     {
         date_default_timezone_set('UTC');
-        $_SESSION = array();
+        $_SESSION = [];
         $testName = method_exists($this, 'name') ? $this->name() : $this->getName();
-        $test = get_class($this)."::".$testName;
+        $test = static::class."::".$testName;
 
         if (DB_DRIVER === 'mysql') {
             $pdo = new PDO('mysql:host='.DB_HOSTNAME, DB_USERNAME, DB_PASSWORD);
@@ -86,7 +94,20 @@ abstract class Base extends TestCase
         $this->container->register(new CacheProvider());
         $this->container->register(new HelperProvider());
         $this->container->register(new AuthenticationProvider());
+        // Replay the pristine database, not the migrations, for subsequent tests.
+        static $sqliteFixture = null;
+        if ($sqliteFixture !== null && file_put_contents(DB_FILENAME, $sqliteFixture) !== strlen($sqliteFixture)) {
+            throw new \RuntimeException('Cannot restore SQLite fixture');
+        }
         $this->container->register(new DatabaseProvider());
+        if (defined('SQLITE_TEST_FIXTURE')) {
+            // Like :memory:, this disposable database needs no durable commits.
+            $this->container['db']->getConnection()->exec('PRAGMA synchronous=OFF');
+            $sqliteFixture ??= file_get_contents(DB_FILENAME);
+            if ($sqliteFixture === false) {
+                throw new \RuntimeException('Cannot read SQLite fixture');
+            }
+        }
         $this->container->register(new ClassProvider());
         $this->container->register(new NotificationProvider());
         $this->container->register(new RouteProvider());
@@ -98,10 +119,7 @@ abstract class Base extends TestCase
         $this->container->register(new LoggingProvider());
         $this->container->register(new ExternalTaskProvider());
 
-        $this->container['dispatcher'] = new TraceableEventDispatcher(
-            new EventDispatcher,
-            new Stopwatch
-        );
+        $this->container['dispatcher'] = new RecordingEventDispatcher();
 
         $this->dispatcher = $this->container['dispatcher'];
 
@@ -115,7 +133,7 @@ abstract class Base extends TestCase
         $this->container['emailClient'] = $this->createStub('\Kanboard\Core\Mail\Client');
         $this->container['emailClient']
             ->method('getAvailableTransports')
-            ->willReturn(array('mail' => 'mail', 'smtp' => 'smtp'));
+            ->willReturn(['mail' => 'mail', 'smtp' => 'smtp']);
 
         $this->container['userNotificationTypeModel'] = new \Kanboard\Model\UserNotificationTypeModel($this->container);
 
@@ -123,7 +141,7 @@ abstract class Base extends TestCase
 
         $this->container->register(new ActionProvider);
 
-        $this->container['flash'] = function ($c) {
+        $this->container['flash'] = function ($c): FlashMessage {
             return new FlashMessage($c);
         };
 
@@ -137,7 +155,7 @@ abstract class Base extends TestCase
     protected function tearDown(): void
     {
         $testName = method_exists($this, 'name') ? $this->name() : $this->getName();
-        $test = get_class($this)."::".$testName;
+        $test = static::class."::".$testName;
         foreach ($this->container['db']->getLogMessages() as $msg) {
             $this->container['logger']->debug('SQL: '.$msg);
         }

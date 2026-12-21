@@ -21,9 +21,8 @@ class TaskSubtaskAssigneeFilter extends BaseFilter implements FilterInterface
      * Database object
      *
      * @access private
-     * @var Database
      */
-    private $db;
+    private ?Database $db = null;
 
     /**
      * Current user id
@@ -50,7 +49,6 @@ class TaskSubtaskAssigneeFilter extends BaseFilter implements FilterInterface
      * Set database object
      *
      * @access public
-     * @param  Database $db
      * @return TaskSubtaskAssigneeFilter
      */
     public function setDatabase(Database $db)
@@ -67,7 +65,7 @@ class TaskSubtaskAssigneeFilter extends BaseFilter implements FilterInterface
      */
     public function getAttributes()
     {
-        return array('subtask:assignee');
+        return ['subtask:assignee'];
     }
 
     /**
@@ -102,7 +100,6 @@ class TaskSubtaskAssigneeFilter extends BaseFilter implements FilterInterface
      * Apply subquery filter
      *
      * @access protected
-     * @param  Table $subquery
      * @return Table
      */
     protected function applySubQueryFilter(Table $subquery)

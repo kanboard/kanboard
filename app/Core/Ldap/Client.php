@@ -25,9 +25,8 @@ class Client
      * Logger instance
      *
      * @access private
-     * @var LoggerInterface
      */
-    private $logger;
+    private ?LoggerInterface $logger = null;
 
     /**
      * Establish LDAP connection
@@ -187,7 +186,6 @@ class Client
      * Set logger
      *
      * @access public
-     * @param  LoggerInterface $logger
      * @return Client
      */
     public function setLogger(LoggerInterface $logger)

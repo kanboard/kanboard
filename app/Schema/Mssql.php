@@ -8,19 +8,24 @@ use PDO;
 use Kanboard\Core\Security\Token;
 use Kanboard\Core\Security\Role;
 
-const VERSION = 3;
+const VERSION = 4;
 
-function version_3(PDO $pdo)
+function version_4(PDO $pdo): void
+{
+    $pdo->exec('ALTER TABLE dbo.invites ADD date_expiration bigint DEFAULT 0 NOT NULL');
+}
+
+function version_3(PDO $pdo): void
 {
     $pdo->exec("ALTER TABLE dbo.comments ADD visibility nvarchar(25) DEFAULT N'".Role::APP_USER."' NOT NULL");
 }
 
-function version_2(PDO $pdo)
+function version_2(PDO $pdo): void
 {
     $pdo->exec("ALTER TABLE dbo.users ADD theme nvarchar(50) DEFAULT N'light' NOT NULL");
 }
 
-function version_1(PDO $pdo)
+function version_1(PDO $pdo): void
 {
     // create tables
     $pdo->exec("
@@ -661,15 +666,15 @@ function version_1(PDO $pdo)
 
     // insert starting data
     $aui = $pdo->prepare("INSERT INTO dbo.users (username, password, role) VALUES (?, ?, ?);");
-    $aui->execute(array('admin', \password_hash('admin', PASSWORD_BCRYPT), Role::APP_ADMIN));
+    $aui->execute(['admin', \password_hash('admin', PASSWORD_BCRYPT), Role::APP_ADMIN]);
 
     $rq = $pdo->prepare('INSERT INTO dbo.settings ([option],value) VALUES (?, ?);');
-    $rq->execute(array('api_token', Token::getToken()));
-    $rq->execute(array('application_url', defined('KANBOARD_URL') ? KANBOARD_URL : ''));
-    $rq->execute(array('board_highlight_period', defined('RECENT_TASK_PERIOD') ? RECENT_TASK_PERIOD : 48*60*60));
-    $rq->execute(array('board_private_refresh_interval', defined('BOARD_CHECK_INTERVAL') ? BOARD_CHECK_INTERVAL : 10));
-    $rq->execute(array('board_public_refresh_interval', defined('BOARD_PUBLIC_CHECK_INTERVAL') ? BOARD_PUBLIC_CHECK_INTERVAL : 60));
-    $rq->execute(array('webhook_token', Token::getToken()));
+    $rq->execute(['api_token', Token::getToken()]);
+    $rq->execute(['application_url', defined('KANBOARD_URL') ? KANBOARD_URL : '']);
+    $rq->execute(['board_highlight_period', defined('RECENT_TASK_PERIOD') ? RECENT_TASK_PERIOD : 48*60*60]);
+    $rq->execute(['board_private_refresh_interval', defined('BOARD_CHECK_INTERVAL') ? BOARD_CHECK_INTERVAL : 10]);
+    $rq->execute(['board_public_refresh_interval', defined('BOARD_PUBLIC_CHECK_INTERVAL') ? BOARD_PUBLIC_CHECK_INTERVAL : 60]);
+    $rq->execute(['webhook_token', Token::getToken()]);
 
     $pdo->exec("
         INSERT INTO dbo.settings ([option], value) VALUES

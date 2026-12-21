@@ -16,16 +16,16 @@ class ProjectFileTest extends Base
         $this->container['objectStorage'] = $this
             ->getMockBuilder('\Kanboard\Core\ObjectStorage\FileStorage')
             ->setConstructorArgs([sys_get_temp_dir()])
-            ->onlyMethods(array('put', 'moveFile', 'remove', 'moveUploadedFile'))
+            ->onlyMethods(['put', 'moveFile', 'remove', 'moveUploadedFile'])
             ->getMock();
     }
 
-    public function testCreation()
+    public function testCreation(): void
     {
         $projectModel = new ProjectModel($this->container);
         $fileModel = new ProjectFileModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'test')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'test']));
         $this->assertEquals(1, $fileModel->create(1, 'test', '/tmp/foo', 10));
 
         $file = $fileModel->getById(1);
@@ -45,12 +45,12 @@ class ProjectFileTest extends Base
         $this->assertEquals(1, $file['is_image']);
     }
 
-    public function testCreationWithFileNameTooLong()
+    public function testCreationWithFileNameTooLong(): void
     {
         $projectModel = new ProjectModel($this->container);
         $fileModel = new ProjectFileModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'test')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'test']));
 
         $this->assertNotFalse($fileModel->create(1, 'test', '/tmp/foo', 10));
         $this->assertNotFalse($fileModel->create(1, str_repeat('a', 1000), '/tmp/foo', 10));
@@ -63,14 +63,14 @@ class ProjectFileTest extends Base
         $this->assertEquals('test', $files[1]['name']);
     }
 
-    public function testCreationWithSessionOpen()
+    public function testCreationWithSessionOpen(): void
     {
-        $_SESSION['user'] = array('id' => 1);
+        $_SESSION['user'] = ['id' => 1];
 
         $projectModel = new ProjectModel($this->container);
         $fileModel = new ProjectFileModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'test')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'test']));
         $this->assertEquals(1, $fileModel->create(1, 'test', '/tmp/foo', 10));
 
         $file = $fileModel->getById(1);
@@ -78,12 +78,12 @@ class ProjectFileTest extends Base
         $this->assertEquals(1, $file['user_id']);
     }
 
-    public function testGetAll()
+    public function testGetAll(): void
     {
         $projectModel = new ProjectModel($this->container);
         $fileModel = new ProjectFileModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'test')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'test']));
 
         $this->assertEquals(1, $fileModel->create(1, 'B.pdf', '/tmp/foo', 10));
         $this->assertEquals(2, $fileModel->create(1, 'A.png', '/tmp/foo', 10));
@@ -111,13 +111,13 @@ class ProjectFileTest extends Base
         $this->assertEquals('D.doc', $fileModeliles[1]['name']);
     }
 
-    public function testGetThumbnailPath()
+    public function testGetThumbnailPath(): void
     {
         $fileModel = new ProjectFileModel($this->container);
         $this->assertEquals('thumbnails'.DIRECTORY_SEPARATOR.'test', $fileModel->getThumbnailPath('test'));
     }
 
-    public function testGeneratePath()
+    public function testGeneratePath(): void
     {
         $fileModel = new ProjectFileModel($this->container);
 
@@ -125,36 +125,36 @@ class ProjectFileTest extends Base
         $this->assertNotEquals($fileModel->generatePath(34, 'test1.png'), $fileModel->generatePath(34, 'test2.png'));
     }
 
-    public function testUploadFiles()
+    public function testUploadFiles(): void
     {
         $fileModel = $this
             ->getMockBuilder('\Kanboard\Model\ProjectFileModel')
-            ->setConstructorArgs(array($this->container))
-            ->onlyMethods(array('generateThumbnailFromFile'))
+            ->setConstructorArgs([$this->container])
+            ->onlyMethods(['generateThumbnailFromFile'])
             ->getMock();
 
         $projectModel = new ProjectModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'test')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'test']));
 
-        $files = array(
-            'name' => array(
+        $files = [
+            'name' => [
                 'file1.png',
                 'file2.doc',
-            ),
-            'tmp_name' => array(
+            ],
+            'tmp_name' => [
                 '/tmp/phpYzdqkD',
                 '/tmp/phpeEwEWG',
-            ),
-            'error' => array(
+            ],
+            'error' => [
                 UPLOAD_ERR_OK,
                 UPLOAD_ERR_OK,
-            ),
-            'size' => array(
+            ],
+            'size' => [
                 123,
                 456,
-            ),
-        );
+            ],
+        ];
 
         $fileModel
             ->expects($this->once())
@@ -163,7 +163,7 @@ class ProjectFileTest extends Base
         $this->container['objectStorage']
             ->expects($this->exactly(2))
             ->method('moveUploadedFile')
-            ->willReturnCallback(function ($path) {
+            ->willReturnCallback(function ($path): void {
                 static $calls = 0;
                 $calls++;
                 $expected = $calls === 1 ? '/tmp/phpYzdqkD' : '/tmp/phpeEwEWG';
@@ -192,57 +192,57 @@ class ProjectFileTest extends Base
         $this->assertEqualsWithDelta(time(), $files[1]['date'], 2, '');
     }
 
-    public function testUploadFilesWithEmptyFiles()
+    public function testUploadFilesWithEmptyFiles(): void
     {
         $fileModel = new ProjectFileModel($this->container);
-        $this->assertFalse($fileModel->uploadFiles(1, array()));
+        $this->assertFalse($fileModel->uploadFiles(1, []));
     }
 
-    public function testUploadFilesWithUploadError()
+    public function testUploadFilesWithUploadError(): void
     {
-        $files = array(
-            'name' => array(
+        $files = [
+            'name' => [
                 'file1.png',
                 'file2.doc',
-            ),
-            'tmp_name' => array(
+            ],
+            'tmp_name' => [
                 '',
                 '/tmp/phpeEwEWG',
-            ),
-            'error' => array(
+            ],
+            'error' => [
                 UPLOAD_ERR_CANT_WRITE,
                 UPLOAD_ERR_OK,
-            ),
-            'size' => array(
+            ],
+            'size' => [
                 123,
                 456,
-            ),
-        );
+            ],
+        ];
 
         $fileModel = new ProjectFileModel($this->container);
         $this->assertFalse($fileModel->uploadFiles(1, $files));
     }
 
-    public function testUploadFilesWithObjectStorageError()
+    public function testUploadFilesWithObjectStorageError(): void
     {
-        $files = array(
-            'name' => array(
+        $files = [
+            'name' => [
                 'file1.csv',
                 'file2.doc',
-            ),
-            'tmp_name' => array(
+            ],
+            'tmp_name' => [
                 '/tmp/phpYzdqkD',
                 '/tmp/phpeEwEWG',
-            ),
-            'error' => array(
+            ],
+            'error' => [
                 UPLOAD_ERR_OK,
                 UPLOAD_ERR_OK,
-            ),
-            'size' => array(
+            ],
+            'size' => [
                 123,
                 456,
-            ),
-        );
+            ],
+        ];
 
         $this->container['objectStorage']
             ->expects($this->once())
@@ -254,18 +254,18 @@ class ProjectFileTest extends Base
         $this->assertFalse($fileModel->uploadFiles(1, $files));
     }
 
-    public function testUploadFileContent()
+    public function testUploadFileContent(): void
     {
         $fileModel = $this
             ->getMockBuilder('\Kanboard\Model\ProjectFileModel')
-            ->setConstructorArgs(array($this->container))
-            ->onlyMethods(array('generateThumbnailFromFile'))
+            ->setConstructorArgs([$this->container])
+            ->onlyMethods(['generateThumbnailFromFile'])
             ->getMock();
 
         $projectModel = new ProjectModel($this->container);
         $data = 'test';
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'test')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'test']));
 
         $this->container['objectStorage']
             ->expects($this->once())
@@ -286,18 +286,18 @@ class ProjectFileTest extends Base
         $this->assertEqualsWithDelta(time(), $files[0]['date'], 2, '');
     }
 
-    public function testUploadImageContent()
+    public function testUploadImageContent(): void
     {
         $fileModel = $this
             ->getMockBuilder('\Kanboard\Model\ProjectFileModel')
-            ->setConstructorArgs(array($this->container))
-            ->onlyMethods(array('generateThumbnailFromData'))
+            ->setConstructorArgs([$this->container])
+            ->onlyMethods(['generateThumbnailFromData'])
             ->getMock();
 
         $projectModel = new ProjectModel($this->container);
         $data = 'test';
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'test')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'test']));
 
         $fileModel
             ->expects($this->once())

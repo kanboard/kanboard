@@ -22,10 +22,10 @@ class SubtaskValidator extends BaseValidator
      */
     public function validateCreation(array $values)
     {
-        $rules = array(
+        $rules = [
             new Validators\Required('task_id', t('The task id is required')),
             new Validators\Required('title', t('The title is required')),
-        );
+        ];
 
         return $this->executeRules($values, array_merge($rules, $this->commonValidationRules()));
     }
@@ -39,11 +39,11 @@ class SubtaskValidator extends BaseValidator
      */
     public function validateModification(array $values)
     {
-        $rules = array(
+        $rules = [
             new Validators\Required('id', t('The subtask id is required')),
             new Validators\Required('task_id', t('The task id is required')),
             new Validators\Required('title', t('The title is required')),
-        );
+        ];
 
         return $this->executeRules($values, array_merge($rules, $this->commonValidationRules()));
     }
@@ -57,10 +57,10 @@ class SubtaskValidator extends BaseValidator
      */
     public function validateApiModification(array $values)
     {
-        $rules = array(
+        $rules = [
             new Validators\Required('id', t('The subtask id is required')),
             new Validators\Required('task_id', t('The task id is required')),
-        );
+        ];
 
         return $this->executeRules($values, array_merge($rules, $this->commonValidationRules()));
     }
@@ -71,9 +71,9 @@ class SubtaskValidator extends BaseValidator
      * @access private
      * @return array
      */
-    private function commonValidationRules()
+    private function commonValidationRules(): array
     {
-        return array(
+        return [
             new Validators\Integer('id', t('The subtask id must be an integer')),
             new Validators\Integer('task_id', t('The task id must be an integer')),
             new Validators\MaxLength('title', t('The maximum length is %d characters', 65535), 65535),
@@ -81,7 +81,7 @@ class SubtaskValidator extends BaseValidator
             new Validators\Integer('status', t('The status must be an integer')),
             new Validators\Numeric('time_estimated', t('The time must be a numeric value')),
             new Validators\Numeric('time_spent', t('The time must be a numeric value')),
-        );
+        ];
     }
 
     /**
@@ -92,7 +92,7 @@ class SubtaskValidator extends BaseValidator
      * @param  array   $rules            List of validation rules
      * @return array   $valid, $errors   [0] = Success or not, [1] = List of errors
      */
-    private function executeRules(array $values, array $rules)
+    private function executeRules(array $values, array $rules): array
     {
         $v = new Validator($values, $rules);
         $result = $v->execute();
@@ -103,7 +103,7 @@ class SubtaskValidator extends BaseValidator
             $result = false;
         }
 
-        return array($result, $v->getErrors());
+        return [$result, $v->getErrors()];
     }
 
     /**
@@ -118,9 +118,8 @@ class SubtaskValidator extends BaseValidator
      *
      * @access private
      * @param  array $values Form values
-     * @return boolean
      */
-    private function isValidAssignee(array $values)
+    private function isValidAssignee(array $values): bool
     {
         if (empty($values['user_id'])) {
             return true;

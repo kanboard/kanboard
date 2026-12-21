@@ -9,130 +9,130 @@ use Kanboard\User\LdapUserProvider;
 
 class UserPropertyTest extends Base
 {
-    public function testGetProperties()
+    public function testGetProperties(): void
     {
-        $user = new LdapUserProvider('ldapId', 'bob', 'Bob', '', Role::APP_USER, array());
+        $user = new LdapUserProvider('ldapId', 'bob', 'Bob', '', Role::APP_USER, []);
 
-        $expected = array(
+        $expected = [
             'username' => 'bob',
             'name' => 'Bob',
             'role' => Role::APP_USER,
             'is_ldap_user' => 1,
-        );
+        ];
 
         $this->assertEquals($expected, UserProperty::getProperties($user));
 
-        $user = new LdapUserProvider('ldapId', 'bob', '', '', '', array());
+        $user = new LdapUserProvider('ldapId', 'bob', '', '', '', []);
 
-        $expected = array(
+        $expected = [
             'username' => 'bob',
             'is_ldap_user' => 1,
-        );
+        ];
 
         $this->assertEquals($expected, UserProperty::getProperties($user));
     }
 
-    public function testFilterPropertiesDoNotOverrideExistingValue()
+    public function testFilterPropertiesDoNotOverrideExistingValue(): void
     {
-        $profile = array(
+        $profile = [
             'id' => 123,
             'username' => 'bob',
             'name' => null,
             'email' => '',
             'other_column' => 'myvalue',
             'role' => Role::APP_ADMIN,
-        );
+        ];
 
-        $properties = array(
+        $properties = [
             'external_id' => '456',
             'username' => 'bobby',
             'name' => 'Bobby',
             'email' => 'admin@localhost',
             'role' => '',
-        );
+        ];
 
-        $expected = array(
+        $expected = [
             'name' => 'Bobby',
             'email' => 'admin@localhost',
-        );
+        ];
 
         $this->assertEquals($expected, UserProperty::filterProperties($profile, $properties));
 
-        $profile = array(
+        $profile = [
             'id' => 123,
             'username' => 'bob',
             'name' => null,
             'email' => '',
             'other_column' => 'myvalue',
             'role' => Role::APP_ADMIN,
-        );
+        ];
 
-        $properties = array(
+        $properties = [
             'external_id' => '456',
             'username' => 'bobby',
             'name' => 'Bobby',
             'email' => 'admin@localhost',
             'role' => null,
-        );
+        ];
 
-        $expected = array(
+        $expected = [
             'name' => 'Bobby',
             'email' => 'admin@localhost',
-        );
+        ];
 
         $this->assertEquals($expected, UserProperty::filterProperties($profile, $properties));
     }
 
-    public function testFilterPropertiesOverrideExistingValueWhenNecessary()
+    public function testFilterPropertiesOverrideExistingValueWhenNecessary(): void
     {
-        $profile = array(
+        $profile = [
             'id' => 123,
             'username' => 'bob',
             'name' => null,
             'email' => '',
             'other_column' => 'myvalue',
             'role' => Role::APP_USER,
-        );
+        ];
 
-        $properties = array(
+        $properties = [
             'external_id' => '456',
             'username' => 'bobby',
             'name' => 'Bobby',
             'email' => 'admin@localhost',
             'role' => Role::APP_MANAGER,
-        );
+        ];
 
-        $expected = array(
+        $expected = [
             'name' => 'Bobby',
             'email' => 'admin@localhost',
             'role' => Role::APP_MANAGER,
-        );
+        ];
 
         $this->assertEquals($expected, UserProperty::filterProperties($profile, $properties));
     }
 
-    public function testFilterPropertiesDoNotOverrideSameValue()
+    public function testFilterPropertiesDoNotOverrideSameValue(): void
     {
-        $profile = array(
+        $profile = [
             'id' => 123,
             'username' => 'bob',
             'name' => 'Bobby',
             'email' => 'admin@example.org',
             'other_column' => 'myvalue',
             'role' => Role::APP_MANAGER,
-        );
+        ];
 
-        $properties = array(
+        $properties = [
             'external_id' => '456',
             'username' => 'bobby',
             'name' => 'Bobby',
             'email' => 'admin@localhost',
             'role' => Role::APP_MANAGER,
-        );
+        ];
 
-        $expected = array(
+        $expected = [
             'email' => 'admin@localhost',
-        );
+        ];
 
         $this->assertEquals($expected, UserProperty::filterProperties($profile, $properties));
     }

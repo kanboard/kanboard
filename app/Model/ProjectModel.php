@@ -205,7 +205,7 @@ class ProjectModel extends Base
     public function getAllByIds(array $project_ids)
     {
         if (empty($project_ids)) {
-            return array();
+            return [];
         }
 
         return $this->db->table(self::TABLE)->in('id', $project_ids)->asc('name')->findAll();
@@ -239,7 +239,7 @@ class ProjectModel extends Base
         }
 
         if ($prependNone) {
-            return array(t('None')) + $projects;
+            return [t('None')] + $projects;
         }
 
         return $projects;
@@ -296,7 +296,6 @@ class ProjectModel extends Base
      * Get stats for each column of a project
      *
      * @access public
-     * @param  array    $project
      * @return array
      */
     public function getColumnStats(array &$project)
@@ -315,7 +314,6 @@ class ProjectModel extends Base
      * Apply column stats to a collection of projects (filter callback)
      *
      * @access public
-     * @param  array    $projects
      * @return array
      */
     public function applyColumnStats(array $projects)
@@ -345,14 +343,13 @@ class ProjectModel extends Base
             ->columns(self::TABLE.'.*', UserModel::TABLE.'.username AS owner_username', UserModel::TABLE.'.name AS owner_name')
             ->join(UserModel::TABLE, 'id', 'owner_id')
             ->in(self::TABLE.'.id', $project_ids)
-            ->callback(array($this, 'applyColumnStats'));
+            ->callback([$this, 'applyColumnStats']);
     }
 
     /**
      * Get query for list of project without column statistics
      *
      * @access public
-     * @param  array $projectIds
      * @return \PicoDb\Table
      */
     public function getQueryByProjectIds(array $projectIds)
@@ -394,7 +391,7 @@ class ProjectModel extends Base
             $values['identifier'] = strtoupper($values['identifier']);
         }
 
-        $this->helper->model->convertIntegerFields($values, array('priority_default', 'priority_start', 'priority_end', 'task_limit'));
+        $this->helper->model->convertIntegerFields($values, ['priority_default', 'priority_start', 'priority_end', 'task_limit']);
 
         if (! $this->db->table(self::TABLE)->save($values)) {
             $this->db->cancelTransaction();
@@ -449,9 +446,9 @@ class ProjectModel extends Base
      */
     public function updateModificationDate($project_id)
     {
-        return $this->db->table(self::TABLE)->eq('id', $project_id)->update(array(
+        return $this->db->table(self::TABLE)->eq('id', $project_id)->update([
             'last_modified' => time()
-        ));
+        ]);
     }
 
     /**
@@ -481,7 +478,7 @@ class ProjectModel extends Base
 
         $values['per_swimlane_task_limits'] = empty($values['per_swimlane_task_limits']) ? 0 : 1;
 
-        $this->helper->model->convertIntegerFields($values, array('priority_default', 'priority_start', 'priority_end', 'task_limit'));
+        $this->helper->model->convertIntegerFields($values, ['priority_default', 'priority_start', 'priority_end', 'task_limit']);
 
         $updates = $values;
         unset($updates['id']);
@@ -542,7 +539,7 @@ class ProjectModel extends Base
                $this->db
                     ->table(self::TABLE)
                     ->eq('id', $project_id)
-                    ->update(array('is_active' => 1));
+                    ->update(['is_active' => 1]);
     }
 
     /**
@@ -558,7 +555,7 @@ class ProjectModel extends Base
                $this->db
                     ->table(self::TABLE)
                     ->eq('id', $project_id)
-                    ->update(array('is_active' => 0));
+                    ->update(['is_active' => 0]);
     }
 
     /**
@@ -574,7 +571,7 @@ class ProjectModel extends Base
                $this->db
                     ->table(self::TABLE)
                     ->eq('id', $project_id)
-                    ->save(array('is_public' => 1, 'token' => Token::getToken()));
+                    ->save(['is_public' => 1, 'token' => Token::getToken()]);
     }
 
     /**
@@ -590,7 +587,7 @@ class ProjectModel extends Base
                $this->db
                     ->table(self::TABLE)
                     ->eq('id', $project_id)
-                    ->save(array('is_public' => 0, 'token' => ''));
+                    ->save(['is_public' => 0, 'token' => '']);
     }
 
     /**
@@ -606,6 +603,6 @@ class ProjectModel extends Base
                $this->db
                     ->table(self::TABLE)
                     ->eq('id', $project_id)
-                    ->save(array('enable_global_tags' => $global_tags));
+                    ->save(['enable_global_tags' => $global_tags]);
     }
 }

@@ -13,22 +13,22 @@ use Kanboard\Model\ProjectUserRoleModel;
 
 class ProjectRoleModelTest extends Base
 {
-    public function testCreation()
+    public function testCreation(): void
     {
         $projectModel = new ProjectModel($this->container);
         $projectRoleModel = new ProjectRoleModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'Test')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'Test']));
         $this->assertEquals(1, $projectRoleModel->create(1, 'my-custom-role'));
         $this->assertFalse($projectRoleModel->create(1, 'my-custom-role'));
     }
 
-    public function testGetAll()
+    public function testGetAll(): void
     {
         $projectModel = new ProjectModel($this->container);
         $projectRoleModel = new ProjectRoleModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'Test')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'Test']));
         $this->assertEquals(1, $projectRoleModel->create(1, 'Role A'));
         $this->assertEquals(2, $projectRoleModel->create(1, 'Role B'));
 
@@ -42,7 +42,7 @@ class ProjectRoleModelTest extends Base
         $this->assertEquals('Role B', $roles[1]['role']);
     }
 
-    public function testModificationWithUserRole()
+    public function testModificationWithUserRole(): void
     {
         $projectModel = new ProjectModel($this->container);
         $projectRoleModel = new ProjectRoleModel($this->container);
@@ -53,7 +53,7 @@ class ProjectRoleModelTest extends Base
         $this->assertEquals(1, $groupModel->create('Group A'));
         $this->assertTrue($groupMemberModel->addUser(1, 1));
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'Test')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'Test']));
         $this->assertEquals(1, $projectRoleModel->create(1, 'Role A'));
         $this->assertTrue($projectUserRoleModel->addUser(1, 1, 'Role A'));
         $this->assertEquals('Role A', $projectUserRoleModel->getUserRole(1, 1));
@@ -62,7 +62,7 @@ class ProjectRoleModelTest extends Base
         $this->assertEquals('Role B', $projectUserRoleModel->getUserRole(1, 1));
     }
 
-    public function testModificationWithGroupRole()
+    public function testModificationWithGroupRole(): void
     {
         $projectModel = new ProjectModel($this->container);
         $projectRoleModel = new ProjectRoleModel($this->container);
@@ -73,7 +73,7 @@ class ProjectRoleModelTest extends Base
         $this->assertEquals(1, $groupModel->create('Group A'));
         $this->assertTrue($groupMemberModel->addUser(1, 1));
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'Test')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'Test']));
         $this->assertEquals(1, $projectRoleModel->create(1, 'Role A'));
         $this->assertTrue($projectGroupRoleModel->addGroup(1, 1, 'Role A'));
         $this->assertEquals('Role A', $projectGroupRoleModel->getUserRole(1, 1));
@@ -82,13 +82,13 @@ class ProjectRoleModelTest extends Base
         $this->assertEquals('Role B', $projectGroupRoleModel->getUserRole(1, 1));
     }
 
-    public function testRemoveWithUserRole()
+    public function testRemoveWithUserRole(): void
     {
         $projectModel = new ProjectModel($this->container);
         $projectRoleModel = new ProjectRoleModel($this->container);
         $projectUserRoleModel = new ProjectUserRoleModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'Test')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'Test']));
         $this->assertEquals(1, $projectRoleModel->create(1, 'Role A'));
         $this->assertTrue($projectUserRoleModel->addUser(1, 1, 'Role A'));
         $this->assertEquals('Role A', $projectUserRoleModel->getUserRole(1, 1));
@@ -98,7 +98,7 @@ class ProjectRoleModelTest extends Base
         $this->assertEquals(Role::PROJECT_MEMBER, $projectUserRoleModel->getUserRole(1, 1));
     }
 
-    public function testRemoveWithGroupRole()
+    public function testRemoveWithGroupRole(): void
     {
         $projectModel = new ProjectModel($this->container);
         $projectRoleModel = new ProjectRoleModel($this->container);
@@ -109,7 +109,7 @@ class ProjectRoleModelTest extends Base
         $this->assertEquals(1, $groupModel->create('Group A'));
         $this->assertTrue($groupMemberModel->addUser(1, 1));
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'Test')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'Test']));
         $this->assertEquals(1, $projectRoleModel->create(1, 'Role A'));
         $this->assertTrue($projectGroupRoleModel->addGroup(1, 1, 'Role A'));
         $this->assertEquals('Role A', $projectGroupRoleModel->getUserRole(1, 1));
@@ -119,24 +119,24 @@ class ProjectRoleModelTest extends Base
         $this->assertEquals(Role::PROJECT_MEMBER, $projectGroupRoleModel->getUserRole(1, 1));
     }
 
-    public function testGetRoleListWithoutCustomRoles()
+    public function testGetRoleListWithoutCustomRoles(): void
     {
         $projectModel = new ProjectModel($this->container);
         $projectRoleModel = new ProjectRoleModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'Test')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'Test']));
 
         $roles = $projectRoleModel->getList(1);
         $this->assertCount(3, $roles);
         $this->assertEquals('Project Manager', $roles[Role::PROJECT_MANAGER]);
     }
 
-    public function testGetRoleListWithCustomRoles()
+    public function testGetRoleListWithCustomRoles(): void
     {
         $projectModel = new ProjectModel($this->container);
         $projectRoleModel = new ProjectRoleModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'Test')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'Test']));
         $this->assertEquals(1, $projectRoleModel->create(1, 'Role A'));
 
         $roles = $projectRoleModel->getList(1);
@@ -144,12 +144,12 @@ class ProjectRoleModelTest extends Base
         $this->assertEquals('Role A', $roles['Role A']);
     }
 
-    public function testGetById()
+    public function testGetById(): void
     {
         $projectModel = new ProjectModel($this->container);
         $projectRoleModel = new ProjectRoleModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'Test')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'Test']));
         $this->assertEquals(1, $projectRoleModel->create(1, 'Role A'));
 
         $role = $projectRoleModel->getById(1, 1);

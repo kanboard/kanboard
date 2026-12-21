@@ -11,19 +11,19 @@ use KanboardTests\units\Base;
 
 class ProjectCreationControllerTest extends Base
 {
-    public function testSaveRejectsTeamProjectForRegularUser()
+    public function testSaveRejectsTeamProjectForRegularUser(): void
     {
         $this->buildSaveRequest(Role::APP_USER, 0);
 
         try {
             (new ProjectCreationController($this->container))->save();
             $this->fail('A team project created by a regular user must be rejected');
-        } catch (AccessForbiddenException $e) {
+        } catch (AccessForbiddenException) {
             $this->assertEmpty($this->container['projectModel']->getAll());
         }
     }
 
-    public function testSaveAllowsTeamProjectForManager()
+    public function testSaveAllowsTeamProjectForManager(): void
     {
         $this->buildSaveRequest(Role::APP_MANAGER, 0);
         $this->expectRedirect();
@@ -35,7 +35,7 @@ class ProjectCreationControllerTest extends Base
         $this->assertEquals(0, $project['is_private']);
     }
 
-    public function testSaveAllowsPersonalProjectForRegularUser()
+    public function testSaveAllowsPersonalProjectForRegularUser(): void
     {
         $this->buildSaveRequest(Role::APP_USER, 1);
         $this->expectRedirect();
@@ -47,22 +47,22 @@ class ProjectCreationControllerTest extends Base
         $this->assertEquals(1, $project['is_private']);
     }
 
-    public function testSaveRejectsPersonalProjectWhenDisabled()
+    public function testSaveRejectsPersonalProjectWhenDisabled(): void
     {
-        $this->container['configModel']->save(array('disable_private_project' => 1));
+        $this->container['configModel']->save(['disable_private_project' => 1]);
         $this->buildSaveRequest(Role::APP_USER, 1);
 
         try {
             (new ProjectCreationController($this->container))->save();
             $this->fail('A personal project must be rejected when they are disabled');
-        } catch (AccessForbiddenException $e) {
+        } catch (AccessForbiddenException) {
             $this->assertEmpty($this->container['projectModel']->getAll());
         }
     }
 
-    public function testCreatePrivateRejectedWhenPersonalProjectsDisabled()
+    public function testCreatePrivateRejectedWhenPersonalProjectsDisabled(): void
     {
-        $this->container['configModel']->save(array('disable_private_project' => 1));
+        $this->container['configModel']->save(['disable_private_project' => 1]);
         $this->buildSaveRequest(Role::APP_USER, 1);
 
         $this->expectException(AccessForbiddenException::class);
@@ -70,10 +70,10 @@ class ProjectCreationControllerTest extends Base
         (new ProjectCreationController($this->container))->createPrivate();
     }
 
-    public function testSaveNeverDuplicatesATeamProjectForARegularUser()
+    public function testSaveNeverDuplicatesATeamProjectForARegularUser(): void
     {
         $this->createSourceProject(0);
-        $this->buildSaveRequest(Role::APP_USER, 2, array('src_project_id' => 1));
+        $this->buildSaveRequest(Role::APP_USER, 2, ['src_project_id' => 1]);
         $this->assertTrue($this->container['projectUserRoleModel']->addUser(1, 2, Role::PROJECT_MEMBER));
         $this->expectRedirect();
 
@@ -84,45 +84,45 @@ class ProjectCreationControllerTest extends Base
         $this->assertEquals(1, $project['is_private'], 'An unexpected is_private value must not produce a team project');
     }
 
-    public function testSaveRejectsPrivateDuplicationWhenPersonalProjectsDisabled()
+    public function testSaveRejectsPrivateDuplicationWhenPersonalProjectsDisabled(): void
     {
-        $this->container['configModel']->save(array('disable_private_project' => 1));
+        $this->container['configModel']->save(['disable_private_project' => 1]);
         $this->createSourceProject(1);
-        $this->buildSaveRequest(Role::APP_MANAGER, 0, array('src_project_id' => 1));
+        $this->buildSaveRequest(Role::APP_MANAGER, 0, ['src_project_id' => 1]);
         $this->assertTrue($this->container['projectUserRoleModel']->addUser(1, 2, Role::PROJECT_MANAGER));
 
         try {
             (new ProjectCreationController($this->container))->save();
             $this->fail('A personal project must be rejected when they are disabled');
-        } catch (AccessForbiddenException $e) {
+        } catch (AccessForbiddenException) {
             $this->assertCount(1, $this->container['projectModel']->getAll());
         }
     }
 
-    public function testSaveRejectsInaccessibleSourceProjectBeforeReadingItsVisibility()
+    public function testSaveRejectsInaccessibleSourceProjectBeforeReadingItsVisibility(): void
     {
         $this->createSourceProject(1);
-        $this->buildSaveRequest(Role::APP_USER, 0, array('src_project_id' => 1, 'name' => ''));
+        $this->buildSaveRequest(Role::APP_USER, 0, ['src_project_id' => 1, 'name' => '']);
 
         $this->expectException(AccessForbiddenException::class);
 
         (new ProjectCreationController($this->container))->save();
     }
 
-    public function testSaveRejectsInaccessibleSourceProjectForManager()
+    public function testSaveRejectsInaccessibleSourceProjectForManager(): void
     {
         $this->createSourceProject(0);
-        $this->buildSaveRequest(Role::APP_MANAGER, 0, array('src_project_id' => 1));
+        $this->buildSaveRequest(Role::APP_MANAGER, 0, ['src_project_id' => 1]);
 
         $this->expectException(AccessForbiddenException::class);
 
         (new ProjectCreationController($this->container))->save();
     }
 
-    public function testSaveAllowsPersonalProjectDuplicationForRegularUser()
+    public function testSaveAllowsPersonalProjectDuplicationForRegularUser(): void
     {
         $this->createSourceProject(1);
-        $this->buildSaveRequest(Role::APP_USER, 1, array('src_project_id' => 1));
+        $this->buildSaveRequest(Role::APP_USER, 1, ['src_project_id' => 1]);
         $this->assertTrue($this->container['projectUserRoleModel']->addUser(1, 2, Role::PROJECT_MANAGER));
         $this->expectRedirect();
 
@@ -133,11 +133,11 @@ class ProjectCreationControllerTest extends Base
         $this->assertEquals(1, $project['is_private']);
     }
 
-    private function expectRedirect()
+    private function expectRedirect(): void
     {
         $this->container['response'] = $this->getMockBuilder(Response::class)
-            ->setConstructorArgs(array($this->container))
-            ->onlyMethods(array('redirect'))
+            ->setConstructorArgs([$this->container])
+            ->onlyMethods(['redirect'])
             ->getMock();
 
         $this->container['response']
@@ -145,32 +145,32 @@ class ProjectCreationControllerTest extends Base
             ->method('redirect');
     }
 
-    private function buildSaveRequest($role, $isPrivate, array $extraValues = array())
+    private function buildSaveRequest($role, int $isPrivate, array $extraValues = []): void
     {
-        $this->assertEquals(2, $this->container['userModel']->create(array('username' => 'user1', 'role' => $role)));
+        $this->assertEquals(2, $this->container['userModel']->create(['username' => 'user1', 'role' => $role]));
         $this->container['userSession']->initialize($this->container['userModel']->getById(2));
 
         $this->container['request'] = new Request(
             $this->container,
-            array('REQUEST_METHOD' => 'POST'),
-            array(),
-            array_merge(array(
+            ['REQUEST_METHOD' => 'POST'],
+            [],
+            array_merge([
                 'csrf_token' => $this->container['token']->getCSRFToken(),
                 'name' => 'My project',
                 'identifier' => '',
                 'task_limit' => 0,
                 'is_private' => $isPrivate,
-            ), $extraValues),
-            array(),
-            array()
+            ], $extraValues),
+            [],
+            []
         );
     }
 
-    private function createSourceProject($isPrivate)
+    private function createSourceProject(int $isPrivate): void
     {
-        $this->assertEquals(1, $this->container['projectModel']->create(array(
+        $this->assertEquals(1, $this->container['projectModel']->create([
             'name' => 'Source project',
             'is_private' => $isPrivate,
-        )));
+        ]));
     }
 }

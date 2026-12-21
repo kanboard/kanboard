@@ -18,15 +18,13 @@ class Client extends Base
      * Mail transport instances
      *
      * @access private
-     * @var \Pimple\Container
      */
-    private $transports;
+    private ?Container $transports = null;
 
     /**
      * Constructor
      *
      * @access public
-     * @param  \Pimple\Container   $container
      */
     public function __construct(Container $container)
     {
@@ -52,8 +50,8 @@ class Client extends Base
                 $recipientName,
                 $subject,
                 $html,
-                is_null($authorName) ? $this->getAuthorName() : $authorName,
-                is_null($authorEmail) ? $this->getAuthorEmail() : $authorEmail
+                $authorName ?? $this->getAuthorName(),
+                $authorEmail ?? $this->getAuthorEmail()
             ));
         }
 

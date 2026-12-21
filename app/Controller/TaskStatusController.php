@@ -2,6 +2,8 @@
 
 namespace Kanboard\Controller;
 
+use Kanboard\Core\Controller\AccessForbiddenException;
+
 /**
  * Task Status controller
  *
@@ -38,10 +40,15 @@ class TaskStatusController extends BaseController
      * @param  string $template
      * @param  string $success_message
      * @param  string $failure_message
+     * @throws AccessForbiddenException
      */
-    private function changeStatus($method, $template, $success_message, $failure_message)
+    private function changeStatus(string $method, string $template, $success_message, $failure_message): void
     {
         $task = $this->getTask();
+
+        if (! $this->helper->projectRole->canChangeTaskStatusInColumn($task['project_id'], $task['column_id'])) {
+            throw new AccessForbiddenException();
+        }
 
         if ($this->request->getStringParam('confirmation') === 'yes') {
             $this->checkCSRFParam();
@@ -52,11 +59,11 @@ class TaskStatusController extends BaseController
                 $this->flash->failure($failure_message);
             }
 
-            $this->response->redirect($this->helper->url->to('TaskViewController', 'show', array('task_id' => $task['id'])), true);
+            $this->response->redirect($this->helper->url->to('TaskViewController', 'show', ['task_id' => $task['id']]), true);
         } else {
-            $this->response->html($this->template->render($template, array(
+            $this->response->html($this->template->render($template, [
                 'task' => $task,
-            )));
+            ]));
         }
     }
 }

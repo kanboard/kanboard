@@ -9,7 +9,7 @@ use Kanboard\Model\GroupMemberModel;
 
 class GroupSyncTest extends Base
 {
-    public function testAddGroups()
+    public function testAddGroups(): void
     {
         $group = new GroupModel($this->container);
         $groupMember = new GroupMemberModel($this->container);
@@ -23,13 +23,13 @@ class GroupSyncTest extends Base
         $this->assertTrue($groupMember->isMember(1, 1));
         $this->assertFalse($groupMember->isMember(2, 1));
 
-        $groupSync->synchronize(1, array('externalId1', 'externalId2', 'externalId3'));
+        $groupSync->synchronize(1, ['externalId1', 'externalId2', 'externalId3']);
 
         $this->assertTrue($groupMember->isMember(1, 1));
         $this->assertTrue($groupMember->isMember(2, 1));
     }
 
-    public function testRemoveGroups()
+    public function testRemoveGroups(): void
     {
         $group = new GroupModel($this->container);
         $groupMember = new GroupMemberModel($this->container);
@@ -43,13 +43,13 @@ class GroupSyncTest extends Base
         $this->assertTrue($groupMember->isMember(1, 1));
         $this->assertFalse($groupMember->isMember(2, 1));
 
-        $groupSync->synchronize(1, array('externalId3'));
+        $groupSync->synchronize(1, ['externalId3']);
 
         $this->assertFalse($groupMember->isMember(1, 1));
         $this->assertFalse($groupMember->isMember(2, 1));
     }
 
-    public function testBoth()
+    public function testBoth(): void
     {
         $group = new GroupModel($this->container);
         $groupMember = new GroupMemberModel($this->container);
@@ -66,14 +66,14 @@ class GroupSyncTest extends Base
         $this->assertTrue($groupMember->isMember(2, 1));
         $this->assertFalse($groupMember->isMember(3, 1));
 
-        $groupSync->synchronize(1, array('externalId1', 'externalId3'));
+        $groupSync->synchronize(1, ['externalId1', 'externalId3']);
 
         $this->assertTrue($groupMember->isMember(1, 1));
         $this->assertFalse($groupMember->isMember(2, 1));
         $this->assertTrue($groupMember->isMember(3, 1));
     }
 
-    public function testThatInternalGroupsAreNotTouched()
+    public function testThatInternalGroupsAreNotTouched(): void
     {
         $group = new GroupModel($this->container);
         $groupMember = new GroupMemberModel($this->container);
@@ -83,7 +83,7 @@ class GroupSyncTest extends Base
         $this->assertTrue($groupMember->addUser(1, 1));
         $this->assertTrue($groupMember->isMember(1, 1));
 
-        $groupSync->synchronize(1, array('externalId3'));
+        $groupSync->synchronize(1, ['externalId3']);
 
         $this->assertTrue($groupMember->isMember(1, 1));
     }

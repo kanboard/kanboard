@@ -16,17 +16,15 @@ abstract class Base extends \Kanboard\Core\Base
      * Extended events
      *
      * @access private
-     * @var array
      */
-    private $compatibleEvents = array();
+    private array $compatibleEvents = [];
 
     /**
      * Keep history of executed events
      *
      * @access private
-     * @var array
      */
-    private $callStack = [];
+    private array $callStack = [];
 
     /**
      * Project id
@@ -40,9 +38,8 @@ abstract class Base extends \Kanboard\Core\Base
      * User parameters
      *
      * @access private
-     * @var array
      */
-    private $params = array();
+    private array $params = [];
 
     /**
      * Get automatic action name
@@ -53,7 +50,7 @@ abstract class Base extends \Kanboard\Core\Base
      */
     final public function getName()
     {
-        return '\\'.get_called_class();
+        return '\\'.static::class;
     }
 
     /**
@@ -119,7 +116,7 @@ abstract class Base extends \Kanboard\Core\Base
      */
     public function __toString()
     {
-        $params = array();
+        $params = [];
 
         foreach ($this->params as $key => $value) {
             $params[] = $key.'='.var_export($value, true);
@@ -176,14 +173,13 @@ abstract class Base extends \Kanboard\Core\Base
      */
     public function getParam($name, $default = null)
     {
-        return isset($this->params[$name]) ? $this->params[$name] : $default;
+        return $this->params[$name] ?? $default;
     }
 
     /**
      * Check if an action is executable (right project and required parameters)
      *
      * @access public
-     * @param  array   $data
      * @param  string  $eventName
      * @return bool
      */
@@ -227,7 +223,7 @@ abstract class Base extends \Kanboard\Core\Base
      * @param  array   $data   Event data dictionary
      * @return bool            True if all keys are there
      */
-    public function hasRequiredParameters(array $data, array $parameters = array())
+    public function hasRequiredParameters(array $data, array $parameters = [])
     {
         $parameters = $parameters ?: $this->getEventRequiredParameters();
 
@@ -246,7 +242,6 @@ abstract class Base extends \Kanboard\Core\Base
      * Execute the action
      *
      * @access public
-     * @param  \Kanboard\Event\GenericEvent   $event
      * @param  string                         $eventName
      * @return bool
      */

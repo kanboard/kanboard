@@ -37,12 +37,12 @@ class UserNotificationFilterModel extends Base
      */
     public function getFilters()
     {
-        return array(
+        return [
             self::FILTER_NONE => t('All tasks'),
             self::FILTER_ASSIGNEE => t('Only for tasks assigned to me'),
             self::FILTER_CREATOR => t('Only for tasks created by me'),
             self::FILTER_BOTH => t('Only for tasks created by me and tasks assigned to me'),
-        );
+        ];
     }
 
     /**
@@ -67,9 +67,9 @@ class UserNotificationFilterModel extends Base
      */
     public function saveFilter($user_id, $filter)
     {
-        return $this->db->table(UserModel::TABLE)->eq('id', $user_id)->update(array(
+        return $this->db->table(UserModel::TABLE)->eq('id', $user_id)->update([
             'notifications_filter' => $filter,
-        ));
+        ]);
     }
 
     /**
@@ -94,14 +94,14 @@ class UserNotificationFilterModel extends Base
      */
     public function saveSelectedProjects($user_id, array $project_ids)
     {
-        $results = array();
+        $results = [];
         $this->db->table(self::PROJECT_TABLE)->eq('user_id', $user_id)->remove();
 
         foreach ($project_ids as $project_id) {
-            $results[] = $this->db->table(self::PROJECT_TABLE)->insert(array(
+            $results[] = $this->db->table(self::PROJECT_TABLE)->insert([
                 'user_id' => $user_id,
                 'project_id' => $project_id,
-            ));
+            ]);
         }
 
         return !in_array(false, $results, true);
@@ -111,18 +111,16 @@ class UserNotificationFilterModel extends Base
      * Return true if the user should receive notification
      *
      * @access public
-     * @param  array  $user
-     * @param  array  $event_data
      * @return boolean
      */
     public function shouldReceiveNotification(array $user, array $event_data)
     {
-        $filters = array(
+        $filters = [
             'filterNone',
             'filterAssignee',
             'filterCreator',
             'filterBoth',
-        );
+        ];
 
         foreach ($filters as $filter) {
             if ($this->$filter($user, $event_data)) {
@@ -137,7 +135,6 @@ class UserNotificationFilterModel extends Base
      * Return true if the user will receive all notifications
      *
      * @access public
-     * @param  array  $user
      * @return boolean
      */
     public function filterNone(array $user)
@@ -149,21 +146,17 @@ class UserNotificationFilterModel extends Base
      * Return true if the user is the assignee and selected the filter "assignee"
      *
      * @access public
-     * @param  array  $user
-     * @param  array  $event_data
      * @return boolean
      */
     public function filterAssignee(array $user, array $event_data)
     {
-        return $user['notifications_filter'] == self::FILTER_ASSIGNEE && $event_data['task']['owner_id'] == $user['id'];
+        return $user['notifications_filter'] == self::FILTER_ASSIGNEE && $this->isAssignee($user, $event_data);
     }
 
     /**
      * Return true if the user is the creator and enabled the filter "creator"
      *
      * @access public
-     * @param  array  $user
-     * @param  array  $event_data
      * @return boolean
      */
     public function filterCreator(array $user, array $event_data)
@@ -175,22 +168,29 @@ class UserNotificationFilterModel extends Base
      * Return true if the user is the assignee or the creator and selected the filter "both"
      *
      * @access public
-     * @param  array  $user
-     * @param  array  $event_data
      * @return boolean
      */
     public function filterBoth(array $user, array $event_data)
     {
         return $user['notifications_filter'] == self::FILTER_BOTH &&
-               ($event_data['task']['creator_id'] == $user['id'] || $event_data['task']['owner_id'] == $user['id']);
+               ($event_data['task']['creator_id'] == $user['id'] || $this->isAssignee($user, $event_data));
+    }
+
+    /**
+     * Return true if the user is the task assignee or the assignee of the subtask concerned by the event
+     *
+     * @access private
+     */
+    private function isAssignee(array $user, array $event_data): bool
+    {
+        return $event_data['task']['owner_id'] == $user['id'] ||
+               (isset($event_data['subtask']['user_id']) && $event_data['subtask']['user_id'] == $user['id']);
     }
 
     /**
      * Return true if the user want to receive notification for the selected project
      *
      * @access public
-     * @param  array  $user
-     * @param  array  $event_data
      * @return boolean
      */
     public function filterProject(array $user, array $event_data)

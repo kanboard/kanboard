@@ -14,15 +14,13 @@ class Authorization
      * Access Map
      *
      * @access private
-     * @var AccessMap
      */
-    private $accessMap;
+    private ?AccessMap $accessMap = null;
 
     /**
      * Constructor
      *
      * @access public
-     * @param  AccessMap  $accessMap
      */
     public function __construct(AccessMap $accessMap)
     {

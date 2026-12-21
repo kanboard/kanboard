@@ -16,15 +16,13 @@ class DatabaseGroupProvider implements GroupProviderInterface
      * Group properties
      *
      * @access private
-     * @var array
      */
-    private $group = array();
+    private array $group = [];
 
     /**
      * Constructor
      *
      * @access public
-     * @param  array $group
      */
     public function __construct(array $group)
     {

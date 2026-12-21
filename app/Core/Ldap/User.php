@@ -34,7 +34,6 @@ class User
      * Constructor
      *
      * @access public
-     * @param  Query $query
      * @param  Group  $group
      */
     public function __construct(Query $query, ?Group $group = null)
@@ -48,7 +47,6 @@ class User
      *
      * @static
      * @access public
-     * @param  Client    $client
      * @param  string    $username
      * @return LdapUserProvider
      */
@@ -84,7 +82,6 @@ class User
      * 2) Otherwise, use memberOf
      *
      * @access protected
-     * @param  Entry   $entry
      * @return string[]
      */
     protected function getGroups(Entry $entry)
@@ -95,7 +92,7 @@ class User
         } elseif ('dn' == $this->getGroupUserAttribute()) {
             $userattr = $entry->getDn();
         }
-        $groupIds = array();
+        $groupIds = [];
 
         if (! empty($userattr) && $this->group !== null && $this->hasGroupUserFilter()) {
             $escapedUserAttribute = ldap_escape($userattr, '', LDAP_ESCAPE_FILTER);
@@ -181,14 +178,14 @@ class User
      */
     public function getAttributes()
     {
-        return array_values(array_filter(array(
+        return array_values(array_filter([
             $this->getAttributeUsername(),
             $this->getAttributeName(),
             $this->getAttributeEmail(),
             $this->getAttributeGroup(),
             $this->getAttributePhoto(),
             $this->getAttributeLanguage(),
-        )));
+        ]));
     }
 
     /**
@@ -317,7 +314,6 @@ class User
      * Get LDAP admin group DN
      *
      * @access public
-     * @return string
      */
     public function getGroupAdminDn(): string
     {
@@ -328,7 +324,6 @@ class User
      * Get LDAP application manager group DN
      *
      * @access public
-     * @return string
      */
     public function getGroupManagerDn(): string
     {

@@ -26,10 +26,10 @@ class ColumnProcedure extends BaseProcedure
         return $this->columnModel->getById($column_id);
     }
 
-    public function updateColumn($column_id, $title, $task_limit = 0, $description = '')
+    public function updateColumn($column_id, $title, $task_limit = null, $description = null)
     {
         ColumnAuthorization::getInstance($this->container)->check($this->getClassName(), 'updateColumn', $column_id);
-        return $this->columnModel->update($column_id, $title, $task_limit, $description);
+        return $this->columnModel->updatePartial($column_id, $title, $task_limit, $description);
     }
 
     public function addColumn($project_id, $title, $task_limit = 0, $description = '')
@@ -43,7 +43,7 @@ class ColumnProcedure extends BaseProcedure
         ColumnAuthorization::getInstance($this->container)->check($this->getClassName(), 'removeColumn', $column_id);
 
         $projectId = $this->columnModel->getProjectId($column_id);
-        $nbTasks = $this->taskFinderModel->countByColumnId($projectId, $column_id, array(TaskModel::STATUS_OPEN, TaskModel::STATUS_CLOSED));
+        $nbTasks = $this->taskFinderModel->countByColumnId($projectId, $column_id, [TaskModel::STATUS_OPEN, TaskModel::STATUS_CLOSED]);
 
         if ($nbTasks > 0) {
             $this->logger->error(__METHOD__.': This column cannot be removed because it contains '.$nbTasks.' tasks');

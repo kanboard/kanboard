@@ -7,7 +7,7 @@ class TaskFileProcedureTest extends BaseProcedureTest
     protected $projectName = 'My project to test task files';
     protected $fileId;
 
-    public function testAll()
+    public function testAll(): void
     {
         $this->assertCreateTeamProject();
         $this->assertCreateTask();
@@ -19,13 +19,13 @@ class TaskFileProcedureTest extends BaseProcedureTest
         $this->assertRemoveAllTaskFiles();
     }
 
-    public function assertCreateTaskFile()
+    public function assertCreateTaskFile(): void
     {
         $this->fileId = $this->app->createTaskFile($this->projectId, $this->taskId, 'My file', base64_encode('plain text file'));
         $this->assertNotFalse($this->fileId);
     }
 
-    public function testCreateTaskFileWithCreator()
+    public function testCreateTaskFileWithCreator(): void
     {
         $this->assertCreateTeamProject();
         $this->assertTrue($this->app->addProjectUser($this->projectId, $this->userUserId, 'project-member'));
@@ -38,43 +38,43 @@ class TaskFileProcedureTest extends BaseProcedureTest
         $this->assertFalse($this->app->createTaskFile($this->projectId, $this->taskId, 'My file', base64_encode('plain text file'), $this->adminUserId));
     }
 
-    public function assertGetTaskFile()
+    public function assertGetTaskFile(): void
     {
         $file = $this->app->getTaskFile($this->fileId);
         $this->assertNotEmpty($file);
         $this->assertEquals('My file', $file['name']);
     }
 
-    public function assertDownloadTaskFile()
+    public function assertDownloadTaskFile(): void
     {
         $content = $this->app->downloadTaskFile($this->fileId);
         $this->assertNotEmpty($content);
         $this->assertEquals('plain text file', base64_decode($content));
     }
 
-    public function assertGetAllFiles()
+    public function assertGetAllFiles(): void
     {
-        $files = $this->app->getAllTaskFiles(array('task_id' => $this->taskId));
+        $files = $this->app->getAllTaskFiles(['task_id' => $this->taskId]);
         $this->assertCount(1, $files);
         $this->assertEquals('My file', $files[0]['name']);
     }
 
-    public function assertRemoveTaskFile()
+    public function assertRemoveTaskFile(): void
     {
         $this->assertTrue($this->app->removeTaskFile($this->fileId));
 
-        $files = $this->app->getAllTaskFiles(array('task_id' => $this->taskId));
+        $files = $this->app->getAllTaskFiles(['task_id' => $this->taskId]);
         $this->assertEmpty($files);
     }
 
-    public function assertRemoveAllTaskFiles()
+    public function assertRemoveAllTaskFiles(): void
     {
         $this->assertCreateTaskFile();
         $this->assertCreateTaskFile();
 
         $this->assertTrue($this->app->removeAllTaskFiles($this->taskId));
 
-        $files = $this->app->getAllTaskFiles(array('task_id' => $this->taskId));
+        $files = $this->app->getAllTaskFiles(['task_id' => $this->taskId]);
         $this->assertEmpty($files);
     }
 }

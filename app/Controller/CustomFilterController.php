@@ -24,29 +24,27 @@ class CustomFilterController extends BaseController
     {
         $project = $this->getProject();
 
-        $this->response->html($this->helper->layout->project('custom_filter/index', array(
+        $this->response->html($this->helper->layout->project('custom_filter/index', [
             'project' => $project,
             'custom_filters' => $this->customFilterModel->getAll($project['id'], $this->userSession->getId()),
             'title' => t('Custom filters'),
-        )));
+        ]));
     }
 
     /**
      * Show creation form for custom filters
      *
      * @access public
-     * @param array $values
-     * @param array $errors
      */
-    public function create(array $values = array(), array $errors = array())
+    public function create(array $values = [], array $errors = [])
     {
         $project = $this->getProject();
 
-        $this->response->html($this->template->render('custom_filter/create', array(
-            'values' => $values + array('project_id' => $project['id']),
+        $this->response->html($this->template->render('custom_filter/create', [
+            'values' => $values + ['project_id' => $project['id']],
             'errors' => $errors,
             'project' => $project,
-        )));
+        ]));
     }
 
     /**
@@ -71,7 +69,7 @@ class CustomFilterController extends BaseController
         if ($valid) {
             if ($this->customFilterModel->create($values) !== false) {
                 $this->flash->success(t('Your custom filter has been created successfully.'));
-                $this->response->redirect($this->helper->url->to('CustomFilterController', 'index', array('project_id' => $project['id'])), true);
+                $this->response->redirect($this->helper->url->to('CustomFilterController', 'index', ['project_id' => $project['id']]), true);
                 return;
             } else {
                 $this->flash->failure(t('Unable to create your custom filter.'));
@@ -91,11 +89,13 @@ class CustomFilterController extends BaseController
         $project = $this->getProject();
         $filter = $this->getCustomFilter($project);
 
-        $this->response->html($this->helper->layout->project('custom_filter/remove', array(
+        $this->checkPermission($project, $filter);
+
+        $this->response->html($this->helper->layout->project('custom_filter/remove', [
             'project' => $project,
             'filter' => $filter,
             'title' => t('Remove a custom filter')
-        )));
+        ]));
     }
 
     /**
@@ -117,32 +117,30 @@ class CustomFilterController extends BaseController
             $this->flash->failure(t('Unable to remove this custom filter.'));
         }
 
-        $this->response->redirect($this->helper->url->to('CustomFilterController', 'index', array('project_id' => $project['id'])));
+        $this->response->redirect($this->helper->url->to('CustomFilterController', 'index', ['project_id' => $project['id']]));
     }
 
     /**
      * Edit a custom filter (display the form)
      *
      * @access public
-     * @param  array $values
-     * @param  array $errors
      * @throws AccessForbiddenException
      * @throws \Kanboard\Core\Controller\PageNotFoundException
      */
-    public function edit(array $values = array(), array $errors = array())
+    public function edit(array $values = [], array $errors = [])
     {
         $project = $this->getProject();
         $filter = $this->getCustomFilter($project);
 
         $this->checkPermission($project, $filter);
 
-        $this->response->html($this->helper->layout->project('custom_filter/edit', array(
+        $this->response->html($this->helper->layout->project('custom_filter/edit', [
             'values' => empty($values) ? $filter : $values,
             'errors' => $errors,
             'project' => $project,
             'filter' => $filter,
             'title' => t('Edit custom filter')
-        )));
+        ]));
     }
 
     /**
@@ -169,7 +167,7 @@ class CustomFilterController extends BaseController
         }
 
         if (! isset($values['append'])) {
-            $values += array('append' => 0);
+            $values += ['append' => 0];
         }
 
         list($valid, $errors) = $this->customFilterValidator->validateModification($values);
@@ -177,7 +175,7 @@ class CustomFilterController extends BaseController
         if ($valid) {
             if ($this->customFilterModel->update($values)) {
                 $this->flash->success(t('Your custom filter has been updated successfully.'));
-                $this->response->redirect($this->helper->url->to('CustomFilterController', 'index', array('project_id' => $project['id'])), true);
+                $this->response->redirect($this->helper->url->to('CustomFilterController', 'index', ['project_id' => $project['id']]), true);
                 return;
             } else {
                 $this->flash->failure(t('Unable to update custom filter.'));
@@ -192,7 +190,7 @@ class CustomFilterController extends BaseController
         return $this->helper->user->hasProjectAccess('ProjectEditController', 'show', $project['id']);
     }
 
-    private function checkPermission(array $project, array $filter)
+    private function checkPermission(array $project, array $filter): void
     {
         $userID = $this->userSession->getId();
 

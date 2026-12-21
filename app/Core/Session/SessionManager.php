@@ -40,7 +40,10 @@ class SessionManager extends Base
     public function open()
     {
         if (SESSION_HANDLER === 'db') {
+            ini_set('session.serialize_handler', 'php_serialize');
             session_set_save_handler(new SessionHandler($this->db), true);
+        } elseif (session_module_name() !== 'user') {
+            session_set_save_handler(new PhpSessionHandler(), true);
         }
 
         $this->configure();
@@ -96,20 +99,16 @@ class SessionManager extends Base
      *
      * @access private
      */
-    private function configure()
+    private function configure(): void
     {
-        // Session cookie: HttpOnly and secure flags
-        session_set_cookie_params(
-            SESSION_DURATION,
-            $this->getCookiePath(),
-            null,
-            $this->request->isHTTPS(),
-            true
-        );
-
-        // Use php_serialize handler so session data is a single serialize() call,
-        // which allows safe sanitization in SessionHandler::read() (CWE-502 mitigation).
-        ini_set('session.serialize_handler', 'php_serialize');
+        // Session cookie: HttpOnly, Secure and SameSite flags
+        session_set_cookie_params([
+            'lifetime' => max(0, SESSION_DURATION),
+            'path' => $this->getCookiePath(),
+            'secure' => $this->request->isHTTPS(),
+            'httponly' => true,
+            'samesite' => SESSION_COOKIE_SAMESITE,
+        ]);
 
         // Avoid session id in the URL
         ini_set('session.use_only_cookies', '1');

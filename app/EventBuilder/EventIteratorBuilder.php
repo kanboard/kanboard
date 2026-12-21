@@ -12,14 +12,13 @@ use Iterator;
  */
 class EventIteratorBuilder implements Iterator
 {
-    private $position = 0;
-    private $builders = array();
+    private int $position = 0;
+    private array $builders = [];
 
     /**
      * Set builder
      *
      * @access public
-     * @param  BaseEventBuilder $builder
      * @return $this
      */
     public function withBuilder(BaseEventBuilder $builder)

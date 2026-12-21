@@ -12,7 +12,7 @@ use Kanboard\Model\TaskTagModel;
 
 class TaskTagFilterTest extends Base
 {
-    public function testWithMultipleMatches()
+    public function testWithMultipleMatches(): void
     {
         $taskFinderModel = new TaskFinderModel($this->container);
         $projectModel = new ProjectModel($this->container);
@@ -20,13 +20,13 @@ class TaskTagFilterTest extends Base
         $taskTagModel = new TaskTagModel($this->container);
         $query = $taskFinderModel->getExtendedQuery();
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'Test')));
-        $this->assertEquals(1, $taskCreationModel->create(array('project_id' => 1, 'title' => 'test1')));
-        $this->assertEquals(2, $taskCreationModel->create(array('project_id' => 1, 'title' => 'test2')));
-        $this->assertEquals(3, $taskCreationModel->create(array('project_id' => 1, 'title' => 'test3')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'Test']));
+        $this->assertEquals(1, $taskCreationModel->create(['project_id' => 1, 'title' => 'test1']));
+        $this->assertEquals(2, $taskCreationModel->create(['project_id' => 1, 'title' => 'test2']));
+        $this->assertEquals(3, $taskCreationModel->create(['project_id' => 1, 'title' => 'test3']));
 
-        $this->assertTrue($taskTagModel->save(1, 1, array('My tag 1', 'My tag 2', 'My tag 3')));
-        $this->assertTrue($taskTagModel->save(1, 2, array('My tag 3')));
+        $this->assertTrue($taskTagModel->save(1, 1, ['My tag 1', 'My tag 2', 'My tag 3']));
+        $this->assertTrue($taskTagModel->save(1, 2, ['My tag 3']));
 
         $filter = new TaskTagFilter();
         $filter->setDatabase($this->container['db']);
@@ -40,7 +40,7 @@ class TaskTagFilterTest extends Base
         $this->assertEquals('test2', $tasks[1]['title']);
     }
 
-    public function testWithSingleMatch()
+    public function testWithSingleMatch(): void
     {
         $taskFinderModel = new TaskFinderModel($this->container);
         $projectModel = new ProjectModel($this->container);
@@ -48,13 +48,13 @@ class TaskTagFilterTest extends Base
         $taskTagModel = new TaskTagModel($this->container);
         $query = $taskFinderModel->getExtendedQuery();
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'Test')));
-        $this->assertEquals(1, $taskCreationModel->create(array('project_id' => 1, 'title' => 'test1')));
-        $this->assertEquals(2, $taskCreationModel->create(array('project_id' => 1, 'title' => 'test2')));
-        $this->assertEquals(3, $taskCreationModel->create(array('project_id' => 1, 'title' => 'test3')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'Test']));
+        $this->assertEquals(1, $taskCreationModel->create(['project_id' => 1, 'title' => 'test1']));
+        $this->assertEquals(2, $taskCreationModel->create(['project_id' => 1, 'title' => 'test2']));
+        $this->assertEquals(3, $taskCreationModel->create(['project_id' => 1, 'title' => 'test3']));
 
-        $this->assertTrue($taskTagModel->save(1, 1, array('My tag 1', 'My tag 2', 'My tag 3')));
-        $this->assertTrue($taskTagModel->save(1, 2, array('My tag 3')));
+        $this->assertTrue($taskTagModel->save(1, 1, ['My tag 1', 'My tag 2', 'My tag 3']));
+        $this->assertTrue($taskTagModel->save(1, 2, ['My tag 3']));
 
         $filter = new TaskTagFilter();
         $filter->setDatabase($this->container['db']);
@@ -67,7 +67,7 @@ class TaskTagFilterTest extends Base
         $this->assertEquals('test1', $tasks[0]['title']);
     }
 
-    public function testWithNoMatch()
+    public function testWithNoMatch(): void
     {
         $taskFinderModel = new TaskFinderModel($this->container);
         $projectModel = new ProjectModel($this->container);
@@ -75,13 +75,13 @@ class TaskTagFilterTest extends Base
         $taskTagModel = new TaskTagModel($this->container);
         $query = $taskFinderModel->getExtendedQuery();
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'Test')));
-        $this->assertEquals(1, $taskCreationModel->create(array('project_id' => 1, 'title' => 'test1')));
-        $this->assertEquals(2, $taskCreationModel->create(array('project_id' => 1, 'title' => 'test2')));
-        $this->assertEquals(3, $taskCreationModel->create(array('project_id' => 1, 'title' => 'test3')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'Test']));
+        $this->assertEquals(1, $taskCreationModel->create(['project_id' => 1, 'title' => 'test1']));
+        $this->assertEquals(2, $taskCreationModel->create(['project_id' => 1, 'title' => 'test2']));
+        $this->assertEquals(3, $taskCreationModel->create(['project_id' => 1, 'title' => 'test3']));
 
-        $this->assertTrue($taskTagModel->save(1, 1, array('My tag 1', 'My tag 2', 'My tag 3')));
-        $this->assertTrue($taskTagModel->save(1, 2, array('My tag 3')));
+        $this->assertTrue($taskTagModel->save(1, 1, ['My tag 1', 'My tag 2', 'My tag 3']));
+        $this->assertTrue($taskTagModel->save(1, 2, ['My tag 3']));
 
         $filter = new TaskTagFilter();
         $filter->setDatabase($this->container['db']);
@@ -93,7 +93,7 @@ class TaskTagFilterTest extends Base
         $this->assertCount(0, $tasks);
     }
 
-    public function testWithSameTagInMultipleProjects()
+    public function testWithSameTagInMultipleProjects(): void
     {
         $taskFinderModel = new TaskFinderModel($this->container);
         $projectModel = new ProjectModel($this->container);
@@ -101,13 +101,13 @@ class TaskTagFilterTest extends Base
         $taskTagModel = new TaskTagModel($this->container);
         $query = $taskFinderModel->getExtendedQuery();
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'Test')));
-        $this->assertEquals(2, $projectModel->create(array('name' => 'Test')));
-        $this->assertEquals(1, $taskCreationModel->create(array('project_id' => 1, 'title' => 'test1')));
-        $this->assertEquals(2, $taskCreationModel->create(array('project_id' => 2, 'title' => 'test2')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'Test']));
+        $this->assertEquals(2, $projectModel->create(['name' => 'Test']));
+        $this->assertEquals(1, $taskCreationModel->create(['project_id' => 1, 'title' => 'test1']));
+        $this->assertEquals(2, $taskCreationModel->create(['project_id' => 2, 'title' => 'test2']));
 
-        $this->assertTrue($taskTagModel->save(1, 1, array('My tag')));
-        $this->assertTrue($taskTagModel->save(2, 2, array('My tag')));
+        $this->assertTrue($taskTagModel->save(1, 1, ['My tag']));
+        $this->assertTrue($taskTagModel->save(2, 2, ['My tag']));
 
         $filter = new TaskTagFilter();
         $filter->setDatabase($this->container['db']);
@@ -121,7 +121,7 @@ class TaskTagFilterTest extends Base
         $this->assertEquals('test2', $tasks[1]['title']);
     }
 
-    public function testWithNone()
+    public function testWithNone(): void
     {
         $taskFinderModel = new TaskFinderModel($this->container);
         $projectModel = new ProjectModel($this->container);
@@ -129,13 +129,13 @@ class TaskTagFilterTest extends Base
         $taskTagModel = new TaskTagModel($this->container);
         $query = $taskFinderModel->getExtendedQuery();
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'Test')));
-        $this->assertEquals(1, $taskCreationModel->create(array('project_id' => 1, 'title' => 'test1')));
-        $this->assertEquals(2, $taskCreationModel->create(array('project_id' => 1, 'title' => 'test2')));
-        $this->assertEquals(3, $taskCreationModel->create(array('project_id' => 1, 'title' => 'test3')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'Test']));
+        $this->assertEquals(1, $taskCreationModel->create(['project_id' => 1, 'title' => 'test1']));
+        $this->assertEquals(2, $taskCreationModel->create(['project_id' => 1, 'title' => 'test2']));
+        $this->assertEquals(3, $taskCreationModel->create(['project_id' => 1, 'title' => 'test3']));
 
-        $this->assertTrue($taskTagModel->save(1, 1, array('My tag 1', 'My tag 2', 'My tag 3')));
-        $this->assertTrue($taskTagModel->save(1, 2, array('My tag 3')));
+        $this->assertTrue($taskTagModel->save(1, 1, ['My tag 1', 'My tag 2', 'My tag 3']));
+        $this->assertTrue($taskTagModel->save(1, 2, ['My tag 3']));
 
         $filter = new TaskTagFilter();
         $filter->setDatabase($this->container['db']);

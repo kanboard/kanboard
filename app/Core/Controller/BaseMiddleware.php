@@ -15,7 +15,7 @@ abstract class BaseMiddleware extends Base
     /**
      * @var BaseMiddleware
      */
-    protected $nextMiddleware = null;
+    protected $nextMiddleware;
 
     /**
      * Execute middleware
@@ -25,7 +25,6 @@ abstract class BaseMiddleware extends Base
     /**
      * Set next middleware
      *
-     * @param  BaseMiddleware $nextMiddleware
      * @return BaseMiddleware
      */
     public function setNextMiddleware(BaseMiddleware $nextMiddleware)
@@ -49,7 +48,7 @@ abstract class BaseMiddleware extends Base
     {
         if ($this->nextMiddleware !== null) {
             if (DEBUG) {
-                $this->logger->debug(__METHOD__.' => ' . get_class($this->nextMiddleware));
+                $this->logger->debug(__METHOD__.' => ' . $this->nextMiddleware::class);
             }
 
             $this->nextMiddleware->execute();

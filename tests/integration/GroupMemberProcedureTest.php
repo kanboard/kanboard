@@ -8,7 +8,7 @@ class GroupMemberProcedureTest extends BaseProcedureTest
     protected $groupName1 = 'My group member A';
     protected $groupName2 = 'My group member B';
 
-    public function testAll()
+    public function testAll(): void
     {
         $this->assertCreateGroups();
         $this->assertCreateUser();
@@ -19,12 +19,12 @@ class GroupMemberProcedureTest extends BaseProcedureTest
         $this->assertRemove();
     }
 
-    public function assertAddMember()
+    public function assertAddMember(): void
     {
         $this->assertTrue($this->app->addGroupMember($this->groupId1, $this->userId));
     }
 
-    public function assertGetMembers()
+    public function assertGetMembers(): void
     {
         $members = $this->app->getGroupMembers($this->groupId1);
         $this->assertCount(1, $members);
@@ -32,13 +32,13 @@ class GroupMemberProcedureTest extends BaseProcedureTest
         $this->assertNoPrivateColumns($members[0]);
     }
 
-    public function assertIsGroupMember()
+    public function assertIsGroupMember(): void
     {
         $this->assertTrue($this->app->isGroupMember($this->groupId1, $this->userId));
         $this->assertFalse($this->app->isGroupMember($this->groupId1, $this->adminUserId));
     }
 
-    public function assertGetGroups()
+    public function assertGetGroups(): void
     {
         $groups = $this->app->getMemberGroups($this->userId);
         $this->assertCount(1, $groups);
@@ -46,7 +46,7 @@ class GroupMemberProcedureTest extends BaseProcedureTest
         $this->assertEquals($this->groupName1, $groups[0]['name']);
     }
 
-    public function assertRemove()
+    public function assertRemove(): void
     {
         $this->assertTrue($this->app->removeGroupMember($this->groupId1, $this->userId));
         $this->assertFalse($this->app->isGroupMember($this->groupId1, $this->userId));

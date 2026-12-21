@@ -17,14 +17,13 @@ use Kanboard\Core\User\Avatar\AvatarProviderInterface;
  */
 class LetterAvatarProvider extends Base implements AvatarProviderInterface
 {
-    protected $lightness = array(0.35, 0.5, 0.65);
-    protected $saturation = array(0.35, 0.5, 0.65);
+    protected $lightness = [0.35, 0.5, 0.65];
+    protected $saturation = [0.35, 0.5, 0.65];
 
     /**
      * Render avatar html
      *
      * @access public
-     * @param  array $user
      * @param  int   $size
      * @return string
      */
@@ -49,7 +48,6 @@ class LetterAvatarProvider extends Base implements AvatarProviderInterface
      * Determine if the provider is active
      *
      * @access public
-     * @param  array $user
      * @return boolean
      */
     public function isActive(array $user)
@@ -84,7 +82,7 @@ class LetterAvatarProvider extends Base implements AvatarProviderInterface
         $q = $lightness < 0.5 ? $lightness * (1 + $saturation) : $lightness + $saturation - $lightness * $saturation;
         $p = 2 * $lightness - $q;
 
-        return array_map(function ($color) use ($q, $p) {
+        return array_map(function ($color) use ($q, $p): float {
             if ($color < 0) {
                 $color++;
             }
@@ -104,7 +102,7 @@ class LetterAvatarProvider extends Base implements AvatarProviderInterface
             }
 
             return round($color * 255);
-        }, array($hue + 1/3, $hue, $hue - 1/3));
+        }, [$hue + 1/3, $hue, $hue - 1/3]);
     }
 
     /**
@@ -126,7 +124,7 @@ class LetterAvatarProvider extends Base implements AvatarProviderInterface
         $hash = intval($hash / count($this->saturation));
         $lightness = $this->lightness[$hash % count($this->lightness)];
 
-        return array($hue, $saturation, $lightness);
+        return [$hue, $saturation, $lightness];
     }
 
     /**

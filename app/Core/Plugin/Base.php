@@ -22,7 +22,6 @@ abstract class Base extends \Kanboard\Core\Base
      * Override default CSP rules
      *
      * @access public
-     * @param  array  $rules
      */
     public function setContentSecurityPolicy(array $rules)
     {
@@ -37,7 +36,7 @@ abstract class Base extends \Kanboard\Core\Base
      */
     public function getClasses()
     {
-        return array();
+        return [];
     }
 
     /**
@@ -48,7 +47,7 @@ abstract class Base extends \Kanboard\Core\Base
      */
     public function getHelpers()
     {
-        return array();
+        return [];
     }
 
     /**
@@ -62,7 +61,7 @@ abstract class Base extends \Kanboard\Core\Base
     {
         $container = $this->container;
 
-        $this->dispatcher->addListener($event, function () use ($container, $callback) {
+        $this->dispatcher->addListener($event, function () use ($container, $callback): void {
             call_user_func($callback, $container);
         });
     }
@@ -77,7 +76,7 @@ abstract class Base extends \Kanboard\Core\Base
      */
     public function getPluginName()
     {
-        return ucfirst(substr(get_called_class(), 16, -7));
+        return ucfirst(substr(static::class, 16, -7));
     }
 
     /**

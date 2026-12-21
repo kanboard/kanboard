@@ -21,7 +21,7 @@ class TaskCompletionDateRangeFilter extends BaseDateRangeFilter implements Filte
      */
     public function getAttributes()
     {
-        return array('completedRange');
+        return ['completedRange'];
     }
 
     /**

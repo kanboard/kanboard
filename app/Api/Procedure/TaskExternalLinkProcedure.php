@@ -59,13 +59,13 @@ class TaskExternalLinkProcedure extends BaseProcedure
 
             $link = $provider->getLink();
 
-            $values = array(
+            $values = [
                 'task_id' => $task_id,
                 'title' => $title ?: $link->getTitle(),
                 'url' => $link->getUrl(),
                 'link_type' => $provider->getType(),
                 'dependency' => $dependency,
-            );
+            ];
 
             list($valid, $errors) = $this->externalLinkValidator->validateCreation($values);
 
@@ -92,11 +92,11 @@ class TaskExternalLinkProcedure extends BaseProcedure
             return false;
         }
 
-        $values = $this->filterValues(array(
+        $values = $this->filterValues([
             'title' => $title,
             'url' => $url,
             'dependency' => $dependency,
-        ));
+        ]);
 
         $values = array_merge($link, $values);
         list($valid, $errors) = $this->externalLinkValidator->validateModification($values);

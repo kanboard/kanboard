@@ -12,14 +12,14 @@ use Kanboard\Core\Security\Role;
 
 class ProjectGroupRoleTest extends Base
 {
-    public function testGetUserRole()
+    public function testGetUserRole(): void
     {
         $projectModel = new ProjectModel($this->container);
         $groupModel = new GroupModel($this->container);
         $groupRoleModel = new ProjectGroupRoleModel($this->container);
         $groupMemberModel = new GroupMemberModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'Test')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'Test']));
         $this->assertEquals(1, $groupModel->create('Group A'));
 
         $this->assertTrue($groupMemberModel->addUser(1, 1));
@@ -29,13 +29,13 @@ class ProjectGroupRoleTest extends Base
         $this->assertEquals('', $groupRoleModel->getUserRole(1, 2));
     }
 
-    public function testAddGroup()
+    public function testAddGroup(): void
     {
         $projectModel = new ProjectModel($this->container);
         $groupModel = new GroupModel($this->container);
         $groupRoleModel = new ProjectGroupRoleModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'Test')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'Test']));
         $this->assertEquals(1, $groupModel->create('Test'));
 
         $this->assertTrue($groupRoleModel->addGroup(1, 1, Role::PROJECT_VIEWER));
@@ -48,13 +48,13 @@ class ProjectGroupRoleTest extends Base
         $this->assertEquals(Role::PROJECT_VIEWER, $groups[0]['role']);
     }
 
-    public function testRemoveGroup()
+    public function testRemoveGroup(): void
     {
         $projectModel = new ProjectModel($this->container);
         $groupModel = new GroupModel($this->container);
         $groupRoleModel = new ProjectGroupRoleModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'Test')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'Test']));
         $this->assertEquals(1, $groupModel->create('Test'));
 
         $this->assertTrue($groupRoleModel->addGroup(1, 1, Role::PROJECT_MEMBER));
@@ -64,13 +64,13 @@ class ProjectGroupRoleTest extends Base
         $this->assertEmpty($groupRoleModel->getGroups(1));
     }
 
-    public function testChangeRole()
+    public function testChangeRole(): void
     {
         $projectModel = new ProjectModel($this->container);
         $groupModel = new GroupModel($this->container);
         $groupRoleModel = new ProjectGroupRoleModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'Test')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'Test']));
         $this->assertEquals(1, $groupModel->create('Test'));
 
         $this->assertTrue($groupRoleModel->addGroup(1, 1, Role::PROJECT_VIEWER));
@@ -83,13 +83,13 @@ class ProjectGroupRoleTest extends Base
         $this->assertEquals(Role::PROJECT_MANAGER, $groups[0]['role']);
     }
 
-    public function testGetGroups()
+    public function testGetGroups(): void
     {
         $projectModel = new ProjectModel($this->container);
         $groupModel = new GroupModel($this->container);
         $groupRoleModel = new ProjectGroupRoleModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'Test')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'Test']));
         $this->assertEquals(1, $groupModel->create('Group C'));
         $this->assertEquals(2, $groupModel->create('Group B'));
         $this->assertEquals(3, $groupModel->create('Group A'));
@@ -114,7 +114,7 @@ class ProjectGroupRoleTest extends Base
         $this->assertEquals(Role::PROJECT_VIEWER, $groups[2]['role']);
     }
 
-    public function testGetUsers()
+    public function testGetUsers(): void
     {
         $userModel = new UserModel($this->container);
         $projectModel = new ProjectModel($this->container);
@@ -122,12 +122,12 @@ class ProjectGroupRoleTest extends Base
         $groupMemberModel = new GroupMemberModel($this->container);
         $groupRoleModel = new ProjectGroupRoleModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'Project 1')));
-        $this->assertEquals(2, $projectModel->create(array('name' => 'Project 2')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'Project 1']));
+        $this->assertEquals(2, $projectModel->create(['name' => 'Project 2']));
 
-        $this->assertEquals(2, $userModel->create(array('username' => 'user 1', 'name' => 'User #1')));
-        $this->assertEquals(3, $userModel->create(array('username' => 'user 2')));
-        $this->assertEquals(4, $userModel->create(array('username' => 'user 3')));
+        $this->assertEquals(2, $userModel->create(['username' => 'user 1', 'name' => 'User #1']));
+        $this->assertEquals(3, $userModel->create(['username' => 'user 2']));
+        $this->assertEquals(4, $userModel->create(['username' => 'user 3']));
 
         $this->assertEquals(1, $groupModel->create('Group A'));
         $this->assertEquals(2, $groupModel->create('Group B'));
@@ -163,7 +163,7 @@ class ProjectGroupRoleTest extends Base
         $this->assertEquals(Role::PROJECT_VIEWER, $users[2]['role']);
     }
 
-    public function testGetAssignableUsers()
+    public function testGetAssignableUsers(): void
     {
         $userModel = new UserModel($this->container);
         $projectModel = new ProjectModel($this->container);
@@ -171,12 +171,12 @@ class ProjectGroupRoleTest extends Base
         $groupMemberModel = new GroupMemberModel($this->container);
         $groupRoleModel = new ProjectGroupRoleModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'Project 1')));
-        $this->assertEquals(2, $projectModel->create(array('name' => 'Project 2')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'Project 1']));
+        $this->assertEquals(2, $projectModel->create(['name' => 'Project 2']));
 
-        $this->assertEquals(2, $userModel->create(array('username' => 'user 1', 'name' => 'User #1')));
-        $this->assertEquals(3, $userModel->create(array('username' => 'user 2')));
-        $this->assertEquals(4, $userModel->create(array('username' => 'user 3')));
+        $this->assertEquals(2, $userModel->create(['username' => 'user 1', 'name' => 'User #1']));
+        $this->assertEquals(3, $userModel->create(['username' => 'user 2']));
+        $this->assertEquals(4, $userModel->create(['username' => 'user 3']));
 
         $this->assertEquals(1, $groupModel->create('Group A'));
         $this->assertEquals(2, $groupModel->create('Group B'));
@@ -205,7 +205,7 @@ class ProjectGroupRoleTest extends Base
         $this->assertEquals('', $users[1]['name']);
     }
 
-    public function testGetAssignableUsersWithDisabledUsers()
+    public function testGetAssignableUsersWithDisabledUsers(): void
     {
         $userModel = new UserModel($this->container);
         $projectModel = new ProjectModel($this->container);
@@ -213,12 +213,12 @@ class ProjectGroupRoleTest extends Base
         $groupMemberModel = new GroupMemberModel($this->container);
         $groupRoleModel = new ProjectGroupRoleModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'Project 1')));
-        $this->assertEquals(2, $projectModel->create(array('name' => 'Project 2')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'Project 1']));
+        $this->assertEquals(2, $projectModel->create(['name' => 'Project 2']));
 
-        $this->assertEquals(2, $userModel->create(array('username' => 'user 1', 'name' => 'User #1')));
-        $this->assertEquals(3, $userModel->create(array('username' => 'user 2', 'is_active' => 0)));
-        $this->assertEquals(4, $userModel->create(array('username' => 'user 3')));
+        $this->assertEquals(2, $userModel->create(['username' => 'user 1', 'name' => 'User #1']));
+        $this->assertEquals(3, $userModel->create(['username' => 'user 2', 'is_active' => 0]));
+        $this->assertEquals(4, $userModel->create(['username' => 'user 3']));
 
         $this->assertEquals(1, $groupModel->create('Group A'));
         $this->assertEquals(2, $groupModel->create('Group B'));
@@ -243,7 +243,7 @@ class ProjectGroupRoleTest extends Base
         $this->assertEquals('User #1', $users[0]['name']);
     }
 
-    public function testGetProjectsByUser()
+    public function testGetProjectsByUser(): void
     {
         $userModel = new UserModel($this->container);
         $projectModel = new ProjectModel($this->container);
@@ -251,13 +251,13 @@ class ProjectGroupRoleTest extends Base
         $groupMemberModel = new GroupMemberModel($this->container);
         $groupRoleModel = new ProjectGroupRoleModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'Project 1')));
-        $this->assertEquals(2, $projectModel->create(array('name' => 'Project 2')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'Project 1']));
+        $this->assertEquals(2, $projectModel->create(['name' => 'Project 2']));
 
-        $this->assertEquals(2, $userModel->create(array('username' => 'user 1', 'name' => 'User #1')));
-        $this->assertEquals(3, $userModel->create(array('username' => 'user 2')));
-        $this->assertEquals(4, $userModel->create(array('username' => 'user 3')));
-        $this->assertEquals(5, $userModel->create(array('username' => 'user 4')));
+        $this->assertEquals(2, $userModel->create(['username' => 'user 1', 'name' => 'User #1']));
+        $this->assertEquals(3, $userModel->create(['username' => 'user 2']));
+        $this->assertEquals(4, $userModel->create(['username' => 'user 3']));
+        $this->assertEquals(5, $userModel->create(['username' => 'user 4']));
 
         $this->assertEquals(1, $groupModel->create('Group C'));
         $this->assertEquals(2, $groupModel->create('Group B'));
@@ -289,7 +289,7 @@ class ProjectGroupRoleTest extends Base
         $this->assertEquals('Project 2', $projects[2]);
     }
 
-    public function testGetActiveProjectsByUser()
+    public function testGetActiveProjectsByUser(): void
     {
         $userModel = new UserModel($this->container);
         $projectModel = new ProjectModel($this->container);
@@ -297,13 +297,13 @@ class ProjectGroupRoleTest extends Base
         $groupMemberModel = new GroupMemberModel($this->container);
         $groupRoleModel = new ProjectGroupRoleModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'Project 1', 'is_active' => 0)));
-        $this->assertEquals(2, $projectModel->create(array('name' => 'Project 2')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'Project 1', 'is_active' => 0]));
+        $this->assertEquals(2, $projectModel->create(['name' => 'Project 2']));
 
-        $this->assertEquals(2, $userModel->create(array('username' => 'user 1', 'name' => 'User #1')));
-        $this->assertEquals(3, $userModel->create(array('username' => 'user 2')));
-        $this->assertEquals(4, $userModel->create(array('username' => 'user 3')));
-        $this->assertEquals(5, $userModel->create(array('username' => 'user 4')));
+        $this->assertEquals(2, $userModel->create(['username' => 'user 1', 'name' => 'User #1']));
+        $this->assertEquals(3, $userModel->create(['username' => 'user 2']));
+        $this->assertEquals(4, $userModel->create(['username' => 'user 3']));
+        $this->assertEquals(5, $userModel->create(['username' => 'user 4']));
 
         $this->assertEquals(1, $groupModel->create('Group C'));
         $this->assertEquals(2, $groupModel->create('Group B'));
@@ -318,21 +318,21 @@ class ProjectGroupRoleTest extends Base
         $this->assertTrue($groupRoleModel->addGroup(2, 2, Role::PROJECT_MEMBER));
         $this->assertTrue($groupRoleModel->addGroup(1, 3, Role::PROJECT_MANAGER));
 
-        $projects = $groupRoleModel->getProjectsByUser(2, array(ProjectModel::ACTIVE));
+        $projects = $groupRoleModel->getProjectsByUser(2, [ProjectModel::ACTIVE]);
         $this->assertCount(0, $projects);
 
-        $projects = $groupRoleModel->getProjectsByUser(3, array(ProjectModel::ACTIVE));
+        $projects = $groupRoleModel->getProjectsByUser(3, [ProjectModel::ACTIVE]);
         $this->assertCount(0, $projects);
 
-        $projects = $groupRoleModel->getProjectsByUser(4, array(ProjectModel::ACTIVE));
+        $projects = $groupRoleModel->getProjectsByUser(4, [ProjectModel::ACTIVE]);
         $this->assertCount(0, $projects);
 
-        $projects = $groupRoleModel->getProjectsByUser(5, array(ProjectModel::ACTIVE));
+        $projects = $groupRoleModel->getProjectsByUser(5, [ProjectModel::ACTIVE]);
         $this->assertCount(1, $projects);
         $this->assertEquals('Project 2', $projects[2]);
     }
 
-    public function testGetInactiveProjectsByUser()
+    public function testGetInactiveProjectsByUser(): void
     {
         $userModel = new UserModel($this->container);
         $projectModel = new ProjectModel($this->container);
@@ -340,13 +340,13 @@ class ProjectGroupRoleTest extends Base
         $groupMemberModel = new GroupMemberModel($this->container);
         $groupRoleModel = new ProjectGroupRoleModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'Project 1', 'is_active' => 0)));
-        $this->assertEquals(2, $projectModel->create(array('name' => 'Project 2')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'Project 1', 'is_active' => 0]));
+        $this->assertEquals(2, $projectModel->create(['name' => 'Project 2']));
 
-        $this->assertEquals(2, $userModel->create(array('username' => 'user 1', 'name' => 'User #1')));
-        $this->assertEquals(3, $userModel->create(array('username' => 'user 2')));
-        $this->assertEquals(4, $userModel->create(array('username' => 'user 3')));
-        $this->assertEquals(5, $userModel->create(array('username' => 'user 4')));
+        $this->assertEquals(2, $userModel->create(['username' => 'user 1', 'name' => 'User #1']));
+        $this->assertEquals(3, $userModel->create(['username' => 'user 2']));
+        $this->assertEquals(4, $userModel->create(['username' => 'user 3']));
+        $this->assertEquals(5, $userModel->create(['username' => 'user 4']));
 
         $this->assertEquals(1, $groupModel->create('Group C'));
         $this->assertEquals(2, $groupModel->create('Group B'));
@@ -361,23 +361,23 @@ class ProjectGroupRoleTest extends Base
         $this->assertTrue($groupRoleModel->addGroup(2, 2, Role::PROJECT_MEMBER));
         $this->assertTrue($groupRoleModel->addGroup(1, 3, Role::PROJECT_MANAGER));
 
-        $projects = $groupRoleModel->getProjectsByUser(2, array(ProjectModel::INACTIVE));
+        $projects = $groupRoleModel->getProjectsByUser(2, [ProjectModel::INACTIVE]);
         $this->assertCount(1, $projects);
         $this->assertEquals('Project 1', $projects[1]);
 
-        $projects = $groupRoleModel->getProjectsByUser(3, array(ProjectModel::INACTIVE));
+        $projects = $groupRoleModel->getProjectsByUser(3, [ProjectModel::INACTIVE]);
         $this->assertCount(1, $projects);
         $this->assertEquals('Project 1', $projects[1]);
 
-        $projects = $groupRoleModel->getProjectsByUser(4, array(ProjectModel::INACTIVE));
+        $projects = $groupRoleModel->getProjectsByUser(4, [ProjectModel::INACTIVE]);
         $this->assertCount(1, $projects);
         $this->assertEquals('Project 1', $projects[1]);
 
-        $projects = $groupRoleModel->getProjectsByUser(5, array(ProjectModel::INACTIVE));
+        $projects = $groupRoleModel->getProjectsByUser(5, [ProjectModel::INACTIVE]);
         $this->assertCount(0, $projects);
     }
 
-    public function testUserInMultipleGroupsShouldReturnHighestRole()
+    public function testUserInMultipleGroupsShouldReturnHighestRole(): void
     {
         $userModel = new UserModel($this->container);
         $projectModel = new ProjectModel($this->container);
@@ -385,8 +385,8 @@ class ProjectGroupRoleTest extends Base
         $groupRoleModel = new ProjectGroupRoleModel($this->container);
         $groupMemberModel = new GroupMemberModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(array('name' => 'Test')));
-        $this->assertEquals(2, $userModel->create(array('username' => 'My user')));
+        $this->assertEquals(1, $projectModel->create(['name' => 'Test']));
+        $this->assertEquals(2, $userModel->create(['username' => 'My user']));
 
         $this->assertEquals(1, $groupModel->create('Group A'));
         $this->assertEquals(2, $groupModel->create('Group B'));

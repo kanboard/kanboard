@@ -21,16 +21,17 @@ class BoardPopoverController extends BaseController
     public function confirmCloseColumnTasks()
     {
         $project = $this->getProject();
-        $column_id = $this->request->getIntegerParam('column_id');
-        $swimlane_id = $this->request->getIntegerParam('swimlane_id');
+        $column = $this->getColumn($project);
+        $swimlane = $this->getSwimlane($project);
+        $this->checkStatusChangeAllowed($project['id'], $column['id']);
 
-        $this->response->html($this->template->render('board_popover/close_all_tasks_column', array(
+        $this->response->html($this->template->render('board_popover/close_all_tasks_column', [
             'project' => $project,
-            'nb_tasks' => $this->taskFinderModel->countByColumnAndSwimlaneId($project['id'], $column_id, $swimlane_id),
-            'column' => $this->columnModel->getColumnTitleById($column_id),
-            'swimlane' => $this->swimlaneModel->getNameById($swimlane_id),
-            'values' => array('column_id' => $column_id, 'swimlane_id' => $swimlane_id),
-        )));
+            'nb_tasks' => $this->taskFinderModel->countByColumnAndSwimlaneId($project['id'], $column['id'], $swimlane['id']),
+            'column' => $column['title'],
+            'swimlane' => $swimlane['name'],
+            'values' => ['column_id' => $column['id'], 'swimlane_id' => $swimlane['id']],
+        ]));
     }
 
     /**
@@ -44,7 +45,7 @@ class BoardPopoverController extends BaseController
         $values = $this->request->getValues();
 
         if (empty($values['column_id']) || empty($values['swimlane_id'])) {
-            $this->response->redirect($this->helper->url->to('BoardViewController', 'show', array('project_id' => $project['id'])));
+            $this->response->redirect($this->helper->url->to('BoardViewController', 'show', ['project_id' => $project['id']]));
             return;
         }
 
@@ -67,8 +68,25 @@ class BoardPopoverController extends BaseController
             throw new AccessForbiddenException();
         }
 
+        $this->checkStatusChangeAllowed($project['id'], $column_id);
+
         $this->taskStatusModel->closeTasksBySwimlaneAndColumn($swimlane_id, $column_id);
         $this->flash->success(t('All tasks of the column "%s" and the swimlane "%s" have been closed successfully.', $this->columnModel->getColumnTitleById($column_id), $this->swimlaneModel->getNameById($swimlane_id)));
-        $this->response->redirect($this->helper->url->to('BoardViewController', 'show', array('project_id' => $project['id'])));
+        $this->response->redirect($this->helper->url->to('BoardViewController', 'show', ['project_id' => $project['id']]));
+    }
+
+    /**
+     * Check that the project role of the user allows closing tasks in the column
+     *
+     * @access private
+     * @param  integer $projectId
+     * @param  integer $columnId
+     * @throws AccessForbiddenException
+     */
+    private function checkStatusChangeAllowed($projectId, $columnId): void
+    {
+        if (! $this->helper->projectRole->canChangeTaskStatusInColumn($projectId, $columnId)) {
+            throw new AccessForbiddenException();
+        }
     }
 }

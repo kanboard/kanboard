@@ -42,10 +42,10 @@ class TaskLinkEventBuilder extends BaseEventBuilder
             return null;
         }
 
-        return new TaskLinkEvent(array(
+        return new TaskLinkEvent([
             'task_link' => $taskLink,
             'task' => $this->taskFinderModel->getDetails($taskLink['task_id']),
-        ));
+        ]);
     }
 
     /**
@@ -54,7 +54,6 @@ class TaskLinkEventBuilder extends BaseEventBuilder
      * @access public
      * @param  string $author
      * @param  string $eventName
-     * @param  array  $eventData
      * @return string
      */
     public function buildTitleWithAuthor($author, $eventName, array $eventData)
@@ -73,7 +72,6 @@ class TaskLinkEventBuilder extends BaseEventBuilder
      *
      * @access public
      * @param  string $eventName
-     * @param  array  $eventData
      * @return string
      */
     public function buildTitleWithoutAuthor($eventName, array $eventData)

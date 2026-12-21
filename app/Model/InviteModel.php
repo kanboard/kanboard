@@ -15,6 +15,13 @@ class InviteModel extends Base
 {
     const TABLE = 'invites';
 
+    /**
+     * Token duration (7 days)
+     *
+     * @var integer
+     */
+    const DURATION = 604800;
+
     public function createInvites(array $emails, $projectId)
     {
         $emails = array_unique($emails);
@@ -33,11 +40,12 @@ class InviteModel extends Base
 
     protected function createInvite($email, $projectId)
     {
-        $values = array(
+        $values = [
             'email'      => $email,
             'project_id' => $projectId,
             'token'      => Token::getToken(),
-        );
+            'date_expiration' => time() + self::DURATION,
+        ];
 
         if ($this->db->table(self::TABLE)->insert($values)) {
             $this->sendInvite($values);
@@ -53,7 +61,7 @@ class InviteModel extends Base
             $values['email'],
             $values['email'],
             e('Kanboard Invitation'),
-            $this->template->render('user_invite/email', array('token' => $values['token']))
+            $this->template->render('user_invite/email', ['token' => $values['token']])
         );
     }
 
@@ -61,6 +69,7 @@ class InviteModel extends Base
     {
         return $this->db->table(self::TABLE)
             ->eq('token', $token)
+            ->gte('date_expiration', time())
             ->findOne();
     }
 

@@ -72,7 +72,6 @@ class TaskLinkModel extends Base
      * Get the opposite task link (use the unique index task_has_links_unique)
      *
      * @access public
-     * @param  array     $task_link
      * @return array
      */
     public function getOppositeTaskLink(array $task_link)
@@ -90,12 +89,13 @@ class TaskLinkModel extends Base
      * Get all links attached to a task
      *
      * @access public
-     * @param  integer   $task_id   Task id
+     * @param  integer      $task_id   Task id
+     * @param  integer|null $user_id   Only return links to tasks of projects this user can access
      * @return array
      */
-    public function getAll($task_id)
+    public function getAll($task_id, $user_id = null)
     {
-        return $this->db
+        $query = $this->db
                     ->table(self::TABLE)
                     ->columns(
                         self::TABLE.'.id',
@@ -127,26 +127,36 @@ class TaskLinkModel extends Base
                     ->desc(ColumnModel::TABLE.'.position')
                     ->desc(TaskModel::TABLE.'.is_active')
                     ->asc(TaskModel::TABLE.'.position')
-                    ->asc(TaskModel::TABLE.'.id')
-                    ->findAll();
+                    ->asc(TaskModel::TABLE.'.id');
+
+        if ($user_id !== null && ! $this->userModel->isAdmin($user_id)) {
+            $projectIds = $this->projectPermissionModel->getProjectIds($user_id);
+
+            if (empty($projectIds)) {
+                return [];
+            }
+
+            $query->in(TaskModel::TABLE.'.project_id', $projectIds);
+        }
+
+        return $query->findAll();
     }
 
     /**
      * Get all links attached to a task grouped by label
      *
      * @access public
-     * @param  integer   $task_id   Task id
+     * @param  integer      $task_id   Task id
+     * @param  integer|null $user_id   Only return links to tasks of projects this user can access
      * @return array
      */
-    public function getAllGroupedByLabel($task_id)
+    public function getAllGroupedByLabel($task_id, $user_id = null)
     {
-        $links = $this->getAll($task_id);
-        $result = array();
+        $links = $this->getAll($task_id, $user_id);
+        $result = [];
 
         foreach ($links as $link) {
-            if (! isset($result[$link['label']])) {
-                $result[$link['label']] = array();
-            }
+            $result[$link['label']] ??= [];
 
             $result[$link['label']][] = $link;
         }
@@ -177,7 +187,7 @@ class TaskLinkModel extends Base
         }
 
         $this->db->closeTransaction();
-        $this->fireEvents(array($task_link_id1, $task_link_id2), self::EVENT_CREATE_UPDATE);
+        $this->fireEvents([$task_link_id1, $task_link_id2], self::EVENT_CREATE_UPDATE);
 
         return $task_link_id1;
     }
@@ -209,7 +219,7 @@ class TaskLinkModel extends Base
         }
 
         $this->db->closeTransaction();
-        $this->fireEvents(array($task_link_id, $opposite_task_link['id']), self::EVENT_CREATE_UPDATE);
+        $this->fireEvents([$task_link_id, $opposite_task_link['id']], self::EVENT_CREATE_UPDATE);
 
         return true;
     }
@@ -277,11 +287,11 @@ class TaskLinkModel extends Base
      */
     protected function createTaskLink($task_id, $opposite_task_id, $link_id)
     {
-        return $this->db->table(self::TABLE)->persist(array(
+        return $this->db->table(self::TABLE)->persist([
             'task_id'          => $task_id,
             'opposite_task_id' => $opposite_task_id,
             'link_id'          => $link_id,
-        ));
+        ]);
     }
 
     /**
@@ -296,10 +306,10 @@ class TaskLinkModel extends Base
      */
     protected function updateTaskLink($task_link_id, $task_id, $opposite_task_id, $link_id)
     {
-        return $this->db->table(self::TABLE)->eq('id', $task_link_id)->update(array(
+        return $this->db->table(self::TABLE)->eq('id', $task_link_id)->update([
             'task_id' => $task_id,
             'opposite_task_id' => $opposite_task_id,
             'link_id' => $link_id,
-        ));
+        ]);
     }
 }

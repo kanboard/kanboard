@@ -37,18 +37,18 @@ class AverageTimeSpentColumnAnalytic extends Base
      * @param  integer $project_id
      * @return array
      */
-    private function initialize($project_id)
+    private function initialize($project_id): array
     {
-        $stats = array();
+        $stats = [];
         $columns = $this->columnModel->getList($project_id);
 
         foreach ($columns as $column_id => $column_title) {
-            $stats[$column_id] = array(
+            $stats[$column_id] = [
                 'count' => 0,
                 'time_spent' => 0,
                 'average' => 0,
                 'title' => $column_title,
-            );
+            ];
         }
 
         return $stats;
@@ -58,10 +58,9 @@ class AverageTimeSpentColumnAnalytic extends Base
      * Calculate time spent for each tasks for each columns
      *
      * @access private
-     * @param  array   $stats
      * @param  integer $project_id
      */
-    private function processTasks(array &$stats, $project_id)
+    private function processTasks(array &$stats, $project_id): void
     {
         $tasks = $this->getTasks($project_id);
 
@@ -79,9 +78,8 @@ class AverageTimeSpentColumnAnalytic extends Base
      * Calculate averages
      *
      * @access private
-     * @param  array   $stats
      */
-    private function calculateAverage(array &$stats)
+    private function calculateAverage(array &$stats): void
     {
         foreach ($stats as &$column) {
             $this->calculateColumnAverage($column);
@@ -92,9 +90,8 @@ class AverageTimeSpentColumnAnalytic extends Base
      * Calculate column average
      *
      * @access private
-     * @param  array   $column
      */
-    private function calculateColumnAverage(array &$column)
+    private function calculateColumnAverage(array &$column): void
     {
         if ($column['count'] > 0) {
             $column['average'] = (int) ($column['time_spent'] / $column['count']);
@@ -105,16 +102,13 @@ class AverageTimeSpentColumnAnalytic extends Base
      * Get time spent for each column for a given task
      *
      * @access private
-     * @param  array   $task
      * @return array
      */
     private function getTaskTimeByColumns(array &$task)
     {
         $columns = $this->transitionModel->getTimeSpentByTask($task['id']);
 
-        if (! isset($columns[$task['column_id']])) {
-            $columns[$task['column_id']] = 0;
-        }
+        $columns[$task['column_id']] ??= 0;
 
         $columns[$task['column_id']] += $this->getTaskTimeSpentInCurrentColumn($task);
 
@@ -125,7 +119,6 @@ class AverageTimeSpentColumnAnalytic extends Base
      * Calculate time spent of a task in the current column
      *
      * @access private
-     * @param  array   $task
      * @return integer
      */
     private function getTaskTimeSpentInCurrentColumn(array &$task)

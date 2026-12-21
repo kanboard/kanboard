@@ -19,9 +19,16 @@ class TaskSearchFilter extends BaseFilter implements FilterInterface
      * Database object
      *
      * @access private
-     * @var Database
      */
-    private $db;
+    private ?Database $db = null;
+
+    /**
+     * Application role of the current user
+     *
+     * @access private
+     * @var string
+     */
+    private $currentUserRole = '';
 
     /**
      * Get search attribute
@@ -31,19 +38,31 @@ class TaskSearchFilter extends BaseFilter implements FilterInterface
      */
     public function getAttributes()
     {
-        return array('search');
+        return ['search'];
     }
 
     /**
      * Set database object
      *
      * @access public
-     * @param  Database $db
      * @return $this
      */
     public function setDatabase(Database $db)
     {
         $this->db = $db;
+        return $this;
+    }
+
+    /**
+     * Set the application role of the current user
+     *
+     * @access public
+     * @param  string $role
+     * @return $this
+     */
+    public function setCurrentUserRole($role)
+    {
+        $this->currentUserRole = $role;
         return $this;
     }
 
@@ -80,6 +99,7 @@ class TaskSearchFilter extends BaseFilter implements FilterInterface
         return $this->db
             ->table(CommentModel::TABLE)
             ->columns(CommentModel::TABLE.'.task_id')
+            ->in(CommentModel::TABLE.'.visibility', CommentModel::getVisibilitiesByRole($this->currentUserRole))
             ->ilike(CommentModel::TABLE.'.comment', '%'.$this->value.'%');
     }
 }

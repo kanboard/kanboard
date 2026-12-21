@@ -14,6 +14,29 @@ use Kanboard\Core\ExternalTask\ExternalTaskException;
  */
 class TaskModificationController extends BaseController
 {
+    /**
+     * Task fields that cannot be submitted with the modification form
+     *
+     * Moving and closing tasks have dedicated actions with their own permission checks.
+     *
+     * @var string[]
+     */
+    const PROTECTED_FIELDS = [
+        'column_id',
+        'swimlane_id',
+        'position',
+        'is_active',
+        'creator_id',
+        'date_creation',
+        'date_completed',
+        'date_modification',
+        'date_moved',
+        'recurrence_parent',
+        'recurrence_child',
+        'external_provider',
+        'external_uri',
+    ];
+
     public function assignToMe()
     {
         $this->checkReusableGETCSRFParam();
@@ -75,12 +98,10 @@ class TaskModificationController extends BaseController
      * Display a form to edit a task
      *
      * @access public
-     * @param array $values
-     * @param array $errors
      * @throws \Kanboard\Core\Controller\AccessForbiddenException
      * @throws \Kanboard\Core\Controller\PageNotFoundException
      */
-    public function edit(array $values = array(), array $errors = array())
+    public function edit(array $values = [], array $errors = [])
     {
         $task = $this->getTask();
 
@@ -94,10 +115,10 @@ class TaskModificationController extends BaseController
             $values = $task;
         }
 
-        $values = $this->hook->merge('controller:task:form:default', $values, array('default_values' => $values));
-        $values = $this->hook->merge('controller:task-modification:form:default', $values, array('default_values' => $values));
+        $values = $this->hook->merge('controller:task:form:default', $values, ['default_values' => $values]);
+        $values = $this->hook->merge('controller:task-modification:form:default', $values, ['default_values' => $values]);
 
-        $params = array(
+        $params = [
             'project' => $project,
             'values' => $values,
             'errors' => $errors,
@@ -105,7 +126,7 @@ class TaskModificationController extends BaseController
             'tags' => $this->taskTagModel->getList($task['id']),
             'users_list' => $this->projectUserRoleModel->getAssignableUsersList($task['project_id']),
             'categories_list' => $this->categoryModel->getList($task['project_id']),
-        );
+        ];
 
         $this->renderTemplate($task, $params);
     }
@@ -139,14 +160,19 @@ class TaskModificationController extends BaseController
     {
         $task = $this->getTask();
         $values = $this->request->getValues();
+        $this->helper->model->removeFields($values, self::PROTECTED_FIELDS);
         $values['id'] = $task['id'];
         $values['project_id'] = $task['project_id'];
 
         list($valid, $errors) = $this->taskValidator->validateModification($values);
 
+        if ($valid && isset($values['owner_id']) && $values['owner_id'] != $task['owner_id']) {
+            list($valid, $errors) = $this->taskValidator->validateAssignee($values);
+        }
+
         if ($valid && $this->updateTask($task, $values, $errors)) {
             $this->flash->success(t('Task updated successfully.'));
-            $this->response->redirect($this->helper->url->to('TaskViewController', 'show', array('task_id' => $task['id'])), true);
+            $this->response->redirect($this->helper->url->to('TaskViewController', 'show', ['task_id' => $task['id']]), true);
         } else {
             $this->flash->failure(t('Unable to update your task.'));
             $this->edit($values, $errors);
@@ -162,6 +188,8 @@ class TaskModificationController extends BaseController
         if (! $this->helper->projectRole->canUpdateTask($task)) {
             throw new AccessForbiddenException(t('You are not allowed to update tasks assigned to someone else.'));
         }
+
+        $this->checkRecurringTaskCreation($task['project_id'], $values, $task);
 
         $result = $this->taskModificationModel->update($values);
 

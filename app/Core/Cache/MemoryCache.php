@@ -14,9 +14,8 @@ class MemoryCache extends BaseCache
      * Container
      *
      * @access private
-     * @var array
      */
-    private $storage = array();
+    private array $storage = [];
 
     /**
      * Store an item in the cache
@@ -39,7 +38,7 @@ class MemoryCache extends BaseCache
      */
     public function get($key)
     {
-        return isset($this->storage[$key]) ? $this->storage[$key] : null;
+        return $this->storage[$key] ?? null;
     }
 
     /**
@@ -49,7 +48,7 @@ class MemoryCache extends BaseCache
      */
     public function flush()
     {
-        $this->storage = array();
+        $this->storage = [];
     }
 
     /**

@@ -8,12 +8,12 @@ use Kanboard\Model\UserModel;
 
 class RememberMeSessionModelTest extends Base
 {
-    public function testRemoveAll()
+    public function testRemoveAll(): void
     {
         $userModel = new UserModel($this->container);
         $rememberMeSessionModel = new RememberMeSessionModel($this->container);
 
-        $this->assertEquals(2, $userModel->create(array('username' => 'user1')));
+        $this->assertEquals(2, $userModel->create(['username' => 'user1']));
 
         $rememberMeSessionModel->create(1, '127.0.0.1', 'Firefox');
         $rememberMeSessionModel->create(1, '127.0.0.1', 'Chrome');
@@ -28,7 +28,7 @@ class RememberMeSessionModelTest extends Base
         $this->assertCount(1, $rememberMeSessionModel->getAll(2));
     }
 
-    public function testRemoveAllOnPasswordChange()
+    public function testRemoveAllOnPasswordChange(): void
     {
         $userModel = new UserModel($this->container);
         $rememberMeSessionModel = new RememberMeSessionModel($this->container);
@@ -37,10 +37,40 @@ class RememberMeSessionModelTest extends Base
         $this->assertCount(1, $rememberMeSessionModel->getAll(1));
 
         // Updating something else keeps the persistent sessions
-        $this->assertTrue($userModel->update(array('id' => 1, 'name' => 'Bob')));
+        $this->assertTrue($userModel->update(['id' => 1, 'name' => 'Bob']));
         $this->assertCount(1, $rememberMeSessionModel->getAll(1));
 
-        $this->assertTrue($userModel->update(array('id' => 1, 'password' => 'new_password')));
+        $this->assertTrue($userModel->update(['id' => 1, 'password' => 'new_password']));
+        $this->assertCount(0, $rememberMeSessionModel->getAll(1));
+    }
+
+    public function testRemoveAllOnTwoFactorChange(): void
+    {
+        $userModel = new UserModel($this->container);
+        $rememberMeSessionModel = new RememberMeSessionModel($this->container);
+
+        $this->assertEquals(2, $userModel->create(['username' => 'user1']));
+
+        $rememberMeSessionModel->create(1, '127.0.0.1', 'Firefox');
+        $rememberMeSessionModel->create(2, '127.0.0.1', 'Firefox');
+
+        $this->assertTrue($userModel->update([
+            'id' => 1,
+            'twofactor_activated' => 1,
+            'twofactor_secret' => 'JBSWY3DPEHPK3PXP',
+        ]));
+
+        $this->assertCount(0, $rememberMeSessionModel->getAll(1));
+        $this->assertCount(1, $rememberMeSessionModel->getAll(2));
+
+        $rememberMeSessionModel->create(1, '127.0.0.1', 'Firefox');
+
+        $this->assertTrue($userModel->update([
+            'id' => 1,
+            'twofactor_activated' => 0,
+            'twofactor_secret' => '',
+        ]));
+
         $this->assertCount(0, $rememberMeSessionModel->getAll(1));
     }
 }
