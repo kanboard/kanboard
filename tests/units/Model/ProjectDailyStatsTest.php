@@ -34,12 +34,12 @@ class ProjectDailyStatsTest extends Base
             [
                 'day' => date('Y-m-d', strtotime('-1days')),
                 'avg_lead_time' => 0,
-                'avg_cycle_time' => 43200,
+                'avg_cycle_time' => 86400,
             ],
             [
                 'day' => date('Y-m-d'),
                 'avg_lead_time' => 0,
-                'avg_cycle_time' => 43200,
+                'avg_cycle_time' => 86400,
             ]
         ];
 

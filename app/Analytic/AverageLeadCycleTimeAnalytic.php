@@ -31,15 +31,23 @@ class AverageLeadCycleTimeAnalytic extends Base
         ];
 
         $tasks = $this->getTasks($project_id);
+        $cycle_time_count = 0;
 
         foreach ($tasks as &$task) {
             $stats['count']++;
             $stats['total_lead_time'] += $this->calculateLeadTime($task);
-            $stats['total_cycle_time'] += $this->calculateCycleTime($task);
+
+            // Tasks without a valid start date have no cycle time
+            $cycle_time = $this->calculateCycleTime($task);
+
+            if ($cycle_time !== null) {
+                $cycle_time_count++;
+                $stats['total_cycle_time'] += $cycle_time;
+            }
         }
 
-        $stats['avg_lead_time'] = $this->calculateAverage($stats, 'total_lead_time');
-        $stats['avg_cycle_time'] = $this->calculateAverage($stats, 'total_cycle_time');
+        $stats['avg_lead_time'] = $this->calculateAverage($stats['total_lead_time'], $stats['count']);
+        $stats['avg_cycle_time'] = $this->calculateAverage($stats['total_cycle_time'], $cycle_time_count);
 
         return $stats;
     }
@@ -48,14 +56,14 @@ class AverageLeadCycleTimeAnalytic extends Base
      * Calculate average
      *
      * @access private
-     * @param  array  &$stats
-     * @param  string $field
-     * @return float
+     * @param  integer|float $total
+     * @param  integer       $count
+     * @return integer
      */
-    private function calculateAverage(array &$stats, string $field): int
+    private function calculateAverage(int|float $total, int $count): int
     {
-        if ($stats['count'] > 0) {
-            return (int) ($stats[$field] / $stats['count']);
+        if ($count > 0) {
+            return (int) ($total / $count);
         }
 
         return 0;
@@ -81,19 +89,19 @@ class AverageLeadCycleTimeAnalytic extends Base
      *
      * @access private
      * @param  array  &$task
-     * @return integer
+     * @return integer|null
      */
-    private function calculateCycleTime(array &$task): int
+    private function calculateCycleTime(array &$task): ?int
     {
         $end = (int) $task['date_completed'] ?: time();
         $start = (int) $task['date_started'];
 
         // Start date can be in the future when defined with the Gantt chart
-        if ($start > 0 && $end > $start) {
-            return $end - $start;
+        if ($start === 0 || $start > $end) {
+            return null;
         }
 
-        return 0;
+        return $end - $start;
     }
 
     /**
