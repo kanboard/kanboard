@@ -179,18 +179,14 @@ function array_column_sum(array &$input, $column)
 /**
  * Build version number from git-archive output
  *
- * @param  string $ref
+ * @param  string $describe
  * @param  string $commit_hash
  * @return string
  */
-function build_app_version($ref, $commit_hash)
+function build_app_version($describe, $commit_hash)
 {
-    if ($ref !== '$Format:%d$') {
-        $tag = preg_replace('/\s*\(.*tag:\sv([^,]+).*\)/i', '\1', $ref);
-
-        if (!is_null($tag) && $tag !== $ref) {
-            return $tag;
-        }
+    if (preg_match('/^v(\d+\.\d+\.\d+)$/', $describe, $matches)) {
+        return $matches[1];
     }
 
     if ($commit_hash !== '$Format:%H$') {

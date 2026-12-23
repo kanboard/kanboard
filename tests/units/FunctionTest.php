@@ -206,4 +206,14 @@ class FunctionTest extends Base
         // Test path with empty components
         $this->assertEquals('/home/user/file.txt', sanitize_path('/home//user///file.txt'));
     }
+
+    public function testBuildAppVersion(): void
+    {
+        $hash = '07779a0cd9b6e087839e807f960b8a5a0b3a1866';
+
+        $this->assertSame('1.2.60', build_app_version('v1.2.60', $hash));
+        $this->assertSame('main.'.$hash, build_app_version('v1.2.60-3-g'.$hash, $hash));
+        $this->assertSame('main.'.$hash, build_app_version('', $hash));
+        $this->assertSame('main.'.$hash, build_app_version('$Format:%(describe:tags,abbrev=40)$', $hash));
+    }
 }
