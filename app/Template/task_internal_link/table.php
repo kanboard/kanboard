@@ -26,7 +26,7 @@
                             <?php $link_array = ['task_id' => $link['task_id'], 'token' => $project['token']] ?>
                         <?php else: ?>
                             <?php $link_array = ['task_id' => $link['task_id']] ?>
-                            <?php if ($editable && $this->user->hasProjectAccess('Tasklink', 'edit', $task['project_id'])): ?>
+                            <?php if ($editable && $this->projectRole->canManageTaskLinks($link['project_id'])): ?>
                                 <div class="dropdown">
                                     <a href="#" class="dropdown-menu dropdown-menu-link-icon"><i class="fa fa-cog"></i><i class="fa fa-caret-down"></i></a>
                                     <ul>

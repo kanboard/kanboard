@@ -16,6 +16,7 @@ use Kanboard\Model\TaskCreationModel;
 use Kanboard\Model\TaskLinkModel;
 use Kanboard\Model\UserModel;
 use KanboardTests\units\Base;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 class TaskBulkChangePropertyControllerTest extends Base
 {
@@ -166,6 +167,71 @@ class TaskBulkChangePropertyControllerTest extends Base
 
         $task = $this->container['taskFinderModel']->getById(1);
         $this->assertNotEquals('red', $task['color_id']);
+    }
+
+    public function testAddInternalLinkToTaskInReadOnlyProject(): void
+    {
+        $this->createProjects();
+        $this->assertTrue((new ProjectUserRoleModel($this->container))->addUser(2, 2, Role::PROJECT_VIEWER));
+        $this->buildRequest([
+            'task_ids'            => '1',
+            'change_internallink' => 1,
+            'opposite_task_id'    => 3,
+            'link_id'             => 1,
+        ]);
+
+        try {
+            (new TaskBulkChangePropertyController($this->container))->save();
+            $this->fail('AccessForbiddenException was not thrown');
+        } catch (AccessForbiddenException) {
+            $this->assertEmpty((new TaskLinkModel($this->container))->getAll(3));
+        }
+    }
+
+    public function testAddInternalLinkToTaskInAnotherProjectAsMember(): void
+    {
+        $this->createProjects();
+        $this->assertTrue((new ProjectUserRoleModel($this->container))->addUser(2, 2, Role::PROJECT_MEMBER));
+        $this->buildRequest([
+            'task_ids'            => '1',
+            'change_internallink' => 1,
+            'opposite_task_id'    => 3,
+            'link_id'             => 1,
+        ], 'redirect');
+
+        (new TaskBulkChangePropertyController($this->container))->save();
+
+        $this->assertCount(1, (new TaskLinkModel($this->container))->getAll(3));
+    }
+
+    #[DataProvider('oppositeProjectRoleProvider')]
+    public function testRemoveInternalLinksOnlyWithMemberRoleInOppositeProject(?string $role, int $expectedLinks): void
+    {
+        $this->createProjects();
+
+        if ($role !== null) {
+            $this->assertTrue((new ProjectUserRoleModel($this->container))->addUser(2, 2, $role));
+        }
+
+        $taskLinkModel = new TaskLinkModel($this->container);
+        $this->assertNotFalse($taskLinkModel->create(1, 2, 1));
+        $this->assertNotFalse($taskLinkModel->create(1, 3, 1));
+
+        $this->buildRequest(['task_ids' => '1', 'change_internallink_remove' => 1], 'redirect');
+        (new TaskBulkChangePropertyController($this->container))->save();
+
+        $this->assertCount(0, $taskLinkModel->getAll(2));
+        $this->assertCount($expectedLinks, $taskLinkModel->getAll(1));
+        $this->assertCount($expectedLinks, $taskLinkModel->getAll(3));
+    }
+
+    public static function oppositeProjectRoleProvider(): array
+    {
+        return [
+            'member' => [Role::PROJECT_MEMBER, 0],
+            'viewer' => [Role::PROJECT_VIEWER, 1],
+            'no role' => [null, 1],
+        ];
     }
 
     public function testAddInternalLinkToNonExistentTask(): void

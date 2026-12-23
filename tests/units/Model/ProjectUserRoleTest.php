@@ -102,6 +102,61 @@ class ProjectUserRoleTest extends Base
         $this->assertEquals('', $userRoleModel->getUserRole(1, 2));
     }
 
+    public function testGetActiveProjectRolesByUserMatchesGetUserRole(): void
+    {
+        $projectModel = new ProjectModel($this->container);
+        $userModel = new UserModel($this->container);
+        $groupModel = new GroupModel($this->container);
+        $groupMemberModel = new GroupMemberModel($this->container);
+        $groupRoleModel = new ProjectGroupRoleModel($this->container);
+        $userRoleModel = new ProjectUserRoleModel($this->container);
+
+        $this->assertEquals(2, $userModel->create(['username' => 'user']));
+        $this->assertEquals(1, $groupModel->create('Group A'));
+        $this->assertEquals(2, $groupModel->create('Group B'));
+        $this->assertTrue($groupMemberModel->addUser(1, 2));
+        $this->assertTrue($groupMemberModel->addUser(2, 2));
+
+        $groupRoles = [null, Role::PROJECT_VIEWER, Role::PROJECT_MEMBER, Role::PROJECT_MANAGER];
+        $expected = [];
+
+        foreach ([null, Role::PROJECT_VIEWER, 'Custom Role'] as $userRole) {
+            foreach ($groupRoles as $groupRoleA) {
+                foreach ($groupRoles as $groupRoleB) {
+                    $projectId = $projectModel->create(['name' => 'Project']);
+
+                    if ($userRole !== null) {
+                        $this->assertTrue($userRoleModel->addUser($projectId, 2, $userRole));
+                    }
+
+                    if ($groupRoleA !== null) {
+                        $this->assertTrue($groupRoleModel->addGroup($projectId, 1, $groupRoleA));
+                    }
+
+                    if ($groupRoleB !== null) {
+                        $this->assertTrue($groupRoleModel->addGroup($projectId, 2, $groupRoleB));
+                    }
+
+                    $role = $userRoleModel->getUserRole($projectId, 2);
+
+                    if ($role !== '') {
+                        $expected[$projectId] = $role;
+                    }
+                }
+            }
+        }
+
+        $projectId = $projectModel->create(['name' => 'Inactive project']);
+        $this->assertTrue($userRoleModel->addUser($projectId, 2, Role::PROJECT_MANAGER));
+        $this->assertTrue($projectModel->disable($projectId));
+
+        $roles = $userRoleModel->getActiveProjectRolesByUser(2);
+        ksort($roles);
+
+        $this->assertCount(47, $expected);
+        $this->assertSame($expected, $roles);
+    }
+
     public function testGetAssignableUsersWithDisabledUsers(): void
     {
         $projectModel = new ProjectModel($this->container);

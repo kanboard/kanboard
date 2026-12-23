@@ -52,9 +52,7 @@ class TaskInternalLinkController extends BaseController
         list($valid, $errors) = $this->taskLinkValidator->validateCreation($values);
 
         if ($valid) {
-            $opposite_task = $this->taskFinderModel->getById($values['opposite_task_id']);
-
-            if (! $this->projectPermissionModel->isUserAllowed($opposite_task['project_id'], $this->userSession->getId())) {
+            if (! $this->helper->projectRole->canManageTaskLinks($this->taskFinderModel->getProjectId($values['opposite_task_id']))) {
                 throw new AccessForbiddenException();
             }
 
@@ -94,11 +92,6 @@ class TaskInternalLinkController extends BaseController
 
         if (empty($values)) {
             $opposite_task = $this->taskFinderModel->getById($task_link['opposite_task_id']);
-
-            if (! $this->projectPermissionModel->isUserAllowed($opposite_task['project_id'], $this->userSession->getId())) {
-                throw new AccessForbiddenException();
-            }
-
             $values = $task_link;
             $values['title'] = '#'.$opposite_task['id'].' - '.$opposite_task['title'];
         }
@@ -129,9 +122,7 @@ class TaskInternalLinkController extends BaseController
         list($valid, $errors) = $this->taskLinkValidator->validateModification($values);
 
         if ($valid) {
-            $opposite_task = $this->taskFinderModel->getById($values['opposite_task_id']);
-
-            if (! $this->projectPermissionModel->isUserAllowed($opposite_task['project_id'], $this->userSession->getId())) {
+            if (! $this->helper->projectRole->canManageTaskLinks($this->taskFinderModel->getProjectId($values['opposite_task_id']))) {
                 throw new AccessForbiddenException();
             }
 

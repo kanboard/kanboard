@@ -22,8 +22,7 @@ class TaskLinkProcedure extends BaseProcedure
      */
     public function getTaskLinkById($task_link_id)
     {
-        TaskLinkAuthorization::getInstance($this->container)->check($this->getClassName(), 'getTaskLinkById', $task_link_id);
-        return $this->taskLinkModel->getById($task_link_id);
+        return TaskLinkAuthorization::getInstance($this->container)->check($this->getClassName(), 'getTaskLinkById', $task_link_id);
     }
 
     /**
@@ -51,15 +50,7 @@ class TaskLinkProcedure extends BaseProcedure
     public function createTaskLink($task_id, $opposite_task_id, $link_id)
     {
         TaskAuthorization::getInstance($this->container)->check($this->getClassName(), 'createTaskLink', $task_id);
-
-        if ($this->userSession->isLogged()) {
-            $opposite_task = $this->taskFinderModel->getById($opposite_task_id);
-
-            if (! $this->projectPermissionModel->isUserAllowed($opposite_task['project_id'], $this->userSession->getId())) {
-                return false;
-            }
-        }
-
+        TaskLinkAuthorization::getInstance($this->container)->checkOppositeTask($opposite_task_id);
         return $this->taskLinkModel->create($task_id, $opposite_task_id, $link_id);
     }
 
@@ -83,12 +74,11 @@ class TaskLinkProcedure extends BaseProcedure
             return false;
         }
 
-        if ($this->userSession->isLogged()) {
-            $opposite_task = $this->taskFinderModel->getById($opposite_task_id);
+        $authorization = TaskLinkAuthorization::getInstance($this->container);
+        $authorization->checkOppositeTask($taskLink['opposite_task_id']);
 
-            if (! $this->projectPermissionModel->isUserAllowed($opposite_task['project_id'], $this->userSession->getId())) {
-                return false;
-            }
+        if ($taskLink['opposite_task_id'] !== $opposite_task_id) {
+            $authorization->checkOppositeTask($opposite_task_id);
         }
 
         return $this->taskLinkModel->update($task_link_id, $task_id, $opposite_task_id, $link_id);
@@ -103,7 +93,12 @@ class TaskLinkProcedure extends BaseProcedure
      */
     public function removeTaskLink($task_link_id)
     {
-        TaskLinkAuthorization::getInstance($this->container)->check($this->getClassName(), 'removeTaskLink', $task_link_id);
+        $taskLink = TaskLinkAuthorization::getInstance($this->container)->check($this->getClassName(), 'removeTaskLink', $task_link_id);
+
+        if (empty($taskLink)) {
+            return false;
+        }
+
         return $this->taskLinkModel->remove($task_link_id);
     }
 }

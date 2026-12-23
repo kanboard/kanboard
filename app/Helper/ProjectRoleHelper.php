@@ -24,7 +24,27 @@ class ProjectRoleHelper extends Base
      */
     public function getProjectUserRole($projectId)
     {
-        return $this->memoryCache->proxy($this->projectUserRoleModel, 'getUserRole', $projectId, $this->userSession->getId());
+        $userId = $this->userSession->getId();
+        $roles = $this->memoryCache->get('active_project_roles:'.$userId);
+
+        return $roles[$projectId] ?? $this->memoryCache->proxy($this->projectUserRoleModel, 'getUserRole', $projectId, $userId);
+    }
+
+    public function canManageTaskLinks($projectId): bool
+    {
+        return $projectId > 0 && $this->helper->user->hasProjectAccess('TaskInternalLinkController', 'edit', $projectId);
+    }
+
+    /**
+     * Load roles together so checking link permissions does not query each project.
+     */
+    public function getActiveProjectIdsForTaskLinks(): array
+    {
+        $userId = $this->userSession->getId();
+        $roles = $this->projectUserRoleModel->getActiveProjectRolesByUser($userId);
+        $this->memoryCache->set('active_project_roles:'.$userId, $roles);
+
+        return array_filter(array_keys($roles), [$this, 'canManageTaskLinks']);
     }
 
     /**
