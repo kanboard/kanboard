@@ -1426,6 +1426,7 @@ return [
     'Estimated vs actual time per column' => 'Tempo estimado vs real por coluna',
     'HUF - Hungarian Forint' => 'HUF - Forint húngaro',
     'XBT - Bitcoin' => 'XBT - Bitcoin',
+    // 'XNO - Nano' => '',
     'You must select a file to upload as your avatar!' => 'Você deve selecionar um arquivo para enviar como seu avatar!',
     'The file you uploaded is not a valid image! (Only *.gif, *.jpg, *.jpeg and *.png are allowed!)' => 'O arquivo enviado não é uma imagem válida! (Apenas *.gif, *.jpg, *.jpeg e *.png são permitidos!)',
     'Automatically set the due date when the task is moved away from a specific column' => 'Definir automaticamente a data de vencimento quando a tarefa for movida de uma coluna específica',

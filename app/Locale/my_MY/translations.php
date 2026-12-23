@@ -1426,6 +1426,7 @@ return [
     'Estimated vs actual time per column' => 'Anggaran vs masa sebenar setiap lajur',
     'HUF - Hungarian Forint' => 'HUF - Forint Hungary',
     'XBT - Bitcoin' => 'XBT - Bitcoin',
+    // 'XNO - Nano' => '',
     'You must select a file to upload as your avatar!' => 'Anda mesti memilih fail untuk dimuat naik sebagai avatar anda!',
     'The file you uploaded is not a valid image! (Only *.gif, *.jpg, *.jpeg and *.png are allowed!)' => 'Fail yang anda muat naik bukan imej yang sah! (Hanya *.gif, *.jpg, *.jpeg dan *.png dibenarkan!)',
     'Automatically set the due date when the task is moved away from a specific column' => 'Tetapkan tarikh tamat tempoh secara automatik apabila tugas dialihkan dari lajur tertentu',

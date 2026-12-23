@@ -1426,6 +1426,7 @@ return [
     'Estimated vs actual time per column' => 'Sütun başına tahmini ve gerçek zaman',
     'HUF - Hungarian Forint' => 'HUF - Macar Forinti',
     'XBT - Bitcoin' => 'XBT - Bitcoin',
+    // 'XNO - Nano' => '',
     'You must select a file to upload as your avatar!' => 'Avatarınız olarak yüklemek için bir dosya seçmelisiniz!',
     'The file you uploaded is not a valid image! (Only *.gif, *.jpg, *.jpeg and *.png are allowed!)' => 'Yüklediğiniz dosya geçerli bir resim değil! (Yalnızca *.gif, *.jpg, *.jpeg ve *.png dosyalarına izin verilir!)',
     'Automatically set the due date when the task is moved away from a specific column' => 'Görev belirli bir sütundan taşındığında son tarihi otomatik olarak ayarla',

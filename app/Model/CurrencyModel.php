@@ -54,6 +54,7 @@ class CurrencyModel extends Base
             'USD' => t('USD - US Dollar'),
             'VBL' => t('VES - Venezuelan Bolívar'),
             'XBT' => t('XBT - Bitcoin'),
+            'XNO' => t('XNO - Nano'),
         ];
     }
 

@@ -1426,6 +1426,7 @@ return [
     'Estimated vs actual time per column' => 'Becsült és tényleges idő oszloponként',
     'HUF - Hungarian Forint' => 'HUF – magyar forint',
     'XBT - Bitcoin' => 'XBT – bitcoin',
+    // 'XNO - Nano' => '',
     'You must select a file to upload as your avatar!' => 'Ki kell választania egy fájlt a profilképként való feltöltéshez!',
     'The file you uploaded is not a valid image! (Only *.gif, *.jpg, *.jpeg and *.png are allowed!)' => 'A feltöltött fájl nem érvényes kép! Csak *.gif, *.jpg, *.jpeg és *.png engedélyezett.',
     'Automatically set the due date when the task is moved away from a specific column' => 'A határidő automatikus beállítása, ha a feladatot áthelyezik egy adott oszlopból',

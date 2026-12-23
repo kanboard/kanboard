@@ -1426,6 +1426,7 @@ return [
     'Estimated vs actual time per column' => '列ごとの見積もり時間 vs 実際にかかった時間',
     'HUF - Hungarian Forint' => 'HUF - ハンガリー・フォリント',
     'XBT - Bitcoin' => 'XBT - Bitcoin',
+    // 'XNO - Nano' => '',
     'You must select a file to upload as your avatar!' => 'アバターとしてアップロードするファイルを選択してください！',
     'The file you uploaded is not a valid image! (Only *.gif, *.jpg, *.jpeg and *.png are allowed!)' => 'アップロードされたファイルは有効な画像ではありません！ (許可されているのは *.gif, *.jpg, *.jpeg, *.png のみです)',
     'Automatically set the due date when the task is moved away from a specific column' => '特定の列からタスクが移動されたときに期限を自動的に設定する',

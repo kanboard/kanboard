@@ -1426,6 +1426,7 @@ return [
     'Estimated vs actual time per column' => 'เวลาที่ประมาณ vs เวลาจริงต่อคอลัมน์',
     'HUF - Hungarian Forint' => 'HUF - โฟรินต์ฮังการี',
     'XBT - Bitcoin' => 'XBT - บิตคอยน์',
+    // 'XNO - Nano' => '',
     'You must select a file to upload as your avatar!' => 'คุณต้องเลือกไฟล์เพื่ออัปโหลดเป็นอวตารของคุณ!',
     'The file you uploaded is not a valid image! (Only *.gif, *.jpg, *.jpeg and *.png are allowed!)' => 'ไฟล์ที่คุณอัปโหลดไม่ใช่รูปภาพที่ถูกต้อง! (อนุญาตเฉพาะ *.gif, *.jpg, *.jpeg และ *.png เท่านั้น!)',
     'Automatically set the due date when the task is moved away from a specific column' => 'ตั้งค่าวันครบกำหนดโดยอัตโนมัติเมื่อย้ายงานออกจากคอลัมน์ที่ระบุ',

@@ -1426,6 +1426,7 @@ return [
     'Estimated vs actual time per column' => 'Arvioitu vs. todellinen aika saraketta kohden',
     'HUF - Hungarian Forint' => 'HUF - Unkarin forintti',
     'XBT - Bitcoin' => 'XBT - Bitcoin',
+    // 'XNO - Nano' => '',
     'You must select a file to upload as your avatar!' => 'Sinun on valittava tiedosto ladattavaksi avatariksesi!',
     'The file you uploaded is not a valid image! (Only *.gif, *.jpg, *.jpeg and *.png are allowed!)' => 'Lataamasi tiedosto ei ole kelvollinen kuva! (Vain *.gif, *.jpg, *.jpeg ja *.png on sallittu!)',
     'Automatically set the due date when the task is moved away from a specific column' => 'Aseta automaattisesti määräpäivä, kun tehtävä siirretään pois tietystä sarakkeesta',

@@ -1426,6 +1426,7 @@ return [
     'Estimated vs actual time per column' => '每個欄位的預估時間與實際時間',
     'HUF - Hungarian Forint' => 'HUF - 匈牙利福林',
     'XBT - Bitcoin' => 'XBT - 比特幣',
+    // 'XNO - Nano' => '',
     'You must select a file to upload as your avatar!' => '您必須選擇要上傳的檔案作為您的頭像！',
     'The file you uploaded is not a valid image! (Only *.gif, *.jpg, *.jpeg and *.png are allowed!)' => '您上傳的檔案不是有效的圖片！ (僅允許 *.gif, *.jpg, *.jpeg 和 *.png)',
     'Automatically set the due date when the task is moved away from a specific column' => '當任務從特定欄位移開時，自動設定截止日期',

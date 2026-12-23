@@ -1426,6 +1426,7 @@ return [
     'Estimated vs actual time per column' => 'Thời gian ước tính so với thời gian thực tế trên mỗi cột',
     'HUF - Hungarian Forint' => 'HUF - Forint Hungary',
     'XBT - Bitcoin' => 'XBT - Bitcoin',
+    // 'XNO - Nano' => '',
     'You must select a file to upload as your avatar!' => 'Bạn phải chọn một tệp để tải lên làm ảnh đại diện của mình!',
     'The file you uploaded is not a valid image! (Only *.gif, *.jpg, *.jpeg and *.png are allowed!)' => 'Tệp bạn tải lên không phải là hình ảnh hợp lệ! (Chỉ cho phép các định dạng *.gif, *.jpg, *.jpeg và *.png!)',
     'Automatically set the due date when the task is moved away from a specific column' => 'Tự động đặt ngày đến hạn khi nhiệm vụ được di chuyển khỏi một cột cụ thể',

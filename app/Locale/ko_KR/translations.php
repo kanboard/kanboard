@@ -1426,6 +1426,7 @@ return [
     'Estimated vs actual time per column' => '열당 예상 시간 대 실제 시간',
     'HUF - Hungarian Forint' => 'HUF - 헝가리 포린트',
     'XBT - Bitcoin' => 'XBT - 비트코인',
+    // 'XNO - Nano' => '',
     'You must select a file to upload as your avatar!' => '아바타로 업로드할 파일을 선택해야 합니다!',
     'The file you uploaded is not a valid image! (Only *.gif, *.jpg, *.jpeg and *.png are allowed!)' => '업로드한 파일은 유효한 이미지가 아닙니다! (*.gif, *.jpg, *.jpeg 및 *.png만 허용됩니다!)',
     'Automatically set the due date when the task is moved away from a specific column' => '작업이 특정 열에서 이동될 때 마감일 자동 설정',

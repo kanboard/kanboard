@@ -1426,6 +1426,7 @@ return [
     'Estimated vs actual time per column' => 'Procijenjeno u odnosu na stvarno vrijeme po stupcu',
     'HUF - Hungarian Forint' => 'HUD - Mađarska forinta',
     'XBT - Bitcoin' => 'XBT - Bitcoin',
+    // 'XNO - Nano' => '',
     'You must select a file to upload as your avatar!' => 'Morate odabrati datoteku za prijenos kao svoj avatar!',
     'The file you uploaded is not a valid image! (Only *.gif, *.jpg, *.jpeg and *.png are allowed!)' => 'Datoteka koju ste prenijeli nije važeća slika! (Dopušteni su samo *.gif, *.jpg, *.jpeg i *.png!)',
     'Automatically set the due date when the task is moved away from a specific column' => 'Automatski postavite datum dospijeća kada se zadatak premjesti iz određenog stupca',

@@ -12,6 +12,8 @@ class CurrencyTest extends Base
         $currencyModel = new CurrencyModel($this->container);
         $currencies = $currencyModel->getCurrencies();
         $this->assertArrayHasKey('EUR', $currencies);
+        $this->assertArrayHasKey('XNO', $currencies);
+        $this->assertEquals('XNO - Nano', $currencies['XNO']);
     }
 
     public function testGetAll(): void

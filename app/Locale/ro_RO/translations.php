@@ -1426,6 +1426,7 @@ return [
     'Estimated vs actual time per column' => 'Timp estimat vs timp real pe coloană',
     'HUF - Hungarian Forint' => 'HUF - Forint Maghiar',
     'XBT - Bitcoin' => 'XBT - Bitcoin',
+    // 'XNO - Nano' => '',
     'You must select a file to upload as your avatar!' => 'Trebuie să selectați un fișier pentru a-l încărca drept avatar!',
     'The file you uploaded is not a valid image! (Only *.gif, *.jpg, *.jpeg and *.png are allowed!)' => 'Fișierul încărcat nu este o imagine validă! (Doar *.gif, *.jpg, *.jpeg și *.png sunt permise!)',
     'Automatically set the due date when the task is moved away from a specific column' => 'Setează automat data scadenței când sarcina este mutată dintr-o anumită coloană',
