@@ -119,7 +119,8 @@ class UrlHelper extends Base
      */
     public function href($controller, $action, array $params = [], $csrf = false, $anchor = '', $absolute = false)
     {
-        return $this->build('&amp;', $controller, $action, $params, $csrf, $anchor, $absolute);
+        $url = $this->build('&', $controller, $action, $params, $csrf, $anchor, $absolute);
+        return htmlspecialchars($url, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
     }
 
     /**
@@ -165,9 +166,9 @@ class UrlHelper extends Base
             if (defined('KANBOARD_URL') && strlen(KANBOARD_URL) > 0) {
                 $this->directory = parse_url(KANBOARD_URL, PHP_URL_PATH);
             } else {
-                $this->directory = str_replace('\\', '/', dirname($this->request->getServerVariable('PHP_SELF')));
-                $this->directory = $this->directory !== '/' ? $this->directory.'/' : '/';
-                $this->directory = str_replace('//', '/', $this->directory);
+                // PHP_SELF can include request path information after the script name.
+                $scriptName = str_replace('\\', '/', $this->request->getServerVariable('SCRIPT_NAME'));
+                $this->directory = preg_replace('#[\\\\/]+#', '/', dirname($scriptName ?: '/').'/');
             }
         }
 

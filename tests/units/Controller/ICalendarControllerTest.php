@@ -394,7 +394,7 @@ class ICalendarControllerTest extends Base
         $this->createFixtures();
         $project = $this->container['projectModel']->getById(1);
         $user = $this->container['userModel']->getById(2);
-        $server = ['PHP_SELF' => '/kanboard/index.php'];
+        $server = ['SCRIPT_NAME' => '/kanboard/index.php'];
         $url = "URL:https://example.org/kanboard/?controller=TaskViewController&action=show&task_id=1\r\n";
 
         $this->renderCalendar(['token' => $project['token']], $server)->project();

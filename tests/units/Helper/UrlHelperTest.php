@@ -6,6 +6,9 @@ use KanboardTests\units\Base;
 use Kanboard\Helper\UrlHelper;
 use Kanboard\Model\ConfigModel;
 use Kanboard\Core\Http\Request;
+use PHPUnit\Framework\Attributes\PreserveGlobalState;
+use PHPUnit\Framework\Attributes\RunInSeparateProcess;
+use PHPUnit\Framework\Attributes\TestWith;
 
 class UrlHelperTest extends Base
 {
@@ -57,29 +60,63 @@ class UrlHelperTest extends Base
         );
     }
 
-    public function testDir(): void
+    public function testOnlyHtmlUrlsAreEscaped(): void
     {
-        $this->container['request'] = new Request(
-            $this->container,
-            [
-                'PHP_SELF' => '/kanboard/index.php',
-                'REQUEST_METHOD' => 'GET'
-            ]
-        );
+        $this->container['request'] = new Request($this->container, [
+            'REQUEST_METHOD' => 'GET',
+            'SCRIPT_NAME' => '/R&D/index.php',
+        ]);
 
         $h = new UrlHelper($this->container);
-        $this->assertEquals('/kanboard/', $h->dir());
+        $this->assertSame('/R&D/', $h->dir());
+        $this->assertSame('/R&D/?controller=a&action=b#part"1', $h->to('a', 'b', [], 'part"1'));
+        $this->assertSame('/R&amp;D/?controller=a&amp;action=b#part&quot;1', $h->href('a', 'b', [], false, 'part"1'));
+    }
 
-        $this->container['request'] = new Request(
-            $this->container,
-            [
-                'PHP_SELF' => '/index.php',
-                'REQUEST_METHOD' => 'GET'
-            ]
-        );
+    #[TestWith(['/index.php', '/'])]
+    #[TestWith(['/kanboard/index.php', '/kanboard/'])]
+    #[TestWith(['/apps/kanboard/index.php', '/apps/kanboard/'])]
+    #[TestWith(['\\apps\\kanboard\\index.php', '/apps/kanboard/'])]
+    #[TestWith(['///apps//kanboard/index.php', '/apps/kanboard/'])]
+    public function testDirIgnoresPathInfo(string $scriptName, string $expected): void
+    {
+        $this->container['request'] = new Request($this->container, [
+            'REQUEST_METHOD' => 'GET',
+            'SCRIPT_NAME' => $scriptName,
+            'PHP_SELF' => $scriptName.'/extra/path',
+            'PATH_INFO' => '/extra/path',
+        ]);
 
-        $h = new UrlHelper($this->container);
-        $this->assertEquals('/', $h->dir());
+        $this->assertSame($expected, $this->container['helper']->url->dir());
+    }
+
+    public function testDirWithoutScriptName(): void
+    {
+        $this->container['request'] = new Request($this->container, [
+            'REQUEST_METHOD' => 'GET',
+            'PHP_SELF' => '/index.php/extra/path',
+        ]);
+
+        $this->assertSame('/', $this->container['helper']->url->dir());
+    }
+
+    public function testDirWithoutHttpRequest(): void
+    {
+        $this->container['request'] = new Request($this->container, ['SCRIPT_NAME' => '/kanboard/cli']);
+        $this->assertSame('', $this->container['helper']->url->dir());
+    }
+
+    #[RunInSeparateProcess]
+    #[PreserveGlobalState(false)]
+    public function testDirUsesConfiguredUrl(): void
+    {
+        define('KANBOARD_URL', 'https://example.org/board/');
+        $this->container['request'] = new Request($this->container, [
+            'REQUEST_METHOD' => 'GET',
+            'SCRIPT_NAME' => '/index.php',
+        ]);
+
+        $this->assertSame('/board/', $this->container['helper']->url->dir());
     }
 
     public function testBase(): void

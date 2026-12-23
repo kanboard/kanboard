@@ -21,9 +21,7 @@ class AssetHelper extends Base
      */
     public function js($filename, $async = false)
     {
-        $dir = dirname(__DIR__, 2);
-        $filepath = $dir.'/'.$filename;
-        return '<script '.($async ? 'async' : '').' defer type="text/javascript" src="'.$this->helper->url->dir().$filename.'?'.filemtime($filepath).'"></script>';
+        return '<script '.($async ? 'async' : '').' defer type="text/javascript" src="'.$this->getEscapedUrl($filename).'"></script>';
     }
 
     /**
@@ -36,9 +34,17 @@ class AssetHelper extends Base
      */
     public function css($filename, $is_file = true, $media = 'screen')
     {
-        $dir = dirname(__DIR__, 2);
-        $filepath = $dir.'/'.$filename;
-        return '<link rel="stylesheet" href="'.$this->helper->url->dir().$filename.($is_file ? '?'.filemtime($filepath) : '').'" media="'.$media.'">';
+        return '<link rel="stylesheet" href="'.$this->getEscapedUrl($filename, $is_file).'" media="'.$media.'">';
+    }
+
+    private function getEscapedUrl(string $filename, bool $isFile = true): string
+    {
+        $url = $this->helper->url->dir().$filename;
+        if ($isFile) {
+            $url .= '?'.filemtime(dirname(__DIR__, 2).'/'.$filename);
+        }
+
+        return htmlspecialchars($url, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
     }
 
     /**

@@ -7,7 +7,7 @@
 </div>
 
 <div class="filter-box margin-bottom">
-    <form method="get" action="<?= $this->url->dir() ?>" class="search">
+    <form method="get" action="<?= $this->text->e($this->url->dir()) ?>" class="search">
         <?= $this->form->hidden('controller', $values) ?>
         <?= $this->form->hidden('action', $values) ?>
 

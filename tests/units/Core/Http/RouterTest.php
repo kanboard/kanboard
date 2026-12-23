@@ -25,21 +25,21 @@ class RouterTest extends Base
     public function testGetPathWithFolder(): void
     {
         $router = new Router($this->container);
-        $this->container['request'] = new Request($this->container, ['PHP_SELF' => '/index.php', 'REQUEST_URI' => '/a/b/c', 'REQUEST_METHOD' => 'GET']);
+        $this->container['request'] = new Request($this->container, ['SCRIPT_NAME' => '/index.php', 'REQUEST_URI' => '/a/b/c', 'REQUEST_METHOD' => 'GET']);
         $this->assertEquals('a/b/c', $router->getPath());
     }
 
     public function testGetPathWithQueryString(): void
     {
         $router = new Router($this->container);
-        $this->container['request'] = new Request($this->container, ['PHP_SELF' => '/index.php', 'REQUEST_URI' => '/a/b/something?test=a', 'QUERY_STRING' => 'test=a', 'REQUEST_METHOD' => 'GET']);
+        $this->container['request'] = new Request($this->container, ['SCRIPT_NAME' => '/index.php', 'REQUEST_URI' => '/a/b/something?test=a', 'QUERY_STRING' => 'test=a', 'REQUEST_METHOD' => 'GET']);
         $this->assertEquals('a/b/something', $router->getPath());
     }
 
     public function testGetPathWithSubFolderAndQueryString(): void
     {
         $router = new Router($this->container);
-        $this->container['request'] = new Request($this->container, ['PHP_SELF' => '/a/index.php', 'REQUEST_URI' => '/a/b/something?test=a', 'QUERY_STRING' => 'test=a', 'REQUEST_METHOD' => 'GET']);
+        $this->container['request'] = new Request($this->container, ['SCRIPT_NAME' => '/a/index.php', 'REQUEST_URI' => '/a/b/something?test=a', 'QUERY_STRING' => 'test=a', 'REQUEST_METHOD' => 'GET']);
         $this->assertEquals('b/something', $router->getPath());
     }
 
@@ -48,7 +48,7 @@ class RouterTest extends Base
         $this->container['request'] = new Request(
             $this->container,
             [
-                'PHP_SELF' => '/kanboard/index.php',
+                'SCRIPT_NAME' => '/kanboard/index.php',
                 'REQUEST_URI' => '/kanboard/?controller=FakeController&action=myAction&myvar=value1',
                 'QUERY_STRING' => 'controller=FakeController&action=myAction&myvar=value1',
                 'REQUEST_METHOD' => 'GET'
@@ -74,7 +74,7 @@ class RouterTest extends Base
         $this->container['request'] = new Request(
             $this->container,
             [
-                'PHP_SELF' => '/kanboard/index.php',
+                'SCRIPT_NAME' => '/kanboard/index.php',
                 'REQUEST_URI' => '/kanboard/?controller=FakeController&action=myAction&myvar=value1&plugin=myplugin',
                 'QUERY_STRING' => 'controller=FakeController&action=myAction&myvar=value1&plugin=myplugin',
                 'REQUEST_METHOD' => 'GET'
@@ -101,7 +101,7 @@ class RouterTest extends Base
         $this->container['request'] = new Request(
             $this->container,
             [
-                'PHP_SELF' => '/kanboard/index.php',
+                'SCRIPT_NAME' => '/kanboard/index.php',
                 'REQUEST_URI' => '/kanboard/my/route/123?myvar=value1',
                 'QUERY_STRING' => 'myvar=value1',
                 'REQUEST_METHOD' => 'GET'
@@ -130,7 +130,7 @@ class RouterTest extends Base
         $this->container['request'] = new Request(
             $this->container,
             [
-                'PHP_SELF' => '/kanboard/index.php',
+                'SCRIPT_NAME' => '/kanboard/index.php',
                 'REQUEST_URI' => '/kanboard/my/plugin/route/123?myvar=value1',
                 'QUERY_STRING' => 'myvar=value1',
                 'REQUEST_METHOD' => 'GET'

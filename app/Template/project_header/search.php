@@ -1,5 +1,5 @@
 <div class="filter-box">
-    <form method="get" action="<?= $this->url->dir() ?>" class="search">
+    <form method="get" action="<?= $this->text->e($this->url->dir()) ?>" class="search">
         <?= $this->form->hidden('controller', $filters) ?>
         <?= $this->form->hidden('action', $filters) ?>
         <?= $this->form->hidden('plugin', $filters) ?>

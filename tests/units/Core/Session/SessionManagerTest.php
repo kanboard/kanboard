@@ -193,12 +193,12 @@ class SessionManagerTest extends Base
         rmdir($directory);
     }
 
-    private function buildSessionManager(string $phpSelf): SessionManager
+    private function buildSessionManager(string $scriptName): SessionManager
     {
         $this->container['request'] = new Request(
             $this->container,
             [
-                'PHP_SELF' => $phpSelf,
+                'SCRIPT_NAME' => $scriptName,
                 'REQUEST_METHOD' => 'GET',
             ]
         );
