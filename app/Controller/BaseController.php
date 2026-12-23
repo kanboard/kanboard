@@ -71,12 +71,14 @@ abstract class BaseController extends Base
      * @access protected
      * @param  integer $project_id Destination project id
      * @param  integer $column_id  Requested column id
+     * @param  array   $task       Task to copy or move
      * @return bool
      */
-    protected function canCreateTaskInDestination($project_id, $column_id)
+    protected function canCreateTaskInDestination($project_id, $column_id, array $task)
     {
         $column_id = $this->taskDuplicationModel->getDestinationColumnId($project_id, $column_id);
-        return $this->helper->projectRole->canCreateTaskInColumn($project_id, $column_id);
+        return $this->helper->projectRole->canCreateTaskInColumn($project_id, $column_id) &&
+            $this->canCreateRecurringTask($project_id, $task);
     }
 
     /**
@@ -85,19 +87,37 @@ abstract class BaseController extends Base
      * @access protected
      * @param  integer $project_id Destination project id
      * @param  integer $column_id  Requested column id
+     * @param  array   $task       Task to copy or move
      * @throws AccessForbiddenException
      */
-    protected function checkDestinationTaskCreation($project_id, $column_id)
+    protected function checkDestinationTaskCreation($project_id, $column_id, array $task)
     {
-        if (! $this->canCreateTaskInDestination($project_id, $column_id)) {
+        if (! $this->canCreateTaskInDestination($project_id, $column_id, $task)) {
             throw new AccessForbiddenException();
         }
     }
 
     /**
-     * Check that the user can create the tasks of a recurrence enabled by the submitted values
+     * Return true if the task is not recurring or if the user can create its next occurrence
      *
      * Recurring tasks are created in the first column of the project.
+     *
+     * @access protected
+     * @param  integer $project_id Project id
+     * @param  array   $task       Task values
+     * @return bool
+     */
+    protected function canCreateRecurringTask($project_id, array $task)
+    {
+        if (! isset($task['recurrence_status']) || (int) $task['recurrence_status'] !== TaskModel::RECURRING_STATUS_PENDING) {
+            return true;
+        }
+
+        return $this->helper->projectRole->canCreateTaskInColumn($project_id, $this->columnModel->getFirstColumnId($project_id));
+    }
+
+    /**
+     * Check that the user can create the tasks of a recurrence enabled by the submitted values
      *
      * @access protected
      * @param  integer $project_id Project id
@@ -107,15 +127,11 @@ abstract class BaseController extends Base
      */
     protected function checkRecurringTaskCreation($project_id, array $values, array $task = [])
     {
-        if (! isset($values['recurrence_status']) || (int) $values['recurrence_status'] !== TaskModel::RECURRING_STATUS_PENDING) {
-            return;
-        }
-
         if (isset($task['recurrence_status']) && (int) $task['recurrence_status'] === TaskModel::RECURRING_STATUS_PENDING) {
             return;
         }
 
-        if (! $this->helper->projectRole->canCreateTaskInColumn($project_id, $this->columnModel->getFirstColumnId($project_id))) {
+        if (! $this->canCreateRecurringTask($project_id, $values)) {
             throw new AccessForbiddenException();
         }
     }

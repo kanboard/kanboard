@@ -25,6 +25,8 @@ class TaskDuplicationController extends BaseController
             throw new AccessForbiddenException();
         }
 
+        $this->checkRecurringTaskCreation($task['project_id'], $task);
+
         if ($this->request->getStringParam('confirmation') === 'yes') {
             $this->checkCSRFParam();
             $task_id = $this->taskDuplicationModel->duplicate($task['id']);
@@ -62,7 +64,7 @@ class TaskDuplicationController extends BaseController
 
             if ($valid) {
                 $column_id = $values['column_id'] ?? $task['column_id'];
-                $this->checkDestinationTaskCreation($values['project_id'], $column_id);
+                $this->checkDestinationTaskCreation($values['project_id'], $column_id, $task);
 
                 if ($this->taskProjectMoveModel->moveToProject(
                     $task['id'],
@@ -98,7 +100,7 @@ class TaskDuplicationController extends BaseController
             list($valid, ) = $this->taskValidator->validateProjectModification($values);
 
             if ($valid) {
-                $this->checkDestinationTaskCreation($values['project_id'], $values['column_id'] ?? $task['column_id']);
+                $this->checkDestinationTaskCreation($values['project_id'], $values['column_id'] ?? $task['column_id'], $task);
 
                 $task_id = $this->taskProjectDuplicationModel->duplicateToProject(
                     $task['id'],
@@ -135,8 +137,8 @@ class TaskDuplicationController extends BaseController
         unset($projects_list[$task['project_id']]);
 
         // Offer only the projects and columns that move() and copy() accept
-        $projects_list = array_filter($projects_list, function ($project_id) {
-            return $this->hasColumnForTaskCreation($project_id);
+        $projects_list = array_filter($projects_list, function ($project_id) use ($task) {
+            return $this->hasColumnForTaskCreation($project_id, $task);
         }, ARRAY_FILTER_USE_KEY);
 
         if (! empty($projects_list)) {
@@ -147,7 +149,7 @@ class TaskDuplicationController extends BaseController
             }
 
             $swimlanes_list = $this->swimlaneModel->getList($dst_project_id, false, true);
-            $columns_list = $this->getColumnsForTaskCreation($dst_project_id);
+            $columns_list = $this->getColumnsForTaskCreation($dst_project_id, $task);
             $categories_list = $this->categoryModel->getList($dst_project_id);
             $users_list = $this->projectUserRoleModel->getAssignableUsersList($dst_project_id);
 
@@ -225,10 +227,10 @@ class TaskDuplicationController extends BaseController
      * @param  integer $project_id
      * @return array
      */
-    private function getColumnsForTaskCreation($project_id): array
+    private function getColumnsForTaskCreation($project_id, array $task): array
     {
-        return array_filter($this->columnModel->getList($project_id), function ($column_id) use ($project_id) {
-            return $this->canCreateTaskInDestination($project_id, $column_id);
+        return array_filter($this->columnModel->getList($project_id), function ($column_id) use ($project_id, $task) {
+            return $this->canCreateTaskInDestination($project_id, $column_id, $task);
         }, ARRAY_FILTER_USE_KEY);
     }
 
@@ -239,10 +241,10 @@ class TaskDuplicationController extends BaseController
      * @param  integer $project_id
      * @return bool
      */
-    private function hasColumnForTaskCreation($project_id): bool
+    private function hasColumnForTaskCreation($project_id, array $task): bool
     {
         foreach (array_keys($this->columnModel->getList($project_id)) as $column_id) {
-            if ($this->canCreateTaskInDestination($project_id, $column_id)) {
+            if ($this->canCreateTaskInDestination($project_id, $column_id, $task)) {
                 return true;
             }
         }
