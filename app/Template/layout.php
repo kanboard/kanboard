@@ -31,12 +31,12 @@
         <?= $this->hook->asset('css', 'template:layout:css') ?>
         <?= $this->hook->asset('js', 'template:layout:js') ?>
 
-        <link rel="icon" href="<?= $this->url->dir() ?>assets/img/adaptive-favicon.svg" type="image/svg+xml">
-        <link rel="icon" type="image/png" href="<?= $this->url->dir() ?>assets/img/favicon.png">
-        <link rel="apple-touch-icon" href="<?= $this->url->dir() ?>assets/img/touch-icon-iphone.png">
-        <link rel="apple-touch-icon" sizes="72x72" href="<?= $this->url->dir() ?>assets/img/touch-icon-ipad.png">
-        <link rel="apple-touch-icon" sizes="114x114" href="<?= $this->url->dir() ?>assets/img/touch-icon-iphone-retina.png">
-        <link rel="apple-touch-icon" sizes="144x144" href="<?= $this->url->dir() ?>assets/img/touch-icon-ipad-retina.png">
+        <link rel="icon" href="<?= $this->text->e($this->url->dir()) ?>assets/img/adaptive-favicon.svg" type="image/svg+xml">
+        <link rel="icon" type="image/png" href="<?= $this->text->e($this->url->dir()) ?>assets/img/favicon.png">
+        <link rel="apple-touch-icon" href="<?= $this->text->e($this->url->dir()) ?>assets/img/touch-icon-iphone.png">
+        <link rel="apple-touch-icon" sizes="72x72" href="<?= $this->text->e($this->url->dir()) ?>assets/img/touch-icon-ipad.png">
+        <link rel="apple-touch-icon" sizes="114x114" href="<?= $this->text->e($this->url->dir()) ?>assets/img/touch-icon-iphone-retina.png">
+        <link rel="apple-touch-icon" sizes="144x144" href="<?= $this->text->e($this->url->dir()) ?>assets/img/touch-icon-ipad-retina.png">
 
         <title>
             <?php if (isset($page_title)): ?>

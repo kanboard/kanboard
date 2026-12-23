@@ -8,6 +8,15 @@ use Kanboard\Model\ConfigModel;
 
 class AssetHelperTest extends Base
 {
+    public function testStylesheetUrlIsEscaped(): void
+    {
+        $h = new AssetHelper($this->container);
+        $this->assertSame(
+            '<link rel="stylesheet" href="theme.css?name=&quot;blue&quot;&amp;size=1" media="screen">',
+            $h->css('theme.css?name="blue"&size=1', false)
+        );
+    }
+
     public function testCustomCss(): void
     {
         $h = new AssetHelper($this->container);

@@ -23,7 +23,7 @@
 </div>
 
 <div class="margin-bottom">
-    <form method="get" action="<?= $this->url->dir() ?>" class="search">
+    <form method="get" action="<?= $this->text->e($this->url->dir()) ?>" class="search">
         <?= $this->form->hidden('controller', ['controller' => 'ProjectListController']) ?>
         <?= $this->form->hidden('action', ['action' => 'show']) ?>
         <?= $this->form->text('search', $values, [], ['placeholder="'.t('Search').'"', 'aria-label="'.t('Search').'"']) ?>
