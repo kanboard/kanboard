@@ -15,6 +15,7 @@ use Kanboard\Model\ProjectRoleModel;
 use Kanboard\Model\ProjectRoleRestrictionModel;
 use Kanboard\Model\ProjectUserRoleModel;
 use Kanboard\Model\TaskCreationModel;
+use Kanboard\Model\TaskModel;
 use Kanboard\Model\UserModel;
 use KanboardTests\units\Base;
 
@@ -407,6 +408,125 @@ class TaskDuplicationControllerTest extends Base
         } catch (AccessForbiddenException) {
             $this->assertEquals(1, $this->container['taskFinderModel']->countByProjectId(1));
         }
+    }
+
+    public function testDuplicateRecurringTaskWhenFirstColumnIsBlocked(): void
+    {
+        $this->createProject('Custom Role');
+        $this->moveTaskToSecondColumn(TaskModel::RECURRING_STATUS_PENDING);
+        $this->blockTaskCreationInColumn(1, 1);
+        $this->buildDuplicateRequest(false);
+
+        $controller = new TaskDuplicationController($this->container);
+
+        try {
+            $controller->duplicate();
+            $this->fail('Recurring tasks are created in the first column, so its restrictions must be applied');
+        } catch (AccessForbiddenException) {
+            $this->assertEquals(1, $this->container['taskFinderModel']->countByProjectId(1));
+        }
+    }
+
+    public function testDuplicateRecurringTaskWhenFirstColumnIsAllowed(): void
+    {
+        $this->createProject('Custom Role');
+        $this->moveTaskToSecondColumn(TaskModel::RECURRING_STATUS_PENDING);
+        $this->blockTaskCreationInColumn(1, 3);
+        $this->buildDuplicateRequest(true);
+
+        $controller = new TaskDuplicationController($this->container);
+        $controller->duplicate();
+
+        $this->assertEquals(2, $this->container['taskFinderModel']->countByProjectId(1));
+    }
+
+    public function testDuplicateTaskWithoutRecurrenceWhenFirstColumnIsBlocked(): void
+    {
+        $this->createProject('Custom Role');
+        $this->moveTaskToSecondColumn(TaskModel::RECURRING_STATUS_NONE);
+        $this->blockTaskCreationInColumn(1, 1);
+        $this->buildDuplicateRequest(true);
+
+        $controller = new TaskDuplicationController($this->container);
+        $controller->duplicate();
+
+        $this->assertEquals(2, $this->container['taskFinderModel']->countByProjectId(1));
+    }
+
+    public function testCopyRecurringTaskWhenFirstColumnIsBlocked(): void
+    {
+        $this->createProjects('Custom Role');
+        $this->moveTaskToSecondColumn(TaskModel::RECURRING_STATUS_PENDING);
+        $this->blockTaskCreationInColumn(2, 5);
+        $this->buildRequest(6, false);
+
+        $controller = new TaskDuplicationController($this->container);
+
+        try {
+            $controller->copy();
+            $this->fail('Recurring tasks are created in the first column, so its restrictions must be applied');
+        } catch (AccessForbiddenException) {
+            $this->assertEquals(0, $this->container['taskFinderModel']->countByProjectId(2));
+        }
+    }
+
+    public function testCopyTaskWithoutRecurrenceWhenFirstColumnIsBlocked(): void
+    {
+        $this->createProjects('Custom Role');
+        $this->moveTaskToSecondColumn(TaskModel::RECURRING_STATUS_NONE);
+        $this->blockTaskCreationInColumn(2, 5);
+        $this->buildRequest(6, true);
+
+        $controller = new TaskDuplicationController($this->container);
+        $controller->copy();
+
+        $this->assertEquals(1, $this->container['taskFinderModel']->countByProjectId(2));
+    }
+
+    public function testMoveRecurringTaskWhenFirstColumnIsBlocked(): void
+    {
+        $this->createProjects('Custom Role');
+        $this->moveTaskToSecondColumn(TaskModel::RECURRING_STATUS_PENDING);
+        $this->blockTaskCreationInColumn(2, 5);
+        $this->buildRequest(6, false);
+
+        $controller = new TaskDuplicationController($this->container);
+
+        try {
+            $controller->move();
+            $this->fail('Recurring tasks are created in the first column, so its restrictions must be applied');
+        } catch (AccessForbiddenException) {
+            $this->assertEquals(1, $this->container['taskFinderModel']->getProjectId(1));
+        }
+    }
+
+    public function testDestinationListExcludesProjectsWithFirstColumnBlockedForRecurringTask(): void
+    {
+        $this->createProjects('Custom Role');
+        $this->moveTaskToSecondColumn(TaskModel::RECURRING_STATUS_PENDING);
+        $this->blockTaskCreationInColumn(2, 5);
+        $this->buildDestinationRequest();
+        $params = $this->captureTemplateParams();
+
+        $controller = new TaskDuplicationController($this->container);
+        $controller->copy();
+
+        $this->assertSame([], $params['task_duplication/copy']['projects_list']);
+    }
+
+    private function moveTaskToSecondColumn(int $recurrenceStatus): void
+    {
+        $this->assertTrue($this->container['db']->table(TaskModel::TABLE)->eq('id', 1)->update([
+            'column_id' => 2,
+            'recurrence_status' => $recurrenceStatus,
+            'recurrence_trigger' => TaskModel::RECURRING_TRIGGER_CLOSE,
+        ]));
+    }
+
+    private function blockTaskCreationInColumn(int $projectId, int $columnId): void
+    {
+        $columnRestrictionModel = new ColumnRestrictionModel($this->container);
+        $this->assertEquals(1, $columnRestrictionModel->create($projectId, 1, $columnId, ColumnRestrictionModel::RULE_BLOCK_TASK_CREATION));
     }
 
     private function buildDuplicateRequest(bool $expectRedirect): void

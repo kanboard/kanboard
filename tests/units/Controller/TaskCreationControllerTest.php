@@ -211,6 +211,31 @@ class TaskCreationControllerTest extends Base
         }
     }
 
+    public function testDuplicateProjectsWithRecurringTaskWhenFirstColumnIsBlocked(): void
+    {
+        $this->createProjects();
+        $this->assertEquals(1, $this->container['projectRoleModel']->create(2, 'Creator'));
+        $this->assertTrue($this->container['projectUserRoleModel']->addUser(2, 2, 'Creator'));
+        $this->assertEquals(1, $this->container['columnRestrictionModel']->create(2, 1, 5, ColumnRestrictionModel::RULE_BLOCK_TASK_CREATION));
+        $this->assertEquals(2, $this->container['taskCreationModel']->create([
+            'project_id'         => 1,
+            'column_id'          => 2,
+            'title'              => 'Recurring task',
+            'recurrence_status'  => TaskModel::RECURRING_STATUS_PENDING,
+            'recurrence_trigger' => TaskModel::RECURRING_TRIGGER_CLOSE,
+        ]));
+        $this->buildRequest(['task_id' => 2, 'project_ids' => [2]], 'none');
+
+        $controller = new TaskCreationController($this->container);
+
+        try {
+            $controller->duplicateProjects();
+            $this->fail('Recurring tasks are created in the first column, so its restrictions must be applied');
+        } catch (AccessForbiddenException) {
+            $this->assertEquals(0, $this->container['taskFinderModel']->countByProjectId(2));
+        }
+    }
+
     public function testDuplicateProjectsListExcludesProjectsWhereUserIsViewer(): void
     {
         $this->createProjects();

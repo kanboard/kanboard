@@ -157,7 +157,7 @@ class TaskCreationController extends BaseController
 
         // Check every destination before duplicating, so a forbidden project does not leave partial copies
         foreach ($project_ids as $project_id) {
-            $this->checkDestinationTaskCreation($project_id, $sourceTask['column_id']);
+            $this->checkDestinationTaskCreation($project_id, $sourceTask['column_id'], $sourceTask);
         }
 
         foreach ($project_ids as $project_id) {
@@ -225,7 +225,7 @@ class TaskCreationController extends BaseController
 
         // Offer only the projects that duplicateProjects() accepts for this task
         $projects = array_filter($projects, function ($project_id) use ($task) {
-            return $this->canCreateTaskInDestination($project_id, $task['column_id']);
+            return $this->canCreateTaskInDestination($project_id, $task['column_id'], $task);
         }, ARRAY_FILTER_USE_KEY);
 
         $this->response->html($this->template->render('task_creation/duplicate_projects', [
