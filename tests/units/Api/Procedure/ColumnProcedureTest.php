@@ -42,4 +42,17 @@ class ColumnProcedureTest extends Base
         $this->assertEquals('', $column['description']);
         $this->assertEquals(1, $column['hide_in_dashboard']);
     }
+
+    public function testUpdateColumnRejectsEmptyTitle(): void
+    {
+        $projectModel = new ProjectModel($this->container);
+        $columnModel = new ColumnModel($this->container);
+
+        $this->assertEquals(1, $projectModel->create(['name' => 'UnitTest']));
+
+        $this->assertFalse((new ColumnProcedure($this->container))->updateColumn(3, ''));
+
+        $column = $columnModel->getById(3);
+        $this->assertEquals('Work in progress', $column['title']);
+    }
 }
