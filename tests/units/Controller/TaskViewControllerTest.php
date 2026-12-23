@@ -58,6 +58,51 @@ class TaskViewControllerTest extends Base
         $this->assertStringNotContainsString('Private project', $html);
     }
 
+    public function testShowOnlyOffersToChangeLinksToProjectsWithMemberRole(): void
+    {
+        $projectModel = new ProjectModel($this->container);
+        $projectUserRoleModel = new ProjectUserRoleModel($this->container);
+        $taskCreationModel = new TaskCreationModel($this->container);
+        $taskLinkModel = new TaskLinkModel($this->container);
+        $userModel = new UserModel($this->container);
+
+        $this->assertEquals(2, $userModel->create(['username' => 'member']));
+        $this->assertEquals(1, $projectModel->create(['name' => 'Project A']));
+        $this->assertEquals(2, $projectModel->create(['name' => 'Project B']));
+        $this->assertTrue($projectUserRoleModel->addUser(1, 2, Role::PROJECT_MEMBER));
+        $this->assertTrue($projectUserRoleModel->addUser(2, 2, Role::PROJECT_VIEWER));
+        $this->assertEquals(1, $taskCreationModel->create(['project_id' => 1, 'title' => 'Task A1']));
+        $this->assertEquals(2, $taskCreationModel->create(['project_id' => 1, 'title' => 'Task A2']));
+        $this->assertEquals(3, $taskCreationModel->create(['project_id' => 2, 'title' => 'Task B1']));
+        $this->assertEquals(1, $taskLinkModel->create(1, 2, 1));
+        $this->assertEquals(3, $taskLinkModel->create(1, 3, 1));
+
+        $_SESSION['user'] = $userModel->getById(2);
+        $this->container['request'] = new Request($this->container, ['REQUEST_METHOD' => 'GET'], ['task_id' => 1]);
+
+        $html = null;
+        $this->container['response'] = $this->getMockBuilder(Response::class)
+            ->setConstructorArgs([$this->container])
+            ->onlyMethods(['html'])
+            ->getMock();
+        $this->container['response']
+            ->expects($this->once())
+            ->method('html')
+            ->willReturnCallback(function ($data) use (&$html): void {
+                $html = $data;
+            });
+
+        (new TaskViewController($this->container))->show();
+
+        $this->assertStringContainsString('Task B1', $html);
+
+        foreach (['edit', 'confirm'] as $action) {
+            $url = 'controller=TaskInternalLinkController&amp;action='.$action.'&amp;link_id=';
+            $this->assertStringContainsString($url.'1&amp;', $html);
+            $this->assertStringNotContainsString($url.'3&amp;', $html);
+        }
+    }
+
     public function testPublicTaskDoesNotExposeLinksToOtherProjects(): void
     {
         $projectModel = new ProjectModel($this->container);

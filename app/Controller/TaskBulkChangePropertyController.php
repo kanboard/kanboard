@@ -45,7 +45,7 @@ class TaskBulkChangePropertyController extends BaseController
         if (isset($values['change_internallink']) && $values['change_internallink'] == 1) {
             $opposite_task = $this->taskFinderModel->getById($values['opposite_task_id']);
 
-            if (empty($opposite_task) || ! $this->projectPermissionModel->isUserAllowed($opposite_task['project_id'], $this->userSession->getId())) {
+            if (empty($opposite_task) || ! $this->helper->projectRole->canManageTaskLinks($opposite_task['project_id'])) {
                 throw new AccessForbiddenException();
             }
         }
@@ -123,9 +123,10 @@ class TaskBulkChangePropertyController extends BaseController
             }
 
             if (isset($values['change_internallink_remove']) && $values['change_internallink_remove'] == 1) {
-                $task_link_ids = $this->taskLinkModel->getAll($taskID);
-                foreach ($task_link_ids as $task_link_id) {
-                    $this->taskLinkModel->remove($task_link_id['id']);
+                foreach ($this->taskLinkModel->getAll($taskID) as $link) {
+                    if ($this->helper->projectRole->canManageTaskLinks($link['project_id'])) {
+                        $this->taskLinkModel->remove($link['id']);
+                    }
                 }
             }
 

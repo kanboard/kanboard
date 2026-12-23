@@ -25,7 +25,7 @@ class TaskAjaxController extends BaseController
     public function autocomplete()
     {
         $search = $this->request->getStringParam('term');
-        $project_ids = $this->projectPermissionModel->getActiveProjectIds($this->userSession->getId());
+        $project_ids = $this->helper->projectRole->getActiveProjectIdsForTaskLinks();
         $exclude_task_ids = $this->request->getStringParam('exclude_task_ids');
         $exclude_task_ids = array_filter(array_map('trim', explode(',', $exclude_task_ids)));
 

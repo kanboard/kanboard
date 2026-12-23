@@ -24,7 +24,7 @@
     'links' => $internal_links,
     'project' => $project,
     'link_label_list' => $link_label_list,
-    'editable' => $this->user->hasProjectAccess('TaskInternalLinkController', 'edit', $project['id']),
+    'editable' => $this->projectRole->canManageTaskLinks($project['id']),
     'is_public' => false,
 ]) ?>
 

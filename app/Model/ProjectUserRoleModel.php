@@ -33,6 +33,39 @@ class ProjectUserRoleModel extends Base
     }
 
     /**
+     * Get effective roles indexed by active project ID, with the same precedence as getUserRole().
+     */
+    public function getActiveProjectRolesByUser($user_id): array
+    {
+        $roles = $this->db->hashtable(self::TABLE)
+            ->join(ProjectModel::TABLE, 'id', 'project_id')
+            ->eq(self::TABLE.'.user_id', $user_id)
+            ->eq(ProjectModel::TABLE.'.is_active', ProjectModel::ACTIVE)
+            ->getAll(self::TABLE.'.project_id', self::TABLE.'.role');
+
+        $memberships = $this->db->table(ProjectGroupRoleModel::TABLE)
+            ->columns(ProjectGroupRoleModel::TABLE.'.project_id', ProjectGroupRoleModel::TABLE.'.role')
+            ->join(ProjectModel::TABLE, 'id', 'project_id')
+            ->join(GroupMemberModel::TABLE, 'group_id', 'group_id')
+            ->eq(GroupMemberModel::TABLE.'.user_id', $user_id)
+            ->eq(ProjectModel::TABLE.'.is_active', ProjectModel::ACTIVE)
+            ->findAll();
+
+        $groupRoles = [];
+        foreach ($memberships as $membership) {
+            $groupRoles[$membership['project_id']][] = $membership['role'];
+        }
+
+        foreach ($groupRoles as $projectId => $projectRoles) {
+            if (empty($roles[$projectId])) {
+                $roles[$projectId] = $this->projectAccessMap->getHighestRole($projectRoles);
+            }
+        }
+
+        return $roles;
+    }
+
+    /**
      * Get the list of project visible for the given user
      *
      * @access public

@@ -339,6 +339,10 @@ abstract class BaseController extends Base
             throw new AccessForbiddenException();
         }
 
+        if (! $this->helper->projectRole->canManageTaskLinks($this->taskFinderModel->getProjectId($link['opposite_task_id']))) {
+            throw new AccessForbiddenException();
+        }
+
         return $link;
     }
 
