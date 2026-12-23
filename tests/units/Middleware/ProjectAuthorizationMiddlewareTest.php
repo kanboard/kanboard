@@ -2,7 +2,9 @@
 
 namespace KanboardTests\units\Middleware;
 
+use Kanboard\Core\Controller\AccessForbiddenException;
 use Kanboard\Core\Http\Request;
+use Kanboard\Helper\UserHelper;
 use Kanboard\Middleware\ProjectAuthorizationMiddleware;
 use Kanboard\Model\ProjectModel;
 use Kanboard\Model\TaskCreationModel;
@@ -19,19 +21,19 @@ class ProjectAuthorizationMiddlewareTest extends Base
         parent::setUp();
 
         $this->container['helper']->user = $this
-            ->getMockBuilder('Kanboard\Helper\UserHelper')
+            ->getMockBuilder(UserHelper::class)
             ->setConstructorArgs([$this->container])
             ->onlyMethods(['hasProjectAccess'])
             ->getMock();
 
         $this->container['request'] = $this
-            ->getMockBuilder('Kanboard\Core\Http\Request')
+            ->getMockBuilder(Request::class)
             ->setConstructorArgs([$this->container])
             ->onlyMethods(['getIntegerParam'])
             ->getMock();
 
         $this->nextMiddleware = $this
-            ->getMockBuilder('Kanboard\Middleware\ProjectAuthorizationMiddleware')
+            ->getMockBuilder(ProjectAuthorizationMiddleware::class)
             ->setConstructorArgs([$this->container])
             ->onlyMethods(['execute'])
             ->getMock();
@@ -55,7 +57,7 @@ class ProjectAuthorizationMiddlewareTest extends Base
             ->expects($this->never())
             ->method('execute');
 
-        $this->expectException('Kanboard\Core\Controller\AccessForbiddenException');
+        $this->expectException(AccessForbiddenException::class);
         $this->middleware->execute();
     }
 
@@ -94,7 +96,7 @@ class ProjectAuthorizationMiddlewareTest extends Base
             ->expects($this->never())
             ->method('execute');
 
-        $this->expectException('Kanboard\Core\Controller\AccessForbiddenException');
+        $this->expectException(AccessForbiddenException::class);
         $this->middleware->execute();
     }
 

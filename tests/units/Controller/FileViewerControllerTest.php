@@ -3,6 +3,7 @@
 namespace KanboardTests\units\Controller;
 
 use Kanboard\Controller\FileViewerController;
+use Kanboard\Core\Controller\PageNotFoundException;
 use Kanboard\Core\Http\Request;
 use Kanboard\Core\Http\Response;
 use Kanboard\Core\ObjectStorage\FileStorage;
@@ -24,7 +25,7 @@ class FileViewerControllerTest extends Base
 
         $controller = new FileViewerController($this->container);
 
-        $this->expectException('Kanboard\Core\Controller\PageNotFoundException');
+        $this->expectException(PageNotFoundException::class);
         $controller->download();
     }
 
@@ -60,7 +61,7 @@ class FileViewerControllerTest extends Base
 
         $controller = new FileViewerController($this->container);
 
-        $this->expectException('Kanboard\Core\Controller\PageNotFoundException');
+        $this->expectException(PageNotFoundException::class);
         $controller->download();
     }
 

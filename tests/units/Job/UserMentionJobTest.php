@@ -10,6 +10,7 @@ use Kanboard\Model\ProjectModel;
 use Kanboard\Model\ProjectUserRoleModel;
 use Kanboard\Model\TaskModel;
 use Kanboard\Model\UserModel;
+use Kanboard\Event\GenericEvent;
 
 class UserMentionJobTest extends Base
 {
@@ -105,7 +106,7 @@ class UserMentionJobTest extends Base
 
     public function onUserMention($event): void
     {
-        $this->assertInstanceOf('Kanboard\Event\GenericEvent', $event);
+        $this->assertInstanceOf(GenericEvent::class, $event);
         $this->assertEquals(['id' => '3', 'username' => 'user2', 'name' => 'User 2', 'email' => null, 'language' => null, 'role' => Role::APP_USER], $event['mention']);
     }
 }

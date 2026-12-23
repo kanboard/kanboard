@@ -4,6 +4,7 @@ namespace KanboardTests\units\ExternalLink;
 
 use KanboardTests\units\Base;
 use Kanboard\ExternalLink\WebLinkProvider;
+use Kanboard\ExternalLink\WebLink;
 
 class WebLinkProviderTest extends Base
 {
@@ -48,6 +49,6 @@ class WebLinkProviderTest extends Base
     public function testGetLink(): void
     {
         $webLinkProvider = new WebLinkProvider($this->container);
-        $this->assertInstanceOf('\Kanboard\ExternalLink\WebLink', $webLinkProvider->getLink());
+        $this->assertInstanceOf(WebLink::class, $webLinkProvider->getLink());
     }
 }

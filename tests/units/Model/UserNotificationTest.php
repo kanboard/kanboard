@@ -18,6 +18,7 @@ use Kanboard\Model\ProjectGroupRoleModel;
 use Kanboard\Model\UserNotificationModel;
 use Kanboard\Model\UserNotificationFilterModel;
 use Kanboard\Core\Security\Role;
+use Kanboard\Model\UserNotificationTypeModel;
 
 #[\PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations]
 class UserNotificationTest extends Base
@@ -27,7 +28,7 @@ class UserNotificationTest extends Base
         parent::setUp();
 
         $this->container['userNotificationTypeModel'] = $this
-            ->getMockBuilder('\Kanboard\Model\UserNotificationTypeModel')
+            ->getMockBuilder(UserNotificationTypeModel::class)
             ->setConstructorArgs([$this->container])
             ->onlyMethods(['getType', 'getSelectedTypes'])
             ->getMock();

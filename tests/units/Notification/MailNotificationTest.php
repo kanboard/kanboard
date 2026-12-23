@@ -14,6 +14,7 @@ use Kanboard\Model\ProjectModel;
 use Kanboard\Model\TaskModel;
 use Kanboard\Notification\MailNotification;
 use Kanboard\Subscriber\NotificationSubscriber;
+use Kanboard\Core\Mail\Client;
 
 class MailNotificationTest extends Base
 {
@@ -79,7 +80,7 @@ class MailNotificationTest extends Base
         $this->assertTrue($userModel->update(['id' => 1, 'email' => 'test@localhost']));
 
         $this->container['emailClient'] = $this
-            ->getMockBuilder('\Kanboard\Core\Mail\Client')
+            ->getMockBuilder(Client::class)
             ->setConstructorArgs([$this->container])
             ->onlyMethods(['send'])
             ->getMock();
@@ -109,7 +110,7 @@ class MailNotificationTest extends Base
         $this->assertEquals(1, $taskCreationModel->create(['title' => 'test', 'project_id' => 1]));
 
         $this->container['emailClient'] = $this
-            ->getMockBuilder('\Kanboard\Core\Mail\Client')
+            ->getMockBuilder(Client::class)
             ->setConstructorArgs([$this->container])
             ->onlyMethods(['send'])
             ->getMock();

@@ -4,6 +4,7 @@ namespace KanboardTests\units\Core\Ldap;
 
 use KanboardTests\units\Base;
 use Kanboard\Core\Ldap\Entries;
+use Kanboard\Core\Ldap\Entry;
 
 class EntriesTest extends Base
 {
@@ -37,7 +38,7 @@ class EntriesTest extends Base
         $entries = new Entries($this->entries);
         $result = $entries->getAll();
         $this->assertCount(2, $result);
-        $this->assertInstanceOf('Kanboard\Core\Ldap\Entry', $result[0]);
+        $this->assertInstanceOf(Entry::class, $result[0]);
         $this->assertEquals('CN=Kanboard Users,CN=Users,DC=kanboard,DC=local', $result[1]->getDn());
         $this->assertEquals('Kanboard Users', $result[1]->getFirstValue('cn'));
     }
@@ -49,7 +50,7 @@ class EntriesTest extends Base
 
         $entries = new Entries($this->entries);
         $result = $entries->getFirstEntry();
-        $this->assertInstanceOf('Kanboard\Core\Ldap\Entry', $result);
+        $this->assertInstanceOf(Entry::class, $result);
         $this->assertEquals('CN=Kanboard Other Group,CN=Users,DC=kanboard,DC=local', $result->getDn());
         $this->assertEquals('Kanboard Other Group', $result->getFirstValue('cn'));
     }

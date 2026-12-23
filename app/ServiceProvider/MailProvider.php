@@ -3,6 +3,9 @@
 namespace Kanboard\ServiceProvider;
 
 use Kanboard\Core\Mail\Client as EmailClient;
+use Kanboard\Core\Mail\Transport\Mail;
+use Kanboard\Core\Mail\Transport\Sendmail;
+use Kanboard\Core\Mail\Transport\Smtp;
 use Pimple\Container;
 use Pimple\ServiceProviderInterface;
 
@@ -21,9 +24,9 @@ class MailProvider implements ServiceProviderInterface
     {
         $container['emailClient'] = function ($container): EmailClient {
             $mailer = new EmailClient($container);
-            $mailer->setTransport('smtp', '\Kanboard\Core\Mail\Transport\Smtp');
-            $mailer->setTransport('sendmail', '\Kanboard\Core\Mail\Transport\Sendmail');
-            $mailer->setTransport('mail', '\Kanboard\Core\Mail\Transport\Mail');
+            $mailer->setTransport('smtp', Smtp::class);
+            $mailer->setTransport('sendmail', Sendmail::class);
+            $mailer->setTransport('mail', Mail::class);
             return $mailer;
         };
 

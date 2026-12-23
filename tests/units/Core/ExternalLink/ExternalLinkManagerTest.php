@@ -6,6 +6,7 @@ use KanboardTests\units\Base;
 use Kanboard\Core\ExternalLink\ExternalLinkManager;
 use Kanboard\ExternalLink\WebLinkProvider;
 use Kanboard\ExternalLink\AttachmentLinkProvider;
+use Kanboard\Core\ExternalLink\ExternalLinkProviderNotFound;
 
 class ExternalLinkManagerTest extends Base
 {
@@ -26,7 +27,7 @@ class ExternalLinkManagerTest extends Base
     {
         $externalLinkManager = new ExternalLinkManager($this->container);
 
-        $this->expectException('\Kanboard\Core\ExternalLink\ExternalLinkProviderNotFound');
+        $this->expectException(ExternalLinkProviderNotFound::class);
         $externalLinkManager->getProvider('not found');
     }
 
@@ -69,7 +70,7 @@ class ExternalLinkManagerTest extends Base
         $externalLinkManager->register($webLinkProvider);
         $externalLinkManager->register($attachmentLinkProvider);
 
-        $this->expectException('\Kanboard\Core\ExternalLink\ExternalLinkProviderNotFound');
+        $this->expectException(ExternalLinkProviderNotFound::class);
         $externalLinkManager->find();
     }
 
@@ -114,7 +115,7 @@ class ExternalLinkManagerTest extends Base
         $externalLinkManager->register($webLinkProvider);
         $externalLinkManager->register($attachmentLinkProvider);
 
-        $this->expectException('\Kanboard\Core\ExternalLink\ExternalLinkProviderNotFound');
+        $this->expectException(ExternalLinkProviderNotFound::class);
         $externalLinkManager->setUserInput(['text' => 'https://google.com/', 'type' => 'not found']);
         $externalLinkManager->find();
     }

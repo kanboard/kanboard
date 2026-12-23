@@ -7,6 +7,7 @@ use Kanboard\EventBuilder\TaskFileEventBuilder;
 use Kanboard\Model\ProjectModel;
 use Kanboard\Model\TaskCreationModel;
 use Kanboard\Model\TaskFileModel;
+use Kanboard\Event\TaskFileEvent;
 
 class TaskFileEventBuilderTest extends Base
 {
@@ -30,7 +31,7 @@ class TaskFileEventBuilderTest extends Base
 
         $event = $taskFileEventBuilder->withFileId(1)->buildEvent();
 
-        $this->assertInstanceOf('Kanboard\Event\TaskFileEvent', $event);
+        $this->assertInstanceOf(TaskFileEvent::class, $event);
         $this->assertNotEmpty($event['file']);
         $this->assertNotEmpty($event['task']);
         $this->assertEquals(1, $event->getTaskId());

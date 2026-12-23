@@ -11,6 +11,7 @@ use Kanboard\Model\TaskCreationModel;
 use Kanboard\Model\TaskFinderModel;
 use Kanboard\Model\ProjectModel;
 use Kanboard\Model\SwimlaneModel;
+use Kanboard\Event\TaskEvent;
 
 class TaskPositionModelTest extends Base
 {
@@ -592,7 +593,7 @@ class TaskPositionModelTest extends Base
 
     public function onMoveColumn($event): void
     {
-        $this->assertInstanceOf('Kanboard\Event\TaskEvent', $event);
+        $this->assertInstanceOf(TaskEvent::class, $event);
 
         $event_data = $event->getAll();
         $this->assertNotEmpty($event_data);
@@ -604,7 +605,7 @@ class TaskPositionModelTest extends Base
 
     public function onMovePosition($event): void
     {
-        $this->assertInstanceOf('Kanboard\Event\TaskEvent', $event);
+        $this->assertInstanceOf(TaskEvent::class, $event);
 
         $event_data = $event->getAll();
         $this->assertNotEmpty($event_data);
@@ -616,7 +617,7 @@ class TaskPositionModelTest extends Base
 
     public function onMoveSwimlane($event): void
     {
-        $this->assertInstanceOf('Kanboard\Event\TaskEvent', $event);
+        $this->assertInstanceOf(TaskEvent::class, $event);
 
         $event_data = $event->getAll();
         $this->assertNotEmpty($event_data);

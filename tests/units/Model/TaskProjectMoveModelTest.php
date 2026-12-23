@@ -16,12 +16,13 @@ use Kanboard\Model\TaskProjectMoveModel;
 use Kanboard\Model\TaskStatusModel;
 use Kanboard\Model\TaskTagModel;
 use Kanboard\Model\UserModel;
+use Kanboard\Event\TaskEvent;
 
 class TaskProjectMoveModelTest extends Base
 {
     public function onMoveProject($event): void
     {
-        $this->assertInstanceOf('Kanboard\Event\TaskEvent', $event);
+        $this->assertInstanceOf(TaskEvent::class, $event);
 
         $event_data = $event->getAll();
         $this->assertNotEmpty($event_data);

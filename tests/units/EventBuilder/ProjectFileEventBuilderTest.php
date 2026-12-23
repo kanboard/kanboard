@@ -6,6 +6,7 @@ use KanboardTests\units\Base;
 use Kanboard\EventBuilder\ProjectFileEventBuilder;
 use Kanboard\Model\ProjectFileModel;
 use Kanboard\Model\ProjectModel;
+use Kanboard\Event\ProjectFileEvent;
 
 class ProjectFileEventBuilderTest extends Base
 {
@@ -27,7 +28,7 @@ class ProjectFileEventBuilderTest extends Base
 
         $event = $projectFileEventBuilder->withFileId(1)->buildEvent();
 
-        $this->assertInstanceOf('Kanboard\Event\ProjectFileEvent', $event);
+        $this->assertInstanceOf(ProjectFileEvent::class, $event);
         $this->assertNotEmpty($event['file']);
         $this->assertNotEmpty($event['project']);
         $this->assertNull($event->getTaskId());

@@ -7,6 +7,8 @@ use Kanboard\Job\CommentEventJob;
 use Kanboard\Model\CommentModel;
 use Kanboard\Model\ProjectModel;
 use Kanboard\Model\TaskCreationModel;
+use Kanboard\Core\Queue\QueueManager;
+use Kanboard\Job\UserMentionJob;
 
 #[\PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations]
 class CommentEventJobTest extends Base
@@ -62,7 +64,7 @@ class CommentEventJobTest extends Base
         $comment = 'some comment';
 
         $this->container['queueManager'] = $this
-            ->getMockBuilder('\Kanboard\Core\Queue\QueueManager')
+            ->getMockBuilder(QueueManager::class)
             ->setConstructorArgs([$this->container])
             ->onlyMethods([
                 'push',
@@ -70,7 +72,7 @@ class CommentEventJobTest extends Base
             ->getMock();
 
         $this->container['userMentionJob'] = $this
-            ->getMockBuilder('\Kanboard\Job\UserMentionJob')
+            ->getMockBuilder(UserMentionJob::class)
             ->setConstructorArgs([$this->container])
             ->onlyMethods([
                 'withParams',

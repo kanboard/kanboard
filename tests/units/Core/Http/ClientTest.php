@@ -8,13 +8,14 @@ use Kanboard\Core\Http\ClientException;
 use Kanboard\Job\HttpAsyncJob;
 use Psr\Log\NullLogger;
 use ReflectionMethod;
+use Kanboard\Core\Queue\QueueManager;
 
 class ClientTest extends Base
 {
     private function getClientWithResolver(array $ipAddresses, $hostname = null)
     {
         $client = $this
-            ->getMockBuilder('\Kanboard\Core\Http\Client')
+            ->getMockBuilder(Client::class)
             ->setConstructorArgs([$this->container])
             ->onlyMethods(['resolveHostname'])
             ->getMock();
@@ -38,7 +39,7 @@ class ClientTest extends Base
     public function testGetCanDisableRedirects(): void
     {
         $client = $this
-            ->getMockBuilder('\Kanboard\Core\Http\Client')
+            ->getMockBuilder(Client::class)
             ->setConstructorArgs([$this->container])
             ->onlyMethods(['doRequest'])
             ->getMock();
@@ -149,7 +150,7 @@ class ClientTest extends Base
     public function testResolvePublicIpAddressRejectsAlternativeNotationsWithoutResolving(): void
     {
         $client = $this
-            ->getMockBuilder('\Kanboard\Core\Http\Client')
+            ->getMockBuilder(Client::class)
             ->setConstructorArgs([$this->container])
             ->onlyMethods(['resolveHostname'])
             ->getMock();
@@ -270,7 +271,7 @@ class ClientTest extends Base
     public function testBlockedClientKeepsFlagForAsyncRequests(): void
     {
         $this->container['queueManager'] = $this
-            ->getMockBuilder('\Kanboard\Core\Queue\QueueManager')
+            ->getMockBuilder(QueueManager::class)
             ->setConstructorArgs([$this->container])
             ->onlyMethods(['push'])
             ->getMock();

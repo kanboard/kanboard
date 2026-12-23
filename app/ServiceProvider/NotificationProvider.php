@@ -8,6 +8,8 @@ use Kanboard\Model\UserNotificationTypeModel;
 use Kanboard\Model\ProjectNotificationTypeModel;
 use Kanboard\Notification\MailNotification as MailNotification;
 use Kanboard\Notification\WebNotification as WebNotification;
+use Kanboard\Notification\ActivityStreamNotification;
+use Kanboard\Notification\WebhookNotification;
 
 /**
  * Notification Provider
@@ -27,15 +29,15 @@ class NotificationProvider implements ServiceProviderInterface
     {
         $container['userNotificationTypeModel'] = function ($container): UserNotificationTypeModel {
             $type = new UserNotificationTypeModel($container);
-            $type->setType(MailNotification::TYPE, t('Email'), '\Kanboard\Notification\MailNotification');
-            $type->setType(WebNotification::TYPE, t('Web'), '\Kanboard\Notification\WebNotification');
+            $type->setType(MailNotification::TYPE, t('Email'), MailNotification::class);
+            $type->setType(WebNotification::TYPE, t('Web'), WebNotification::class);
             return $type;
         };
 
         $container['projectNotificationTypeModel'] = function ($container): ProjectNotificationTypeModel {
             $type = new ProjectNotificationTypeModel($container);
-            $type->setType('webhook', 'Webhook', '\Kanboard\Notification\WebhookNotification', true);
-            $type->setType('activity_stream', 'ActivityStream', '\Kanboard\Notification\ActivityStreamNotification', true);
+            $type->setType('webhook', 'Webhook', WebhookNotification::class, true);
+            $type->setType('activity_stream', 'ActivityStream', ActivityStreamNotification::class, true);
             return $type;
         };
 

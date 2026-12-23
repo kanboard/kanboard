@@ -4,6 +4,7 @@ namespace KanboardTests\units\Core\Http;
 
 use KanboardTests\units\Base;
 use Kanboard\Core\Http\OAuth2;
+use Kanboard\Core\Http\Client;
 
 #[\PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations]
 class OAuth2Test extends Base
@@ -13,7 +14,7 @@ class OAuth2Test extends Base
         parent::setUp();
 
         $this->container['httpClient'] = $this
-            ->getMockBuilder('\Kanboard\Core\Http\Client')
+            ->getMockBuilder(Client::class)
             ->setConstructorArgs([$this->container])
             ->onlyMethods(['get', 'getJson', 'postJson', 'postJsonAsync', 'postForm', 'postFormAsync'])
             ->getMock();

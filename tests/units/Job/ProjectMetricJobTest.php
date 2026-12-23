@@ -4,6 +4,8 @@ namespace KanboardTests\units\Job;
 
 use KanboardTests\units\Base;
 use Kanboard\Job\ProjectMetricJob;
+use Kanboard\Model\ProjectDailyColumnStatsModel;
+use Kanboard\Model\ProjectDailyStatsModel;
 
 class ProjectMetricJobTest extends Base
 {
@@ -21,13 +23,13 @@ class ProjectMetricJobTest extends Base
     public function testJob(): void
     {
         $this->container['projectDailyColumnStatsModel'] = $this
-            ->getMockBuilder('\Kanboard\Model\ProjectDailyColumnStatsModel')
+            ->getMockBuilder(ProjectDailyColumnStatsModel::class)
             ->setConstructorArgs([$this->container])
             ->onlyMethods(['updateTotals'])
             ->getMock();
 
         $this->container['projectDailyStatsModel'] = $this
-            ->getMockBuilder('\Kanboard\Model\ProjectDailyStatsModel')
+            ->getMockBuilder(ProjectDailyStatsModel::class)
             ->setConstructorArgs([$this->container])
             ->onlyMethods(['updateTotals'])
             ->getMock();

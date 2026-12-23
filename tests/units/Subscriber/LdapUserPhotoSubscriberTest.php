@@ -9,6 +9,7 @@ use Kanboard\Model\UserModel;
 use Kanboard\Subscriber\LdapUserPhotoSubscriber;
 use Kanboard\User\DatabaseUserProvider;
 use Kanboard\User\LdapUserProvider;
+use Kanboard\Core\ObjectStorage\FileStorage;
 
 #[\PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations]
 class LdapUserPhotoSubscriberTest extends Base
@@ -18,7 +19,7 @@ class LdapUserPhotoSubscriberTest extends Base
         parent::setUp();
 
         $this->container['objectStorage'] = $this
-            ->getMockBuilder('\Kanboard\Core\ObjectStorage\FileStorage')
+            ->getMockBuilder(FileStorage::class)
             ->setConstructorArgs([sys_get_temp_dir()])
             ->onlyMethods(['put', 'moveFile', 'remove', 'moveUploadedFile'])
             ->getMock();

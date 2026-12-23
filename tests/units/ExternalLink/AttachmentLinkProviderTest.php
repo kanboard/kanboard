@@ -4,6 +4,7 @@ namespace KanboardTests\units\ExternalLink;
 
 use KanboardTests\units\Base;
 use Kanboard\ExternalLink\AttachmentLinkProvider;
+use Kanboard\ExternalLink\AttachmentLink;
 
 class AttachmentLinkProviderTest extends Base
 {
@@ -69,6 +70,6 @@ class AttachmentLinkProviderTest extends Base
     public function testGetLink(): void
     {
         $attachmentLinkProvider = new AttachmentLinkProvider($this->container);
-        $this->assertInstanceOf('\Kanboard\ExternalLink\AttachmentLink', $attachmentLinkProvider->getLink());
+        $this->assertInstanceOf(AttachmentLink::class, $attachmentLinkProvider->getLink());
     }
 }

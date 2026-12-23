@@ -4,6 +4,7 @@ namespace KanboardTests\units\Model;
 
 use KanboardTests\units\Base;
 use Kanboard\Model\InviteModel;
+use Kanboard\Core\Mail\Client;
 
 #[\PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations]
 class InviteModelTest extends Base
@@ -13,7 +14,7 @@ class InviteModelTest extends Base
         parent::setUp();
 
         $this->container['emailClient'] = $this
-            ->getMockBuilder('\Kanboard\Core\Mail\Client')
+            ->getMockBuilder(Client::class)
             ->setConstructorArgs([$this->container])
             ->onlyMethods(['send'])
             ->getMock();

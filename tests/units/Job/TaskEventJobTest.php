@@ -12,6 +12,8 @@ use Kanboard\Model\TaskModificationModel;
 use Kanboard\Model\TaskPositionModel;
 use Kanboard\Model\TaskProjectMoveModel;
 use Kanboard\Model\TaskStatusModel;
+use Kanboard\Core\Queue\QueueManager;
+use Kanboard\Job\UserMentionJob;
 
 #[\PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations]
 class TaskEventJobTest extends Base
@@ -204,7 +206,7 @@ class TaskEventJobTest extends Base
         $description = 'something';
 
         $this->container['queueManager'] = $this
-            ->getMockBuilder('\Kanboard\Core\Queue\QueueManager')
+            ->getMockBuilder(QueueManager::class)
             ->setConstructorArgs([$this->container])
             ->onlyMethods([
                 'push',
@@ -212,7 +214,7 @@ class TaskEventJobTest extends Base
             ->getMock();
 
         $this->container['userMentionJob'] = $this
-            ->getMockBuilder('\Kanboard\Job\UserMentionJob')
+            ->getMockBuilder(UserMentionJob::class)
             ->setConstructorArgs([$this->container])
             ->onlyMethods([
                 'withParams',

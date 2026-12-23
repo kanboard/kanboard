@@ -5,6 +5,9 @@ namespace KanboardTests\units\Core\Ldap;
 use KanboardTests\units\Base;
 use Kanboard\Core\Ldap\Group;
 use Kanboard\Core\Ldap\Entries;
+use Kanboard\Core\Ldap\Client;
+use Kanboard\Core\Ldap\Query;
+use Kanboard\Group\LdapGroupProvider;
 
 #[\PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations]
 class LdapGroupTest extends Base
@@ -22,14 +25,14 @@ class LdapGroupTest extends Base
         }
 
         $this->client = $this
-            ->getMockBuilder('\Kanboard\Core\Ldap\Client')
+            ->getMockBuilder(Client::class)
             ->onlyMethods([
                 'getConnection',
             ])
             ->getMock();
 
         $this->query = $this
-            ->getMockBuilder('\Kanboard\Core\Ldap\Query')
+            ->getMockBuilder(Query::class)
             ->setConstructorArgs([$this->client])
             ->onlyMethods([
                 'execute',
@@ -39,7 +42,7 @@ class LdapGroupTest extends Base
             ->getMock();
 
         $this->group = $this
-            ->getMockBuilder('\Kanboard\Core\Ldap\Group')
+            ->getMockBuilder(Group::class)
             ->setConstructorArgs([$this->query])
             ->onlyMethods([
                 'getAttributeName',
@@ -104,8 +107,8 @@ class LdapGroupTest extends Base
 
         $groups = $this->group->find('(&(objectClass=group)(sAMAccountName=Kanboard*))');
         $this->assertCount(2, $groups);
-        $this->assertInstanceOf('Kanboard\Group\LdapGroupProvider', $groups[0]);
-        $this->assertInstanceOf('Kanboard\Group\LdapGroupProvider', $groups[1]);
+        $this->assertInstanceOf(LdapGroupProvider::class, $groups[0]);
+        $this->assertInstanceOf(LdapGroupProvider::class, $groups[1]);
         $this->assertEquals('Kanboard Other Group', $groups[0]->getName());
         $this->assertEquals('Kanboard Users', $groups[1]->getName());
         $this->assertEquals('CN=Kanboard Other Group,CN=Users,DC=kanboard,DC=local', $groups[0]->getExternalId());
