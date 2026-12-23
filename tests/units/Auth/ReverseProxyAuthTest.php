@@ -6,6 +6,7 @@ use KanboardTests\units\Base;
 use Kanboard\Auth\ReverseProxyAuth;
 use Kanboard\Core\Security\Role;
 use Kanboard\Model\UserModel;
+use Kanboard\Core\Http\Request;
 
 #[\PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations]
 class ReverseProxyAuthTest extends Base
@@ -15,7 +16,7 @@ class ReverseProxyAuthTest extends Base
         parent::setUp();
 
         $this->container['request'] = $this
-            ->getMockBuilder('\Kanboard\Core\Http\Request')
+            ->getMockBuilder(Request::class)
             ->setConstructorArgs([$this->container])
             ->onlyMethods(['getRemoteUser'])
             ->getMock();

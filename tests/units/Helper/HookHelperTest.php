@@ -4,6 +4,8 @@ namespace KanboardTests\units\Helper;
 
 use KanboardTests\units\Base;
 use Kanboard\Helper\HookHelper;
+use Kanboard\Core\Template;
+use Kanboard\Helper\AssetHelper;
 
 #[\PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations]
 class HookHelperTest extends Base
@@ -11,7 +13,7 @@ class HookHelperTest extends Base
     public function testAttachCallable(): void
     {
         $this->container['template'] = $this
-            ->getMockBuilder('\Kanboard\Core\Template')
+            ->getMockBuilder(Template::class)
             ->setConstructorArgs([$this->container['helper']])
             ->onlyMethods(['render'])
             ->getMock();
@@ -38,7 +40,7 @@ class HookHelperTest extends Base
     public function testAttachCallableWithNoResult(): void
     {
         $this->container['template'] = $this
-            ->getMockBuilder('\Kanboard\Core\Template')
+            ->getMockBuilder(Template::class)
             ->setConstructorArgs([$this->container['helper']])
             ->onlyMethods(['render'])
             ->getMock();
@@ -62,7 +64,7 @@ class HookHelperTest extends Base
     public function testAttachLocalVariables(): void
     {
         $this->container['template'] = $this
-            ->getMockBuilder('\Kanboard\Core\Template')
+            ->getMockBuilder(Template::class)
             ->setConstructorArgs([$this->container['helper']])
             ->onlyMethods(['render'])
             ->getMock();
@@ -84,7 +86,7 @@ class HookHelperTest extends Base
     public function testMultipleHooks(): void
     {
         $this->container['template'] = $this
-            ->getMockBuilder('\Kanboard\Core\Template')
+            ->getMockBuilder(Template::class)
             ->setConstructorArgs([$this->container['helper']])
             ->onlyMethods(['render'])
             ->getMock();
@@ -105,7 +107,7 @@ class HookHelperTest extends Base
     public function testAssetHooks(): void
     {
         $this->container['helper']->asset = $this
-            ->getMockBuilder('\Kanboard\Helper\AssetHelper')
+            ->getMockBuilder(AssetHelper::class)
             ->setConstructorArgs([$this->container])
             ->onlyMethods(['css', 'js'])
             ->getMock();

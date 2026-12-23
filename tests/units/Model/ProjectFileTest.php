@@ -5,6 +5,7 @@ namespace KanboardTests\units\Model;
 use KanboardTests\units\Base;
 use Kanboard\Model\ProjectFileModel;
 use Kanboard\Model\ProjectModel;
+use Kanboard\Core\ObjectStorage\FileStorage;
 
 #[\PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations]
 class ProjectFileTest extends Base
@@ -14,7 +15,7 @@ class ProjectFileTest extends Base
         parent::setUp();
 
         $this->container['objectStorage'] = $this
-            ->getMockBuilder('\Kanboard\Core\ObjectStorage\FileStorage')
+            ->getMockBuilder(FileStorage::class)
             ->setConstructorArgs([sys_get_temp_dir()])
             ->onlyMethods(['put', 'moveFile', 'remove', 'moveUploadedFile'])
             ->getMock();
@@ -128,7 +129,7 @@ class ProjectFileTest extends Base
     public function testUploadFiles(): void
     {
         $fileModel = $this
-            ->getMockBuilder('\Kanboard\Model\ProjectFileModel')
+            ->getMockBuilder(ProjectFileModel::class)
             ->setConstructorArgs([$this->container])
             ->onlyMethods(['generateThumbnailFromFile'])
             ->getMock();
@@ -257,7 +258,7 @@ class ProjectFileTest extends Base
     public function testUploadFileContent(): void
     {
         $fileModel = $this
-            ->getMockBuilder('\Kanboard\Model\ProjectFileModel')
+            ->getMockBuilder(ProjectFileModel::class)
             ->setConstructorArgs([$this->container])
             ->onlyMethods(['generateThumbnailFromFile'])
             ->getMock();
@@ -289,7 +290,7 @@ class ProjectFileTest extends Base
     public function testUploadImageContent(): void
     {
         $fileModel = $this
-            ->getMockBuilder('\Kanboard\Model\ProjectFileModel')
+            ->getMockBuilder(ProjectFileModel::class)
             ->setConstructorArgs([$this->container])
             ->onlyMethods(['generateThumbnailFromData'])
             ->getMock();

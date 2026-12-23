@@ -17,13 +17,13 @@ class WebhookNotificationTest extends Base
         parent::setUp();
 
         $this->container['httpClient'] = $this
-            ->getMockBuilder('\Kanboard\Core\Http\Client')
+            ->getMockBuilder(Client::class)
             ->setConstructorArgs([$this->container])
             ->onlyMethods(['get', 'getJson', 'postJson', 'postJsonAsync', 'postForm', 'postFormAsync', 'withPrivateNetworksBlocked'])
             ->getMock();
 
         $this->container['blockedHttpClient'] = $this
-            ->getMockBuilder('\Kanboard\Core\Http\Client')
+            ->getMockBuilder(Client::class)
             ->setConstructorArgs([$this->container])
             ->onlyMethods(['postJson'])
             ->getMock();

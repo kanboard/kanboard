@@ -6,6 +6,7 @@ use KanboardTests\units\Base;
 use Kanboard\Auth\DatabaseAuth;
 use Kanboard\Core\User\UserSession;
 use Kanboard\Model\UserModel;
+use Kanboard\User\DatabaseUserProvider;
 
 class DatabaseAuthTest extends Base
 {
@@ -38,7 +39,7 @@ class DatabaseAuthTest extends Base
         $provider->setPassword('admin');
 
         $this->assertTrue($provider->authenticate());
-        $this->assertInstanceOf('Kanboard\User\DatabaseUserProvider', $provider->getUser());
+        $this->assertInstanceOf(DatabaseUserProvider::class, $provider->getUser());
     }
 
     public function testIsvalidSession(): void

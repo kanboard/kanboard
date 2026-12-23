@@ -4,6 +4,10 @@ namespace KanboardTests\units\Middleware;
 
 use KanboardTests\units\Base;
 use Kanboard\Middleware\AuthenticationMiddleware;
+use Kanboard\Core\Http\Response;
+use Kanboard\Core\Security\AuthenticationManager;
+use Kanboard\Core\Security\Authorization;
+use Kanboard\Core\User\UserSession;
 
 #[\PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations]
 class AuthenticationMiddlewareTest extends Base
@@ -16,31 +20,31 @@ class AuthenticationMiddlewareTest extends Base
         parent::setUp();
 
         $this->container['authenticationManager'] = $this
-            ->getMockBuilder('Kanboard\Core\Security\AuthenticationManager')
+            ->getMockBuilder(AuthenticationManager::class)
             ->setConstructorArgs([$this->container])
             ->onlyMethods(['checkCurrentSession'])
             ->getMock();
 
         $this->container['applicationAuthorization'] = $this
-            ->getMockBuilder('Kanboard\Core\Security\Authorization')
+            ->getMockBuilder(Authorization::class)
             ->setConstructorArgs([new \Kanboard\Core\Security\AccessMap()])
             ->onlyMethods(['isAllowed'])
             ->getMock();
 
         $this->container['response'] = $this
-            ->getMockBuilder('Kanboard\Core\Http\Response')
+            ->getMockBuilder(Response::class)
             ->setConstructorArgs([$this->container])
             ->onlyMethods(['redirect'])
             ->getMock();
 
         $this->container['userSession'] = $this
-            ->getMockBuilder('Kanboard\Core\User\UserSession')
+            ->getMockBuilder(UserSession::class)
             ->setConstructorArgs([$this->container])
             ->onlyMethods(['isLogged'])
             ->getMock();
 
         $this->nextMiddleware = $this
-            ->getMockBuilder('Kanboard\Middleware\AuthenticationMiddleware')
+            ->getMockBuilder(AuthenticationMiddleware::class)
             ->setConstructorArgs([$this->container])
             ->onlyMethods(['execute'])
             ->getMock();

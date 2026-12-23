@@ -7,6 +7,7 @@ use Kanboard\EventBuilder\CommentEventBuilder;
 use Kanboard\Model\CommentModel;
 use Kanboard\Model\ProjectModel;
 use Kanboard\Model\TaskCreationModel;
+use Kanboard\Event\CommentEvent;
 
 class CommentEventBuilderTest extends Base
 {
@@ -31,7 +32,7 @@ class CommentEventBuilderTest extends Base
         $commentEventBuilder->withCommentId(1);
         $event = $commentEventBuilder->buildEvent();
 
-        $this->assertInstanceOf('Kanboard\Event\CommentEvent', $event);
+        $this->assertInstanceOf(CommentEvent::class, $event);
         $this->assertNotEmpty($event['comment']);
         $this->assertNotEmpty($event['task']);
         $this->assertEquals(1, $event->getTaskId());

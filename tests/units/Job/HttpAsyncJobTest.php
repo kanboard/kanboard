@@ -4,6 +4,7 @@ namespace KanboardTests\units\Job;
 
 use KanboardTests\units\Base;
 use Kanboard\Job\HttpAsyncJob;
+use Kanboard\Core\Http\Client;
 
 class HttpAsyncJobTest extends Base
 {
@@ -12,13 +13,13 @@ class HttpAsyncJobTest extends Base
         parent::setUp();
 
         $this->container['httpClient'] = $this
-            ->getMockBuilder('\Kanboard\Core\Http\Client')
+            ->getMockBuilder(Client::class)
             ->setConstructorArgs([$this->container])
             ->onlyMethods(['doRequest', 'withPrivateNetworksBlocked'])
             ->getMock();
 
         $this->container['blockedHttpClient'] = $this
-            ->getMockBuilder('\Kanboard\Core\Http\Client')
+            ->getMockBuilder(Client::class)
             ->setConstructorArgs([$this->container])
             ->onlyMethods(['doRequest'])
             ->getMock();

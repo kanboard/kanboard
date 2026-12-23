@@ -5,6 +5,7 @@ namespace KanboardTests\units\Auth;
 use KanboardTests\units\Base;
 use Kanboard\Auth\ApiAccessTokenAuth;
 use Kanboard\Model\UserModel;
+use Kanboard\User\DatabaseUserProvider;
 
 class ApiAccessTokenAuthTest extends Base
 {
@@ -63,7 +64,7 @@ class ApiAccessTokenAuthTest extends Base
         $provider->setUsername('admin');
         $provider->setPassword('test');
         $this->assertTrue($provider->authenticate());
-        $this->assertInstanceOf('Kanboard\User\DatabaseUserProvider', $provider->getUser());
+        $this->assertInstanceOf(DatabaseUserProvider::class, $provider->getUser());
 
         $provider->setUsername('admin');
         $provider->setPassword('something else');

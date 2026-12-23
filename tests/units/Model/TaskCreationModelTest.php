@@ -10,12 +10,13 @@ use Kanboard\Model\TaskCreationModel;
 use Kanboard\Model\TaskFinderModel;
 use Kanboard\Model\ProjectModel;
 use Kanboard\Model\UserModel;
+use Kanboard\Event\TaskEvent;
 
 class TaskCreationModelTest extends Base
 {
     public function onCreate($event): void
     {
-        $this->assertInstanceOf('Kanboard\Event\TaskEvent', $event);
+        $this->assertInstanceOf(TaskEvent::class, $event);
 
         $event_data = $event->getAll();
         $this->assertNotEmpty($event_data);

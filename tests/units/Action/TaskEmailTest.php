@@ -10,6 +10,7 @@ use Kanboard\Model\TaskCreationModel;
 use Kanboard\Model\ProjectModel;
 use Kanboard\Model\UserModel;
 use Kanboard\Action\TaskEmail;
+use Kanboard\Core\Mail\Client;
 
 #[\PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations]
 class TaskEmailTest extends Base
@@ -19,7 +20,7 @@ class TaskEmailTest extends Base
         parent::setUp();
 
         $this->container['emailClient'] = $this
-            ->getMockBuilder('\Kanboard\Core\Mail\Client')
+            ->getMockBuilder(Client::class)
             ->setConstructorArgs([$this->container])
             ->onlyMethods(['send'])
             ->getMock();

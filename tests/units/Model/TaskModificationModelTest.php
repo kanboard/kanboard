@@ -10,12 +10,13 @@ use Kanboard\Model\TaskModificationModel;
 use Kanboard\Model\TaskFinderModel;
 use Kanboard\Model\ProjectModel;
 use Kanboard\Model\TaskTagModel;
+use Kanboard\Event\TaskEvent;
 
 class TaskModificationModelTest extends Base
 {
     public function onCreateUpdate($event): void
     {
-        $this->assertInstanceOf('Kanboard\Event\TaskEvent', $event);
+        $this->assertInstanceOf(TaskEvent::class, $event);
 
         $event_data = $event->getAll();
         $this->assertNotEmpty($event_data);
@@ -26,7 +27,7 @@ class TaskModificationModelTest extends Base
 
     public function onUpdate($event): void
     {
-        $this->assertInstanceOf('Kanboard\Event\TaskEvent', $event);
+        $this->assertInstanceOf(TaskEvent::class, $event);
 
         $event_data = $event->getAll();
         $this->assertNotEmpty($event_data);
@@ -36,7 +37,7 @@ class TaskModificationModelTest extends Base
 
     public function onAssigneeChange($event): void
     {
-        $this->assertInstanceOf('Kanboard\Event\TaskEvent', $event);
+        $this->assertInstanceOf(TaskEvent::class, $event);
 
         $event_data = $event->getAll();
         $this->assertNotEmpty($event_data);

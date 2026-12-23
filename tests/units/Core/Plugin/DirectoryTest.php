@@ -4,6 +4,7 @@ namespace KanboardTests\units\Core\Plugin;
 
 use KanboardTests\units\Base;
 use Kanboard\Core\Plugin\Directory;
+use Kanboard\Core\Http\Client;
 
 #[\PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations]
 class DirectoryTest extends Base
@@ -13,7 +14,7 @@ class DirectoryTest extends Base
         parent::setUp();
 
         $this->container['httpClient'] = $this
-            ->getMockBuilder('\Kanboard\Core\Http\Client')
+            ->getMockBuilder(Client::class)
             ->setConstructorArgs([$this->container])
             ->onlyMethods(['get', 'getJson', 'postJson', 'postJsonAsync', 'postForm', 'postFormAsync'])
             ->getMock();

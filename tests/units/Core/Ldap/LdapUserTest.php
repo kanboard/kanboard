@@ -8,6 +8,9 @@ use Kanboard\Core\Ldap\User;
 use Kanboard\Core\Ldap\Entries;
 use Kanboard\Core\Security\Role;
 use Kanboard\Group\LdapGroupProvider;
+use Kanboard\Core\Ldap\Client;
+use Kanboard\Core\Ldap\Group;
+use Kanboard\User\LdapUserProvider;
 
 #[\PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations]
 class LdapUserTest extends Base
@@ -26,14 +29,14 @@ class LdapUserTest extends Base
         }
 
         $this->client = $this
-            ->getMockBuilder('\Kanboard\Core\Ldap\Client')
+            ->getMockBuilder(Client::class)
             ->onlyMethods([
                 'getConnection',
             ])
             ->getMock();
 
         $this->query = $this
-            ->getMockBuilder('\Kanboard\Core\Ldap\Query')
+            ->getMockBuilder(Query::class)
             ->setConstructorArgs([$this->client])
             ->onlyMethods([
                 'execute',
@@ -43,7 +46,7 @@ class LdapUserTest extends Base
             ->getMock();
 
         $this->group = $this
-            ->getMockBuilder('\Kanboard\Core\Ldap\Group')
+            ->getMockBuilder(Group::class)
             ->setConstructorArgs([new Query($this->client)])
             ->onlyMethods([
                 'find',
@@ -51,7 +54,7 @@ class LdapUserTest extends Base
             ->getMock();
 
         $this->user = $this
-            ->getMockBuilder('\Kanboard\Core\Ldap\User')
+            ->getMockBuilder(User::class)
             ->setConstructorArgs([$this->query, $this->group])
             ->onlyMethods([
                 'getAttributeUsername',
@@ -132,7 +135,7 @@ class LdapUserTest extends Base
             ->willReturn('ou=People,dc=kanboard,dc=local');
 
         $user = $this->user->find('(uid=my_ldap_user)');
-        $this->assertInstanceOf('Kanboard\User\LdapUserProvider', $user);
+        $this->assertInstanceOf(LdapUserProvider::class, $user);
         $this->assertEquals('uid=my_ldap_user,ou=People,dc=kanboard,dc=local', $user->getDn());
         $this->assertEquals('my_ldap_user', $user->getUsername());
         $this->assertEquals('My LDAP user', $user->getName());
@@ -204,7 +207,7 @@ class LdapUserTest extends Base
             ->willReturn('ou=People,dc=kanboard,dc=local');
 
         $user = $this->user->find('(uid=my_ldap_user)');
-        $this->assertInstanceOf('Kanboard\User\LdapUserProvider', $user);
+        $this->assertInstanceOf(LdapUserProvider::class, $user);
         $this->assertEquals('my photo', $user->getPhoto());
     }
 
@@ -288,7 +291,7 @@ class LdapUserTest extends Base
             ->willReturn('ou=People,dc=kanboard,dc=local');
 
         $user = $this->user->find('(uid=my_ldap_user)');
-        $this->assertInstanceOf('Kanboard\User\LdapUserProvider', $user);
+        $this->assertInstanceOf(LdapUserProvider::class, $user);
         $this->assertEquals('uid=my_ldap_user,ou=People,dc=kanboard,dc=local', $user->getDn());
         $this->assertEquals('my_ldap_user', $user->getUsername());
         $this->assertEquals('My LDAP user', $user->getName());
@@ -384,7 +387,7 @@ class LdapUserTest extends Base
             ->willReturn('ou=People,dc=kanboard,dc=local');
 
         $user = $this->user->find('(uid=my_ldap_user)');
-        $this->assertInstanceOf('Kanboard\User\LdapUserProvider', $user);
+        $this->assertInstanceOf(LdapUserProvider::class, $user);
         $this->assertEquals('uid=my_ldap_user,ou=People,dc=kanboard,dc=local', $user->getDn());
         $this->assertEquals('my_ldap_user', $user->getUsername());
         $this->assertEquals('My LDAP user', $user->getName());
@@ -524,7 +527,7 @@ class LdapUserTest extends Base
             ->willReturn($groups);
 
         $user = $this->user->find('(uid=my_ldap_user)');
-        $this->assertInstanceOf('Kanboard\User\LdapUserProvider', $user);
+        $this->assertInstanceOf(LdapUserProvider::class, $user);
         $this->assertEquals('uid=my_ldap_user,ou=Users,dc=kanboard,dc=local', $user->getDn());
         $this->assertEquals('my_ldap_user', $user->getUsername());
         $this->assertEquals('My LDAP user', $user->getName());
@@ -622,7 +625,7 @@ class LdapUserTest extends Base
             ->willReturn($groups);
 
         $user = $this->user->find('(uid=my_ldap_user)');
-        $this->assertInstanceOf('Kanboard\User\LdapUserProvider', $user);
+        $this->assertInstanceOf(LdapUserProvider::class, $user);
         $this->assertEquals('uid=my_ldap_user,ou=Users,dc=kanboard,dc=local', $user->getDn());
         $this->assertEquals('my_ldap_user', $user->getUsername());
         $this->assertEquals('My LDAP user', $user->getName());
@@ -725,7 +728,7 @@ class LdapUserTest extends Base
             ->willReturn($groups);
 
         $user = $this->user->find('(uid=my_ldap_user)');
-        $this->assertInstanceOf('Kanboard\User\LdapUserProvider', $user);
+        $this->assertInstanceOf(LdapUserProvider::class, $user);
         $this->assertEquals('uid=my_ldap_user,ou=Users,dc=kanboard,dc=local', $user->getDn());
         $this->assertEquals('my_ldap_user', $user->getUsername());
         $this->assertEquals('My LDAP user', $user->getName());

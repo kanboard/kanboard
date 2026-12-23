@@ -36,6 +36,9 @@ use Pimple\Container;
 use Symfony\Component\Console\Application;
 use Kanboard\Core\Session\FlashMessage;
 use Kanboard\ServiceProvider\ActionProvider;
+use Kanboard\Core\ExternalLink\ExternalLinkManager;
+use Kanboard\Core\Http\Client;
+use Kanboard\Core\ObjectStorage\FileStorage;
 
 abstract class Base extends TestCase
 {
@@ -126,18 +129,18 @@ abstract class Base extends TestCase
         $this->container['db']->getStatementHandler()->withLogging();
         $this->container['cli'] = new Application('Kanboard', 'test');
 
-        $this->container['externalLinkManager'] = $this->createStub('Kanboard\Core\ExternalLink\ExternalLinkManager');
+        $this->container['externalLinkManager'] = $this->createStub(ExternalLinkManager::class);
 
-        $this->container['httpClient'] = $this->createStub('\Kanboard\Core\Http\Client');
+        $this->container['httpClient'] = $this->createStub(Client::class);
 
-        $this->container['emailClient'] = $this->createStub('\Kanboard\Core\Mail\Client');
+        $this->container['emailClient'] = $this->createStub(\Kanboard\Core\Mail\Client::class);
         $this->container['emailClient']
             ->method('getAvailableTransports')
             ->willReturn(['mail' => 'mail', 'smtp' => 'smtp']);
 
         $this->container['userNotificationTypeModel'] = new \Kanboard\Model\UserNotificationTypeModel($this->container);
 
-        $this->container['objectStorage'] = $this->createStub('\Kanboard\Core\ObjectStorage\FileStorage');
+        $this->container['objectStorage'] = $this->createStub(FileStorage::class);
 
         $this->container->register(new ActionProvider);
 

@@ -5,6 +5,8 @@ namespace KanboardTests\units\Middleware;
 use KanboardTests\units\Base;
 use Kanboard\Middleware\ApplicationAuthorizationMiddleware;
 use stdClass;
+use Kanboard\Core\Controller\AccessForbiddenException;
+use Kanboard\Helper\UserHelper;
 
 class ApplicationAuthorizationMiddlewareTest extends Base
 {
@@ -18,13 +20,13 @@ class ApplicationAuthorizationMiddlewareTest extends Base
         $this->container['helper'] = new stdClass();
 
         $this->container['helper']->user = $this
-            ->getMockBuilder('Kanboard\Helper\UserHelper')
+            ->getMockBuilder(UserHelper::class)
             ->setConstructorArgs([$this->container])
             ->onlyMethods(['hasAccess'])
             ->getMock();
 
         $this->nextMiddleware = $this
-            ->getMockBuilder('Kanboard\Middleware\ApplicationAuthorizationMiddleware')
+            ->getMockBuilder(ApplicationAuthorizationMiddleware::class)
             ->setConstructorArgs([$this->container])
             ->onlyMethods(['execute'])
             ->getMock();
@@ -44,7 +46,7 @@ class ApplicationAuthorizationMiddlewareTest extends Base
             ->expects($this->never())
             ->method('execute');
 
-        $this->expectException('Kanboard\Core\Controller\AccessForbiddenException');
+        $this->expectException(AccessForbiddenException::class);
         $this->middleware->execute();
     }
 

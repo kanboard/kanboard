@@ -7,6 +7,7 @@ use Kanboard\EventBuilder\TaskLinkEventBuilder;
 use Kanboard\Model\ProjectModel;
 use Kanboard\Model\TaskCreationModel;
 use Kanboard\Model\TaskLinkModel;
+use Kanboard\Event\TaskLinkEvent;
 
 class TaskLinkEventBuilderTest extends Base
 {
@@ -31,7 +32,7 @@ class TaskLinkEventBuilderTest extends Base
 
         $event = $taskLinkEventBuilder->withTaskLinkId(1)->buildEvent();
 
-        $this->assertInstanceOf('Kanboard\Event\TaskLinkEvent', $event);
+        $this->assertInstanceOf(TaskLinkEvent::class, $event);
         $this->assertNotEmpty($event['task_link']);
         $this->assertNotEmpty($event['task']);
         $this->assertEquals(1, $event->getTaskId());

@@ -10,6 +10,7 @@ use Kanboard\Model\ProjectModel;
 use Kanboard\Model\TaskModel;
 use Kanboard\Model\UserModel;
 use Kanboard\Action\TaskEmailNoActivity;
+use Kanboard\Core\Mail\Client;
 
 class TaskEmailNoActivityTest extends Base
 {
@@ -18,7 +19,7 @@ class TaskEmailNoActivityTest extends Base
         parent::setUp();
 
         $this->container['emailClient'] = $this
-            ->getMockBuilder('\Kanboard\Core\Mail\Client')
+            ->getMockBuilder(Client::class)
             ->setConstructorArgs([$this->container])
             ->onlyMethods(['send'])
             ->getMock();

@@ -53,7 +53,7 @@ class QueryTest extends Base
             ->getMock();
 
         $this->client = $this
-            ->getMockBuilder('\Kanboard\Core\Ldap\Client')
+            ->getMockBuilder(\Kanboard\Core\Ldap\Client::class)
             ->onlyMethods([
                 'getConnection',
             ])

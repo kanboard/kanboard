@@ -6,6 +6,7 @@ use KanboardTests\units\Base;
 use Kanboard\EventBuilder\TaskEventBuilder;
 use Kanboard\Model\ProjectModel;
 use Kanboard\Model\TaskCreationModel;
+use Kanboard\Event\TaskEvent;
 
 class TaskEventBuilderTest extends Base
 {
@@ -31,7 +32,7 @@ class TaskEventBuilderTest extends Base
             ->withChanges(['title' => 'after'])
             ->buildEvent();
 
-        $this->assertInstanceOf('Kanboard\Event\TaskEvent', $event);
+        $this->assertInstanceOf(TaskEvent::class, $event);
         $this->assertNotEmpty($event['task']);
         $this->assertEquals(1, $event['task_id']);
         $this->assertEquals(1, $event->getTaskId());
@@ -50,7 +51,7 @@ class TaskEventBuilderTest extends Base
 
         $event = $taskEventBuilder->withTaskId(1)->buildEvent();
 
-        $this->assertInstanceOf('Kanboard\Event\TaskEvent', $event);
+        $this->assertInstanceOf(TaskEvent::class, $event);
         $this->assertNotEmpty($event['task']);
         $this->assertEquals(1, $event['task_id']);
         $this->assertArrayNotHasKey('changes', $event);
@@ -70,7 +71,7 @@ class TaskEventBuilderTest extends Base
             ->withChanges(['title' => 'new title'])
             ->buildEvent();
 
-        $this->assertInstanceOf('Kanboard\Event\TaskEvent', $event);
+        $this->assertInstanceOf(TaskEvent::class, $event);
         $this->assertNotEmpty($event['task']);
         $this->assertNotEmpty($event['changes']);
         $this->assertEquals('new title', $event['changes']['title']);
@@ -91,7 +92,7 @@ class TaskEventBuilderTest extends Base
             ->withValues(['key' => 'value'])
             ->buildEvent();
 
-        $this->assertInstanceOf('Kanboard\Event\TaskEvent', $event);
+        $this->assertInstanceOf(TaskEvent::class, $event);
         $this->assertNotEmpty($event['task']);
         $this->assertNotEmpty($event['changes']);
         $this->assertNotEmpty($event['key']);

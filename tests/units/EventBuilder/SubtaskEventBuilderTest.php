@@ -7,6 +7,7 @@ use Kanboard\EventBuilder\SubtaskEventBuilder;
 use Kanboard\Model\ProjectModel;
 use Kanboard\Model\SubtaskModel;
 use Kanboard\Model\TaskCreationModel;
+use Kanboard\Event\SubtaskEvent;
 
 class SubtaskEventBuilderTest extends Base
 {
@@ -30,7 +31,7 @@ class SubtaskEventBuilderTest extends Base
 
         $event = $subtaskEventBuilder->withSubtaskId(1)->buildEvent();
 
-        $this->assertInstanceOf('Kanboard\Event\SubtaskEvent', $event);
+        $this->assertInstanceOf(SubtaskEvent::class, $event);
         $this->assertNotEmpty($event['subtask']);
         $this->assertNotEmpty($event['task']);
         $this->assertArrayNotHasKey('changes', $event);
@@ -52,7 +53,7 @@ class SubtaskEventBuilderTest extends Base
             ->withValues(['title' => 'new title', 'user_id' => 1])
             ->buildEvent();
 
-        $this->assertInstanceOf('Kanboard\Event\SubtaskEvent', $event);
+        $this->assertInstanceOf(SubtaskEvent::class, $event);
         $this->assertNotEmpty($event['subtask']);
         $this->assertNotEmpty($event['task']);
         $this->assertNotEmpty($event['changes']);

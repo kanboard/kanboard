@@ -9,6 +9,10 @@ use Kanboard\Auth\DatabaseAuth;
 use Kanboard\Model\UserModel;
 use Kanboard\Auth\TotpAuth;
 use Kanboard\Auth\ReverseProxyAuth;
+use Kanboard\Core\Security\AuthenticationProviderInterface;
+use Kanboard\Core\Security\PostAuthenticationProviderInterface;
+use Kanboard\Event\AuthFailureEvent;
+use Kanboard\Event\AuthSuccessEvent;
 
 #[\PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations]
 class AuthenticationManagerTest extends Base
@@ -19,7 +23,7 @@ class AuthenticationManagerTest extends Base
         $authManager->register(new DatabaseAuth($this->container));
         $provider = $authManager->getProvider('Database');
 
-        $this->assertInstanceOf('Kanboard\Core\Security\AuthenticationProviderInterface', $provider);
+        $this->assertInstanceOf(AuthenticationProviderInterface::class, $provider);
     }
 
     public function testGetProviderNotFound(): void
@@ -42,7 +46,7 @@ class AuthenticationManagerTest extends Base
         $authManager->register(new TotpAuth($this->container));
         $provider = $authManager->getPostAuthenticationProvider();
 
-        $this->assertInstanceOf('Kanboard\Core\Security\PostAuthenticationProviderInterface', $provider);
+        $this->assertInstanceOf(PostAuthenticationProviderInterface::class, $provider);
     }
 
     public function testCheckSessionWhenNobodyIsLogged(): void
@@ -183,13 +187,13 @@ class AuthenticationManagerTest extends Base
 
     public function onSuccess($event): void
     {
-        $this->assertInstanceOf('Kanboard\Event\AuthSuccessEvent', $event);
+        $this->assertInstanceOf(AuthSuccessEvent::class, $event);
         $this->assertTrue(in_array($event->getAuthType(), ['Database', 'ReverseProxy']));
     }
 
     public function onFailure($event): void
     {
-        $this->assertInstanceOf('Kanboard\Event\AuthFailureEvent', $event);
+        $this->assertInstanceOf(AuthFailureEvent::class, $event);
         $this->assertEquals('admin', $event->getUsername());
     }
 }

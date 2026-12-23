@@ -4,6 +4,8 @@ namespace KanboardTests\units\Decorator;
 
 use KanboardTests\units\Base;
 use Kanboard\Decorator\MetadataCacheDecorator;
+use Kanboard\Core\Cache\MemoryCache;
+use Kanboard\Model\UserMetadataModel;
 
 #[\PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations]
 class MetadataCacheDecoratorTest extends Base
@@ -31,7 +33,7 @@ class MetadataCacheDecoratorTest extends Base
         parent::setUp();
 
         $this->cacheMock = $this
-            ->getMockBuilder('\Kanboard\Core\Cache\MemoryCache')
+            ->getMockBuilder(MemoryCache::class)
             ->onlyMethods([
                 'set',
                 'get',
@@ -39,7 +41,7 @@ class MetadataCacheDecoratorTest extends Base
             ->getMock();
 
         $this->metadataModelMock = $this
-            ->getMockBuilder('\Kanboard\Model\UserMetadataModel')
+            ->getMockBuilder(UserMetadataModel::class)
             ->setConstructorArgs([$this->container])
             ->onlyMethods([
                 'getAll',

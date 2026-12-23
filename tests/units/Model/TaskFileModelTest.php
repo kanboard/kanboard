@@ -6,6 +6,7 @@ use KanboardTests\units\Base;
 use Kanboard\Model\TaskFileModel;
 use Kanboard\Model\TaskCreationModel;
 use Kanboard\Model\ProjectModel;
+use Kanboard\Core\ObjectStorage\FileStorage;
 
 #[\PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations]
 class TaskFileModelTest extends Base
@@ -15,7 +16,7 @@ class TaskFileModelTest extends Base
         parent::setUp();
 
         $this->container['objectStorage'] = $this
-            ->getMockBuilder('\Kanboard\Core\ObjectStorage\FileStorage')
+            ->getMockBuilder(FileStorage::class)
             ->setConstructorArgs([sys_get_temp_dir()])
             ->onlyMethods(['put', 'moveFile', 'remove', 'moveUploadedFile'])
             ->getMock();
@@ -153,7 +154,7 @@ class TaskFileModelTest extends Base
     public function testUploadFiles(): void
     {
         $fileModel = $this
-            ->getMockBuilder('\Kanboard\Model\TaskFileModel')
+            ->getMockBuilder(TaskFileModel::class)
             ->setConstructorArgs([$this->container])
             ->onlyMethods(['generateThumbnailFromFile'])
             ->getMock();
@@ -284,7 +285,7 @@ class TaskFileModelTest extends Base
     public function testUploadFileContent(): void
     {
         $fileModel = $this
-            ->getMockBuilder('\Kanboard\Model\TaskFileModel')
+            ->getMockBuilder(TaskFileModel::class)
             ->setConstructorArgs([$this->container])
             ->onlyMethods(['generateThumbnailFromFile'])
             ->getMock();
@@ -318,7 +319,7 @@ class TaskFileModelTest extends Base
     public function testUploadFileContentWithObjectStorageError(): void
     {
         $fileModel = $this
-            ->getMockBuilder('\Kanboard\Model\TaskFileModel')
+            ->getMockBuilder(TaskFileModel::class)
             ->setConstructorArgs([$this->container])
             ->onlyMethods(['generateThumbnailFromFile'])
             ->getMock();
@@ -342,7 +343,7 @@ class TaskFileModelTest extends Base
     public function testUploadScreenshot(): void
     {
         $fileModel = $this
-            ->getMockBuilder('\Kanboard\Model\TaskFileModel')
+            ->getMockBuilder(TaskFileModel::class)
             ->setConstructorArgs([$this->container])
             ->onlyMethods(['generateThumbnailFromData'])
             ->getMock();

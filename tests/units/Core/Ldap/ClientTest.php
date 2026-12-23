@@ -141,7 +141,7 @@ class ClientTest extends Base
             )
             ->willReturn(false);
 
-        $this->expectException('\Kanboard\Core\Ldap\ConnectionException');
+        $this->expectException(\Kanboard\Core\Ldap\ConnectionException::class);
 
         $ldap = new Client;
         $ldap->open('my_ldap_server');
@@ -191,7 +191,7 @@ class ClientTest extends Base
             )
             ->willReturn(false);
 
-        $this->expectException('\Kanboard\Core\Ldap\ConnectionException');
+        $this->expectException(\Kanboard\Core\Ldap\ConnectionException::class);
 
         $ldap = new Client;
         $ldap->open('my_ldap_server', 389, true);
@@ -216,7 +216,7 @@ class ClientTest extends Base
             ->method('ldap_bind')
             ->willReturn(false);
 
-        $this->expectException('\Kanboard\Core\Ldap\ClientException');
+        $this->expectException(\Kanboard\Core\Ldap\ClientException::class);
 
         $ldap = new Client;
         $ldap->useAnonymousAuthentication();
@@ -269,7 +269,7 @@ class ClientTest extends Base
             )
             ->willReturn(false);
 
-        $this->expectException('\Kanboard\Core\Ldap\ClientException');
+        $this->expectException(\Kanboard\Core\Ldap\ClientException::class);
 
         $ldap = new Client;
         $ldap->open('my_ldap_server');
