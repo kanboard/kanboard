@@ -10,6 +10,7 @@ use Kanboard\Core\Security\Role;
 use Kanboard\Model\ColumnRestrictionModel;
 use Kanboard\Model\ProjectModel;
 use Kanboard\Model\ProjectRoleModel;
+use Kanboard\Model\ProjectRoleRestrictionModel;
 use Kanboard\Model\ProjectUserRoleModel;
 use Kanboard\Model\TaskCreationModel;
 use Kanboard\Model\TaskModel;
@@ -57,6 +58,31 @@ class ExternalTaskCreationControllerTest extends Base
         $controller->step3();
 
         $this->assertEmpty($this->container['taskFinderModel']->getById(2));
+    }
+
+    public function testStep3IgnoresAssigneeWithAssigneeRestriction(): void
+    {
+        $this->createProjects();
+        $this->restrictAssigneeForCustomRole();
+        $this->buildRequest(['title' => 'External task', 'column_id' => 1, 'swimlane_id' => 1, 'owner_id' => 2], 'redirect');
+
+        $controller = new ExternalTaskCreationController($this->container);
+        $controller->step3();
+
+        $task = $this->container['taskFinderModel']->getById(2);
+        $this->assertEquals('External task', $task['title']);
+        $this->assertEquals(0, $task['owner_id']);
+    }
+
+    public function testStep3KeepsAssigneeWithoutRestriction(): void
+    {
+        $this->createProjects();
+        $this->buildRequest(['title' => 'External task', 'column_id' => 1, 'swimlane_id' => 1, 'owner_id' => 2], 'redirect');
+
+        $controller = new ExternalTaskCreationController($this->container);
+        $controller->step3();
+
+        $this->assertEquals(2, $this->container['taskFinderModel']->getById(2)['owner_id']);
     }
 
     public function testStep3WithZeroColumnWhenFirstColumnIsBlockedForCustomRole(): void
@@ -155,6 +181,17 @@ class ExternalTaskCreationControllerTest extends Base
             'role' => Role::APP_USER,
             'username' => 'member',
         ];
+    }
+
+    private function restrictAssigneeForCustomRole(): void
+    {
+        $projectRoleModel = new ProjectRoleModel($this->container);
+        $projectUserRoleModel = new ProjectUserRoleModel($this->container);
+        $projectRoleRestrictionModel = new ProjectRoleRestrictionModel($this->container);
+
+        $this->assertEquals(1, $projectRoleModel->create(1, 'Restricted'));
+        $this->assertTrue($projectUserRoleModel->changeUserRole(1, 2, 'Restricted'));
+        $this->assertEquals(1, $projectRoleRestrictionModel->create(1, 1, ProjectRoleRestrictionModel::RULE_TASK_CHANGE_ASSIGNEE));
     }
 
     private function blockFirstColumnForCustomRole(): void
