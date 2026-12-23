@@ -83,6 +83,10 @@ class ExternalTaskCreationController extends BaseController
         $this->helper->model->removeFields($values, array_diff(TaskCreationController::PROTECTED_FIELDS, ['external_provider', 'external_uri']));
         $values['project_id'] = $project['id'];
 
+        if (! $this->helper->projectRole->canChangeAssignee($values)) {
+            unset($values['owner_id']);
+        }
+
         $this->checkRecurringTaskCreation($project['id'], $values);
 
         list($valid, $errors) = $this->taskValidator->validateCreation($values);
