@@ -3,6 +3,7 @@
 namespace KanboardTests\units\Controller;
 
 use Kanboard\Controller\ExternalTaskCreationController;
+use Kanboard\Core\Controller\AccessForbiddenException;
 use Kanboard\Core\Http\Request;
 use Kanboard\Core\Http\Response;
 use Kanboard\Core\Security\Role;
@@ -11,6 +12,7 @@ use Kanboard\Model\ProjectModel;
 use Kanboard\Model\ProjectRoleModel;
 use Kanboard\Model\ProjectUserRoleModel;
 use Kanboard\Model\TaskCreationModel;
+use Kanboard\Model\TaskModel;
 use Kanboard\Model\UserModel;
 use KanboardTests\units\Base;
 
@@ -71,6 +73,40 @@ class ExternalTaskCreationControllerTest extends Base
         $controller->step3();
 
         $this->assertEmpty($this->container['taskFinderModel']->getById(2));
+    }
+
+    public function testStep3WithRecurrenceWhenFirstColumnIsBlockedForCustomRole(): void
+    {
+        $this->createProjects();
+        $this->blockFirstColumnForCustomRole();
+        $this->buildRequest([
+            'title'              => 'External task',
+            'column_id'          => 2,
+            'swimlane_id'        => 1,
+            'recurrence_status'  => TaskModel::RECURRING_STATUS_PENDING,
+            'recurrence_trigger' => TaskModel::RECURRING_TRIGGER_CLOSE,
+        ], 'none');
+
+        $controller = new ExternalTaskCreationController($this->container);
+
+        try {
+            $controller->step3();
+            $this->fail('Recurring tasks are created in the first column, so its restrictions must be applied');
+        } catch (AccessForbiddenException) {
+            $this->assertEmpty($this->container['taskFinderModel']->getById(2));
+        }
+    }
+
+    public function testStep3WithAllowedColumnWhenFirstColumnIsBlockedForCustomRole(): void
+    {
+        $this->createProjects();
+        $this->blockFirstColumnForCustomRole();
+        $this->buildRequest(['title' => 'External task', 'column_id' => 2, 'swimlane_id' => 1], 'redirect');
+
+        $controller = new ExternalTaskCreationController($this->container);
+        $controller->step3();
+
+        $this->assertEquals(2, $this->container['taskFinderModel']->getById(2)['column_id']);
     }
 
     private function buildRequest(array $values, string $responseMethod): void
