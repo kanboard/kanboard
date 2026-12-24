@@ -60,6 +60,7 @@ class SubtaskValidator extends BaseValidator
         $rules = [
             new Validators\Required('id', t('The subtask id is required')),
             new Validators\Required('task_id', t('The task id is required')),
+            new Validators\NotEmpty('title', t('The title is required')),
         ];
 
         return $this->executeRules($values, array_merge($rules, $this->commonValidationRules()));

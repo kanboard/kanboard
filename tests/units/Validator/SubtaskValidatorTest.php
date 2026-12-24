@@ -64,6 +64,18 @@ class SubtaskValidatorTest extends Base
         $this->assertFalse($subtaskValidator->validateApiModification(['id' => 1, 'task_id' => 1, 'user_id' => 3])[0]);
     }
 
+    public function testValidateApiModificationTitle(): void
+    {
+        $subtaskValidator = new SubtaskValidator($this->container);
+        $this->createProject();
+
+        $this->assertTrue($subtaskValidator->validateApiModification(['id' => 1, 'task_id' => 1, 'title' => 'test'])[0]);
+
+        list($valid, $errors) = $subtaskValidator->validateApiModification(['id' => 1, 'task_id' => 1, 'title' => '']);
+        $this->assertFalse($valid);
+        $this->assertArrayHasKey('title', $errors);
+    }
+
     private function createProject(): void
     {
         $projectModel = new ProjectModel($this->container);

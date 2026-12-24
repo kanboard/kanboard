@@ -92,6 +92,7 @@ class UserValidator extends BaseValidator
     {
         $rules = [
             new Validators\Required('id', t('The user id is required')),
+            new Validators\NotEmpty('username', t('The username is required')),
         ];
 
         $v = new Validator($values, array_merge($rules, $this->commonValidationRules()));

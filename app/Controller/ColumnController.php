@@ -3,6 +3,7 @@
 namespace Kanboard\Controller;
 
 use Kanboard\Core\Controller\AccessForbiddenException;
+use Kanboard\Model\TaskModel;
 
 /**
  * Column Controller
@@ -185,7 +186,9 @@ class ColumnController extends BaseController
         $project = $this->getProject();
         $column = $this->getColumn($project);
 
-        if ($this->columnModel->remove($column['id'])) {
+        $nbTasks = $this->taskFinderModel->countByColumnId($project['id'], $column['id'], [TaskModel::STATUS_OPEN, TaskModel::STATUS_CLOSED]);
+
+        if ($nbTasks === 0 && $this->columnModel->remove($column['id'])) {
             $this->flash->success(t('Column removed successfully.'));
         } else {
             $this->flash->failure(t('Unable to remove this column.'));
