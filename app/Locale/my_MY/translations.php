@@ -1473,4 +1473,8 @@ return [
     'This user is not allowed to be assigned to this task' => 'Pengguna ini tidak dibenarkan untuk ditetapkan kepada tugasan ini',
     'This user cannot be assigned to tasks of this project' => 'Pengguna ini tidak boleh ditetapkan kepada tugasan projek ini',
     'Search task title, description, and comments by default' => 'Cari judul, deskripsi dan komentar tugasan secara lalai',
+    // 'Email (grouped per task)' => '',
+    // '%d updates on the task #%d: %s' => '',
+    // '%d updates on this task:' => '',
+    // 'Email (grouped per task): the notifications of a task are sent together in one email, at most %d minute(s) after the first one. Mentions, closing and reopening a task are sent at once. If both email methods are selected, only the grouped one is used.' => '',
 ];

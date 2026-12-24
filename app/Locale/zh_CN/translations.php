@@ -1473,4 +1473,8 @@ return [
     'This user is not allowed to be assigned to this task' => '不允许将此任务指派给该用户',
     'This user cannot be assigned to tasks of this project' => '无法将此项目的任务指派给该用户',
     'Search task title, description, and comments by default' => '默认搜索任务标题、描述和评论',
+    // 'Email (grouped per task)' => '',
+    // '%d updates on the task #%d: %s' => '',
+    // '%d updates on this task:' => '',
+    // 'Email (grouped per task): the notifications of a task are sent together in one email, at most %d minute(s) after the first one. Mentions, closing and reopening a task are sent at once. If both email methods are selected, only the grouped one is used.' => '',
 ];
