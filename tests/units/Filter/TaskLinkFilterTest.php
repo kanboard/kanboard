@@ -27,7 +27,7 @@ class TaskLinkFilterTest extends Base
 
         $links = $linkModel->getMergedList();
 
-        $this->assertNotFalse(1, $taskLinkModel->create(1, 2, $links[1]['id']));
+        $this->assertNotFalse($taskLinkModel->create(1, 2, $links[1]['id']));
 
         $filter = new TaskLinkFilter();
         $filter->setDatabase($this->container['db']);
@@ -55,7 +55,7 @@ class TaskLinkFilterTest extends Base
 
         $links = $linkModel->getMergedList();
 
-        $this->assertNotFalse(1, $taskLinkModel->create(1, 2, $links[1]['id']));
+        $this->assertNotFalse($taskLinkModel->create(1, 2, $links[1]['id']));
 
         $filter = new TaskLinkFilter();
         $filter->setDatabase($this->container['db']);
