@@ -6,6 +6,7 @@ use KanboardTests\units\Base;
 use Kanboard\Model\ProjectModel;
 use Kanboard\Model\SubtaskModel;
 use Kanboard\Model\SubtaskStatusModel;
+use Kanboard\Model\SubtaskTimeTrackingModel;
 use Kanboard\Model\TaskCreationModel;
 
 class SubtaskStatusModelTest extends Base
@@ -97,6 +98,32 @@ class SubtaskStatusModelTest extends Base
         $this->assertEquals(SubtaskModel::STATUS_TODO, $subtask['status']);
         $this->assertEquals(1, $subtask['user_id']);
         $this->assertEquals(1, $subtask['task_id']);
+    }
+
+    public function testToggleStatusStopsTimerAfterReassignment(): void
+    {
+        $this->container['configModel']->save(['subtask_time_tracking' => '1']);
+        $this->container['memoryCache']->flush();
+        $timers = $this->container['subtaskTimeTrackingModel'];
+        $subtasks = $this->container['subtaskModel'];
+        $this->assertEquals(2, $this->container['userModel']->create(['username' => 'user2']));
+        $projectId = $this->container['projectModel']->create(['name' => 'test']);
+        $taskId = $this->container['taskCreationModel']->create(['title' => 'task', 'project_id' => $projectId]);
+        $subtaskId = $subtasks->create(['title' => 'subtask', 'task_id' => $taskId, 'user_id' => 1]);
+
+        $this->assertEquals(SubtaskModel::STATUS_INPROGRESS, $this->container['subtaskStatusModel']->toggleStatus($subtaskId));
+        $this->container['db']->table(SubtaskTimeTrackingModel::TABLE)->eq('subtask_id', $subtaskId)->update(['start' => time() - 3600]);
+
+        $this->assertTrue($subtasks->update(['id' => $subtaskId, 'task_id' => $taskId, 'user_id' => 2]));
+        $this->assertFalse($timers->hasTimer($subtaskId, 1));
+        $this->assertTrue($timers->hasTimer($subtaskId, 2));
+        $this->container['db']->table(SubtaskTimeTrackingModel::TABLE)->eq('subtask_id', $subtaskId)->eq('end', 0)->update(['start' => time() - 7200]);
+
+        $this->assertEquals(SubtaskModel::STATUS_DONE, $this->container['subtaskStatusModel']->toggleStatus($subtaskId));
+        $this->assertFalse($timers->hasTimer($subtaskId, 1));
+        $this->assertFalse($timers->hasTimer($subtaskId, 2));
+        $this->assertEquals(3, $subtasks->getById($subtaskId)['time_spent']);
+        $this->assertEquals(3, $this->container['taskFinderModel']->getById($taskId)['time_spent']);
     }
 
     public function testCloseAll(): void
