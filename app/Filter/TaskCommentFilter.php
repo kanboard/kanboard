@@ -91,6 +91,6 @@ class TaskCommentFilter extends BaseFilter implements FilterInterface
             ->table(CommentModel::TABLE)
             ->columns(CommentModel::TABLE.'.task_id')
             ->in(CommentModel::TABLE.'.visibility', CommentModel::getVisibilitiesByRole($this->currentUserRole))
-            ->ilike(CommentModel::TABLE.'.comment', '%'.$this->value.'%');
+            ->ilike(CommentModel::TABLE.'.comment', '%'.$this->escapeLikeValue().'%', self::LIKE_ESCAPE_CHAR);
     }
 }

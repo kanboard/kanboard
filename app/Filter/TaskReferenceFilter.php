@@ -14,13 +14,6 @@ use Kanboard\Model\TaskModel;
 class TaskReferenceFilter extends BaseFilter implements FilterInterface
 {
     /**
-     * Escape character used to match the reference literally with LIKE
-     *
-     * @var string
-     */
-    const LIKE_ESCAPE_CHAR = '!';
-
-    /**
      * Get search attribute
      *
      * @access public
@@ -61,14 +54,6 @@ class TaskReferenceFilter extends BaseFilter implements FilterInterface
      */
     protected function getPattern()
     {
-        $escape = self::LIKE_ESCAPE_CHAR;
-
-        return strtr((string) $this->value, [
-            $escape => $escape.$escape,
-            '%' => $escape.'%',
-            '_' => $escape.'_',
-            '[' => $escape.'[',
-            '*' => '%',
-        ]);
+        return strtr($this->escapeLikeValue(), ['*' => '%']);
     }
 }

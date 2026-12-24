@@ -119,8 +119,8 @@ class TaskSubtaskAssigneeFilter extends BaseFilter implements FilterInterface
                     break;
                 default:
                     $subquery->beginOr();
-                    $subquery->ilike(UserModel::TABLE.'.username', $this->value.'%');
-                    $subquery->ilike(UserModel::TABLE.'.name', '%'.$this->value.'%');
+                    $subquery->ilike(UserModel::TABLE.'.username', $this->escapeLikeValue().'%', self::LIKE_ESCAPE_CHAR);
+                    $subquery->ilike(UserModel::TABLE.'.name', '%'.$this->escapeLikeValue().'%', self::LIKE_ESCAPE_CHAR);
                     $subquery->closeOr();
             }
         }
