@@ -195,6 +195,7 @@ class TaskValidator extends BaseValidator
     {
         $rules = [
             new Validators\Required('id', t('The id is required')),
+            new Validators\NotEmpty('title', t('The title is required')),
         ];
 
         $v = new Validator($values, array_merge($rules, $this->commonValidationRules()));

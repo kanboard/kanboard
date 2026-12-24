@@ -8,6 +8,18 @@ use Kanboard\Core\Security\Role;
 
 class UserValidatorTest extends Base
 {
+    public function testValidateApiModificationUsername(): void
+    {
+        $userValidator = new UserValidator($this->container);
+
+        $this->assertTrue($userValidator->validateApiModification(['id' => 1])[0]);
+        $this->assertTrue($userValidator->validateApiModification(['id' => 1, 'username' => 'someone'])[0]);
+
+        list($valid, $errors) = $userValidator->validateApiModification(['id' => 1, 'username' => '']);
+        $this->assertFalse($valid);
+        $this->assertArrayHasKey('username', $errors);
+    }
+
     public function testValidatePasswordModification(): void
     {
         $userValidator = new UserValidator($this->container);

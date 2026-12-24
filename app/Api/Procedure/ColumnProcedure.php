@@ -29,6 +29,12 @@ class ColumnProcedure extends BaseProcedure
     public function updateColumn($column_id, $title, $task_limit = null, $description = null)
     {
         ColumnAuthorization::getInstance($this->container)->check($this->getClassName(), 'updateColumn', $column_id);
+
+        list($valid, ) = $this->columnValidator->validateModification(['id' => $column_id, 'title' => $title]);
+        if (! $valid) {
+            return false;
+        }
+
         return $this->columnModel->updatePartial($column_id, $title, $task_limit, $description);
     }
 

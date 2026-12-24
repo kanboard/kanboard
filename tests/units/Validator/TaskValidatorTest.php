@@ -39,6 +39,18 @@ class TaskValidatorTest extends Base
         $this->assertFalse($result[0]);
     }
 
+    public function testApiModificationTitle(): void
+    {
+        $taskValidator = new TaskValidator($this->container);
+
+        $this->assertTrue($taskValidator->validateApiModification(['id' => 1])[0]);
+        $this->assertTrue($taskValidator->validateApiModification(['id' => 1, 'title' => 'test'])[0]);
+
+        list($valid, $errors) = $taskValidator->validateApiModification(['id' => 1, 'title' => '']);
+        $this->assertFalse($valid);
+        $this->assertArrayHasKey('title', $errors);
+    }
+
     public function testRangeFields(): void
     {
         $taskValidator = new TaskValidator($this->container);
