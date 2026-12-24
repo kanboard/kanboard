@@ -32,7 +32,7 @@ class TaskDescriptionFilter extends BaseFilter implements FilterInterface
      */
     public function apply()
     {
-        $this->query->ilike(TaskModel::TABLE.'.description', '%'.$this->value.'%');
+        $this->query->ilike(TaskModel::TABLE.'.description', '%'.$this->escapeLikeValue().'%', self::LIKE_ESCAPE_CHAR);
         return $this;
     }
 }

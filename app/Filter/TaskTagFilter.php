@@ -79,7 +79,7 @@ class TaskTagFilter extends BaseFilter implements FilterInterface
         return $this->db
             ->table(TagModel::TABLE)
             ->columns(TaskTagModel::TABLE.'.task_id')
-            ->ilike(TagModel::TABLE.'.name', '%'.$this->value.'%')
+            ->ilike(TagModel::TABLE.'.name', '%'.$this->escapeLikeValue().'%', self::LIKE_ESCAPE_CHAR)
             ->join(TaskTagModel::TABLE, 'tag_id', 'id');
     }
 }

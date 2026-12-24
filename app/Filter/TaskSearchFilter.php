@@ -80,8 +80,8 @@ class TaskSearchFilter extends BaseFilter implements FilterInterface
             $this->query->eq(TaskModel::TABLE.'.id', str_replace('#', '', $this->value));
         }
 
-        $this->query->ilike(TaskModel::TABLE.'.title', '%'.$this->value.'%');
-        $this->query->ilike(TaskModel::TABLE.'.description', '%'.$this->value.'%');
+        $this->query->ilike(TaskModel::TABLE.'.title', '%'.$this->escapeLikeValue().'%', self::LIKE_ESCAPE_CHAR);
+        $this->query->ilike(TaskModel::TABLE.'.description', '%'.$this->escapeLikeValue().'%', self::LIKE_ESCAPE_CHAR);
         $this->query->inSubquery(TaskModel::TABLE.'.id', $this->getCommentSubQuery());
         $this->query->closeOr();
 
@@ -100,6 +100,6 @@ class TaskSearchFilter extends BaseFilter implements FilterInterface
             ->table(CommentModel::TABLE)
             ->columns(CommentModel::TABLE.'.task_id')
             ->in(CommentModel::TABLE.'.visibility', CommentModel::getVisibilitiesByRole($this->currentUserRole))
-            ->ilike(CommentModel::TABLE.'.comment', '%'.$this->value.'%');
+            ->ilike(CommentModel::TABLE.'.comment', '%'.$this->escapeLikeValue().'%', self::LIKE_ESCAPE_CHAR);
     }
 }

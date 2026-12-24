@@ -72,6 +72,6 @@ class TaskLinkFilter extends BaseFilter implements FilterInterface
                 TaskLinkModel::TABLE.'.task_id'
             )
             ->join(LinkModel::TABLE, 'id', 'link_id', TaskLinkModel::TABLE)
-            ->ilike(LinkModel::TABLE.'.label', $this->value);
+            ->ilike(LinkModel::TABLE.'.label', $this->escapeLikeValue(), self::LIKE_ESCAPE_CHAR);
     }
 }

@@ -69,8 +69,8 @@ class TaskAssigneeFilter extends BaseFilter implements FilterInterface
                     break;
                 default:
                     $this->query->beginOr();
-                    $this->query->ilike(UserModel::TABLE.'.username', '%'.$this->value.'%');
-                    $this->query->ilike(UserModel::TABLE.'.name', '%'.$this->value.'%');
+                    $this->query->ilike(UserModel::TABLE.'.username', '%'.$this->escapeLikeValue().'%', self::LIKE_ESCAPE_CHAR);
+                    $this->query->ilike(UserModel::TABLE.'.name', '%'.$this->escapeLikeValue().'%', self::LIKE_ESCAPE_CHAR);
                     $this->query->closeOr();
             }
         }

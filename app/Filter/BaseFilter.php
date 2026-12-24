@@ -13,6 +13,13 @@ use PicoDb\Table;
 abstract class BaseFilter
 {
     /**
+     * Escape character used to match a value literally with LIKE
+     *
+     * @var string
+     */
+    const LIKE_ESCAPE_CHAR = '!';
+
+    /**
      * @var Table
      */
     protected $query;
@@ -69,5 +76,25 @@ abstract class BaseFilter
     {
         $this->value = $value;
         return $this;
+    }
+
+    /**
+     * Escape the LIKE wildcards of the value, so that it is matched literally
+     *
+     * The opening bracket starts a character range with SQL Server.
+     *
+     * @access protected
+     * @return string
+     */
+    protected function escapeLikeValue()
+    {
+        $escape = self::LIKE_ESCAPE_CHAR;
+
+        return strtr((string) $this->value, [
+            $escape => $escape.$escape,
+            '%' => $escape.'%',
+            '_' => $escape.'_',
+            '[' => $escape.'[',
+        ]);
     }
 }
