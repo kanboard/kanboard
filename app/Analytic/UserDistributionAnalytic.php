@@ -27,7 +27,13 @@ class UserDistributionAnalytic extends Base
         $users = $this->projectUserRoleModel->getAssignableUsersList($project_id);
 
         foreach ($tasks as $task) {
-            $user = $users[$task['owner_id']] ?? $users[0];
+            // The assignee may no longer be assignable in this project (removed member, viewer, disabled user)
+            if (! isset($users[$task['owner_id']])) {
+                $owner = $this->userModel->getById($task['owner_id']);
+                $users[$task['owner_id']] = $owner ? $this->helper->user->getFullname($owner) : $users[0];
+            }
+
+            $user = $users[$task['owner_id']];
             $total++;
 
             $metrics[$user] ??= [
