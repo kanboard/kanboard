@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 define('DB_DRIVER', 'postgres');
 define('DB_USERNAME', 'postgres');
 define('DB_PASSWORD', 'postgres');

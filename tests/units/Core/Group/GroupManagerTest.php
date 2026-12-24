@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace KanboardTests\units\Core\Group;
 
 use KanboardTests\units\Base;
