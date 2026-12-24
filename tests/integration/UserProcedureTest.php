@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace KanboardTests\integration;
 
 class UserProcedureTest extends BaseProcedureTest

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace KanboardTests\units\Formatter;
 
 use KanboardTests\units\Base;

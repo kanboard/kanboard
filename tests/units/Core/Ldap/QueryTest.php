@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Kanboard\Core\Ldap;
 
 use KanboardTests\units\Core\Ldap\QueryTest;
