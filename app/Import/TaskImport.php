@@ -120,7 +120,7 @@ class TaskImport extends Base
         }
 
         if (! empty($row['date_due'])) {
-            $values['date_due'] = $this->dateParser->getTimestamp($row['date_due']);
+            $values['date_due'] = $this->dateParser->getTimestamp($row['date_due'], false);
         }
 
         if (! empty($row['date_started'])) {
