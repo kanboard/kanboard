@@ -56,12 +56,40 @@ class TaskValidator extends BaseValidator
             $startDate = $this->dateParser->getTimestamp($values['date_started']);
             $endDate = $this->dateParser->getTimestamp($values['date_due']);
 
+            // A due date without a time is stored as 00:00, the task can still start on that day
+            if ($endDate === $this->dateParser->removeTimeFromTimestamp($endDate)) {
+                $startDate = $this->dateParser->removeTimeFromTimestamp($startDate);
+            }
+
             if ($startDate > $endDate) {
                 return [false, ['date_started' => [t('The start date is greater than the end date')]]];
             }
         }
 
         return [true, []];
+    }
+
+    /**
+     * Return true if the start date or the due date is different from the saved task
+     *
+     * @access private
+     * @param  array    $values           Form values
+     * @return bool
+     */
+    private function hasDateChanged(array $values): bool
+    {
+        $task = $this->taskFinderModel->getById($values['id']);
+
+        foreach (['date_started', 'date_due'] as $field) {
+            $timestamp = empty($values[$field]) ? 0 : $this->dateParser->getTimestamp($values[$field]);
+
+            // The form has no seconds
+            if (intdiv($timestamp, 60) !== intdiv((int) ($task[$field] ?? 0), 60)) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     /**
@@ -177,7 +205,7 @@ class TaskValidator extends BaseValidator
         $result = $v->execute();
         $errors = $v->getErrors();
 
-        if ($result) {
+        if ($result && $this->hasDateChanged($values)) {
             list($result, $errors) = $this->validateStartAndDueDate($values);
         }
 
@@ -202,7 +230,7 @@ class TaskValidator extends BaseValidator
         $result = $v->execute();
         $errors = $v->getErrors();
 
-        if ($result) {
+        if ($result && $this->hasDateChanged($values)) {
             list($result, $errors) = $this->validateStartAndDueDate($values);
         }
 

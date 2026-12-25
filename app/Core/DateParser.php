@@ -168,6 +168,8 @@ class DateParser extends Base
     /**
      * Parse a date and return a unix timestamp, try different date formats
      *
+     * A date without a time is parsed as 00:00.
+     *
      * @access public
      * @param  string   $value   Date to parse
      * @return integer
@@ -179,7 +181,7 @@ class DateParser extends Base
         }
 
         foreach ($this->getParserFormats() as $format) {
-            $timestamp = $this->getValidDate($value, $format);
+            $timestamp = $this->getValidDate($value, $format.'|');
 
             if ($timestamp !== 0) {
                 return $timestamp;
