@@ -162,6 +162,7 @@ class UserViewController extends BaseController
             'notifications' => $this->userNotificationModel->readSettings($user['id']),
             'types'         => $this->userNotificationTypeModel->getTypes(),
             'filters'       => $this->userNotificationFilterModel->getFilters(),
+            'digest_delay'  => $this->notificationDigestModel->getMaxDelay(),
             'user'          => $user,
         ]));
     }
