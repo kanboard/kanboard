@@ -205,6 +205,12 @@ class TaskModificationModelTest extends Base
         $task = $taskFinderModel->getById(1);
         $this->assertEquals('2014-11-24 14:30', date('Y-m-d H:i', $task['date_due']));
 
+        // Set only a date
+        $this->assertTrue($taskModificationModel->update(['id' => 1, 'date_due' => '2014-11-24']));
+
+        $task = $taskFinderModel->getById(1);
+        $this->assertEquals('2014-11-24 00:00:00', date('Y-m-d H:i:s', $task['date_due']));
+
         $this->assertTrue($taskModificationModel->update(['id' => 1, 'date_due' => time()]));
 
         $task = $taskFinderModel->getById(1);

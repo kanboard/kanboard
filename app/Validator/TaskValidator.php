@@ -54,7 +54,12 @@ class TaskValidator extends BaseValidator
     {
         if (!empty($values['date_started']) && !empty($values['date_due'])) {
             $startDate = $this->dateParser->getTimestamp($values['date_started']);
-            $endDate = $this->dateParser->getTimestamp($values['date_due']);
+            $endDate = $this->dateParser->getTimestamp($values['date_due'], false);
+
+            // A due date without a time is stored as 00:00, the task can still start on that day
+            if (date('Hi', $endDate) === '0000') {
+                $startDate = $this->dateParser->removeTimeFromTimestamp($startDate);
+            }
 
             if ($startDate > $endDate) {
                 return [false, ['date_started' => [t('The start date is greater than the end date')]]];

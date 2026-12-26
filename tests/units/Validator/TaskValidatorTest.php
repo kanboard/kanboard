@@ -95,6 +95,16 @@ class TaskValidatorTest extends Base
         $result = $taskValidator->validateCreation(['project_id' => 1, 'title' => 'test', 'date_due' => '09/11/2017 10:50', 'date_started' => '09/11/2017 11:50']);
         $this->assertFalse($result[0]);
 
+        // Due date without a time
+        $result = $taskValidator->validateCreation(['project_id' => 1, 'title' => 'test', 'date_due' => '09/11/2017', 'date_started' => '09/11/2017 11:50']);
+        $this->assertTrue($result[0]);
+
+        $result = $taskValidator->validateCreation(['project_id' => 1, 'title' => 'test', 'date_due' => '09/11/2017', 'date_started' => '09/11/2017']);
+        $this->assertTrue($result[0]);
+
+        $result = $taskValidator->validateCreation(['project_id' => 1, 'title' => 'test', 'date_due' => '09/11/2017', 'date_started' => '09/12/2017 11:50']);
+        $this->assertFalse($result[0]);
+
         // date_due
         // ISO dates
         $result = $taskValidator->validateCreation(['project_id' => 1, 'title' => 'test', 'date_due' => '2017-02-01']);

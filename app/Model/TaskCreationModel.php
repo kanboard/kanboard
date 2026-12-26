@@ -65,7 +65,7 @@ class TaskCreationModel extends Base
      */
     protected function prepare(array &$values)
     {
-        $values = $this->dateParser->convert($values, ['date_due'], true);
+        $values = $this->dateParser->convert($values, ['date_due'], true, false);
         $values = $this->dateParser->convert($values, ['date_started'], true);
 
         $this->helper->model->removeFields($values, ['another_task', 'duplicate_multiple_projects']);

@@ -169,17 +169,18 @@ class DateParser extends Base
      * Parse a date and return a unix timestamp, try different date formats
      *
      * @access public
-     * @param  string   $value   Date to parse
+     * @param  string   $value         Date to parse
+     * @param  boolean  $current_time  Use the current time instead of 00:00 for a date without a time
      * @return integer
      */
-    public function getTimestamp($value)
+    public function getTimestamp($value, $current_time = true)
     {
         if (ctype_digit((string) $value)) {
             return (int) $value;
         }
 
         foreach ($this->getParserFormats() as $format) {
-            $timestamp = $this->getValidDate($value, $format);
+            $timestamp = $this->getValidDate($value, $current_time ? $format : $format.'|');
 
             if ($timestamp !== 0) {
                 return $timestamp;
@@ -301,16 +302,17 @@ class DateParser extends Base
      * Convert date to timestamp
      *
      * @access public
-     * @param  array    $values     Database values
-     * @param  string[] $fields     Date fields
-     * @param  boolean  $keep_time  Keep time or not
+     * @param  array    $values        Database values
+     * @param  string[] $fields        Date fields
+     * @param  boolean  $keep_time     Keep time or not
+     * @param  boolean  $current_time  Use the current time instead of 00:00 for a date without a time
      * @return array
      */
-    public function convert(array $values, array $fields, $keep_time = false)
+    public function convert(array $values, array $fields, $keep_time = false, $current_time = true)
     {
         foreach ($fields as $field) {
             if (! empty($values[$field])) {
-                $timestamp = $this->getTimestamp($values[$field]);
+                $timestamp = $this->getTimestamp($values[$field], $current_time);
                 $values[$field] = $keep_time ? $timestamp : $this->removeTimeFromTimestamp($timestamp);
             }
         }

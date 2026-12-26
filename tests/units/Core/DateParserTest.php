@@ -119,6 +119,15 @@ class DateParserTest extends Base
         $this->assertEquals('2016-06-09 21:15', date('Y-m-d H:i', $dateParser->getTimestamp('06/09/2016 21:15')));
     }
 
+    public function testGetTimestampWithoutCurrentTime(): void
+    {
+        $dateParser = new DateParser($this->container);
+
+        $this->assertEquals('2016-06-09 00:00:00', date('Y-m-d H:i:s', $dateParser->getTimestamp('06/09/2016', false)));
+        $this->assertEquals('2016-06-09 00:00:00', date('Y-m-d H:i:s', $dateParser->getTimestamp('2016-06-09', false)));
+        $this->assertEquals('2016-06-09 21:15:00', date('Y-m-d H:i:s', $dateParser->getTimestamp('2016-06-09 21:15', false)));
+    }
+
     public function testGetTimestampFromUserDateFormats(): void
     {
         $this->container['configModel']->save([

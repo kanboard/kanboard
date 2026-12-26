@@ -124,6 +124,22 @@ class TaskImportTest extends Base
         }
     }
 
+    public function testImportDueDateWithoutTime(): void
+    {
+        $projectModel = new ProjectModel($this->container);
+        $this->assertEquals(1, $projectModel->create(['name' => 'Project A']));
+
+        $taskImport = new TaskImport($this->container);
+        $taskImport->setProjectId(1);
+
+        $row = $this->buildRow('Task 1', '', '');
+        $row['date_due'] = '2027-01-15';
+        $taskImport->importTask($row, 1);
+
+        $task = $this->container['taskFinderModel']->getById(1);
+        $this->assertEquals('2027-01-15 00:00:00', date('Y-m-d H:i:s', $task['date_due']));
+    }
+
     protected function tearDown(): void
     {
         Translator::unload();
