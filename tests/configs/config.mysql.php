@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 define('DB_DRIVER', 'mysql');
 define('DB_USERNAME', 'root');
 define('DB_PASSWORD', 'kanboard');

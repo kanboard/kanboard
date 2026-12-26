@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace KanboardTests\units;
 
 if (defined('DB_DRIVER') && DB_DRIVER === 'sqlite' && ! defined('DB_FILENAME')) {
