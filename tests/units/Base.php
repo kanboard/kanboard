@@ -64,7 +64,18 @@ abstract class Base extends TestCase
         } elseif (DB_DRIVER === 'postgres') {
             $pdo = new PDO('pgsql:host='.DB_HOSTNAME, DB_USERNAME, DB_PASSWORD);
             $pdo->exec('DROP DATABASE '.DB_NAME);
-            $pdo->exec('CREATE DATABASE '.DB_NAME.' WITH OWNER '.DB_USERNAME);
+            // Run the migrations once, then clone the pristine database for each test.
+            static $hasPostgresTemplate = false;
+            if (! $hasPostgresTemplate) {
+                $pdo->exec('CREATE DATABASE '.DB_NAME.' WITH OWNER '.DB_USERNAME);
+                $db = (new DatabaseProvider())->getInstance();
+                DatabaseProvider::runMigrations($db);
+                $db->closeConnection();
+                $pdo->exec('DROP DATABASE IF EXISTS '.DB_NAME.'_template');
+                $pdo->exec('ALTER DATABASE '.DB_NAME.' RENAME TO '.DB_NAME.'_template');
+                $hasPostgresTemplate = true;
+            }
+            $pdo->exec('CREATE DATABASE '.DB_NAME.' WITH OWNER '.DB_USERNAME.' TEMPLATE '.DB_NAME.'_template');
             $pdo = null;
         } elseif (DB_DRIVER === 'dblib') {
             $dsn = 'dblib:host='.DB_HOSTNAME;
