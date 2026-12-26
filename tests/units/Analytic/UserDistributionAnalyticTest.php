@@ -69,6 +69,48 @@ class UserDistributionAnalyticTest extends Base
         $this->assertEquals($expected, $userDistributionModel->build(1));
     }
 
+    public function testBuildWithAssigneeNoLongerProjectMember(): void
+    {
+        $projectModel = new ProjectModel($this->container);
+        $projectUserRoleModel = new ProjectUserRoleModel($this->container);
+        $userModel = new UserModel($this->container);
+        $userDistributionModel = new UserDistributionAnalytic($this->container);
+
+        $this->assertEquals(1, $projectModel->create(['name' => 'test1']));
+
+        $this->assertEquals(2, $userModel->create(['username' => 'user1']));
+        $this->assertEquals(3, $userModel->create(['username' => 'user2', 'name' => 'User Two']));
+
+        $this->assertTrue($projectUserRoleModel->addUser(1, 2, Role::PROJECT_MEMBER));
+        $this->assertTrue($projectUserRoleModel->addUser(1, 3, Role::PROJECT_MEMBER));
+
+        $this->createTasks(0, 1, 0);
+        $this->createTasks(2, 2, 0);
+        $this->createTasks(3, 1, 0);
+
+        $this->assertTrue($projectUserRoleModel->removeUser(1, 3));
+
+        $expected = [
+            [
+                'user' => 'Unassigned',
+                'nb_tasks' => 1,
+                'percentage' => 25.0,
+            ],
+            [
+                'user' => 'User Two',
+                'nb_tasks' => 1,
+                'percentage' => 25.0,
+            ],
+            [
+                'user' => 'user1',
+                'nb_tasks' => 2,
+                'percentage' => 50.0,
+            ],
+        ];
+
+        $this->assertEquals($expected, $userDistributionModel->build(1));
+    }
+
     private function createTasks(int $user_id, int $nb_active, int $nb_inactive): void
     {
         $taskCreationModel = new TaskCreationModel($this->container);
