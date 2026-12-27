@@ -66,24 +66,26 @@ class TaskDuplicationController extends BaseController
                 $column_id = $values['column_id'] ?? $task['column_id'];
                 $this->checkDestinationTaskCreation($values['project_id'], $column_id, $task);
 
-                if ($this->taskProjectMoveModel->moveToProject(
+                if (! $this->taskProjectMoveModel->moveToProject(
                     $task['id'],
                     $values['project_id'],
-                    $values['swimlane_id'],
-                    $values['column_id'],
-                    $values['category_id'],
-                    $this->getDestinationOwnerId($task, $values),
+                    $values['swimlane_id'] ?? null,
+                    $column_id,
+                    $values['category_id'] ?? null,
+                    $this->getDestinationOwnerId($task, $values, move: true),
                     $this->canChangeTaskStatus($task, $values['project_id'], $column_id)
                 )) {
-                    $this->flash->success(t('Task updated successfully.'));
-                    return $this->response->redirect($this->helper->url->to('TaskViewController', 'show', ['task_id' => $task['id']]));
+                    throw new AccessForbiddenException(e('You are not allowed to move this task.'));
                 }
+
+                $this->flash->success(t('Task updated successfully.'));
+                return $this->response->redirect($this->helper->url->to('TaskViewController', 'show', ['task_id' => $task['id']]));
             }
 
             $this->flash->failure(t('Unable to update your task.'));
         }
 
-        return $this->chooseDestination($task, 'task_duplication/move');
+        return $this->chooseDestination($task, move: true);
     }
 
     /**
@@ -108,7 +110,7 @@ class TaskDuplicationController extends BaseController
                     $values['swimlane_id'],
                     $values['column_id'],
                     $values['category_id'],
-                    $this->getDestinationOwnerId($task, $values)
+                    $this->getDestinationOwnerId($task, $values, move: false)
                 );
 
                 if ($task_id > 0) {
@@ -120,16 +122,15 @@ class TaskDuplicationController extends BaseController
             $this->flash->failure(t('Unable to create your task.'));
         }
 
-        return $this->chooseDestination($task, 'task_duplication/copy');
+        return $this->chooseDestination($task, move: false);
     }
 
     /**
      * Choose destination when move/copy task to another project
      *
      * @access private
-     * @param  string  $template
      */
-    private function chooseDestination(array $task, string $template): void
+    private function chooseDestination(array $task, bool $move): void
     {
         $values = [];
         $projects_list = $this->projectUserRoleModel->getActiveProjectsByUser($this->userSession->getId());
@@ -137,8 +138,12 @@ class TaskDuplicationController extends BaseController
         unset($projects_list[$task['project_id']]);
 
         // Offer only the projects and columns that move() and copy() accept
-        $projects_list = array_filter($projects_list, function ($project_id) use ($task) {
-            return $this->hasColumnForTaskCreation($project_id, $task);
+        $projects_list = array_filter($projects_list, function ($project_id) use ($task, $move) {
+            if ($move && ! $this->helper->projectRole->canTransferTask($task, ['project_id' => $project_id] + $task)) {
+                return false;
+            }
+
+            return ! empty($this->getDestinationColumns($project_id, $task, firstOnly: true));
         }, ARRAY_FILTER_USE_KEY);
 
         if (! empty($projects_list)) {
@@ -149,13 +154,13 @@ class TaskDuplicationController extends BaseController
             }
 
             $swimlanes_list = $this->swimlaneModel->getList($dst_project_id, false, true);
-            $columns_list = $this->getColumnsForTaskCreation($dst_project_id, $task);
+            $columns_list = $this->getDestinationColumns($dst_project_id, $task);
             $categories_list = $this->categoryModel->getList($dst_project_id);
             $users_list = $this->projectUserRoleModel->getAssignableUsersList($dst_project_id);
 
-            $values = $this->taskDuplicationModel->checkDestinationProjectValues($task);
-            $values['project_id'] = $dst_project_id;
-            $can_change_assignee = $this->canChangeAssignee($task, $dst_project_id);
+            $values = ['project_id' => $dst_project_id] + $task;
+            $this->taskDuplicationModel->checkDestinationProjectValues($values);
+            $can_change_assignee = $this->canChangeAssignee($task, $dst_project_id, $move);
         } else {
             $swimlanes_list = [];
             $columns_list = [];
@@ -164,7 +169,7 @@ class TaskDuplicationController extends BaseController
             $can_change_assignee = false;
         }
 
-        $this->response->html($this->template->render($template, [
+        $this->response->html($this->template->render($move ? 'task_duplication/move' : 'task_duplication/copy', [
             'values' => $values,
             'task' => $task,
             'projects_list' => $projects_list,
@@ -182,9 +187,9 @@ class TaskDuplicationController extends BaseController
      * @access private
      * @return integer|null
      */
-    private function getDestinationOwnerId(array $task, array $values)
+    private function getDestinationOwnerId(array $task, array $values, bool $move)
     {
-        if (! $this->canChangeAssignee($task, $values['project_id'])) {
+        if (! $this->canChangeAssignee($task, $values['project_id'], $move)) {
             return null;
         }
 
@@ -192,15 +197,16 @@ class TaskDuplicationController extends BaseController
     }
 
     /**
-     * Return true if the user can change the assignee in the source and destination projects
+     * Changing the assignee during a move also requires permission to edit the original task.
      *
      * @access private
      * @param  integer $dst_project_id
      * @return bool
      */
-    private function canChangeAssignee(array $task, $dst_project_id): bool
+    private function canChangeAssignee(array $task, $dst_project_id, bool $move): bool
     {
-        return $this->helper->projectRole->canChangeAssignee($task) &&
+        return (! $move || $this->helper->projectRole->canUpdateTask($task)) &&
+            $this->helper->projectRole->canChangeAssignee($task) &&
             $this->helper->projectRole->canChangeAssignee(['project_id' => $dst_project_id]);
     }
 
@@ -221,34 +227,24 @@ class TaskDuplicationController extends BaseController
     }
 
     /**
-     * Get the columns of the project where the user can create a task
-     *
-     * @access private
-     * @param  integer $project_id
-     * @return array
+     * Stop at the first allowed column when checking which projects to list.
      */
-    private function getColumnsForTaskCreation($project_id, array $task): array
+    private function getDestinationColumns($project_id, array $task, bool $firstOnly = false): array
     {
-        return array_filter($this->columnModel->getList($project_id), function ($column_id) use ($project_id, $task) {
-            return $this->canCreateTaskInDestination($project_id, $column_id, $task);
-        }, ARRAY_FILTER_USE_KEY);
-    }
+        $columns = [];
+        $projectColumns = $this->memoryCache->proxy($this->columnModel, 'getList', $project_id);
 
-    /**
-     * Return true if the user can create a task in at least one column of the project
-     *
-     * @access private
-     * @param  integer $project_id
-     * @return bool
-     */
-    private function hasColumnForTaskCreation($project_id, array $task): bool
-    {
-        foreach (array_keys($this->columnModel->getList($project_id)) as $column_id) {
-            if ($this->canCreateTaskInDestination($project_id, $column_id, $task)) {
-                return true;
+        foreach ($projectColumns as $column_id => $title) {
+            if (! $this->canCreateTaskInDestination($project_id, $column_id, $task)) {
+                continue;
+            }
+
+            $columns[$column_id] = $title;
+            if ($firstOnly) {
+                break;
             }
         }
 
-        return false;
+        return $columns;
     }
 }
