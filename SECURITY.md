@@ -36,6 +36,7 @@ The following are not considered vulnerabilities:
 
 - Issues that require application administrator privileges. Administrators are fully trusted.
 - Actions a user is already allowed to perform with their role.
+- Project members and viewers seeing the public links of a project that has public access enabled. These links are shown to every project role.
 - Third-party plugins. Report those to the plugin author.
 - Issues that only occur with a non-default or insecure configuration, such as `DEBUG` enabled, `PLUGIN_INSTALLER` enabled, TLS certificate verification disabled, reverse-proxy authentication enabled without a reverse proxy, or a misconfigured web server.
 - Self-XSS, or attacks that require victims to paste code into their own browser.
