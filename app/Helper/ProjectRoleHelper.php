@@ -179,6 +179,46 @@ class ProjectRoleHelper extends Base
     }
 
     /**
+     * Moving the original task must not give the user new rights over it.
+     * The destination includes the effective assignee and the original creator.
+     */
+    public function canTransferTask(array $task, array $destination): bool
+    {
+        if (! $this->canMoveTaskToAnotherProject($task['project_id'])) {
+            return false;
+        }
+
+        if (! $this->canRemoveTask($task) && $this->canRemoveTask($destination)) {
+            return false;
+        }
+
+        if (! $this->canUpdateTask($task) && $this->canUpdateTask($destination)) {
+            return false;
+        }
+
+        if (! $this->canChangeAssignee($task) && $this->canChangeAssignee($destination)) {
+            return false;
+        }
+
+        // The user can move the task between columns before or after the transfer.
+        return $this->canChangeTaskStatusInAnyColumn($task['project_id']) ||
+            ! $this->canChangeTaskStatusInAnyColumn($destination['project_id']);
+    }
+
+    private function canChangeTaskStatusInAnyColumn($projectId): bool
+    {
+        $columns = $this->memoryCache->proxy($this->columnModel, 'getList', $projectId);
+
+        foreach (array_keys($columns) as $columnId) {
+            if ($this->canChangeTaskStatusInColumn($projectId, $columnId)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /**
      * Return true if the user can create a task for the given column
      *
      * @param  int $projectId
@@ -203,7 +243,7 @@ class ProjectRoleHelper extends Base
     }
 
     /**
-     * Return true if the user can create a task for the given column
+     * Return true if the user can open or close a task in the given column
      *
      * @param  int $projectId
      * @param  int $columnId

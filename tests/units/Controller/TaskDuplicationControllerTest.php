@@ -18,6 +18,8 @@ use Kanboard\Model\TaskCreationModel;
 use Kanboard\Model\TaskModel;
 use Kanboard\Model\UserModel;
 use KanboardTests\units\Base;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\TestWith;
 
 class TaskDuplicationControllerTest extends Base
 {
@@ -90,6 +92,94 @@ class TaskDuplicationControllerTest extends Base
         $this->assertEquals(2, $this->container['taskFinderModel']->getProjectId(1));
     }
 
+    public function testMemberCannotMoveAnotherUsersTaskToProjectTheyManage(): void
+    {
+        $this->createProjects(Role::PROJECT_MANAGER, creatorId: 1);
+        $this->assertMoveForbidden();
+    }
+
+    public function testMemberCanMoveOwnTaskToProjectTheyManage(): void
+    {
+        $this->createProjects(Role::PROJECT_MANAGER, creatorId: 2);
+        $this->buildRequest(5, true);
+
+        (new TaskDuplicationController($this->container))->move();
+
+        $this->assertEquals(2, $this->container['taskFinderModel']->getProjectId(1));
+    }
+
+    public function testManagerCanMoveAnotherUsersTaskToProjectWhereTheyAreAMember(): void
+    {
+        $this->createProjects(Role::PROJECT_MEMBER, Role::PROJECT_MANAGER, creatorId: 1);
+        $this->buildRequest(5, true);
+
+        (new TaskDuplicationController($this->container))->move();
+
+        $this->assertEquals(2, $this->container['taskFinderModel']->getProjectId(1));
+    }
+
+    #[DataProvider('sourceRestrictions')]
+    public function testMoveCannotGrantPermissionDeniedInSourceProject(string $rule): void
+    {
+        // The creator would be allowed to remove the task in the destination.
+        $this->createProjects(Role::PROJECT_MEMBER, 'Custom Role', creatorId: 2, ownerId: 1);
+        $this->assertEquals(1, $this->container['projectRoleRestrictionModel']->create(1, 1, $rule));
+        $this->assertMoveForbidden();
+    }
+
+    public static function sourceRestrictions(): array
+    {
+        return [
+            'removal' => [ProjectRoleRestrictionModel::RULE_TASK_SUPPRESSION],
+            'update' => [ProjectRoleRestrictionModel::RULE_TASK_UPDATE_ASSIGNED],
+            'assignee' => [ProjectRoleRestrictionModel::RULE_TASK_CHANGE_ASSIGNEE],
+            'status' => [ProjectRoleRestrictionModel::RULE_TASK_OPEN_CLOSE],
+        ];
+    }
+
+    #[TestWith([2], 'self')]
+    #[TestWith([3], 'another user')]
+    #[TestWith([0], 'unassigned')]
+    public function testMoveIgnoresSubmittedAssigneeWhenUserCannotUpdateTask(int $ownerId): void
+    {
+        $this->createProjects('Custom Role', 'Custom Role', ownerId: 1);
+        $this->restrictBothProjects(ProjectRoleRestrictionModel::RULE_TASK_UPDATE_ASSIGNED);
+        $this->assertTrue($this->container['projectUserRoleModel']->addUser(1, 1, Role::PROJECT_MEMBER));
+        $this->assertTrue($this->container['projectUserRoleModel']->addUser(2, 1, Role::PROJECT_MEMBER));
+        $this->addAssignableUser();
+        $this->buildRequest(5, true, $ownerId);
+
+        (new TaskDuplicationController($this->container))->move();
+
+        $task = $this->container['taskFinderModel']->getById(1);
+        $this->assertEquals(2, $task['project_id']);
+        $this->assertEquals(1, $task['owner_id']);
+    }
+
+    public function testMoveCannotGrantStatusPermissionInAnotherDestinationColumn(): void
+    {
+        $this->createProjects('Custom Role', 'Custom Role');
+        $this->restrictBothProjects(ProjectRoleRestrictionModel::RULE_TASK_OPEN_CLOSE);
+        $this->assertEquals(1, $this->container['columnRestrictionModel']->create(2, 2, 6, ColumnRestrictionModel::RULE_ALLOW_TASK_OPEN_CLOSE));
+
+        // Column 5 blocks status changes, but column 6 allows them.
+        $this->assertMoveForbidden();
+    }
+
+    public function testMoveAllowedWhenAnotherSourceColumnPermitsStatusChanges(): void
+    {
+        $this->createProjects('Custom Role', 'Custom Role');
+        $this->assertEquals(1, $this->container['columnRestrictionModel']->create(1, 1, 1, ColumnRestrictionModel::RULE_BLOCK_TASK_OPEN_CLOSE));
+        $this->assertTrue($this->container['taskStatusModel']->close(1));
+        $this->buildRequest(5, true);
+
+        (new TaskDuplicationController($this->container))->move();
+
+        $task = $this->container['taskFinderModel']->getById(1);
+        $this->assertEquals(2, $task['project_id']);
+        $this->assertEquals(0, $task['is_active']);
+    }
+
     public function testMoveToProjectWithSourceTaskMoveRestriction(): void
     {
         $this->createProjects(Role::PROJECT_MEMBER, 'Custom Role');
@@ -151,11 +241,10 @@ class TaskDuplicationControllerTest extends Base
         $this->assertEquals(3, $task['owner_id']);
     }
 
-    public function testMoveIgnoresAssigneeWithSourceAssigneeRestriction(): void
+    public function testMoveIgnoresAssigneeWithAssigneeRestrictionInBothProjects(): void
     {
-        $this->createProjects(Role::PROJECT_MEMBER, 'Custom Role');
-        $projectRoleRestrictionModel = new ProjectRoleRestrictionModel($this->container);
-        $this->assertEquals(1, $projectRoleRestrictionModel->create(1, 1, ProjectRoleRestrictionModel::RULE_TASK_CHANGE_ASSIGNEE));
+        $this->createProjects('Custom Role', 'Custom Role');
+        $this->restrictBothProjects(ProjectRoleRestrictionModel::RULE_TASK_CHANGE_ASSIGNEE);
         $this->addAssignableUser();
         $this->buildRequest(5, true, 3);
 
@@ -197,11 +286,10 @@ class TaskDuplicationControllerTest extends Base
         $this->assertEquals(1, $task['is_active']);
     }
 
-    public function testMoveKeepsClosedTaskClosedWithSourceStatusRestriction(): void
+    public function testMoveKeepsClosedTaskClosedWithStatusRestrictionInBothProjects(): void
     {
-        $this->createProjects(Role::PROJECT_MEMBER, 'Custom Role');
-        $projectRoleRestrictionModel = new ProjectRoleRestrictionModel($this->container);
-        $this->assertEquals(1, $projectRoleRestrictionModel->create(1, 1, ProjectRoleRestrictionModel::RULE_TASK_OPEN_CLOSE));
+        $this->createProjects('Custom Role', 'Custom Role');
+        $this->restrictBothProjects(ProjectRoleRestrictionModel::RULE_TASK_OPEN_CLOSE);
         $this->assertTrue($this->container['taskStatusModel']->close(1));
         $this->buildRequest(5, true);
 
@@ -263,6 +351,19 @@ class TaskDuplicationControllerTest extends Base
         $this->assertEquals(0, $task['owner_id']);
     }
 
+    public function testCopyCanSetAssigneeWhenUserCannotUpdateOriginalTask(): void
+    {
+        $this->createProjects('Custom Role', 'Custom Role', ownerId: 1);
+        $this->restrictBothProjects(ProjectRoleRestrictionModel::RULE_TASK_UPDATE_ASSIGNED);
+        $this->addAssignableUser();
+        $this->buildRequest(5, true, 3);
+
+        (new TaskDuplicationController($this->container))->copy();
+
+        $this->assertEquals(1, $this->container['taskFinderModel']->getById(1)['owner_id']);
+        $this->assertEquals(3, $this->container['taskFinderModel']->getById(2)['owner_id']);
+    }
+
     public function testMoveFormShowsAssigneeWithoutRestriction(): void
     {
         $this->createProjects(Role::PROJECT_MEMBER);
@@ -273,6 +374,47 @@ class TaskDuplicationControllerTest extends Base
         $controller->move();
 
         $this->assertTrue($params['task_duplication/move']['can_change_assignee']);
+    }
+
+    public function testMoveFormExcludesPersonalProjectForAnotherUsersTask(): void
+    {
+        $this->createProjects(Role::PROJECT_MEMBER, creatorId: 1);
+        $this->assertEquals(3, $this->container['projectModel']->create(['name' => 'Personal', 'is_private' => 1], 2, true));
+        $this->buildDestinationRequest();
+        $params = $this->captureTemplateParams();
+
+        (new TaskDuplicationController($this->container))->move();
+
+        $this->assertSame([2 => 'Destination'], $params['task_duplication/move']['projects_list']);
+    }
+
+    public function testMoveFormExcludesProjectWhenAnyColumnGrantsStatusPermission(): void
+    {
+        $this->createProjects('Custom Role', 'Custom Role');
+        $this->assertNotFalse($this->container['projectRoleRestrictionModel']->create(1, 1, ProjectRoleRestrictionModel::RULE_TASK_OPEN_CLOSE));
+        $this->assertEquals(1, $this->container['columnRestrictionModel']->create(2, 2, 6, ColumnRestrictionModel::RULE_BLOCK_TASK_OPEN_CLOSE));
+        $this->buildDestinationRequest();
+        $params = $this->captureTemplateParams();
+
+        (new TaskDuplicationController($this->container))->move();
+
+        $this->assertSame([], $params['task_duplication/move']['projects_list']);
+        $this->assertSame([], $params['task_duplication/move']['columns_list']);
+    }
+
+    #[TestWith(['move', false])]
+    #[TestWith(['copy', true])]
+    public function testAssigneeFieldWhenUserCannotUpdateTask(string $action, bool $visible): void
+    {
+        $this->createProjects('Custom Role', 'Custom Role', ownerId: 1);
+        $this->restrictBothProjects(ProjectRoleRestrictionModel::RULE_TASK_UPDATE_ASSIGNED);
+        $this->buildDestinationRequest();
+        $params = $this->captureTemplateParams();
+
+        (new TaskDuplicationController($this->container))->$action();
+
+        $this->assertSame([2 => 'Destination'], $params['task_duplication/'.$action]['projects_list']);
+        $this->assertSame($visible, $params['task_duplication/'.$action]['can_change_assignee']);
     }
 
     public function testMoveFormHidesAssigneeWithDestinationAssigneeRestriction(): void
@@ -300,6 +442,7 @@ class TaskDuplicationControllerTest extends Base
         $controller = new TaskDuplicationController($this->container);
         $controller->copy();
 
+        $this->assertSame([2 => 'Destination'], $params['task_duplication/copy']['projects_list']);
         $this->assertFalse($params['task_duplication/copy']['can_change_assignee']);
     }
 
@@ -619,6 +762,25 @@ class TaskDuplicationControllerTest extends Base
         $this->assertTrue($this->container['projectUserRoleModel']->addUser(2, 3, Role::PROJECT_MEMBER));
     }
 
+    private function assertMoveForbidden(): void
+    {
+        $before = $this->container['taskFinderModel']->getById(1);
+        $this->buildRequest(5, false);
+
+        try {
+            (new TaskDuplicationController($this->container))->move();
+            $this->fail('The move must not grant additional permissions');
+        } catch (AccessForbiddenException) {
+            $this->assertSame($before, $this->container['taskFinderModel']->getById(1));
+        }
+    }
+
+    private function restrictBothProjects(string $rule): void
+    {
+        $this->assertEquals(1, $this->container['projectRoleRestrictionModel']->create(1, 1, $rule));
+        $this->assertEquals(2, $this->container['projectRoleRestrictionModel']->create(2, 2, $rule));
+    }
+
     private function buildRequest(int $columnId, bool $expectRedirect, int $ownerId = 0): void
     {
         $this->container['request'] = new Request(
@@ -650,7 +812,7 @@ class TaskDuplicationControllerTest extends Base
             ->method('html');
     }
 
-    private function createProjects($destinationRole, $sourceRole = Role::PROJECT_MEMBER): void
+    private function createProjects($destinationRole, $sourceRole = Role::PROJECT_MEMBER, int $creatorId = 0, int $ownerId = 0): void
     {
         $projectModel = new ProjectModel($this->container);
         $projectRoleModel = new ProjectRoleModel($this->container);
@@ -668,11 +830,16 @@ class TaskDuplicationControllerTest extends Base
         $this->assertTrue($projectUserRoleModel->addUser(1, 2, $sourceRole));
 
         if ($destinationRole === 'Custom Role') {
-            $this->assertEquals(1, $projectRoleModel->create(2, 'Custom Role'));
+            $this->assertNotFalse($projectRoleModel->create(2, 'Custom Role'));
         }
 
         $this->assertTrue($projectUserRoleModel->addUser(2, 2, $destinationRole));
-        $this->assertEquals(1, $taskCreationModel->create(['project_id' => 1, 'title' => 'Task']));
+        $this->assertEquals(1, $taskCreationModel->create([
+            'project_id' => 1,
+            'title' => 'Task',
+            'creator_id' => $creatorId,
+            'owner_id' => $ownerId,
+        ]));
 
         $_SESSION['user'] = [
             'id' => 2,
