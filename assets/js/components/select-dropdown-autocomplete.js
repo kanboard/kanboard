@@ -79,6 +79,11 @@ KB.component('select-dropdown-autocomplete', function(containerElement, options)
 
     function insertSelectedItem() {
         var element = KB.find('.select-dropdown-menu-item.active');
+
+        if (element === null) {
+            return;
+        }
+
         var value = element.data('value');
         inputHiddenElement.value = value;
         inputElement.value = options.items[value];
@@ -108,6 +113,10 @@ KB.component('select-dropdown-autocomplete', function(containerElement, options)
     function moveUp() {
         var result = resetSelection();
 
+        if (result.items.length === 0) {
+            return;
+        }
+
         if (result.index > 0) {
             result.index = result.index - 1;
         }
@@ -117,6 +126,10 @@ KB.component('select-dropdown-autocomplete', function(containerElement, options)
 
     function moveDown() {
         var result = resetSelection();
+
+        if (result.items.length === 0) {
+            return;
+        }
 
         if (result.index < result.items.length - 1) {
             result.index++;
