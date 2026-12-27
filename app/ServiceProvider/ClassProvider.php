@@ -188,6 +188,8 @@ class ClassProvider implements ServiceProviderInterface
             'default-src' => "'self'",
             'style-src' => "'self' 'unsafe-inline'",
             'img-src' => '* data:',
+            'form-action' => "'self'",
+            'base-uri' => "'self'",
         ];
 
         return $container;
