@@ -55,8 +55,12 @@ class AssetHelper extends Base
      */
     public function customCss()
     {
-        if ($this->configModel->get('application_stylesheet')) {
-            return '<style>'.$this->configModel->get('application_stylesheet').'</style>';
+        $css = $this->configModel->get('application_stylesheet');
+
+        if ($css) {
+            // Only "</style" followed by one of these characters closes the element, and "\/" is a CSS escape for "/"
+            // https://html.spec.whatwg.org/multipage/syntax.html#cdata-rcdata-restrictions
+            return '<style>'.preg_replace('~</(?=style[\t\n\f\r />])~i', '<\/', $css).'</style>';
         }
 
         return '';
