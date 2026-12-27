@@ -71,7 +71,7 @@ class TaskDuplicationController extends BaseController
                     $values['project_id'],
                     $values['swimlane_id'] ?? null,
                     $column_id,
-                    $values['category_id'] ?? null,
+                    $this->canEditTask($task, move: true) ? ($values['category_id'] ?? null) : null,
                     $this->getDestinationOwnerId($task, $values, move: true),
                     $this->canChangeTaskStatus($task, $values['project_id'], $column_id)
                 )) {
@@ -178,6 +178,7 @@ class TaskDuplicationController extends BaseController
             'categories_list' => $categories_list,
             'users_list' => $users_list,
             'can_change_assignee' => $can_change_assignee,
+            'can_change_category' => $this->canEditTask($task, $move),
         ]));
     }
 
@@ -197,6 +198,14 @@ class TaskDuplicationController extends BaseController
     }
 
     /**
+     * A move edits the original task, a copy creates a new one.
+     */
+    private function canEditTask(array $task, bool $move): bool
+    {
+        return ! $move || $this->helper->projectRole->canUpdateTask($task);
+    }
+
+    /**
      * Changing the assignee during a move also requires permission to edit the original task.
      *
      * @access private
@@ -205,7 +214,7 @@ class TaskDuplicationController extends BaseController
      */
     private function canChangeAssignee(array $task, $dst_project_id, bool $move): bool
     {
-        return (! $move || $this->helper->projectRole->canUpdateTask($task)) &&
+        return $this->canEditTask($task, $move) &&
             $this->helper->projectRole->canChangeAssignee($task) &&
             $this->helper->projectRole->canChangeAssignee(['project_id' => $dst_project_id]);
     }

@@ -34,9 +34,11 @@
         <?= $this->form->select('column_id', $columns_list, $values) ?>
         <p class="form-help"><?= t('Current column: %s', $task['column_title']) ?></p>
 
-        <?= $this->form->label(t('Category'), 'category_id') ?>
-        <?= $this->form->select('category_id', $categories_list, $values) ?>
-        <p class="form-help"><?= t('Current category: %s', $task['category_name'] ?: e('no category')) ?></p>
+        <?php if ($can_change_category): ?>
+            <?= $this->form->label(t('Category'), 'category_id') ?>
+            <?= $this->form->select('category_id', $categories_list, $values) ?>
+            <p class="form-help"><?= t('Current category: %s', $task['category_name'] ?: e('no category')) ?></p>
+        <?php endif ?>
 
         <?php if ($can_change_assignee): ?>
             <?= $this->form->label(t('Assignee'), 'owner_id') ?>

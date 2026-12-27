@@ -156,6 +156,36 @@ class TaskDuplicationControllerTest extends Base
         $this->assertEquals(1, $task['owner_id']);
     }
 
+    #[TestWith([4], 'another category')]
+    #[TestWith([0], 'no category')]
+    public function testMoveIgnoresSubmittedCategoryWhenUserCannotUpdateTask(int $categoryId): void
+    {
+        $this->createProjects('Custom Role', 'Custom Role', ownerId: 1);
+        $this->restrictBothProjects(ProjectRoleRestrictionModel::RULE_TASK_UPDATE_ASSIGNED);
+        $this->createCategories();
+        $this->buildRequest(5, true, categoryId: $categoryId);
+
+        (new TaskDuplicationController($this->container))->move();
+
+        $task = $this->container['taskFinderModel']->getById(1);
+        $this->assertEquals(2, $task['project_id']);
+        $this->assertEquals(3, $task['category_id']);
+    }
+
+    public function testMoveChangesCategoryWhenUserCanUpdateTask(): void
+    {
+        $this->createProjects('Custom Role', 'Custom Role', ownerId: 2);
+        $this->restrictBothProjects(ProjectRoleRestrictionModel::RULE_TASK_UPDATE_ASSIGNED);
+        $this->createCategories();
+        $this->buildRequest(5, true, 2, 4);
+
+        (new TaskDuplicationController($this->container))->move();
+
+        $task = $this->container['taskFinderModel']->getById(1);
+        $this->assertEquals(2, $task['project_id']);
+        $this->assertEquals(4, $task['category_id']);
+    }
+
     public function testMoveCannotGrantStatusPermissionInAnotherDestinationColumn(): void
     {
         $this->createProjects('Custom Role', 'Custom Role');
@@ -364,6 +394,19 @@ class TaskDuplicationControllerTest extends Base
         $this->assertEquals(3, $this->container['taskFinderModel']->getById(2)['owner_id']);
     }
 
+    public function testCopyCanSetCategoryWhenUserCannotUpdateOriginalTask(): void
+    {
+        $this->createProjects('Custom Role', 'Custom Role', ownerId: 1);
+        $this->restrictBothProjects(ProjectRoleRestrictionModel::RULE_TASK_UPDATE_ASSIGNED);
+        $this->createCategories();
+        $this->buildRequest(5, true, categoryId: 4);
+
+        (new TaskDuplicationController($this->container))->copy();
+
+        $this->assertEquals(1, $this->container['taskFinderModel']->getById(1)['category_id']);
+        $this->assertEquals(4, $this->container['taskFinderModel']->getById(2)['category_id']);
+    }
+
     public function testMoveFormShowsAssigneeWithoutRestriction(): void
     {
         $this->createProjects(Role::PROJECT_MEMBER);
@@ -415,6 +458,25 @@ class TaskDuplicationControllerTest extends Base
 
         $this->assertSame([2 => 'Destination'], $params['task_duplication/'.$action]['projects_list']);
         $this->assertSame($visible, $params['task_duplication/'.$action]['can_change_assignee']);
+    }
+
+    #[TestWith(['move', 1, false], 'move a task assigned to someone else')]
+    #[TestWith(['move', 2, true], 'move a task assigned to the user')]
+    #[TestWith(['copy', 1, true], 'copy a task assigned to someone else')]
+    public function testCategoryFieldFollowsTaskUpdatePermission(string $action, int $ownerId, bool $visible): void
+    {
+        $this->createProjects('Custom Role', 'Custom Role', ownerId: $ownerId);
+        $this->restrictBothProjects(ProjectRoleRestrictionModel::RULE_TASK_UPDATE_ASSIGNED);
+        $this->buildDestinationRequest();
+        $html = '';
+        $this->container['response']->method('html')->willReturnCallback(function ($content) use (&$html): void {
+            $html = $content;
+        });
+
+        (new TaskDuplicationController($this->container))->$action();
+
+        $this->assertStringContainsString('name="column_id"', $html);
+        $this->assertSame($visible, str_contains($html, 'name="category_id"'));
     }
 
     public function testMoveFormHidesAssigneeWithDestinationAssigneeRestriction(): void
@@ -762,6 +824,20 @@ class TaskDuplicationControllerTest extends Base
         $this->assertTrue($this->container['projectUserRoleModel']->addUser(2, 3, Role::PROJECT_MEMBER));
     }
 
+    /**
+     * Create categories 1 and 2 in the source project and 3 and 4 in the destination, with the same names.
+     */
+    private function createCategories(): void
+    {
+        foreach ([1, 2] as $projectId) {
+            foreach (['Bug', 'Feature'] as $name) {
+                $this->assertNotFalse($this->container['categoryModel']->create(['name' => $name, 'project_id' => $projectId]));
+            }
+        }
+
+        $this->assertTrue($this->container['db']->table(TaskModel::TABLE)->eq('id', 1)->update(['category_id' => 1]));
+    }
+
     private function assertMoveForbidden(): void
     {
         $before = $this->container['taskFinderModel']->getById(1);
@@ -781,7 +857,7 @@ class TaskDuplicationControllerTest extends Base
         $this->assertEquals(2, $this->container['projectRoleRestrictionModel']->create(2, 2, $rule));
     }
 
-    private function buildRequest(int $columnId, bool $expectRedirect, int $ownerId = 0): void
+    private function buildRequest(int $columnId, bool $expectRedirect, int $ownerId = 0, int $categoryId = 0): void
     {
         $this->container['request'] = new Request(
             $this->container,
@@ -792,7 +868,7 @@ class TaskDuplicationControllerTest extends Base
                 'project_id' => 2,
                 'swimlane_id' => 2,
                 'column_id' => $columnId,
-                'category_id' => 0,
+                'category_id' => $categoryId,
                 'owner_id' => $ownerId,
                 'csrf_token' => $this->container['token']->getCSRFToken(),
             ]
