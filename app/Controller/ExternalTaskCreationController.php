@@ -79,9 +79,13 @@ class ExternalTaskCreationController extends BaseController
     public function step3()
     {
         $project = $this->getProject();
+        $providerName = $this->request->getStringParam('provider_name');
+        $this->externalTaskManager->getProvider($providerName);
+
         $values = $this->request->getValues();
         $this->helper->model->removeFields($values, array_diff(TaskCreationController::PROTECTED_FIELDS, ['external_provider', 'external_uri']));
         $values['project_id'] = $project['id'];
+        $values['external_provider'] = $providerName;
 
         if (! $this->helper->projectRole->canChangeAssignee($values)) {
             unset($values['owner_id']);
