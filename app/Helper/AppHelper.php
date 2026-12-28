@@ -45,7 +45,28 @@ class AppHelper extends Base
      */
     public function component($name, array $params = [])
     {
-        return '<div class="js-'.$name.'" data-params=\''.json_encode($params, JSON_HEX_APOS).'\'></div>';
+        return '<div class="js-'.$name.'" data-params=\''.json_encode($this->decodeHtmlEntities($params), JSON_HEX_APOS | JSON_HEX_AMP).'\'></div>';
+    }
+
+    private function decodeHtmlEntities(array $params)
+    {
+        $decoded = [];
+
+        foreach ($params as $key => $value) {
+            if (is_string($key)) {
+                $key = html_entity_decode($key, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+            }
+
+            if (is_array($value)) {
+                $value = $this->decodeHtmlEntities($value);
+            } elseif (is_string($value)) {
+                $value = html_entity_decode($value, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+            }
+
+            $decoded[$key] = $value;
+        }
+
+        return $decoded;
     }
 
     /**
