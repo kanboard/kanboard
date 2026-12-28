@@ -28,18 +28,24 @@ class ProjectPermissionProcedure extends BaseProcedure
     public function addProjectUser($project_id, $user_id, $role = Role::PROJECT_MEMBER)
     {
         ProjectAuthorization::getInstance($this->container)->check($this->getClassName(), 'addProjectUser', $project_id);
-        return $this->projectUserRoleModel->addUser($project_id, $user_id, $role);
+        return ! $this->projectModel->isPrivate($project_id) && $this->projectUserRoleModel->addUser($project_id, $user_id, $role);
     }
 
     public function addProjectGroup($project_id, $group_id, $role = Role::PROJECT_MEMBER)
     {
         ProjectAuthorization::getInstance($this->container)->check($this->getClassName(), 'addProjectGroup', $project_id);
-        return $this->projectGroupRoleModel->addGroup($project_id, $group_id, $role);
+        return ! $this->projectModel->isPrivate($project_id) && $this->projectGroupRoleModel->addGroup($project_id, $group_id, $role);
     }
 
     public function removeProjectUser($project_id, $user_id)
     {
         ProjectAuthorization::getInstance($this->container)->check($this->getClassName(), 'removeProjectUser', $project_id);
+        $project = $this->projectModel->getById($project_id);
+
+        if (! empty($project['is_private']) && $project['owner_id'] == $user_id) {
+            return false;
+        }
+
         return $this->projectUserRoleModel->removeUser($project_id, $user_id);
     }
 
@@ -52,13 +58,13 @@ class ProjectPermissionProcedure extends BaseProcedure
     public function changeProjectUserRole($project_id, $user_id, $role)
     {
         ProjectAuthorization::getInstance($this->container)->check($this->getClassName(), 'changeProjectUserRole', $project_id);
-        return $this->projectUserRoleModel->changeUserRole($project_id, $user_id, $role);
+        return ! $this->projectModel->isPrivate($project_id) && $this->projectUserRoleModel->changeUserRole($project_id, $user_id, $role);
     }
 
     public function changeProjectGroupRole($project_id, $group_id, $role)
     {
         ProjectAuthorization::getInstance($this->container)->check($this->getClassName(), 'changeProjectGroupRole', $project_id);
-        return $this->projectGroupRoleModel->changeGroupRole($project_id, $group_id, $role);
+        return ! $this->projectModel->isPrivate($project_id) && $this->projectGroupRoleModel->changeGroupRole($project_id, $group_id, $role);
     }
 
     public function getProjectUserRole($project_id, $user_id)
