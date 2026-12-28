@@ -4,6 +4,8 @@ namespace KanboardTests\units\Controller;
 
 use Kanboard\Controller\ExternalTaskCreationController;
 use Kanboard\Core\Controller\AccessForbiddenException;
+use Kanboard\Core\ExternalTask\ExternalTaskProviderInterface;
+use Kanboard\Core\ExternalTask\ProviderNotFoundException;
 use Kanboard\Core\Http\Request;
 use Kanboard\Core\Http\Response;
 use Kanboard\Core\Security\Role;
@@ -42,6 +44,44 @@ class ExternalTaskCreationControllerTest extends Base
         $this->assertEquals('Provider', $task['external_provider']);
         $this->assertEquals('https://example.org/issue/1', $task['external_uri']);
         $this->assertEquals(0, $this->container['taskFinderModel']->countByProjectId(2));
+    }
+
+    public function testStep3StoresRegisteredProviderName(): void
+    {
+        $this->createProjects();
+        $this->buildRequest([
+            'title'             => 'External task',
+            'column_id'         => 1,
+            'swimlane_id'       => 1,
+            'external_provider' => '<style>x</style>',
+            'external_uri'      => 'https://example.org/issue/1',
+        ], 'redirect');
+
+        $controller = new ExternalTaskCreationController($this->container);
+        $controller->step3();
+
+        $this->assertSame('Provider', $this->container['taskFinderModel']->getById(2)['external_provider']);
+    }
+
+    public function testStep3WithUnknownProvider(): void
+    {
+        $this->createProjects();
+        $this->buildRequest([
+            'title'             => 'External task',
+            'column_id'         => 1,
+            'swimlane_id'       => 1,
+            'external_provider' => 'Unknown',
+            'external_uri'      => 'https://example.org/issue/1',
+        ], 'none', 'Unknown');
+
+        $controller = new ExternalTaskCreationController($this->container);
+
+        try {
+            $controller->step3();
+            $this->fail('Tasks must not be created with an unregistered provider');
+        } catch (ProviderNotFoundException) {
+            $this->assertEmpty($this->container['taskFinderModel']->getById(2));
+        }
     }
 
     public function testStep3WithColumnFromAnotherProject(): void
@@ -135,14 +175,14 @@ class ExternalTaskCreationControllerTest extends Base
         $this->assertEquals(2, $this->container['taskFinderModel']->getById(2)['column_id']);
     }
 
-    private function buildRequest(array $values, string $responseMethod): void
+    private function buildRequest(array $values, string $responseMethod, string $providerName = 'Provider'): void
     {
         $values['csrf_token'] = $this->container['token']->getCSRFToken();
 
         $this->container['request'] = new Request(
             $this->container,
             ['REQUEST_METHOD' => 'POST'],
-            ['project_id' => 1],
+            ['project_id' => 1, 'provider_name' => $providerName],
             $values
         );
 
@@ -175,6 +215,10 @@ class ExternalTaskCreationControllerTest extends Base
         $this->assertTrue($projectUserRoleModel->addUser(1, 2, Role::PROJECT_MEMBER));
 
         $this->assertEquals(1, $taskCreationModel->create(['project_id' => 1, 'title' => 'Task A1']));
+
+        $provider = $this->createStub(ExternalTaskProviderInterface::class);
+        $provider->method('getName')->willReturn('Provider');
+        $this->container['externalTaskManager']->register($provider);
 
         $_SESSION['user'] = [
             'id' => 2,

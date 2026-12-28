@@ -24,7 +24,7 @@ class ExternalTaskViewController extends BaseController
                 'external_task' => $externalTask,
             ]));
         } catch (ExternalTaskException $e) {
-            $this->response->html('<div class="alert alert-error">'.$e->getMessage().'</div>');
+            $this->response->html('<div class="alert alert-error">'.$this->helper->text->e($e->getMessage()).'</div>');
         }
     }
 }
