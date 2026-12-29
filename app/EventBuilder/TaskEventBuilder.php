@@ -107,13 +107,23 @@ class TaskEventBuilder extends BaseEventBuilder
             return null;
         }
 
+        $eventData['task']['tags'] = $this->taskTagModel->getTagsByTask($this->taskId);
+
         if (! empty($this->changes)) {
             if (empty($this->task)) {
                 $this->task = $eventData['task'];
             }
 
-            $eventData['changes'] = array_diff_assoc($this->changes, $this->task);
+            $changes = $this->changes;
+            $hasTags = array_key_exists('tags', $changes);
+            unset($changes['tags']);
+
+            $eventData['changes'] = array_diff_assoc($changes, $this->task);
             unset($eventData['changes']['date_modification']);
+
+            if ($hasTags) {
+                $eventData['changes']['tags'] = $eventData['task']['tags'];
+            }
         }
 
         return new TaskEvent(array_merge($eventData, $this->values));
