@@ -13,16 +13,12 @@ use Symfony\Contracts\EventDispatcher\Event as BaseEvent;
 class AuthFailureEvent extends BaseEvent
 {
     /**
-     * Username
-     *
      * @access private
      * @var string
      */
     private $username = '';
 
     /**
-     * Constructor
-     *
      * @access public
      * @param  string $username
      */
@@ -32,8 +28,6 @@ class AuthFailureEvent extends BaseEvent
     }
 
     /**
-     * Get username
-     *
      * @access public
      * @return string
      */

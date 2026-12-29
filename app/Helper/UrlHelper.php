@@ -93,8 +93,6 @@ class UrlHelper extends Base
     }
 
     /**
-     * Absolute link
-     *
      * @param  string $label
      * @param  string $controller
      * @param  string $action

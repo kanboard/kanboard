@@ -14,8 +14,6 @@ use Kanboard\Core\Security\Role;
 class ProjectNotificationModel extends Base
 {
     /**
-     * Send notifications
-     *
      * @access public
      * @param  integer  $project_id
      * @param  string   $event_name

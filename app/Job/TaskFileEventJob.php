@@ -5,8 +5,6 @@ namespace Kanboard\Job;
 use Kanboard\EventBuilder\TaskFileEventBuilder;
 
 /**
- * Class TaskFileEventJob
- *
  * @package Kanboard\Job
  * @author  Frederic Guillot
  */

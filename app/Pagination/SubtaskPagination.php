@@ -7,8 +7,6 @@ use Kanboard\Core\Paginator;
 use Kanboard\Model\TaskModel;
 
 /**
- * Class SubtaskPagination
- *
  * @package Kanboard\Pagination
  * @author  Frederic Guillot
  */

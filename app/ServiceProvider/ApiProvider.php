@@ -33,8 +33,6 @@ use Pimple\Container;
 use Pimple\ServiceProviderInterface;
 
 /**
- * Class ApiProvider
- *
  * @package Kanboard\ServiceProvider
  * @author  Frederic Guillot
  */

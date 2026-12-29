@@ -37,8 +37,6 @@ class LdapBackendGroupProvider extends Base implements GroupBackendProviderInter
     }
 
     /**
-     * Get LDAP group pattern
-     *
      * @access public
      * @param  string $input
      * @param  string $filter

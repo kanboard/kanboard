@@ -49,8 +49,6 @@ abstract class BaseController extends Base
     }
 
     /**
-     * Check webhook token
-     *
      * @access protected
      */
     protected function checkWebhookToken()

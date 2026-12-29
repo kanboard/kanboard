@@ -3,8 +3,6 @@
 namespace Kanboard\Core\Filter;
 
 /**
- * Lexer
- *
  * @package  filter
  * @author   Frederic Guillot
  */
@@ -19,8 +17,6 @@ class Lexer
     private $offset = 0;
 
     /**
-     * Token map
-     *
      * @access private
      * @var array
      */
@@ -35,16 +31,12 @@ class Lexer
     ];
 
     /**
-     * Default token
-     *
      * @access private
      * @var string
      */
     private $defaultToken = '';
 
     /**
-     * Add token
-     *
      * @access public
      * @param  string $regex
      * @param  string $token
@@ -57,8 +49,6 @@ class Lexer
     }
 
     /**
-     * Set default token
-     *
      * @access public
      * @param  string $token
      * @return $this

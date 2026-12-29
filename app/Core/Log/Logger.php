@@ -23,8 +23,6 @@ class Logger extends AbstractLogger implements LoggerAwareInterface
     private array $loggers = [];
 
     /**
-     * Get level priority
-     *
      * @param  mixed  $level
      * @return integer
      */

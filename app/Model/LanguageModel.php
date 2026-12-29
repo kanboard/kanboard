@@ -218,8 +218,6 @@ class LanguageModel extends Base
     }
 
     /**
-     * Get current language
-     *
      * @access public
      * @return string
      */

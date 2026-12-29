@@ -5,8 +5,6 @@ namespace Kanboard\Core\Session;
 use SessionUpdateTimestampHandlerInterface;
 
 /**
- * Class PhpSessionHandler
- *
  * @package Kanboard\Core\Session
  */
 class PhpSessionHandler extends \SessionHandler implements SessionUpdateTimestampHandlerInterface

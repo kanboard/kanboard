@@ -5,8 +5,6 @@ namespace Kanboard\Api\Procedure;
 use Kanboard\Api\Authorization\ProjectAuthorization;
 
 /**
- * Class ProjectMetadataProcedure
- *
  * @package Kanboard\Api\Procedure
  * @author  Frederic Guillot
  */

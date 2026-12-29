@@ -33,8 +33,6 @@ abstract class BaseDateRangeFilter extends BaseFilter
     }
 
     /**
-     * Apply a date filter
-     *
      * @access protected
      * @param  string $field
      */

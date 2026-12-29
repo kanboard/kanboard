@@ -29,8 +29,6 @@ use Pimple\Container;
 use Pimple\ServiceProviderInterface;
 
 /**
- * Class HelperProvider
- *
  * @package Kanboard\ServiceProvider
  * @author  Frederic Guillot
  */

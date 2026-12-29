@@ -89,8 +89,6 @@ class AuthenticationMiddleware extends Base implements MiddlewareInterface
     }
 
     /**
-     * Get API Token
-     *
      * @access private
      * @return string
      */

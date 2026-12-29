@@ -6,16 +6,12 @@ use SimpleValidator\Validator;
 use SimpleValidator\Validators;
 
 /**
- * Class ProjectRoleValidator
- *
  * @package Kanboard\Validator
  * @author  Frederic Guillot
  */
 class ProjectRoleValidator extends BaseValidator
 {
     /**
-     * Validate creation
-     *
      * @access public
      * @param  array   $values           Form values
      * @return array   $valid, $errors   [0] = Success or not, [1] = List of errors
@@ -31,8 +27,6 @@ class ProjectRoleValidator extends BaseValidator
     }
 
     /**
-     * Validate modification
-     *
      * @access public
      * @param  array   $values           Form values
      * @return array   $valid, $errors   [0] = Success or not, [1] = List of errors
@@ -52,8 +46,6 @@ class ProjectRoleValidator extends BaseValidator
     }
 
     /**
-     * Common validation rules
-     *
      * @access private
      * @return array
      */

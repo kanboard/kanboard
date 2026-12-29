@@ -6,8 +6,6 @@ use Kanboard\Event\TaskLinkEvent;
 use Kanboard\Model\TaskLinkModel;
 
 /**
- * Class TaskLinkEventBuilder
- *
  * @package Kanboard\EventBuilder
  * @author  Frederic Guillot
  */

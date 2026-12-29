@@ -26,8 +26,6 @@ class Request extends Base
     private $cookies;
 
     /**
-     * Constructor
-     *
      * @access public
      */
     public function __construct(Container $container, array $server = [], array $get = [], array $post = [], array $files = [], array $cookies = [])
@@ -283,8 +281,6 @@ class Request extends Base
     }
 
     /**
-     * Get remote user
-     *
      * @access public
      * @return string
      */
@@ -297,8 +293,6 @@ class Request extends Base
     }
 
     /**
-     * Get remote email
-     *
      * @access public
      * @return string
      */
@@ -389,8 +383,6 @@ class Request extends Base
     }
 
     /**
-     * Get the user agent
-     *
      * @access public
      * @return string
      */
@@ -400,8 +392,6 @@ class Request extends Base
     }
 
     /**
-     * Get the client IP address
-     *
      * It returns the proxy IP address if the request is sent through a reverse proxy or the direct client IP address otherwise.
      *
      * @access public
@@ -484,8 +474,6 @@ class Request extends Base
     }
 
     /**
-     * Get start time
-     *
      * @access public
      * @return float
      */
@@ -495,8 +483,6 @@ class Request extends Base
     }
 
     /**
-     * Get server variable
-     *
      * @access public
      * @param  string $variable
      * @return string

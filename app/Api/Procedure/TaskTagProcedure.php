@@ -6,8 +6,6 @@ use Kanboard\Api\Authorization\ProjectAuthorization;
 use Kanboard\Api\Authorization\TaskAuthorization;
 
 /**
- * Class TaskTagProcedure
- *
  * @package Kanboard\Api\Procedure
  * @author  Frederic Guillot
  */

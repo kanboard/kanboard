@@ -3,8 +3,6 @@
 namespace Kanboard\Core\ExternalTask;
 
 /**
- * Interface ExternalTaskProviderInterface
- *
  * @package Kanboard\Core\ExternalTask
  * @author  Frederic Guillot
  */
@@ -62,15 +60,11 @@ interface ExternalTaskProviderInterface
     public function getImportFormTemplate();
 
     /**
-     * Get creation form template
-     *
      * @return string
      */
     public function getCreationFormTemplate();
 
     /**
-     * Get modification form template
-     *
      * @return string
      */
     public function getModificationFormTemplate();

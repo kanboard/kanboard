@@ -120,8 +120,6 @@ class SwimlaneModel extends Base
     }
 
     /**
-     * Get first active swimlaneId
-     *
      * @access public
      * @param  int $projectId
      * @return int

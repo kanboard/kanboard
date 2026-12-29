@@ -7,8 +7,6 @@ use Pimple\Container;
 use Pimple\ServiceProviderInterface;
 
 /**
- * Class FormatterProvider
- *
  * @package Kanboard\ServiceProvider
  * @author  Frederic Guillot
  */

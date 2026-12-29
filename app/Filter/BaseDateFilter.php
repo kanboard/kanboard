@@ -58,8 +58,6 @@ abstract class BaseDateFilter extends BaseFilter
     }
 
     /**
-     * Apply a date filter
-     *
      * @access protected
      * @param  string $field
      */

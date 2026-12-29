@@ -14,8 +14,6 @@ use SimpleValidator\Validators;
 class ExternalLinkValidator extends BaseValidator
 {
     /**
-     * Validate creation
-     *
      * @access public
      * @param  array   $values           Form values
      * @return array   $valid, $errors   [0] = Success or not, [1] = List of errors
@@ -31,8 +29,6 @@ class ExternalLinkValidator extends BaseValidator
     }
 
     /**
-     * Validate modification
-     *
      * @access public
      * @param  array   $values           Form values
      * @return array   $valid, $errors   [0] = Success or not, [1] = List of errors
@@ -52,8 +48,6 @@ class ExternalLinkValidator extends BaseValidator
     }
 
     /**
-     * Common validation rules
-     *
      * @access private
      * @return array
      */

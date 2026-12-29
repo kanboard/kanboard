@@ -31,8 +31,6 @@ use Pimple\ServiceProviderInterface;
 use Symfony\Component\Console\Application;
 
 /**
- * Class CommandProvider
- *
  * @package Kanboard\ServiceProvider
  * @author  Frederic Guillot
  */

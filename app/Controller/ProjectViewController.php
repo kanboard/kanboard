@@ -3,8 +3,6 @@
 namespace Kanboard\Controller;
 
 /**
- * Class ProjectViewController
- *
  * @package Kanboard\Controller
  * @author  Frederic Guillot
  */
@@ -82,8 +80,6 @@ class ProjectViewController extends BaseController
     }
 
     /**
-     * Update integrations
-     *
      * @throws \Kanboard\Core\Controller\PageNotFoundException
      */
     public function updateIntegrations()
@@ -113,8 +109,6 @@ class ProjectViewController extends BaseController
     }
 
     /**
-     * Update notifications
-     *
      * @throws \Kanboard\Core\Controller\PageNotFoundException
      */
     public function updateNotifications()

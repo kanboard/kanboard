@@ -5,8 +5,6 @@ namespace Kanboard\Controller;
 use Kanboard\Core\Controller\AccessForbiddenException;
 
 /**
- * Class ColumnMoveRestrictionController
- *
  * @package Kanboard\Controller
  * @author  Frederic Guillot
  */

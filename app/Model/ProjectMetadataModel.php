@@ -11,8 +11,6 @@ namespace Kanboard\Model;
 class ProjectMetadataModel extends MetadataModel
 {
     /**
-     * Get the table
-     *
      * @abstract
      * @access protected
      * @return string

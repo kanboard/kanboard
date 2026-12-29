@@ -3,8 +3,6 @@
 namespace Kanboard\Api\Authorization;
 
 /**
- * Class TagAuthorization
- *
  * @package Kanboard\Api\Authorization
  * @author  Frederic Guillot
  */

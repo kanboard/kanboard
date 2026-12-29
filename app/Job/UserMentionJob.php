@@ -6,8 +6,6 @@ use Kanboard\Event\GenericEvent;
 use Kanboard\Model\UserModel;
 
 /**
- * Class UserMentionJob
- *
  * @package Kanboard\Job
  * @author  Frederic Guillot
  */

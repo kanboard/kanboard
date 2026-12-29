@@ -72,8 +72,6 @@ class TaskRecurrenceModel extends TaskDuplicationModel
     }
 
     /**
-     * Duplicate recurring task
-     *
      * @access public
      * @param  integer             $task_id      Task id
      * @return boolean|integer                   Recurrence task id

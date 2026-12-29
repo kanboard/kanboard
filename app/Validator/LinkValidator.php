@@ -15,8 +15,6 @@ use Kanboard\Model\LinkModel;
 class LinkValidator extends BaseValidator
 {
     /**
-     * Validate creation
-     *
      * @access public
      * @param  array   $values           Form values
      * @return array   $valid, $errors   [0] = Success or not, [1] = List of errors
@@ -36,8 +34,6 @@ class LinkValidator extends BaseValidator
     }
 
     /**
-     * Validate modification
-     *
      * @access public
      * @param  array   $values           Form values
      * @return array   $valid, $errors   [0] = Success or not, [1] = List of errors

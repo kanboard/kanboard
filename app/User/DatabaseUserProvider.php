@@ -21,8 +21,6 @@ class DatabaseUserProvider implements UserProviderInterface
     protected $user = [];
 
     /**
-     * Constructor
-     *
      * @access public
      */
     public function __construct(array $user)
@@ -42,8 +40,6 @@ class DatabaseUserProvider implements UserProviderInterface
     }
 
     /**
-     * Get internal id
-     *
      * @access public
      * @return integer
      */
@@ -64,8 +60,6 @@ class DatabaseUserProvider implements UserProviderInterface
     }
 
     /**
-     * Get external id
-     *
      * @access public
      * @return string
      */
@@ -86,8 +80,6 @@ class DatabaseUserProvider implements UserProviderInterface
     }
 
     /**
-     * Get username
-     *
      * @access public
      * @return string
      */
@@ -119,8 +111,6 @@ class DatabaseUserProvider implements UserProviderInterface
     }
 
     /**
-     * Get external group ids
-     *
      * @access public
      * @return array
      */

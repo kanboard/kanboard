@@ -5,8 +5,6 @@ namespace Kanboard\Controller;
 use Kanboard\Pagination\ProjectPagination;
 
 /**
- * Class ProjectListController
- *
  * @package Kanboard\Controller
  * @author  Frederic Guillot
  */

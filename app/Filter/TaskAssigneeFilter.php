@@ -15,16 +15,12 @@ use Kanboard\Model\UserModel;
 class TaskAssigneeFilter extends BaseFilter implements FilterInterface
 {
     /**
-     * Current user id
-     *
      * @access private
      * @var int
      */
     private $currentUserId = 0;
 
     /**
-     * Set current user id
-     *
      * @access public
      * @param  integer $userId
      * @return TaskAssigneeFilter

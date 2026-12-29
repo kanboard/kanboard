@@ -8,8 +8,6 @@ use LogicException;
 use SimpleQueue\Queue;
 
 /**
- * Class QueueManager
- *
  * @package Kanboard\Core\Queue
  * @author  Frederic Guillot
  */

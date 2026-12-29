@@ -27,8 +27,6 @@ abstract class Base extends \Kanboard\Core\Base
     private array $callStack = [];
 
     /**
-     * Project id
-     *
      * @access private
      * @var integer
      */
@@ -91,8 +89,6 @@ abstract class Base extends \Kanboard\Core\Base
     abstract public function getEventRequiredParameters();
 
     /**
-     * Get the compatible events
-     *
      * @abstract
      * @access public
      * @return array
@@ -126,8 +122,6 @@ abstract class Base extends \Kanboard\Core\Base
     }
 
     /**
-     * Set project id
-     *
      * @access public
      * @param  integer $project_id
      * @return Base
@@ -139,8 +133,6 @@ abstract class Base extends \Kanboard\Core\Base
     }
 
     /**
-     * Get project id
-     *
      * @access public
      * @return integer
      */

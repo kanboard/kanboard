@@ -44,8 +44,6 @@ abstract class BaseCommand extends Command
     protected $container;
 
     /**
-     * Constructor
-     *
      * @access public
      */
     public function __construct(Container $container)

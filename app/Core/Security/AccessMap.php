@@ -11,8 +11,6 @@ namespace Kanboard\Core\Security;
 class AccessMap
 {
     /**
-     * Default role
-     *
      * @access private
      * @var string
      */

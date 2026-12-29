@@ -5,8 +5,6 @@ namespace Kanboard\Api\Authorization;
 use JsonRPC\Exception\AccessDeniedException;
 
 /**
- * Class TaskLinkAuthorization
- *
  * @package Kanboard\Api\Authorization
  * @author  Frederic Guillot
  */

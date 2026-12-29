@@ -5,8 +5,6 @@ namespace Kanboard\Model;
 use Kanboard\Core\Base;
 
 /**
- * Class ProjectRoleRestrictionModel
- *
  * @package Kanboard\Model
  * @author  Frederic Guillot
  */
@@ -22,8 +20,6 @@ class ProjectRoleRestrictionModel extends Base
     const RULE_TASK_UPDATE_ASSIGNED = 'task_update_assigned';
 
     /**
-     * Get rules
-     *
      * @return array
      */
     public function getRules()

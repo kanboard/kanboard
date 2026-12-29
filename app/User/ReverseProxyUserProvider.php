@@ -14,24 +14,18 @@ use Kanboard\Core\Security\Role;
 class ReverseProxyUserProvider implements UserProviderInterface
 {
     /**
-     * Username
-     *
      * @access protected
      * @var string
      */
     protected $username = '';
 
     /**
-     * Email
-     *
      * @access protected
      * @var string
      */
     protected $email = '';
 
     /**
-     * Full name
-     *
      * @access protected
      * @var string
      */
@@ -45,8 +39,6 @@ class ReverseProxyUserProvider implements UserProviderInterface
     private array $userProfile = [];
 
     /**
-     * Constructor
-     *
      * @access public
      * @param  string $username
      * @param  string $email
@@ -72,8 +64,6 @@ class ReverseProxyUserProvider implements UserProviderInterface
     }
 
     /**
-     * Get internal id
-     *
      * @access public
      * @return integer
      */
@@ -94,8 +84,6 @@ class ReverseProxyUserProvider implements UserProviderInterface
     }
 
     /**
-     * Get external id
-     *
      * @access public
      * @return string
      */
@@ -120,8 +108,6 @@ class ReverseProxyUserProvider implements UserProviderInterface
     }
 
     /**
-     * Get username
-     *
      * @access public
      * @return string
      */
@@ -157,8 +143,6 @@ class ReverseProxyUserProvider implements UserProviderInterface
     }
 
     /**
-     * Get external group ids
-     *
      * @access public
      * @return array
      */

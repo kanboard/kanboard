@@ -7,8 +7,6 @@ use Symfony\Component\Console\Input\ArrayInput;
 use Symfony\Component\Console\Output\NullOutput;
 
 /**
- * Class CronjobController
- *
  * Runs cron jobs via URL
  *
  * @package Kanboard\Controller

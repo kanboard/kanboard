@@ -224,8 +224,6 @@ abstract class Base
     protected $container;
 
     /**
-     * Constructor
-     *
      * @access public
      */
     public function __construct(Container $container)

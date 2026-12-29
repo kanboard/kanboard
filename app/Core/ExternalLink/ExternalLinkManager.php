@@ -58,8 +58,6 @@ class ExternalLinkManager extends Base
     }
 
     /**
-     * Get provider
-     *
      * @access public
      * @param  string $type
      * @throws ExternalLinkProviderNotFound

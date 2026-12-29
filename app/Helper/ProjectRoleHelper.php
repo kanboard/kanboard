@@ -8,8 +8,6 @@ use Kanboard\Model\ColumnRestrictionModel;
 use Kanboard\Model\ProjectRoleRestrictionModel;
 
 /**
- * Class ProjectRoleHelper
- *
  * @package Kanboard\Helper
  * @author  Frederic Guillot
  */
@@ -344,8 +342,6 @@ class ProjectRoleHelper extends Base
     }
 
     /**
-     * Check project access
-     *
      * @param  string  $controller
      * @param  string  $action
      * @param  integer $projectId

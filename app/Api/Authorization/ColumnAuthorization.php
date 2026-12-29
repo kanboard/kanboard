@@ -3,8 +3,6 @@
 namespace Kanboard\Api\Authorization;
 
 /**
- * Class ColumnAuthorization
- *
  * @package Kanboard\Api\Authorization
  * @author  Frederic Guillot
  */

@@ -6,8 +6,6 @@ use Kanboard\Core\Controller\AccessForbiddenException;
 use Kanboard\Model\TaskModel;
 
 /**
- * Class TaskMovePositionController
- *
  * @package Kanboard\Controller
  * @author  Frederic Guillot
  */

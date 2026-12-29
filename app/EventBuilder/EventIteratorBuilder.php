@@ -5,8 +5,6 @@ namespace Kanboard\EventBuilder;
 use Iterator;
 
 /**
- * Class EventIteratorBuilder
- *
  * @package Kanboard\EventBuilder
  * @author  Frederic Guillot
  */

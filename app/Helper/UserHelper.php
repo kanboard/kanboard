@@ -103,8 +103,6 @@ class UserHelper extends Base
     }
 
     /**
-     * Get role
-     *
      * @access public
      * @return string
      */
@@ -114,8 +112,6 @@ class UserHelper extends Base
     }
 
     /**
-     * Get role name
-     *
      * @access public
      * @param  string  $role
      * @return string

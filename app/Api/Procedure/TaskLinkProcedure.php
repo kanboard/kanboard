@@ -55,8 +55,6 @@ class TaskLinkProcedure extends BaseProcedure
     }
 
     /**
-     * Update a task link
-     *
      * @access public
      * @param  integer   $task_link_id          Task link id
      * @param  integer   $task_id               Task id

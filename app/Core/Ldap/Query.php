@@ -27,8 +27,6 @@ class Query
     protected $entries = [];
 
     /**
-     * Constructor
-     *
      * @access public
      */
     public function __construct(Client $client)

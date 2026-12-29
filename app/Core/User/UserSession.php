@@ -180,8 +180,6 @@ class UserSession extends Base
     }
 
     /**
-     * Get username
-     *
      * @access public
      * @return string
      */

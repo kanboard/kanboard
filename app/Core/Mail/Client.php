@@ -22,8 +22,6 @@ class Client extends Base
     private ?Container $transports = null;
 
     /**
-     * Constructor
-     *
      * @access public
      */
     public function __construct(Container $container)
@@ -59,8 +57,6 @@ class Client extends Base
     }
 
     /**
-     * Get author name
-     *
      * @access public
      * @return string
      */
@@ -76,8 +72,6 @@ class Client extends Base
     }
 
     /**
-     * Get author email
-     *
      * @access public
      * @return string
      */

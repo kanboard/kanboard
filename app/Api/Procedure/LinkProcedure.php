@@ -35,8 +35,6 @@ class LinkProcedure extends BaseProcedure
     }
 
     /**
-     * Get the opposite link id
-     *
      * @access public
      * @param  integer   $link_id   Link id
      * @return integer
@@ -47,8 +45,6 @@ class LinkProcedure extends BaseProcedure
     }
 
     /**
-     * Get all links
-     *
      * @access public
      * @return array
      */
@@ -77,8 +73,6 @@ class LinkProcedure extends BaseProcedure
     }
 
     /**
-     * Update a link
-     *
      * @access public
      * @param  integer  $link_id
      * @param  integer  $opposite_link_id

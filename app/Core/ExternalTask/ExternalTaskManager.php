@@ -3,8 +3,6 @@
 namespace Kanboard\Core\ExternalTask;
 
 /**
- * Class ExternalTaskManager
- *
  * @package Kanboard\Core\ExternalTask
  * @author  Frederic Guillot
  */

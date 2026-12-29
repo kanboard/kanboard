@@ -15,8 +15,6 @@ use Kanboard\Model\UserModel;
 class UserValidator extends BaseValidator
 {
     /**
-     * Common validation rules
-     *
      * @access protected
      * @return array
      */
@@ -104,8 +102,6 @@ class UserValidator extends BaseValidator
     }
 
     /**
-     * Validate password modification
-     *
      * @access public
      * @param  array   $values           Form values
      * @return array   $valid, $errors   [0] = Success or not, [1] = List of errors

@@ -183,8 +183,6 @@ class Client
     }
 
     /**
-     * Set logger
-     *
      * @access public
      * @return Client
      */
@@ -195,8 +193,6 @@ class Client
     }
 
     /**
-     * Get logger
-     *
      * @access public
      * @return LoggerInterface
      */

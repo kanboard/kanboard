@@ -90,8 +90,6 @@ class SubtaskModel extends Base
     }
 
     /**
-     * Count by assignee and task status.
-     *
      * @param integer $userId
      * @return integer
      */
@@ -266,8 +264,6 @@ class SubtaskModel extends Base
     }
 
     /**
-     * Remove
-     *
      * @access public
      * @param  integer $subtaskId
      * @return bool

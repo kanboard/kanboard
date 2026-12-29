@@ -20,8 +20,6 @@ class DatabaseGroupProvider implements GroupProviderInterface
     private array $group = [];
 
     /**
-     * Constructor
-     *
      * @access public
      */
     public function __construct(array $group)
@@ -30,8 +28,6 @@ class DatabaseGroupProvider implements GroupProviderInterface
     }
 
     /**
-     * Get internal id
-     *
      * @access public
      * @return integer
      */
@@ -41,8 +37,6 @@ class DatabaseGroupProvider implements GroupProviderInterface
     }
 
     /**
-     * Get external id
-     *
      * @access public
      * @return string
      */

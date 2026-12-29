@@ -3,8 +3,6 @@
 namespace Kanboard\Controller;
 
 /**
- * Class UserCredentialController
- *
  * @package Kanboard\Controller
  * @author  Frederic Guillot
  */
@@ -87,8 +85,6 @@ class UserCredentialController extends BaseController
     }
 
     /**
-     * Save authentication
-     *
      * @throws \Kanboard\Core\Controller\AccessForbiddenException
      * @throws \Kanboard\Core\Controller\PageNotFoundException
      */

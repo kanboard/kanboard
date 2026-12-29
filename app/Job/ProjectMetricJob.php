@@ -3,8 +3,6 @@
 namespace Kanboard\Job;
 
 /**
- * Class ProjectMetricJob
- *
  * @package Kanboard\Job
  * @author  Frederic Guillot
  */

@@ -6,8 +6,6 @@ use ZipArchive;
 use Kanboard\Core\Tool;
 
 /**
- * Class Installer
- *
  * @package Kanboard\Core\Plugin
  * @author  Frederic Guillot
  */

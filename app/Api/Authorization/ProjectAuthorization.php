@@ -6,8 +6,6 @@ use JsonRPC\Exception\AccessDeniedException;
 use Kanboard\Core\Base;
 
 /**
- * Class ProjectAuthorization
- *
  * @package Kanboard\Api\Authorization
  * @author  Frederic Guillot
  */

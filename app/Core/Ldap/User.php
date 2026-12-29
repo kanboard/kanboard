@@ -15,8 +15,6 @@ use Kanboard\User\LdapUserProvider;
 class User
 {
     /**
-     * Query
-     *
      * @access protected
      * @var Query
      */
@@ -31,8 +29,6 @@ class User
     protected $group;
 
     /**
-     * Constructor
-     *
      * @access public
      * @param  Group  $group
      */
@@ -342,8 +338,6 @@ class User
     }
 
     /**
-     * Get LDAP user pattern
-     *
      * @access public
      * @param  string  $username
      * @param  string  $filter

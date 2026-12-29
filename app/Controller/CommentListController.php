@@ -5,8 +5,6 @@ namespace Kanboard\Controller;
 use Kanboard\Model\UserMetadataModel;
 
 /**
- * Class CommentListController
- *
  * @package Kanboard\Controller
  * @author  Frederic Guillot
  */

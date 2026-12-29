@@ -46,8 +46,6 @@ class LinkModel extends Base
     }
 
     /**
-     * Get the opposite link id
-     *
      * @access public
      * @param  integer   $link_id   Link id
      * @return integer

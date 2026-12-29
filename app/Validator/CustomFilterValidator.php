@@ -14,8 +14,6 @@ use SimpleValidator\Validators;
 class CustomFilterValidator extends BaseValidator
 {
     /**
-     * Common validation rules
-     *
      * @access private
      * @return array
      */

@@ -6,8 +6,6 @@ use Kanboard\Core\Cache\CacheInterface;
 use Kanboard\Model\ProjectRoleRestrictionModel;
 
 /**
- * Class ProjectRoleRestrictionCacheDecorator
- *
  * @package Kanboard\Decorator
  * @author  Frederic Guillot
  */
@@ -25,9 +23,6 @@ class ProjectRoleRestrictionCacheDecorator
      */
     protected $projectRoleRestrictionModel;
 
-    /**
-     * ColumnMoveRestrictionDecorator constructor.
-     */
     public function __construct(CacheInterface $cache, ProjectRoleRestrictionModel $projectRoleRestrictionModel)
     {
         $this->cache = $cache;

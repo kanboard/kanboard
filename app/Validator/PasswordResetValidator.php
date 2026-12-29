@@ -15,8 +15,6 @@ use Kanboard\Core\Security\Captcha;
 class PasswordResetValidator extends BaseValidator
 {
     /**
-     * Validate creation
-     *
      * @access public
      * @param  array   $values           Form values
      * @return array   $valid, $errors   [0] = Success or not, [1] = List of errors
@@ -27,8 +25,6 @@ class PasswordResetValidator extends BaseValidator
     }
 
     /**
-     * Validate modification
-     *
      * @access public
      * @param  array   $values           Form values
      * @return array   $valid, $errors   [0] = Success or not, [1] = List of errors
@@ -44,8 +40,6 @@ class PasswordResetValidator extends BaseValidator
     }
 
     /**
-     * Validate fields
-     *
      * @access protected
      * @param  array   $values           Form values
      * @return array   $valid, $errors   [0] = Success or not, [1] = List of errors
@@ -65,8 +59,6 @@ class PasswordResetValidator extends BaseValidator
     }
 
     /**
-     * Validate captcha
-     *
      * @access protected
      * @param  array   $values           Form values
      * @return array

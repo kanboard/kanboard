@@ -21,8 +21,6 @@ abstract class OAuthUserProvider implements UserProviderInterface
     protected $user = [];
 
     /**
-     * Constructor
-     *
      * @access public
      */
     public function __construct(array $user)
@@ -42,8 +40,6 @@ abstract class OAuthUserProvider implements UserProviderInterface
     }
 
     /**
-     * Get internal id
-     *
      * @access public
      * @return integer
      */
@@ -53,8 +49,6 @@ abstract class OAuthUserProvider implements UserProviderInterface
     }
 
     /**
-     * Get external id
-     *
      * @access public
      * @return string
      */
@@ -75,8 +69,6 @@ abstract class OAuthUserProvider implements UserProviderInterface
     }
 
     /**
-     * Get username
-     *
      * @access public
      * @return string
      */
@@ -108,8 +100,6 @@ abstract class OAuthUserProvider implements UserProviderInterface
     }
 
     /**
-     * Get external group ids
-     *
      * @access public
      * @return array
      */

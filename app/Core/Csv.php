@@ -36,8 +36,6 @@ class Csv
     private array $columns = [];
 
     /**
-     * Constructor
-     *
      * @access public
      * @param  string  $delimiter
      * @param  string  $enclosure

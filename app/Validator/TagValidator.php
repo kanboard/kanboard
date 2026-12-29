@@ -14,8 +14,6 @@ use SimpleValidator\Validators;
 class TagValidator extends BaseValidator
 {
     /**
-     * Validate creation
-     *
      * @access public
      * @param  array   $values           Form values
      * @return array   $valid, $errors   [0] = Success or not, [1] = List of errors
@@ -35,8 +33,6 @@ class TagValidator extends BaseValidator
     }
 
     /**
-     * Validate modification
-     *
      * @access public
      * @param  array   $values           Form values
      * @return array   $valid, $errors   [0] = Success or not, [1] = List of errors
@@ -60,8 +56,6 @@ class TagValidator extends BaseValidator
     }
 
     /**
-     * Common validation rules
-     *
      * @access protected
      * @return array
      */

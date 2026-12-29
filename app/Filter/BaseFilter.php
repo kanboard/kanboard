@@ -30,8 +30,6 @@ abstract class BaseFilter
     protected $value;
 
     /**
-     * BaseFilter constructor
-     *
      * @access public
      * @param  mixed $value
      */

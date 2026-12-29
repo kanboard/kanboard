@@ -49,8 +49,6 @@ class Router extends Base
     }
 
     /**
-     * Get controller
-     *
      * @access public
      * @return string
      */
@@ -60,8 +58,6 @@ class Router extends Base
     }
 
     /**
-     * Get action
-     *
      * @access public
      * @return string
      */

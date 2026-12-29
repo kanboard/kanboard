@@ -3,8 +3,6 @@
 namespace Kanboard\Controller;
 
 /**
- * Class TaskMailController
- *
  * @package Kanboard\Controller
  * @author  Frederic Guillot
  */

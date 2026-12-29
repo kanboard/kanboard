@@ -9,16 +9,12 @@ use SimpleQueue\Job;
 use Symfony\Contracts\EventDispatcher\Event;
 
 /**
- * Class JobHandler
- *
  * @package Kanboard\Core\Queue
  * @author  Frederic Guillot
  */
 class JobHandler extends Base
 {
     /**
-     * Serialize a job
-     *
      * @access public
      * @return Job
      */
@@ -32,8 +28,6 @@ class JobHandler extends Base
     }
 
     /**
-     * Execute a job
-     *
      * @access public
      */
     public function executeJob(Job $job)

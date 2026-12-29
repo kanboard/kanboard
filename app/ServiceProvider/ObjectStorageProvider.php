@@ -8,8 +8,6 @@ use Pimple\Container;
 use Pimple\ServiceProviderInterface;
 
 /**
- * Class ObjectStorageProvider
- *
  * @package Kanboard\ServiceProvider
  * @author  Frederic Guillot
  */

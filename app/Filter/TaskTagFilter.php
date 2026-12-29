@@ -9,8 +9,6 @@ use Kanboard\Model\TaskTagModel;
 use PicoDb\Database;
 
 /**
- * Class TaskTagFilter
- *
  * @package Kanboard\Filter
  * @author  Frederic Guillot
  */

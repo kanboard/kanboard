@@ -60,8 +60,6 @@ class TaskLinkFilter extends BaseFilter implements FilterInterface
     }
 
     /**
-     * Get subquery
-     *
      * @access protected
      * @return Table
      */

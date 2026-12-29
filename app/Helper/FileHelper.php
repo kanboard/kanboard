@@ -98,8 +98,6 @@ class FileHelper extends Base
     }
 
     /**
-     * Get the preview type
-     *
      * @access public
      * @param  string $filename
      * @return string

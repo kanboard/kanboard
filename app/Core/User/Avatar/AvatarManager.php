@@ -11,8 +11,6 @@ namespace Kanboard\Core\User\Avatar;
 class AvatarManager
 {
     /**
-     * Providers
-     *
      * @access private
      * @var AvatarProviderInterface[]
      */

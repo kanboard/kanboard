@@ -14,16 +14,12 @@ use Kanboard\Group\LdapGroupProvider;
 class Group
 {
     /**
-     * Query
-     *
      * @access protected
      * @var Query
      */
     protected $query;
 
     /**
-     * Constructor
-     *
      * @access public
      */
     public function __construct(Query $query)
@@ -32,8 +28,6 @@ class Group
     }
 
     /**
-     * Get groups
-     *
      * @static
      * @access public
      * @param  string    $query

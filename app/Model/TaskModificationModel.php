@@ -91,8 +91,6 @@ class TaskModificationModel extends Base
     }
 
     /**
-     * Fire events
-     *
      * @access protected
      */
     protected function fireEvents(array $task, array $changes)
@@ -160,8 +158,6 @@ class TaskModificationModel extends Base
     }
 
     /**
-     * Update tags
-     *
      * @access protected
      */
     protected function updateTags(array &$values, array $original_task, $remove_other_tags = true)

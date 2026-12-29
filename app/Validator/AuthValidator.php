@@ -89,8 +89,6 @@ class AuthValidator extends BaseValidator
     }
 
     /**
-     * Validate captcha
-     *
      * @access protected
      * @param  array   $values           Form values
      * @return array

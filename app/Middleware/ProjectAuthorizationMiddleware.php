@@ -6,8 +6,6 @@ use Kanboard\Core\Controller\AccessForbiddenException;
 use Kanboard\Core\Controller\BaseMiddleware;
 
 /**
- * Class ProjectAuthorizationMiddleware
- *
  * @package Kanboard\Middleware
  * @author  Frederic Guillot
  */

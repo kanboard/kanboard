@@ -44,8 +44,6 @@ class ProjectActivityModel extends Base
     }
 
     /**
-     * Get query
-     *
      * @access public
      * @return Table
      */

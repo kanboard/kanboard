@@ -111,8 +111,6 @@ class ProjectDailyColumnStatsModel extends Base
     }
 
     /**
-     * Build aggregate
-     *
      * @access private
      * @param  string  $field
      * @return array

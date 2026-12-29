@@ -38,16 +38,12 @@ class Paginator
     private $page = 1;
 
     /**
-     * Offset
-     *
      * @access private
      * @var integer
      */
     private $offset = 0;
 
     /**
-     * Limit
-     *
      * @access private
      * @var integer
      */
@@ -127,8 +123,6 @@ class Paginator
     protected $formatter = null;
 
     /**
-     * Constructor
-     *
      * @access public
      */
     public function __construct(Container $container)
@@ -150,8 +144,6 @@ class Paginator
     }
 
     /**
-     * Set Formatter
-     *
      * @return $this
      */
     public function setFormatter(FormatterInterface $formatter)
@@ -443,8 +435,6 @@ class Paginator
     }
 
     /**
-     * Generate the previous link
-     *
      * @access public
      * @return string
      */
@@ -474,8 +464,6 @@ class Paginator
     }
 
     /**
-     * Generate the next link
-     *
      * @access public
      * @return string
      */
@@ -505,8 +493,6 @@ class Paginator
     }
 
     /**
-     * Generate the page showing.
-     *
      * @access public
      * @return string
      */

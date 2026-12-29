@@ -12,8 +12,6 @@ use Kanboard\Middleware\ProjectAuthorizationMiddleware;
 use RuntimeException;
 
 /**
- * Class Runner
- *
  * @package Kanboard\Core\Controller
  * @author  Frederic Guillot
  */
@@ -62,9 +60,6 @@ class Runner extends Base
         $bootstrapMiddleware->execute();
     }
 
-    /**
-     * Execute the controller
-     */
     protected function executeController()
     {
         $className = $this->getControllerClassName();
@@ -78,8 +73,6 @@ class Runner extends Base
     }
 
     /**
-     * Get controller class name
-     *
      * @access protected
      * @return string
      * @throws RuntimeException

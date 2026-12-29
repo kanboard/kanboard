@@ -21,8 +21,6 @@ class AuthSuccessEvent extends BaseEvent
     private $authType;
 
     /**
-     * Constructor
-     *
      * @access public
      * @param  string $authType
      */

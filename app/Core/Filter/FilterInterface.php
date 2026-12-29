@@ -13,8 +13,6 @@ use PicoDb\Table;
 interface FilterInterface
 {
     /**
-     * BaseFilter constructor
-     *
      * @access public
      * @param  mixed $value
      */

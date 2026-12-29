@@ -5,8 +5,6 @@ namespace Kanboard\Job;
 use Kanboard\EventBuilder\SubtaskEventBuilder;
 
 /**
- * Class SubtaskEventJob
- *
  * @package Kanboard\Job
  * @author  Frederic Guillot
  */

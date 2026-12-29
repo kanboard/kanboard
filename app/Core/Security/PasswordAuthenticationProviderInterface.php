@@ -19,16 +19,12 @@ interface PasswordAuthenticationProviderInterface extends AuthenticationProvider
     public function getUser();
 
     /**
-     * Set username
-     *
      * @access public
      * @param  string $username
      */
     public function setUsername($username);
 
     /**
-     * Set password
-     *
      * @access public
      * @param  string $password
      */

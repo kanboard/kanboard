@@ -20,8 +20,6 @@ class Translator
     public static $locales = [];
 
     /**
-     * Instance
-     *
      * @static
      * @access private
      * @var Translator
@@ -29,8 +27,6 @@ class Translator
     private static $instance;
 
     /**
-     * Get instance
-     *
      * @static
      * @access public
      * @return Translator
