@@ -240,10 +240,17 @@ class SubtaskModel extends Base
         $this->prepare($values);
         $updates = $values;
         unset($updates['id']);
+        $previous = $this->getById($values['id']);
         $result = $this->db->table(self::TABLE)->eq('id', $values['id'])->save($updates);
 
         if ($result) {
             $subtask = $this->getById($values['id']);
+
+            // Stop the running timer of the previous assignee
+            if ($previous['status'] == self::STATUS_INPROGRESS && $previous['user_id'] != $subtask['user_id']) {
+                $this->subtaskTimeTrackingModel->toggleTimer($subtask['id'], $previous['user_id'], self::STATUS_DONE);
+            }
+
             $this->subtaskTimeTrackingModel->updateTaskTimeTracking($subtask['task_id']);
 
             if ($fireEvent) {
