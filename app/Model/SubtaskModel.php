@@ -246,13 +246,9 @@ class SubtaskModel extends Base
         if ($result) {
             $subtask = $this->getById($values['id']);
 
-            // Move the running timer of a subtask in progress to its new assignee
+            // Stop the running timer of the previous assignee
             if ($previous['status'] == self::STATUS_INPROGRESS && $previous['user_id'] != $subtask['user_id']) {
                 $this->subtaskTimeTrackingModel->toggleTimer($subtask['id'], $previous['user_id'], self::STATUS_DONE);
-
-                if ($subtask['status'] == self::STATUS_INPROGRESS && ! empty($subtask['user_id'])) {
-                    $this->subtaskTimeTrackingModel->toggleTimer($subtask['id'], $subtask['user_id'], self::STATUS_INPROGRESS);
-                }
             }
 
             $this->subtaskTimeTrackingModel->updateTaskTimeTracking($subtask['task_id']);
