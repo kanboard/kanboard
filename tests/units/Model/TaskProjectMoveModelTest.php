@@ -17,6 +17,7 @@ use Kanboard\Model\TaskStatusModel;
 use Kanboard\Model\TaskTagModel;
 use Kanboard\Model\UserModel;
 use Kanboard\Event\TaskEvent;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 class TaskProjectMoveModelTest extends Base
 {
@@ -225,6 +226,62 @@ class TaskProjectMoveModelTest extends Base
         $this->assertEquals(1, $task['position']);
         $this->assertEquals(2, $task['project_id']);
         $this->assertEquals('test', $task['title']);
+    }
+
+    #[DataProvider('malformedIdProvider')]
+    public function testMoveAnotherProjectResetsMalformedCategoryAndUser(string $value): void
+    {
+        $taskProjectMoveModel = new TaskProjectMoveModel($this->container);
+        $taskCreationModel = new TaskCreationModel($this->container);
+        $taskFinderModel = new TaskFinderModel($this->container);
+        $projectModel = new ProjectModel($this->container);
+        $projectUserRoleModel = new ProjectUserRoleModel($this->container);
+        $categoryModel = new CategoryModel($this->container);
+
+        $this->assertEquals(1, $projectModel->create(['name' => 'test1']));
+        $this->assertEquals(2, $projectModel->create(['name' => 'test2']));
+        $this->assertTrue($projectUserRoleModel->addUser(1, 1, Role::PROJECT_MEMBER));
+        $this->assertTrue($projectUserRoleModel->addUser(2, 1, Role::PROJECT_MEMBER));
+        $this->assertEquals(1, $categoryModel->create(['name' => 'Category #1', 'project_id' => 1]));
+        $this->assertEquals(2, $categoryModel->create(['name' => 'Category #1', 'project_id' => 2]));
+        $this->assertEquals(1, $taskCreationModel->create(['title' => 'test', 'project_id' => 1]));
+
+        $this->assertTrue($taskProjectMoveModel->moveToProject(1, 2, null, null, $value, $value));
+
+        $task = $taskFinderModel->getById(1);
+        $this->assertEquals(2, $task['project_id']);
+        $this->assertSame('0', (string) $task['owner_id']);
+        $this->assertSame('0', (string) $task['category_id']);
+
+        $this->assertTrue($taskProjectMoveModel->moveToProject(1, 1, null, null, '2', '1'));
+
+        $task = $taskFinderModel->getById(1);
+        $this->assertEquals(1, $task['project_id']);
+        $this->assertEquals(1, $task['owner_id']);
+        $this->assertEquals(1, $task['category_id']);
+    }
+
+    public static function malformedIdProvider(): array
+    {
+        return [['"><b>x</b>'], ['1,2']];
+    }
+
+    public function testMoveAnotherProjectWithUnknownColumnUsesFirstColumn(): void
+    {
+        $taskProjectMoveModel = new TaskProjectMoveModel($this->container);
+        $taskCreationModel = new TaskCreationModel($this->container);
+        $taskFinderModel = new TaskFinderModel($this->container);
+        $projectModel = new ProjectModel($this->container);
+
+        $this->assertEquals(1, $projectModel->create(['name' => 'test1']));
+        $this->assertEquals(2, $projectModel->create(['name' => 'test2']));
+        $this->assertEquals(1, $taskCreationModel->create(['title' => 'test', 'project_id' => 1, 'column_id' => 2]));
+
+        $this->assertTrue($taskProjectMoveModel->moveToProject(1, 2, null, 999));
+
+        $task = $taskFinderModel->getById(1);
+        $this->assertEquals(2, $task['project_id']);
+        $this->assertEquals(5, $task['column_id']);
     }
 
     public function testMoveAnotherProjectWithUser(): void
