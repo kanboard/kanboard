@@ -4,11 +4,11 @@
         <?= $task['is_active'] == 1 ? 'task-board-status-open '.($task['date_modification'] > (time() - $board_highlight_period) ? 'task-board-recent' : '') : 'task-board-status-closed' ?>
         color-<?= $this->text->e($task['color_id']) ?>"
      data-task-id="<?= $task['id'] ?>"
-     data-column-id="<?= $task['column_id'] ?>"
-     data-swimlane-id="<?= $task['swimlane_id'] ?>"
+     data-column-id="<?= $this->text->e($task['column_id']) ?>"
+     data-swimlane-id="<?= $this->text->e($task['swimlane_id']) ?>"
      data-position="<?= $task['position'] ?>"
-     data-owner-id="<?= $task['owner_id'] ?>"
-     data-category-id="<?= $task['category_id'] ?>"
+     data-owner-id="<?= $this->text->e($task['owner_id']) ?>"
+     data-category-id="<?= $this->text->e($task['category_id']) ?>"
      data-due-date="<?= $task['date_due'] ?>"
      data-task-url="<?= $this->url->href('TaskViewController', 'show', ['task_id' => $task['id']]) ?>">
 

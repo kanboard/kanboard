@@ -15,6 +15,7 @@ use Kanboard\Model\TaskModel;
 use Kanboard\Model\TaskProjectDuplicationModel;
 use Kanboard\Model\TaskTagModel;
 use Kanboard\Model\UserModel;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 class TaskProjectDuplicationModelTest extends Base
 {
@@ -98,6 +99,42 @@ class TaskProjectDuplicationModelTest extends Base
         $this->assertEquals(1, $task['position']);
         $this->assertEquals(2, $task['project_id']);
         $this->assertEquals('test', $task['title']);
+    }
+
+    #[DataProvider('malformedIdProvider')]
+    public function testDuplicateAnotherProjectResetsMalformedCategoryAndUser(string $value): void
+    {
+        $taskProjectDuplicationModel = new TaskProjectDuplicationModel($this->container);
+        $taskCreationModel = new TaskCreationModel($this->container);
+        $taskFinderModel = new TaskFinderModel($this->container);
+        $projectModel = new ProjectModel($this->container);
+        $projectUserRoleModel = new ProjectUserRoleModel($this->container);
+        $categoryModel = new CategoryModel($this->container);
+
+        $this->assertEquals(1, $projectModel->create(['name' => 'test1']));
+        $this->assertEquals(2, $projectModel->create(['name' => 'test2']));
+        $this->assertTrue($projectUserRoleModel->addUser(2, 1, Role::PROJECT_MEMBER));
+        $this->assertEquals(1, $categoryModel->create(['name' => 'Category #1', 'project_id' => 1]));
+        $this->assertEquals(2, $categoryModel->create(['name' => 'Category #1', 'project_id' => 2]));
+        $this->assertEquals(1, $taskCreationModel->create(['title' => 'test', 'project_id' => 1]));
+
+        $this->assertEquals(2, $taskProjectDuplicationModel->duplicateToProject(1, 2, null, null, $value, $value));
+
+        $task = $taskFinderModel->getById(2);
+        $this->assertEquals(2, $task['project_id']);
+        $this->assertSame('0', (string) $task['owner_id']);
+        $this->assertSame('0', (string) $task['category_id']);
+
+        $this->assertEquals(3, $taskProjectDuplicationModel->duplicateToProject(1, 2, null, null, '1', '1'));
+
+        $task = $taskFinderModel->getById(3);
+        $this->assertEquals(1, $task['owner_id']);
+        $this->assertEquals(2, $task['category_id']);
+    }
+
+    public static function malformedIdProvider(): array
+    {
+        return [['"><b>x</b>'], ['1,2']];
     }
 
     public function testDuplicateAnotherProjectWithPredefinedCategory(): void

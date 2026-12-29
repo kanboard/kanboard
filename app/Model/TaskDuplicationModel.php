@@ -86,6 +86,12 @@ class TaskDuplicationModel extends Base
      */
     public function checkDestinationProjectValues(array &$values)
     {
+        foreach (['owner_id', 'category_id'] as $field) {
+            if (isset($values[$field])) {
+                $values[$field] = $this->getIntegerValue($values[$field]);
+            }
+        }
+
         // Check if the assigned user is allowed for the destination project
         if ($values['owner_id'] > 0 && ! $this->projectPermissionModel->isUserAllowed($values['project_id'], $values['owner_id'])) {
             $values['owner_id'] = 0;
@@ -141,6 +147,22 @@ class TaskDuplicationModel extends Base
         );
 
         return $destination_column_id ?: $this->columnModel->getFirstColumnId($project_id);
+    }
+
+    /**
+     * Get the value as an integer, or 0 when it is not an integer or a string of digits
+     *
+     * @access private
+     * @param  mixed $value
+     * @return integer
+     */
+    private function getIntegerValue($value): int
+    {
+        if (is_int($value)) {
+            return $value;
+        }
+
+        return is_string($value) && preg_match('/^-?[0-9]+\z/', $value) ? (int) $value : 0;
     }
 
     /**
