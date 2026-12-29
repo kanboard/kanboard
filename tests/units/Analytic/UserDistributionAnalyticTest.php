@@ -111,6 +111,50 @@ class UserDistributionAnalyticTest extends Base
         $this->assertEquals($expected, $userDistributionModel->build(1));
     }
 
+    public function testBuildWithUsersHavingTheSameName(): void
+    {
+        $projectModel = new ProjectModel($this->container);
+        $projectUserRoleModel = new ProjectUserRoleModel($this->container);
+        $userModel = new UserModel($this->container);
+        $userDistributionModel = new UserDistributionAnalytic($this->container);
+
+        $this->assertEquals(1, $projectModel->create(['name' => 'test1']));
+
+        $this->assertEquals(2, $userModel->create(['username' => 'user1', 'name' => 'Same Name']));
+        $this->assertEquals(3, $userModel->create(['username' => 'user2', 'name' => 'Same Name']));
+
+        $this->assertTrue($projectUserRoleModel->addUser(1, 2, Role::PROJECT_MEMBER));
+        $this->assertTrue($projectUserRoleModel->addUser(1, 3, Role::PROJECT_MEMBER));
+
+        $this->createTasks(0, 1, 0);
+        $this->createTasks(2, 3, 0);
+        $this->createTasks(3, 1, 0);
+
+        $expected = [
+            [
+                'user' => 'Same Name',
+                'nb_tasks' => 3,
+                'percentage' => 60.0,
+            ],
+            [
+                'user' => 'Same Name',
+                'nb_tasks' => 1,
+                'percentage' => 20.0,
+            ],
+            [
+                'user' => 'Unassigned',
+                'nb_tasks' => 1,
+                'percentage' => 20.0,
+            ],
+        ];
+
+        $this->assertEquals($expected, $userDistributionModel->build(1));
+
+        // The two users stay separate when one of them is no longer a project member
+        $this->assertTrue($projectUserRoleModel->removeUser(1, 3));
+        $this->assertEquals($expected, $userDistributionModel->build(1));
+    }
+
     private function createTasks(int $user_id, int $nb_active, int $nb_inactive): void
     {
         $taskCreationModel = new TaskCreationModel($this->container);
