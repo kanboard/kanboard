@@ -36,7 +36,9 @@
             <?= $this->form->checkbox('tagDuplicationModel', t('Tags'), 1, true) ?>
             <?= $this->form->checkbox('actionModel', t('Actions'), 1, true) ?>
             <?= $this->form->checkbox('customFilterModel', t('Custom filters'), 1, true) ?>
-            <?= $this->form->checkbox('projectMetadataModel', t('Metadata'), 1, false) ?>
+            <div class="js-project-creation-metadata" data-project-ids="<?= $this->text->e(json_encode($metadata_project_ids)) ?>" <?= isset($values['src_project_id']) && in_array($values['src_project_id'], $metadata_project_ids) ? '' : 'style="display: none"' ?>>
+                <?= $this->form->checkbox('projectMetadataModel', t('Metadata'), 1, false) ?>
+            </div>
             <?= $this->form->checkbox('projectTaskDuplicationModel', t('Tasks'), 1, false) ?>
         </div>
 
