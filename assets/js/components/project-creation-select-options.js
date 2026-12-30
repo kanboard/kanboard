@@ -6,4 +6,12 @@ KB.onChange('.js-project-creation-select-options', function (element) {
     } else {
         KB.find('.js-project-creation-options').show();
     }
+
+    var metadata = KB.find('.js-project-creation-metadata');
+
+    if (JSON.parse(metadata.data('projectIds')).indexOf(parseInt(projectId, 10)) === -1) {
+        metadata.hide();
+    } else {
+        metadata.show();
+    }
 });

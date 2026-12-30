@@ -133,6 +133,93 @@ class ProjectCreationControllerTest extends Base
         $this->assertEquals(1, $project['is_private']);
     }
 
+    public function testSaveDoesNotDuplicateMetadataForProjectViewer(): void
+    {
+        $this->duplicateProjectWithMetadata(Role::APP_USER, Role::PROJECT_VIEWER);
+        $this->assertSame([], $this->container['projectMetadataModel']->getAll(2));
+    }
+
+    public function testSaveDoesNotDuplicateMetadataForProjectMember(): void
+    {
+        $this->duplicateProjectWithMetadata(Role::APP_USER, Role::PROJECT_MEMBER);
+        $this->assertSame([], $this->container['projectMetadataModel']->getAll(2));
+    }
+
+    public function testSaveDuplicatesMetadataForProjectManager(): void
+    {
+        $this->duplicateProjectWithMetadata(Role::APP_USER, Role::PROJECT_MANAGER);
+        $this->assertSame(['key' => 'value'], $this->container['projectMetadataModel']->getAll(2));
+    }
+
+    public function testSaveDuplicatesMetadataForAdministrator(): void
+    {
+        $this->duplicateProjectWithMetadata(Role::APP_ADMIN);
+        $this->assertSame(['key' => 'value'], $this->container['projectMetadataModel']->getAll(2));
+    }
+
+    public function testCreateOffersMetadataOnlyForProjectsWithIntegrationAccess(): void
+    {
+        $this->createSourceProject(0);
+        $this->assertEquals(2, $this->container['projectModel']->create(['name' => 'Managed project']));
+        $this->buildSaveRequest(Role::APP_USER, 1);
+        $this->assertTrue($this->container['projectUserRoleModel']->addUser(1, 2, Role::PROJECT_VIEWER));
+        $this->assertTrue($this->container['projectUserRoleModel']->addUser(2, 2, Role::PROJECT_MANAGER));
+
+        $html = $this->renderCreationForm(1);
+        $this->assertStringContainsString('<option value="1" selected="selected">Source project</option>', $html);
+        $this->assertStringContainsString('<div class="js-project-creation-metadata" data-project-ids="[2]" style="display: none">', $html);
+
+        $html = $this->renderCreationForm(2);
+        $this->assertStringContainsString('<div class="js-project-creation-metadata" data-project-ids="[2]" >', $html);
+    }
+
+    public function testCreateOffersMetadataForAdministrator(): void
+    {
+        $this->createSourceProject(0);
+        $this->buildSaveRequest(Role::APP_ADMIN, 1);
+        $this->assertTrue($this->container['projectUserRoleModel']->addUser(1, 2, Role::PROJECT_VIEWER));
+
+        $this->assertStringContainsString('<div class="js-project-creation-metadata" data-project-ids="[1]" >', $this->renderCreationForm(1));
+    }
+
+    private function renderCreationForm(int $sourceProjectId): string
+    {
+        $html = '';
+
+        $this->container['response'] = $this->getMockBuilder(Response::class)
+            ->setConstructorArgs([$this->container])
+            ->onlyMethods(['html'])
+            ->getMock();
+
+        $this->container['response']
+            ->expects($this->once())
+            ->method('html')
+            ->willReturnCallback(function ($content) use (&$html): void {
+                $html = $content;
+            });
+
+        (new ProjectCreationController($this->container))->create(['is_private' => 1, 'src_project_id' => $sourceProjectId]);
+
+        return $html;
+    }
+
+    private function duplicateProjectWithMetadata(string $applicationRole, ?string $projectRole = null): void
+    {
+        $this->createSourceProject(0);
+        $this->assertTrue($this->container['projectMetadataModel']->save(1, ['key' => 'value']));
+        $this->buildSaveRequest($applicationRole, 1, ['src_project_id' => 1, 'projectMetadataModel' => 1]);
+
+        if ($projectRole !== null) {
+            $this->assertTrue($this->container['projectUserRoleModel']->addUser(1, 2, $projectRole));
+        }
+
+        $this->expectRedirect();
+
+        (new ProjectCreationController($this->container))->save();
+
+        $this->assertEquals('My project', $this->container['projectModel']->getById(2)['name']);
+    }
+
     private function expectRedirect(): void
     {
         $this->container['response'] = $this->getMockBuilder(Response::class)

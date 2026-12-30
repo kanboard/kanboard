@@ -27,6 +27,7 @@ class ProjectCreationController extends BaseController
             'errors' => $errors,
             'is_private' => $is_private,
             'projects_list' => $projects_list,
+            'metadata_project_ids' => $this->helper->projectRole->getActiveProjectIdsForIntegrations(),
             'title' => $is_private ? t('New personal project') : t('New project'),
         ]));
     }
@@ -187,6 +188,10 @@ class ProjectCreationController extends BaseController
         $selection = [];
 
         foreach ($this->projectDuplicationModel->getOptionalSelection() as $item) {
+            if ($item === 'projectMetadataModel' && ! $this->helper->projectRole->canAccessIntegrations($values['src_project_id'])) {
+                continue;
+            }
+
             if (isset($values[$item]) && $values[$item] == 1) {
                 $selection[] = $item;
             }

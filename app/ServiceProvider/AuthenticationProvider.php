@@ -230,7 +230,7 @@ class AuthenticationProvider implements ServiceProviderInterface
         $acl->add('TaskProcedure', ['openTask', 'closeTask', 'removeTask', 'moveTaskPosition', 'moveTaskToProject', 'duplicateTaskToProject', 'createTask', 'updateTask'], Role::PROJECT_MEMBER);
         $acl->add('TaskTagProcedure', ['setTaskTags'], Role::PROJECT_MEMBER);
         $acl->add('TagProcedure', ['createTag', 'updateTag', 'removeTag'], Role::PROJECT_MEMBER);
-        $acl->add('ProjectMetaDataProcedure', ['saveProjectMetadata', 'removeProjectMetadata'], Role::PROJECT_MANAGER);
+        $acl->add('ProjectMetaDataProcedure', ['getProjectMetadata', 'getProjectMetadataByName', 'saveProjectMetadata', 'removeProjectMetadata'], Role::PROJECT_MANAGER);
         $acl->add('TaskMetadataProcedure', ['saveTaskMetadata', 'removeTaskMetadata'], Role::PROJECT_MEMBER);
 
         return $acl;
