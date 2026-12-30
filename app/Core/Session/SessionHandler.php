@@ -65,21 +65,9 @@ class SessionHandler implements SessionHandlerInterface, SessionIdInterface, Ses
             return '';
         }
 
-        // Sanitize session data to prevent object deserialization attacks (CWE-502).
-        // Using allowed_classes: false converts any serialized objects to harmless
-        // __PHP_Incomplete_Class instances, preventing exploitation via gadget chains.
-        $sanitized = @unserialize($result, ['allowed_classes' => false]);
+        $session = json_decode($result, true);
 
-        // unserialize() returns false both on failure AND when the data legitimately
-        // represents boolean false (serialized as 'b:0;'). Check the raw string to
-        // distinguish a real deserialization error from a valid false value.
-        if ($sanitized === false && $result !== 'b:0;') {
-            // Data could not be unserialized (e.g. legacy format after handler change);
-            // discard it so a fresh session is created.
-            return '';
-        }
-
-        return serialize($sanitized);
+        return is_array($session) ? serialize($session) : '';
     }
 
     #[\ReturnTypeWillChange]
@@ -98,6 +86,11 @@ class SessionHandler implements SessionHandlerInterface, SessionIdInterface, Ses
     #[\ReturnTypeWillChange]
     public function write($sessionID, $data)
     {
+        $data = json_encode(
+            unserialize($data, ['allowed_classes' => false]),
+            JSON_INVALID_UTF8_SUBSTITUTE | JSON_PRESERVE_ZERO_FRACTION | JSON_PARTIAL_OUTPUT_ON_ERROR
+        );
+
         if (SESSION_DURATION > 0) {
             $lifetime = time() + SESSION_DURATION;
         } else {
