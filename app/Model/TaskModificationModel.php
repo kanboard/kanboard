@@ -128,7 +128,7 @@ class TaskModificationModel extends Base
     }
 
     /**
-     * Return true if the field is the only modified value
+     * Return true if the assignee is the only modified value, tags aside
      *
      * @access protected
      * @return bool
@@ -136,7 +136,7 @@ class TaskModificationModel extends Base
     protected function isAssigneeChanged(array $task, array $changes)
     {
         $diff = array_diff_assoc($changes, $task);
-        unset($diff['date_modification']);
+        unset($diff['date_modification'], $diff['tags']);
         return isset($changes['owner_id']) && $task['owner_id'] != $changes['owner_id'] && count($diff) === 1;
     }
 

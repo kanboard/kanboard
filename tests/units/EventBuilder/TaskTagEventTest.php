@@ -3,10 +3,16 @@
 namespace KanboardTests\units\EventBuilder;
 
 use KanboardTests\units\Base;
+use Kanboard\Import\TaskImport;
 use Kanboard\Model\ProjectModel;
+use Kanboard\Model\SubtaskModel;
+use Kanboard\Model\SubtaskTaskConversionModel;
 use Kanboard\Model\TaskCreationModel;
+use Kanboard\Model\TaskDuplicationModel;
 use Kanboard\Model\TaskModel;
 use Kanboard\Model\TaskModificationModel;
+use Kanboard\Model\TaskProjectDuplicationModel;
+use Kanboard\Model\TaskRecurrenceModel;
 
 class TaskTagEventTest extends Base
 {
@@ -259,7 +265,7 @@ class TaskTagEventTest extends Base
         $this->assertArrayNotHasKey('tags', $eventData['changes']);
     }
 
-    public function testAssigneeAndTagsChangeFiresUpdateEvents(): void
+    public function testAssigneeAndTagsChangeFiresAssigneeChangeEvent(): void
     {
         $projectModel = new ProjectModel($this->container);
         $taskCreationModel = new TaskCreationModel($this->container);
@@ -275,7 +281,9 @@ class TaskTagEventTest extends Base
             'tags' => ['tag1'],
         ]));
 
-        $eventData = $this->assertUpdateEvents();
+        $this->assertSame([TaskModel::EVENT_ASSIGNEE_CHANGE], array_keys($this->events));
+
+        $eventData = $this->getLastEvent(TaskModel::EVENT_ASSIGNEE_CHANGE);
         $expectedTags = [
             ['id' => 1, 'name' => 'tag1', 'color_id' => null],
         ];
@@ -293,5 +301,88 @@ class TaskTagEventTest extends Base
         $this->assertEquals(0, $eventData['changes']['owner_id']);
         $this->assertArrayNotHasKey('tags', $eventData['changes']);
         $this->assertTagRows($expectedTags, $eventData['task']['tags']);
+
+        $this->resetEvents();
+        $this->assertTrue($taskModificationModel->update([
+            'id' => 1,
+            'title' => 'After',
+            'owner_id' => 1,
+            'tags' => [],
+        ]));
+        $this->assertUpdateEvents();
+    }
+
+    public function testDuplicatedTasksExposeTagsInCreationEvents(): void
+    {
+        $projectModel = new ProjectModel($this->container);
+        $taskCreationModel = new TaskCreationModel($this->container);
+
+        $this->assertEquals(1, $projectModel->create(['name' => 'test 1']));
+        $this->assertEquals(2, $projectModel->create(['name' => 'test 2']));
+        $this->assertEquals(1, $taskCreationModel->create([
+            'title' => 'test',
+            'project_id' => 1,
+            'recurrence_status' => TaskModel::RECURRING_STATUS_PENDING,
+            'tags' => ['tag1', 'tag2'],
+        ]));
+
+        $this->resetEvents();
+        $this->assertEquals(2, (new TaskDuplicationModel($this->container))->duplicate(1));
+        $this->assertCreationEvents(2, ['tag1', 'tag2']);
+
+        $this->resetEvents();
+        $this->assertEquals(3, (new TaskProjectDuplicationModel($this->container))->duplicateToProject(1, 2));
+        $this->assertCreationEvents(3, ['tag1', 'tag2']);
+
+        $this->resetEvents();
+        $this->assertEquals(4, (new TaskRecurrenceModel($this->container))->duplicateRecurringTask(1));
+        $this->assertCreationEvents(4, ['tag1', 'tag2']);
+    }
+
+    public function testConvertedSubtaskExposesTagsInCreationEvents(): void
+    {
+        $projectModel = new ProjectModel($this->container);
+        $taskCreationModel = new TaskCreationModel($this->container);
+        $subtaskModel = new SubtaskModel($this->container);
+        $subtaskTaskConversionModel = new SubtaskTaskConversionModel($this->container);
+
+        $this->assertEquals(1, $projectModel->create(['name' => 'test']));
+        $this->assertEquals(1, $taskCreationModel->create(['title' => 'test', 'project_id' => 1, 'tags' => ['tag1']]));
+        $this->assertEquals(1, $subtaskModel->create(['title' => 'subtask', 'task_id' => 1]));
+
+        $this->resetEvents();
+        $this->assertEquals(2, $subtaskTaskConversionModel->convertToTask(1, 1));
+        $this->assertCreationEvents(2, ['tag1']);
+    }
+
+    public function testImportedTaskExposesTagsInCreationEvents(): void
+    {
+        $projectModel = new ProjectModel($this->container);
+        $taskImport = new TaskImport($this->container);
+
+        $this->assertEquals(1, $projectModel->create(['name' => 'test']));
+
+        $row = array_fill_keys(array_keys($taskImport->getColumnMapping()), '');
+        $row['title'] = 'test';
+        $row['tags'] = 'tag1, tag2';
+
+        $taskImport->setProjectId(1);
+        $taskImport->importTask($row, 1);
+
+        $this->assertEquals(1, $taskImport->getNumberOfImportedTasks());
+        $this->assertCreationEvents(1, ['tag1', 'tag2']);
+    }
+
+    private function assertCreationEvents(int $taskId, array $expectedTagNames): void
+    {
+        foreach ([TaskModel::EVENT_CREATE, TaskModel::EVENT_CREATE_UPDATE] as $eventName) {
+            $eventData = $this->getLastEvent($eventName);
+            $tagNames = array_column($eventData['task']['tags'], 'name');
+            sort($tagNames);
+
+            $this->assertCount(1, $this->events[$eventName]);
+            $this->assertEquals($taskId, $eventData['task_id']);
+            $this->assertSame($expectedTagNames, $tagNames);
+        }
     }
 }

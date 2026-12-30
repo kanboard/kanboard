@@ -124,13 +124,16 @@ class TaskEventBuilderTest extends Base
         $this->assertArrayHasKey('tags', $event['task']);
         $this->assertTagRows($expectedTags, $event['task']['tags']);
 
+        // The tags at the time of the change, the task can be modified again before a queued event is built
+        $changedTags = [['id' => 1, 'name' => 'tag1', 'color_id' => null]];
+
         $event = $taskEventBuilder
             ->withTaskId(1)
-            ->withChanges(['tags' => ['ignored']])
+            ->withChanges(['tags' => $changedTags])
             ->buildEvent();
 
         $this->assertTagRows($expectedTags, $event['task']['tags']);
-        $this->assertTagRows($expectedTags, $event['changes']['tags']);
+        $this->assertSame($changedTags, $event['changes']['tags']);
     }
 
     private function assertTagRows(array $expectedTags, array $actualTags): void

@@ -56,7 +56,6 @@ class TaskDuplicationModel extends Base
         $new_task_id = $this->save($task_id, $values);
 
         if ($new_task_id !== false) {
-            $this->tagDuplicationModel->duplicateTaskTags($task_id, $new_task_id);
             $this->taskLinkModel->create($new_task_id, $task_id, 4);
 
             $externalLinks = $this->taskExternalLinkModel->getAll($task_id);
@@ -185,7 +184,7 @@ class TaskDuplicationModel extends Base
     }
 
     /**
-     * Create the new task and duplicate subtasks
+     * Create the new task and duplicate tags and subtasks
      *
      * @access protected
      * @param  integer            $task_id      Task id
@@ -194,12 +193,31 @@ class TaskDuplicationModel extends Base
      */
     protected function save($task_id, array $values)
     {
-        $new_task_id = $this->taskCreationModel->create($values);
+        $new_task_id = $this->taskCreationModel->create($values, false);
+
+        if ($new_task_id > 0) {
+            // The events contain the tags, so copy them first
+            $this->duplicateTags($task_id, $new_task_id, $values['project_id']);
+            $this->taskCreationModel->fireEvents($new_task_id);
+        }
 
         if ($new_task_id !== false) {
             $this->subtaskModel->duplicate($task_id, $new_task_id);
         }
 
         return $new_task_id;
+    }
+
+    /**
+     * Duplicate the tags of a task
+     *
+     * @access protected
+     * @param  integer   $task_id
+     * @param  integer   $new_task_id
+     * @param  integer   $project_id     Project id of the new task
+     */
+    protected function duplicateTags($task_id, $new_task_id, $project_id)
+    {
+        $this->tagDuplicationModel->duplicateTaskTags($task_id, $new_task_id);
     }
 }

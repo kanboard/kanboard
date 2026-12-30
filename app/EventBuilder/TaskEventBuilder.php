@@ -115,14 +115,13 @@ class TaskEventBuilder extends BaseEventBuilder
             }
 
             $changes = $this->changes;
-            $hasTags = array_key_exists('tags', $changes);
             unset($changes['tags']);
 
             $eventData['changes'] = array_diff_assoc($changes, $this->task);
             unset($eventData['changes']['date_modification']);
 
-            if ($hasTags) {
-                $eventData['changes']['tags'] = $eventData['task']['tags'];
+            if (array_key_exists('tags', $this->changes)) {
+                $eventData['changes']['tags'] = $this->changes['tags'];
             }
         }
 

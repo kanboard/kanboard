@@ -61,15 +61,15 @@ class TaskImport extends Base
         $task = $this->prepareTask($row);
 
         if ($this->validateCreation($task)) {
+            if (! empty($row['tags'])) {
+                $task['tags'] = explode_csv_field($row['tags']);
+            }
+
             $taskId = $this->taskCreationModel->create($task);
 
             if ($taskId > 0) {
                 $this->logger->debug(__METHOD__.': imported successfully line '.$lineNumber);
                 $this->nbImportedTasks++;
-
-                if (! empty($row['tags'])) {
-                    $this->taskTagModel->save($this->projectId, $taskId, explode_csv_field($row['tags']));
-                }
 
                 if (! empty($row['external_link'])) {
                     $this->createExternalLink($taskId, $row['external_link']);

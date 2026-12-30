@@ -90,8 +90,6 @@ class TaskRecurrenceModel extends TaskDuplicationModel
             $recurring_task_id = $this->save($task_id, $values);
 
             if ($recurring_task_id !== false) {
-                $this->tagDuplicationModel->duplicateTaskTags($task_id, $recurring_task_id);
-
                 $externalLinks = $this->taskExternalLinkModel->getAll($task_id);
                 foreach ($externalLinks as $externalLink) {
                     $this->taskExternalLinkModel->create([

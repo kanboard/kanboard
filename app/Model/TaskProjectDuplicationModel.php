@@ -29,7 +29,6 @@ class TaskProjectDuplicationModel extends TaskDuplicationModel
         $new_task_id = $this->save($task_id, $values);
 
         if ($new_task_id !== false) {
-            $this->tagDuplicationModel->duplicateTaskTagsToAnotherProject($task_id, $new_task_id, $project_id);
             $this->taskLinkModel->create($new_task_id, $task_id, 4);
 
             $attachments = $this->taskFileModel->getAll($task_id);
@@ -78,5 +77,18 @@ class TaskProjectDuplicationModel extends TaskDuplicationModel
         $values['category_id'] = $category_id ?? $values['category_id'];
         $values['owner_id'] = $owner_id ?? $values['owner_id'];
         return $values;
+    }
+
+    /**
+     * Duplicate the tags of a task, and create the ones that are missing in the other project
+     *
+     * @access protected
+     * @param  integer   $task_id
+     * @param  integer   $new_task_id
+     * @param  integer   $project_id     Project id of the new task
+     */
+    protected function duplicateTags($task_id, $new_task_id, $project_id)
+    {
+        $this->tagDuplicationModel->duplicateTaskTagsToAnotherProject($task_id, $new_task_id, $project_id);
     }
 }
