@@ -2,9 +2,14 @@ KB.component('chart-project-user-distribution', function (containerElement, opti
 
     this.render = function () {
         var columns = [];
+        var names = {};
 
         for (var i = 0; i < options.metrics.length; i++) {
-            columns.push([options.metrics[i].user, options.metrics[i].nb_tasks]);
+            // Several users can have the same display name, so it cannot be used as the series ID
+            var id = 'user' + i;
+
+            columns.push([id, options.metrics[i].nb_tasks]);
+            names[id] = options.metrics[i].user;
         }
 
         KB.dom(containerElement).add(KB.dom('div').attr('id', 'chart').build());
@@ -12,6 +17,7 @@ KB.component('chart-project-user-distribution', function (containerElement, opti
         c3.generate({
             data: {
                 columns: columns,
+                names: names,
                 type : 'donut'
             }
         });
