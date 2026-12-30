@@ -82,4 +82,45 @@ class SessionHandlerTest extends Base
         $expireAt = $this->container['db']->table(SessionHandler::TABLE)->eq('id', 'TimestampSessionId')->findOneColumn('expire_at');
         $this->assertGreaterThan(time(), (int) $expireAt);
     }
+
+    public function testDataIsStoredAsJson(): void
+    {
+        $handler = new SessionHandler($this->container['db']);
+        $data = serialize([
+            'user' => ['id' => 1, 'username' => 'é😀', 'timezone' => null, 'is_ldap_user' => false],
+            'postAuthenticationValidated' => true,
+            'listOrder:3' => ['tasks.id', 'DESC'],
+            'flash' => [],
+            'float' => 1.0,
+            'numeric' => '1',
+        ]);
+
+        $this->assertTrue($handler->write('JsonSessionId', $data));
+        $this->assertJson($this->container['db']->table(SessionHandler::TABLE)->eq('id', 'JsonSessionId')->findOneColumn('data'));
+        $this->assertSame($data, $handler->read('JsonSessionId'));
+    }
+
+    public function testSerializedSessionIsDiscarded(): void
+    {
+        $handler = new SessionHandler($this->container['db']);
+        $this->container['db']->table(SessionHandler::TABLE)->insert([
+            'id'        => 'SerializedSessionId',
+            'expire_at' => time() + 3600,
+            'data'      => serialize(['user' => ['id' => 1], 'probe' => new UnserializeProbe()]),
+        ]);
+
+        $this->assertSame('', $handler->read('SerializedSessionId'));
+        $this->assertFalse($handler->validateId('SerializedSessionId'));
+    }
+
+    public function testInvalidUtf8KeepsSession(): void
+    {
+        $handler = new SessionHandler($this->container['db']);
+
+        $this->assertTrue($handler->write('Utf8SessionId', serialize(['filters:1' => "caf\xe9", 'user' => ['id' => 1]])));
+        $this->assertSame(
+            ['filters:1' => "caf\u{FFFD}", 'user' => ['id' => 1]],
+            unserialize($handler->read('Utf8SessionId'))
+        );
+    }
 }
