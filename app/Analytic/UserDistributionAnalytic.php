@@ -3,6 +3,8 @@
 namespace Kanboard\Analytic;
 
 use Kanboard\Core\Base;
+use Kanboard\Model\TaskModel;
+use Kanboard\Model\UserModel;
 
 /**
  * User Distribution
@@ -21,34 +23,34 @@ class UserDistributionAnalytic extends Base
      */
     public function build($project_id)
     {
+        // Unassigned tasks and tasks of deleted users have no matching user, they are grouped under NULL
+        $rows = $this->db->table(TaskModel::TABLE)
+            ->columns(
+                UserModel::TABLE.'.id',
+                UserModel::TABLE.'.username',
+                UserModel::TABLE.'.name',
+                'COUNT(*) AS nb_tasks'
+            )
+            ->join(UserModel::TABLE, 'id', 'owner_id')
+            ->eq(TaskModel::TABLE.'.project_id', $project_id)
+            ->eq(TaskModel::TABLE.'.is_active', TaskModel::STATUS_OPEN)
+            ->groupBy(UserModel::TABLE.'.id', UserModel::TABLE.'.username', UserModel::TABLE.'.name')
+            ->asc(UserModel::TABLE.'.id')
+            ->findAll();
+
+        $total = array_sum(array_column($rows, 'nb_tasks'));
         $metrics = [];
-        $total = 0;
-        $tasks = $this->taskFinderModel->getAll($project_id);
-        $users = $this->projectUserRoleModel->getAssignableUsersList($project_id);
 
-        foreach ($tasks as $task) {
-            $user = $users[$task['owner_id']] ?? $users[0];
-            $total++;
-
-            $metrics[$user] ??= [
-                'nb_tasks' => 0,
-                'percentage' => 0,
-                'user' => $user,
+        foreach ($rows as $row) {
+            $metrics[] = [
+                'nb_tasks' => (int) $row['nb_tasks'],
+                'percentage' => round(($row['nb_tasks'] * 100) / $total, 2),
+                'user' => $row['id'] ? $this->helper->user->getFullname($row) : t('Unassigned'),
             ];
-
-            $metrics[$user]['nb_tasks']++;
         }
 
-        if ($total === 0) {
-            return [];
-        }
+        usort($metrics, fn ($a, $b) => $a['user'] <=> $b['user']);
 
-        foreach ($metrics as &$metric) {
-            $metric['percentage'] = round(($metric['nb_tasks'] * 100) / $total, 2);
-        }
-
-        ksort($metrics);
-
-        return array_values($metrics);
+        return $metrics;
     }
 }
