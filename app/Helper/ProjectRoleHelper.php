@@ -48,6 +48,26 @@ class ProjectRoleHelper extends Base
     }
 
     /**
+     * Return true if the user can see the integration settings stored in the project metadata
+     */
+    public function canAccessIntegrations($projectId): bool
+    {
+        return $this->helper->user->hasProjectAccess('ProjectViewController', 'integrations', $projectId);
+    }
+
+    /**
+     * Load roles together so checking integration access does not query each project.
+     */
+    public function getActiveProjectIdsForIntegrations(): array
+    {
+        $userId = $this->userSession->getId();
+        $roles = $this->projectUserRoleModel->getActiveProjectRolesByUser($userId);
+        $this->memoryCache->set('active_project_roles:'.$userId, $roles);
+
+        return array_values(array_filter(array_keys($roles), [$this, 'canAccessIntegrations']));
+    }
+
+    /**
      * Return true if the task can be moved by the logged user
      *
      * @return bool

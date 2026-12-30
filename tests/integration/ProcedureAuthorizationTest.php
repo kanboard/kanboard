@@ -141,6 +141,36 @@ class ProcedureAuthorizationTest extends BaseProcedureTest
         $this->user->removeProjectMetadata($projectId, 'key');
     }
 
+    public function testProjectMetadataReadForbiddenBecauseNotProjectManager(): void
+    {
+        $projectId = $this->manager->createProject([
+            'name' => 'Test Project',
+            'owner_id' => $this->managerUserId,
+        ]);
+
+        $this->assertNotFalse($projectId);
+        $this->assertTrue($this->manager->saveProjectMetadata($projectId, ['key' => 'value']));
+        $this->assertTrue($this->manager->addProjectUser($projectId, $this->userUserId, 'project-member'));
+
+        $this->expectException('JsonRPC\Exception\AccessDeniedException');
+        $this->user->getProjectMetadata($projectId);
+    }
+
+    public function testProjectMetadataReadByNameForbiddenBecauseNotProjectManager(): void
+    {
+        $projectId = $this->manager->createProject([
+            'name' => 'Test Project',
+            'owner_id' => $this->managerUserId,
+        ]);
+
+        $this->assertNotFalse($projectId);
+        $this->assertTrue($this->manager->saveProjectMetadata($projectId, ['key' => 'value']));
+        $this->assertTrue($this->manager->addProjectUser($projectId, $this->userUserId, 'project-member'));
+
+        $this->expectException('JsonRPC\Exception\AccessDeniedException');
+        $this->user->getProjectMetadataByName($projectId, 'key');
+    }
+
     public function testProjectMetadataAuthorizationGranted(): void
     {
         $projectId = $this->manager->createProject([
@@ -151,6 +181,8 @@ class ProcedureAuthorizationTest extends BaseProcedureTest
         $this->assertNotFalse($projectId);
         $this->assertTrue($this->manager->addProjectUser($projectId, $this->userUserId, 'project-manager'));
         $this->assertTrue($this->user->saveProjectMetadata($projectId, ['key' => 'value']));
+        $this->assertEquals(['key' => 'value'], $this->user->getProjectMetadata($projectId));
+        $this->assertEquals('value', $this->user->getProjectMetadataByName($projectId, 'key'));
         $this->assertTrue($this->user->removeProjectMetadata($projectId, 'key'));
     }
 
