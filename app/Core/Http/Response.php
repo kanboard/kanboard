@@ -83,6 +83,29 @@ class Response extends Base
     }
 
     /**
+     * CORS headers for the JSON-RPC API
+     *
+     * @access public
+     * @param  string $allowOrigin
+     * @return array
+     */
+    public static function corsHeaders($allowOrigin)
+    {
+        $headers = [
+            'Access-Control-Allow-Origin' => $allowOrigin,
+            'Access-Control-Allow-Methods' => 'GET, POST, OPTIONS',
+            'Access-Control-Allow-Headers' => 'Authorization, Content-Type',
+            'Access-Control-Max-Age' => '86400',
+        ];
+
+        if ($allowOrigin !== '*') {
+            $headers['Vary'] = 'Origin';
+        }
+
+        return $headers;
+    }
+
+    /**
      * Set header Content-Security-Policy
      *
      * @access public
