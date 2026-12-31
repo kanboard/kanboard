@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace KanboardTests\units\Model;
 
 use KanboardTests\units\Base;
@@ -40,7 +42,7 @@ class SubtaskTimeTrackingModelTest extends Base
         $subtaskTimeTrackingModel = new SubtaskTimeTrackingModel($this->container);
         $projectModel = new ProjectModel($this->container);
 
-        $this->assertEquals(1, $projectModel->create(['name' => 'test1']), 1);
+        $this->assertEquals(1, $projectModel->create(['name' => 'test1']));
         $this->assertEquals(1, $taskCreationModel->create(['title' => 'test 1', 'project_id' => 1, 'column_id' => 1, 'owner_id' => 1]));
         $this->assertEquals(1, $subtaskModel->create(['title' => 'subtask #2', 'task_id' => 1, 'user_id' => 1]));
 
