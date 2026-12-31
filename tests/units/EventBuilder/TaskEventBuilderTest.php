@@ -101,4 +101,50 @@ class TaskEventBuilderTest extends Base
         $this->assertCount(1, $event['changes']);
         $this->assertEquals('new title', $event['changes']['title']);
     }
+
+    public function testBuildWithTags(): void
+    {
+        $taskCreationModel = new TaskCreationModel($this->container);
+        $projectModel = new ProjectModel($this->container);
+        $taskEventBuilder = new TaskEventBuilder($this->container);
+
+        $this->assertEquals(1, $projectModel->create(['name' => 'test1']));
+        $this->assertEquals(1, $taskCreationModel->create([
+            'title' => 'test',
+            'project_id' => 1,
+            'tags' => ['tag1', 'tag2'],
+        ]));
+
+        $expectedTags = [
+            ['id' => 1, 'name' => 'tag1', 'color_id' => null],
+            ['id' => 2, 'name' => 'tag2', 'color_id' => null],
+        ];
+
+        $event = $taskEventBuilder->withTaskId(1)->buildEvent();
+        $this->assertArrayHasKey('tags', $event['task']);
+        $this->assertTagRows($expectedTags, $event['task']['tags']);
+
+        // The tags at the time of the change, the task can be modified again before a queued event is built
+        $changedTags = [['id' => 1, 'name' => 'tag1', 'color_id' => null]];
+
+        $event = $taskEventBuilder
+            ->withTaskId(1)
+            ->withChanges(['tags' => $changedTags])
+            ->buildEvent();
+
+        $this->assertTagRows($expectedTags, $event['task']['tags']);
+        $this->assertSame($changedTags, $event['changes']['tags']);
+    }
+
+    private function assertTagRows(array $expectedTags, array $actualTags): void
+    {
+        usort($expectedTags, function (array $left, array $right): int {
+            return $left['id'] <=> $right['id'];
+        });
+        usort($actualTags, function (array $left, array $right): int {
+            return $left['id'] <=> $right['id'];
+        });
+
+        $this->assertEquals($expectedTags, $actualTags);
+    }
 }

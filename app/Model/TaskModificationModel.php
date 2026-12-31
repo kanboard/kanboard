@@ -35,20 +35,59 @@ class TaskModificationModel extends Base
             return false;
         }
 
+        $tags_before = null;
+
+        if (isset($values['tags'])) {
+            $tags_before = $this->taskTagModel->getTagsByTask($task['id']);
+        }
+
         if (isset($values['tags_only_add_new']) && $values['tags_only_add_new'] == 1) {
             $this->updateTags($values, $task, false);
         } else {
             $this->updateTags($values, $task);
         }
 
+        $tags = null;
+
+        if ($tags_before !== null) {
+            $tags_after = $this->taskTagModel->getTagsByTask($task['id']);
+
+            if ($this->tagsChanged($tags_before, $tags_after)) {
+                $tags = $tags_after;
+            }
+        }
+
         $this->prepare($values);
         $result = $this->db->table(TaskModel::TABLE)->eq('id', $task['id'])->update($values);
 
         if ($fire_events && $result) {
+            if ($tags !== null) {
+                $values['tags'] = $tags;
+            }
+
             $this->fireEvents($task, $values);
         }
 
         return $result;
+    }
+
+    /**
+     * Compare two tag lists by id, ignoring order
+     *
+     * @access protected
+     * @param  array $before
+     * @param  array $after
+     * @return bool
+     */
+    protected function tagsChanged(array $before, array $after)
+    {
+        $before_ids = array_map('intval', array_column($before, 'id'));
+        $after_ids = array_map('intval', array_column($after, 'id'));
+
+        sort($before_ids);
+        sort($after_ids);
+
+        return $before_ids !== $after_ids;
     }
 
     /**
@@ -89,7 +128,7 @@ class TaskModificationModel extends Base
     }
 
     /**
-     * Return true if the field is the only modified value
+     * Return true if the assignee is the only modified value, tags aside
      *
      * @access protected
      * @return bool
@@ -97,7 +136,7 @@ class TaskModificationModel extends Base
     protected function isAssigneeChanged(array $task, array $changes)
     {
         $diff = array_diff_assoc($changes, $task);
-        unset($diff['date_modification']);
+        unset($diff['date_modification'], $diff['tags']);
         return isset($changes['owner_id']) && $task['owner_id'] != $changes['owner_id'] && count($diff) === 1;
     }
 
@@ -130,7 +169,8 @@ class TaskModificationModel extends Base
         if (isset($values['tags'])) {
             $this->taskTagModel->save($original_task['project_id'], $values['id'], $values['tags'], $remove_other_tags);
             unset($values['tags']);
-            unset($values['tags_only_add_new']);
         }
+
+        unset($values['tags_only_add_new']);
     }
 }

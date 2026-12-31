@@ -36,7 +36,13 @@ class SubtaskTaskConversionModel extends Base
             'column_id' => $parent_task['column_id'],
             'category_id' => $parent_task['category_id'],
             'color_id' => $parent_task['color_id']
-        ]);
+        ], false);
+
+        if ($task_id > 0) {
+            // The events contain the tags, so copy them first
+            $this->tagDuplicationModel->duplicateTaskTags($parent_task['id'], $task_id);
+            $this->taskCreationModel->fireEvents($task_id);
+        }
 
         if ($task_id !== false) {
             $link = $this->linkModel->getByLabel('is a child of');
@@ -44,7 +50,6 @@ class SubtaskTaskConversionModel extends Base
                 $this->taskLinkModel->create($task_id, $subtask['task_id'], $link['id']);
             }
 
-            $this->tagDuplicationModel->duplicateTaskTags($parent_task['id'], $task_id);
             $this->subtaskModel->remove($subtask_id);
         }
 

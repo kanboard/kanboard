@@ -83,7 +83,7 @@ class TaskEmail extends Base
         $subject = $this->getParam('subject');
         
         foreach ($data["task"] as $key => $value) {
-            if ($value !== null) {
+            if (is_scalar($value)) {
                 $placeholder = sprintf('{{%s}}', $key);
                 $subject = str_replace($placeholder, $value, $subject);
             }

@@ -16,10 +16,11 @@ class TaskCreationModel extends Base
      * Create a task
      *
      * @access public
-     * @param  array    $values   Form values
+     * @param  array    $values        Form values
+     * @param  boolean  $fire_events   False if the caller has more to save first, and then calls fireEvents()
      * @return integer
      */
-    public function create(array $values)
+    public function create(array $values, $fire_events = true)
     {
         $position = empty($values['position']) ? 0 : $values['position'];
         $tags = [];
@@ -46,15 +47,28 @@ class TaskCreationModel extends Base
                 $this->taskTagModel->save($values['project_id'], $task_id, $tags);
             }
 
-            $this->queueManager->push($this->taskEventJob->withParams(
-                $task_id,
-                [TaskModel::EVENT_CREATE_UPDATE, TaskModel::EVENT_CREATE]
-            ));
+            if ($fire_events) {
+                $this->fireEvents($task_id);
+            }
         }
 
         $this->hook->reference('model:task:creation:aftersave', $task_id);
 
         return (int) $task_id;
+    }
+
+    /**
+     * Fire the creation events
+     *
+     * @access public
+     * @param  integer  $task_id
+     */
+    public function fireEvents($task_id)
+    {
+        $this->queueManager->push($this->taskEventJob->withParams(
+            $task_id,
+            [TaskModel::EVENT_CREATE_UPDATE, TaskModel::EVENT_CREATE]
+        ));
     }
 
     /**
