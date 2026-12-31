@@ -6,8 +6,6 @@ use PDOException;
 use RuntimeException;
 
 /**
- * Class SchemaHandler
- *
  * @package Kanboard\Core\Plugin
  * @author  Frederic Guillot
  */
@@ -21,8 +19,6 @@ class SchemaHandler extends \Kanboard\Core\Base
     const TABLE_SCHEMA = 'plugin_schema_versions';
 
     /**
-     * Get schema filename
-     *
      * @static
      * @access public
      * @param  string $pluginName

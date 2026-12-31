@@ -15,8 +15,6 @@ use Kanboard\Subscriber\TransitionSubscriber;
 use Kanboard\Subscriber\RecurringTaskSubscriber;
 
 /**
- * Class EventDispatcherProvider
- *
  * @package Kanboard\ServiceProvider
  * @author  Frederic Guillot
  */

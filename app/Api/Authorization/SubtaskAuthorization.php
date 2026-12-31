@@ -3,8 +3,6 @@
 namespace Kanboard\Api\Authorization;
 
 /**
- * Class SubtaskAuthorization
- *
  * @package Kanboard\Api\Authorization
  * @author  Frederic Guillot
  */

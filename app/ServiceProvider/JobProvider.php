@@ -15,8 +15,6 @@ use Pimple\Container;
 use Pimple\ServiceProviderInterface;
 
 /**
- * Class JobProvider
- *
  * @package Kanboard\ServiceProvider
  * @author  Frederic Guillot
  */

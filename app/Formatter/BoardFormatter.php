@@ -16,8 +16,6 @@ use Kanboard\Model\TaskModel;
 class BoardFormatter extends BaseFormatter implements FormatterInterface
 {
     /**
-     * Project id
-     *
      * @access protected
      * @var integer
      */

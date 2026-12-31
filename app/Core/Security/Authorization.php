@@ -11,15 +11,11 @@ namespace Kanboard\Core\Security;
 class Authorization
 {
     /**
-     * Access Map
-     *
      * @access private
      */
     private ?AccessMap $accessMap = null;
 
     /**
-     * Constructor
-     *
      * @access public
      */
     public function __construct(AccessMap $accessMap)

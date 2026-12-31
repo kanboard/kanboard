@@ -7,8 +7,6 @@ use Kanboard\EventBuilder\TaskEventBuilder;
 use Kanboard\Model\TaskModel;
 
 /**
- * Class TaskEventJob
- *
  * @package Kanboard\Job
  * @author  Frederic Guillot
  */

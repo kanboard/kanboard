@@ -13,8 +13,6 @@ use Kanboard\Core\Base;
 class ColorModel extends Base
 {
     /**
-     * Default colors
-     *
      * @access protected
      * @var array
      */
@@ -124,8 +122,6 @@ class ColorModel extends Base
     }
 
     /**
-     * Get color properties
-     *
      * @access public
      * @param  string  $color_id
      * @return array
@@ -156,8 +152,6 @@ class ColorModel extends Base
     }
 
     /**
-     * Get the default color
-     *
      * @access public
      * @return string
      */
@@ -167,8 +161,6 @@ class ColorModel extends Base
     }
 
     /**
-     * Get the default colors
-     *
      * @access public
      * @return array
      */

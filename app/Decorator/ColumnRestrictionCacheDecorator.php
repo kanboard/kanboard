@@ -6,8 +6,6 @@ use Kanboard\Core\Cache\CacheInterface;
 use Kanboard\Model\ColumnRestrictionModel;
 
 /**
- * Class ColumnRestrictionCacheDecorator
- *
  * @package Kanboard\Decorator
  * @author  Frederic Guillot
  */
@@ -25,9 +23,6 @@ class ColumnRestrictionCacheDecorator
      */
     protected $columnRestrictionModel;
 
-    /**
-     * ColumnMoveRestrictionDecorator constructor.
-     */
     public function __construct(CacheInterface $cache, ColumnRestrictionModel $columnMoveRestrictionModel)
     {
         $this->cache = $cache;

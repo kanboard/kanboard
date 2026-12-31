@@ -7,8 +7,6 @@ use Kanboard\Model\ProjectModel;
 use Kanboard\Model\TaskModel;
 
 /**
- * Class DashboardPagination
- *
  * @package Kanboard\Pagination
  * @author  Frederic Guillot
  */

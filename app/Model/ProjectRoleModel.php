@@ -6,8 +6,6 @@ use Kanboard\Core\Base;
 use Kanboard\Core\Security\Role;
 
 /**
- * Class ProjectRoleModel
- *
  * @package Kanboard\Model
  * @author  Frederic Guillot
  */

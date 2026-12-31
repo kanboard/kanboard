@@ -32,8 +32,6 @@ class TimezoneModel extends Base
     }
 
     /**
-     * Get current timezone
-     *
      * @access public
      * @return string
      */

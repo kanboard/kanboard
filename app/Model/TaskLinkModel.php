@@ -277,8 +277,6 @@ class TaskLinkModel extends Base
     }
 
     /**
-     * Create task link
-     *
      * @access protected
      * @param  integer $task_id
      * @param  integer $opposite_task_id
@@ -295,8 +293,6 @@ class TaskLinkModel extends Base
     }
 
     /**
-     * Update task link
-     *
      * @access protected
      * @param  integer $task_link_id
      * @param  integer $task_id

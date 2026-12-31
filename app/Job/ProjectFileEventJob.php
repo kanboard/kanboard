@@ -5,8 +5,6 @@ namespace Kanboard\Job;
 use Kanboard\EventBuilder\ProjectFileEventBuilder;
 
 /**
- * Class ProjectFileEventJob
- *
  * @package Kanboard\Job
  * @author  Frederic Guillot
  */

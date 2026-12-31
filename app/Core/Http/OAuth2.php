@@ -72,8 +72,6 @@ class OAuth2 extends Base
     }
 
     /**
-     * Get authorization url
-     *
      * @access public
      * @return string
      */
@@ -91,8 +89,6 @@ class OAuth2 extends Base
     }
 
     /**
-     * Get authorization header
-     *
      * @access public
      * @return string
      */
@@ -106,8 +102,6 @@ class OAuth2 extends Base
     }
 
     /**
-     * Get access token
-     *
      * @access public
      * @param  string  $code
      * @return string
@@ -134,8 +128,6 @@ class OAuth2 extends Base
     }
 
     /**
-     * Set access token
-     *
      * @access public
      * @param  string  $token
      * @param  string  $type

@@ -7,8 +7,6 @@ use Kanboard\User\LdapUserProvider;
 use Symfony\Contracts\EventDispatcher\Event;
 
 /**
- * Class UserProfileSyncEvent
- *
  * @package Kanboard\Event
  * @author  Fredic Guillot
  */
@@ -24,9 +22,6 @@ class UserProfileSyncEvent extends Event
      */
     private ?UserProviderInterface $user = null;
 
-    /**
-     * UserProfileSyncEvent constructor.
-     */
     public function __construct(array $profile, UserProviderInterface $user)
     {
         $this->profile = $profile;

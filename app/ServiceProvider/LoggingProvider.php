@@ -13,8 +13,6 @@ use Kanboard\Core\Log\File;
 use Kanboard\Core\Log\System;
 
 /**
- * Class LoggingProvider
- *
  * @package Kanboard\ServiceProvider
  * @author  Frederic Guillot
  */

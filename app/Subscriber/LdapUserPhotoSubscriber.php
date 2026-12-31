@@ -7,8 +7,6 @@ use Kanboard\Event\UserProfileSyncEvent;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 
 /**
- * Class LdapUserPhotoSubscriber
- *
  * @package Kanboard\Subscriber
  * @author  Frederic Guillot
  */

@@ -290,8 +290,6 @@ class TaskPositionModel extends Base
     }
 
     /**
-     * Fire events
-     *
      * @access private
      * @param  integer   $new_column_id
      * @param  integer   $new_position

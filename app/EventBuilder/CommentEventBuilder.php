@@ -6,8 +6,6 @@ use Kanboard\Event\CommentEvent;
 use Kanboard\Model\CommentModel;
 
 /**
- * Class CommentEventBuilder
- *
  * @package Kanboard\EventBuilder
  * @author  Frederic Guillot
  */

@@ -25,16 +25,12 @@ class TaskSubtaskAssigneeFilter extends BaseFilter implements FilterInterface
     private ?Database $db = null;
 
     /**
-     * Current user id
-     *
      * @access private
      * @var int
      */
     private $currentUserId = 0;
 
     /**
-     * Set current user id
-     *
      * @access public
      * @param  integer $userId
      * @return TaskSubtaskAssigneeFilter
@@ -81,8 +77,6 @@ class TaskSubtaskAssigneeFilter extends BaseFilter implements FilterInterface
     }
 
     /**
-     * Get subquery
-     *
      * @access protected
      * @return Table
      */
@@ -97,8 +91,6 @@ class TaskSubtaskAssigneeFilter extends BaseFilter implements FilterInterface
     }
 
     /**
-     * Apply subquery filter
-     *
      * @access protected
      * @return Table
      */

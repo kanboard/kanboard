@@ -8,8 +8,6 @@ use Kanboard\Core\Plugin\Installer;
 use Kanboard\Core\Plugin\PluginInstallerException;
 
 /**
- * Class PluginController
- *
  * @package Kanboard\Controller
  * @author  Frederic Guillot
  */

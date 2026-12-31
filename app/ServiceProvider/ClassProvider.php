@@ -10,8 +10,6 @@ use Kanboard\Core\Tool;
 use Kanboard\Core\Http\Client as HttpClient;
 
 /**
- * Class ClassProvider
- *
  * @package Kanboard\ServiceProvider
  * @author  Frederic Guillot
  */

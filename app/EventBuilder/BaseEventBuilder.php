@@ -6,8 +6,6 @@ use Kanboard\Core\Base;
 use Kanboard\Event\GenericEvent;
 
 /**
- * Class BaseEventBuilder
- *
  * @package Kanboard\EventBuilder
  * @author  Frederic Guillot
  */

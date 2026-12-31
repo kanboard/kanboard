@@ -47,8 +47,6 @@ class Route extends Base
     }
 
     /**
-     * Add route
-     *
      * @access public
      * @param  string   $path
      * @param  string   $controller

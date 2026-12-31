@@ -6,8 +6,6 @@ use Kanboard\Core\Cache\CacheInterface;
 use Kanboard\Model\UserModel;
 
 /**
- * Class UserCacheDecorator
- *
  * @package Kanboard\Decorator
  * @author  Frederic Guillot
  */
@@ -22,9 +20,6 @@ class UserCacheDecorator
 
     private ?UserModel $userModel = null;
 
-    /**
-     * UserCacheDecorator constructor.
-     */
     public function __construct(CacheInterface $cache, UserModel $userModel)
     {
         $this->cache = $cache;

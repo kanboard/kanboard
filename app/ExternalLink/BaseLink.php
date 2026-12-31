@@ -13,8 +13,6 @@ use Kanboard\Core\Base;
 abstract class BaseLink extends Base
 {
     /**
-     * URL
-     *
      * @access protected
      * @var string
      */

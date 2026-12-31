@@ -26,8 +26,6 @@ class ProjectFileModel extends FileModel
     const EVENT_DESTROY = 'project.file.destroy';
 
     /**
-     * Get the table
-     *
      * @abstract
      * @access protected
      * @return string

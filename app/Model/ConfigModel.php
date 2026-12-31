@@ -107,8 +107,6 @@ class ConfigModel extends SettingModel
     }
 
     /**
-     * Regenerate a token
-     *
      * @access public
      * @param  string   $option   Parameter name
      * @return boolean

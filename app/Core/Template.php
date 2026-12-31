@@ -3,8 +3,6 @@
 namespace Kanboard\Core;
 
 /**
- * Template
- *
  * @package core
  * @author  Frederic Guillot
  *
@@ -40,8 +38,6 @@ class Template
     private array $overrides = [];
 
     /**
-     * Template constructor
-     *
      * @access public
      */
     public function __construct(Helper $helper)

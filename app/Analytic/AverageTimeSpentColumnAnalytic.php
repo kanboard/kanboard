@@ -87,8 +87,6 @@ class AverageTimeSpentColumnAnalytic extends Base
     }
 
     /**
-     * Calculate column average
-     *
      * @access private
      */
     private function calculateColumnAverage(array &$column): void

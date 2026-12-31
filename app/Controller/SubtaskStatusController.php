@@ -62,8 +62,6 @@ class SubtaskStatusController extends BaseController
     }
 
     /**
-     * Render table
-     *
      * @access protected
      * @return string
      */

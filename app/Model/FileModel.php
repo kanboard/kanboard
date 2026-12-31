@@ -16,8 +16,6 @@ use Kanboard\Core\ObjectStorage\ObjectStorageException;
 abstract class FileModel extends Base
 {
     /**
-     * Get the table
-     *
      * @abstract
      * @access protected
      * @return string
@@ -34,8 +32,6 @@ abstract class FileModel extends Base
     abstract protected function getForeignKey();
 
     /**
-     * Get the path prefix
-     *
      * @abstract
      * @access protected
      * @return string
@@ -119,8 +115,6 @@ abstract class FileModel extends Base
     }
 
     /**
-     * Get all images
-     *
      * @access public
      * @param  integer   $id
      * @return array
@@ -319,8 +313,6 @@ abstract class FileModel extends Base
     }
 
     /**
-     * Upload a file
-     *
      * @access public
      * @param  integer $id
      * @throws Exception

@@ -101,8 +101,6 @@ class TaskEmailNoActivity extends Base
     }
 
     /**
-     * Send email
-     *
      * @access private
      * @param  integer $task_id
      * @return boolean

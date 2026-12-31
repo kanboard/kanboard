@@ -38,8 +38,6 @@ abstract class BaseValidator extends Base
     }
 
     /**
-     * Common password validation rules
-     *
      * @access protected
      * @return array
      */

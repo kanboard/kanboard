@@ -118,8 +118,6 @@ class AppHelper extends Base
     }
 
     /**
-     * Get router controller
-     *
      * @access public
      * @return string
      */
@@ -129,8 +127,6 @@ class AppHelper extends Base
     }
 
     /**
-     * Get router action
-     *
      * @access public
      * @return string
      */

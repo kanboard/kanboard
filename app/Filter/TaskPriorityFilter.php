@@ -6,8 +6,6 @@ use Kanboard\Core\Filter\FilterInterface;
 use Kanboard\Model\TaskModel;
 
 /**
- * Class TaskPriorityFilter
- *
  * @package Kanboard\Filter
  * @author  Frederic Guillot
  */

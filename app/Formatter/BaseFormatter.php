@@ -6,8 +6,6 @@ use Kanboard\Core\Base;
 use PicoDb\Table;
 
 /**
- * Class BaseFormatter
- *
  * @package formatter
  * @author  Frederic Guillot
  */

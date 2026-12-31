@@ -26,16 +26,12 @@ class LdapAuth extends Base implements PasswordAuthenticationProviderInterface
     protected $userInfo;
 
     /**
-     * Username
-     *
      * @access protected
      * @var string
      */
     protected $username = '';
 
     /**
-     * Password
-     *
      * @access protected
      * @var string
      */
@@ -109,8 +105,6 @@ class LdapAuth extends Base implements PasswordAuthenticationProviderInterface
     }
 
     /**
-     * Set username
-     *
      * @access public
      * @param  string $username
      */
@@ -120,8 +114,6 @@ class LdapAuth extends Base implements PasswordAuthenticationProviderInterface
     }
 
     /**
-     * Set password
-     *
      * @access public
      * @param  string $password
      */
@@ -167,8 +159,6 @@ class LdapAuth extends Base implements PasswordAuthenticationProviderInterface
     }
 
     /**
-     * Get LDAP bind type
-     *
      * @access public
      * @return integer
      */

@@ -6,8 +6,6 @@ use Kanboard\Core\Controller\BaseMiddleware;
 use Symfony\Contracts\EventDispatcher\Event;
 
 /**
- * Class BootstrapMiddleware
- *
  * @package Kanboard\Middleware
  * @author  Frederic Guillot
  */

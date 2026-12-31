@@ -124,8 +124,6 @@ class ProjectPermissionController extends BaseController
     }
 
     /**
-     * Change user role
-     *
      * @access public
      */
     public function changeUserRole()
@@ -232,8 +230,6 @@ class ProjectPermissionController extends BaseController
     }
 
     /**
-     * Change group role
-     *
      * @access public
      */
     public function changeGroupRole()

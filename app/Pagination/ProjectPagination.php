@@ -7,8 +7,6 @@ use Kanboard\Core\Paginator;
 use Kanboard\Model\ProjectModel;
 
 /**
- * Class ProjectPagination
- *
  * @package Kanboard\Pagination
  * @author  Frederic Guillot
  */

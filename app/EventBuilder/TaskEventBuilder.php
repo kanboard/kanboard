@@ -6,24 +6,18 @@ use Kanboard\Event\TaskEvent;
 use Kanboard\Model\TaskModel;
 
 /**
- * Class TaskEventBuilder
- *
  * @package Kanboard\EventBuilder
  * @author  Frederic Guillot
  */
 class TaskEventBuilder extends BaseEventBuilder
 {
     /**
-     * TaskId
-     *
      * @access protected
      * @var int
      */
     protected $taskId = 0;
 
     /**
-     * Task
-     *
      * @access protected
      * @var array
      */

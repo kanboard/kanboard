@@ -7,8 +7,6 @@ use Kanboard\Core\Paginator;
 use Kanboard\Model\UserModel;
 
 /**
- * Class UserPagination
- *
  * @package Kanboard\Pagination
  * @author  Frederic Guillot
  */

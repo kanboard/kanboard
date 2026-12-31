@@ -19,8 +19,6 @@ class Entry
     protected $entry = [];
 
     /**
-     * Constructor
-     *
      * @access public
      */
     public function __construct(array $entry)

@@ -60,8 +60,6 @@ class NotificationModel extends Base
     }
 
     /**
-     * Get task id from event
-     *
      * @access public
      * @param  string $eventName
      * @return integer
@@ -76,8 +74,6 @@ class NotificationModel extends Base
     }
 
     /**
-     * Get iterator builder
-     *
      * @access protected
      * @return EventIteratorBuilder
      */

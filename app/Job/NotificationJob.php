@@ -5,8 +5,6 @@ namespace Kanboard\Job;
 use Kanboard\Event\GenericEvent;
 
 /**
- * Class NotificationJob
- *
  * @package Kanboard\Job
  * @author  Frederic Guillot
  */

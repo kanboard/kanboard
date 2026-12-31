@@ -6,8 +6,6 @@ use Kanboard\Core\Controller\PageNotFoundException;
 use Kanboard\Model\ProjectModel;
 
 /**
- * Class UserViewController
- *
  * @package Kanboard\Controller
  * @author  Frederic Guillot
  */

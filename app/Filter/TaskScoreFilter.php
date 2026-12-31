@@ -6,8 +6,6 @@ use Kanboard\Core\Filter\FilterInterface;
 use Kanboard\Model\TaskModel;
 
 /**
- * Class TaskScoreFilter
- *
  * @package Kanboard\Filter
  */
 class TaskScoreFilter extends BaseComparisonFilter implements FilterInterface

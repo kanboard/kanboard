@@ -6,8 +6,6 @@ use Kanboard\Core\Cache\CacheInterface;
 use Kanboard\Model\MetadataModel;
 
 /**
- * Class MetadataCacheDecorator
- *
  * @package Kanboard\Decorator
  * @author  Frederic Guillot
  */
@@ -34,8 +32,6 @@ class MetadataCacheDecorator
     protected $entityId;
 
     /**
-     * Constructor
-     *
      * @param string             $cachePrefix
      * @param integer            $entityId
      */
@@ -80,8 +76,6 @@ class MetadataCacheDecorator
     }
 
     /**
-     * Get cache key
-     *
      * @return string
      */
     protected function getCacheKey()

@@ -7,8 +7,6 @@ use Kanboard\Core\Controller\BaseMiddleware;
 use Kanboard\Core\Security\Role;
 
 /**
- * Class AuthenticationMiddleware
- *
  * @package Kanboard\Middleware
  * @author  Frederic Guillot
  */

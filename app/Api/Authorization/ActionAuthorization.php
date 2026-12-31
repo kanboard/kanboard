@@ -3,8 +3,6 @@
 namespace Kanboard\Api\Authorization;
 
 /**
- * Class ActionAuthorization
- *
  * @package Kanboard\Api\Authorization
  * @author  Frederic Guillot
  */

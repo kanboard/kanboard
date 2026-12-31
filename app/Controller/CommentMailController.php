@@ -3,8 +3,6 @@
 namespace Kanboard\Controller;
 
 /**
- * Class CommentMailController
- *
  * @package Kanboard\Controller
  * @author  Frederic Guillot
  */

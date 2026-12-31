@@ -45,8 +45,6 @@ class LexerBuilder
     protected $queryBuilder;
 
     /**
-     * Constructor
-     *
      * @access public
      */
     public function __construct()

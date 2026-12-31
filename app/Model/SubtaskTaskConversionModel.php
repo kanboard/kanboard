@@ -5,8 +5,6 @@ namespace Kanboard\Model;
 use Kanboard\Core\Base;
 
 /**
- * Class SubtaskTaskConversionModel
- *
  * @package Kanboard\Model
  * @author  Frederic Guillot
  */

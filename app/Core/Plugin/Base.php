@@ -67,8 +67,6 @@ abstract class Base extends \Kanboard\Core\Base
     }
 
     /**
-     * Get plugin name
-     *
      * This method should be overridden by your Plugin class
      *
      * @access public
@@ -80,8 +78,6 @@ abstract class Base extends \Kanboard\Core\Base
     }
 
     /**
-     * Get plugin description
-     *
      * This method should be overridden by your Plugin class
      *
      * @access public
@@ -93,8 +89,6 @@ abstract class Base extends \Kanboard\Core\Base
     }
 
     /**
-     * Get plugin author
-     *
      * This method should be overridden by your Plugin class
      *
      * @access public
@@ -106,8 +100,6 @@ abstract class Base extends \Kanboard\Core\Base
     }
 
     /**
-     * Get plugin version
-     *
      * This method should be overridden by your Plugin class
      *
      * @access public
@@ -119,8 +111,6 @@ abstract class Base extends \Kanboard\Core\Base
     }
 
     /**
-     * Get plugin homepage
-     *
      * This method should be overridden by your Plugin class
      *
      * @access public

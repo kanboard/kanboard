@@ -15,8 +15,6 @@ use Kanboard\Model\ProjectModel;
 class ProjectValidator extends BaseValidator
 {
     /**
-     * Common validation rules
-     *
      * @access private
      * @return array
      */

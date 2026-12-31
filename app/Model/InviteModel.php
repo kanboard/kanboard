@@ -6,8 +6,6 @@ use Kanboard\Core\Base;
 use Kanboard\Core\Security\Token;
 
 /**
- * Class InviteModel
- *
  * @package Kanboard\Model
  * @author  Frederic Guillot
  */

@@ -26,8 +26,6 @@ class TaskFileModel extends FileModel
     const EVENT_DESTROY = 'task.file.destroy';
 
     /**
-     * Get the table
-     *
      * @abstract
      * @access protected
      * @return string

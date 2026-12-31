@@ -7,8 +7,6 @@ use Kanboard\Core\Controller\AccessForbiddenException;
 use Kanboard\Model\UserMetadataModel;
 
 /**
- * Class BoardAjaxController
- *
  * @package Kanboard\Controller
  * @author  Frederic Guillot
  */
@@ -117,8 +115,6 @@ class BoardAjaxController extends BaseController
     }
 
     /**
-     * Change display mode
-     *
      * @access private
      * @param  int $mode
      */
@@ -136,8 +132,6 @@ class BoardAjaxController extends BaseController
     }
 
     /**
-     * Render board
-     *
      * @access protected
      * @param  integer $project_id
      * @return string

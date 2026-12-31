@@ -29,8 +29,6 @@ class LdapGroupProvider implements GroupProviderInterface
     private $name = '';
 
     /**
-     * Constructor
-     *
      * @access public
      * @param  string $dn
      * @param  string $name
@@ -42,8 +40,6 @@ class LdapGroupProvider implements GroupProviderInterface
     }
 
     /**
-     * Get internal id
-     *
      * @access public
      * @return integer
      */
@@ -53,8 +49,6 @@ class LdapGroupProvider implements GroupProviderInterface
     }
 
     /**
-     * Get external id
-     *
      * @access public
      * @return string
      */

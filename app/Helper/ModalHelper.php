@@ -5,8 +5,6 @@ namespace Kanboard\Helper;
 use Kanboard\Core\Base;
 
 /**
- * Class ModalHelper
- *
  * @package Kanboard\Helper
  * @author  Frederic Guillot
  */

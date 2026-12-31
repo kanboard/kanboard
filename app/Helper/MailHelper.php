@@ -5,8 +5,6 @@ namespace Kanboard\Helper;
 use Kanboard\Core\Base;
 
 /**
- * Class MailHelper
- *
  * @package Kanboard\Helper
  * @author  Frederic Guillot
  */
@@ -28,8 +26,6 @@ class MailHelper extends Base
     }
 
     /**
-     * Get mail sender address
-     *
      * @access public
      * @return string
      */
@@ -47,8 +43,6 @@ class MailHelper extends Base
     }
 
     /**
-     * Get mail transport
-     *
      * @access public
      * @return string
      */

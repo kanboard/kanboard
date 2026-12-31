@@ -14,8 +14,6 @@ use SimpleValidator\Validators;
 class SwimlaneValidator extends BaseValidator
 {
     /**
-     * Validate creation
-     *
      * @access public
      * @param  array   $values           Form values
      * @return array   $valid, $errors   [0] = Success or not, [1] = List of errors
@@ -36,8 +34,6 @@ class SwimlaneValidator extends BaseValidator
     }
 
     /**
-     * Validate modification
-     *
      * @access public
      * @param  array   $values           Form values
      * @return array   $valid, $errors   [0] = Success or not, [1] = List of errors
@@ -58,8 +54,6 @@ class SwimlaneValidator extends BaseValidator
     }
 
     /**
-     * Common validation rules
-     *
      * @access private
      * @return array
      */

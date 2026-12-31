@@ -3,8 +3,6 @@
 namespace Kanboard\Controller;
 
 /**
- * Class GroupModificationController
- *
  * @package Kanboard\Controller
  * @author  Frederic Guillot
  */

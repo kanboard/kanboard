@@ -14,8 +14,6 @@ use SimpleValidator\Validators;
 class TaskValidator extends BaseValidator
 {
     /**
-     * Common validation rules
-     *
      * @access private
      * @return array
      */
@@ -138,8 +136,6 @@ class TaskValidator extends BaseValidator
     }
 
     /**
-     * Validate edit recurrence
-     *
      * @access public
      * @param  array   $values           Form values
      * @return array   $valid, $errors   [0] = Success or not, [1] = List of errors
@@ -210,8 +206,6 @@ class TaskValidator extends BaseValidator
     }
 
     /**
-     * Validate project modification
-     *
      * @access public
      * @param  array   $values           Form values
      * @return array   $valid, $errors   [0] = Success or not, [1] = List of errors

@@ -6,8 +6,6 @@ use Kanboard\Core\Base;
 use Kanboard\Model\UserMetadataModel;
 
 /**
- * Class CommentHelper
- *
  * @package Kanboard\Helper
  * @author  Frederic Guillot
  */

@@ -24,16 +24,12 @@ class ApiAccessTokenAuth extends Base implements PasswordAuthenticationProviderI
     protected $userInfo = [];
 
     /**
-     * Username
-     *
      * @access protected
      * @var string
      */
     protected $username = '';
 
     /**
-     * Password
-     *
      * @access protected
      * @var string
      */
@@ -95,8 +91,6 @@ class ApiAccessTokenAuth extends Base implements PasswordAuthenticationProviderI
     }
 
     /**
-     * Set username
-     *
      * @access public
      * @param  string $username
      */
@@ -106,8 +100,6 @@ class ApiAccessTokenAuth extends Base implements PasswordAuthenticationProviderI
     }
 
     /**
-     * Set password
-     *
      * @access public
      * @param  string $password
      */

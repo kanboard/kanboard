@@ -5,8 +5,6 @@ namespace Kanboard\Core\Controller;
 use Kanboard\Core\Base;
 
 /**
- * Class BaseMiddleware
- *
  * @package Kanboard\Core\Controller
  * @author  Frederic Guillot
  */
@@ -23,8 +21,6 @@ abstract class BaseMiddleware extends Base
     abstract public function execute();
 
     /**
-     * Set next middleware
-     *
      * @return BaseMiddleware
      */
     public function setNextMiddleware(BaseMiddleware $nextMiddleware)

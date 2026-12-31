@@ -7,8 +7,6 @@ use Kanboard\Model\ProjectModel;
 use Kanboard\Model\TaskModel;
 
 /**
- * Class TaskSuggestMenuFormatter
- *
  * @package Kanboard\Formatter
  * @author  Frederic Guillot
  */

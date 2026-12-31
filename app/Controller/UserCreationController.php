@@ -7,8 +7,6 @@ use Kanboard\Notification\MailNotification;
 use Kanboard\Notification\WebNotification;
 
 /**
- * Class UserCreationController
- *
  * @package Kanboard\Controller
  * @author  Frederic Guillot
  */
@@ -49,9 +47,6 @@ class UserCreationController extends BaseController
         }
     }
 
-    /**
-     * Create user
-     */
     protected function createUser(array $values)
     {
         $project_id = empty($values['project_id']) ? 0 : $values['project_id'];

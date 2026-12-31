@@ -6,8 +6,6 @@ use Kanboard\Event\ProjectFileEvent;
 use Kanboard\Event\GenericEvent;
 
 /**
- * Class ProjectFileEventBuilder
- *
  * @package Kanboard\EventBuilder
  * @author  Frederic Guillot
  */

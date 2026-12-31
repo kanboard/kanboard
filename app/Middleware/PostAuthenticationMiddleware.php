@@ -5,8 +5,6 @@ namespace Kanboard\Middleware;
 use Kanboard\Core\Controller\BaseMiddleware;
 
 /**
- * Class PostAuthenticationMiddleware
- *
  * @package Kanboard\Middleware
  * @author  Frederic Guillot
  */

@@ -5,8 +5,6 @@ namespace Kanboard\Model;
 use Kanboard\Core\Base;
 
 /**
- * Class ColumnRestrictionModel
- *
  * @package Kanboard\Model
  * @author  Frederic Guillot
  */
@@ -20,8 +18,6 @@ class ColumnRestrictionModel extends Base
     const RULE_BLOCK_TASK_OPEN_CLOSE  = 'block.task_open_close';
 
     /**
-     * Get rules
-     *
      * @return array
      */
     public function getRules()

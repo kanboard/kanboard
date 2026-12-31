@@ -5,8 +5,6 @@ namespace Kanboard\Api\Procedure;
 use Kanboard\Api\Authorization\TaskAuthorization;
 
 /**
- * Class TaskMetadataProcedure
- *
  * @package Kanboard\Api\Procedure
  * @author  Frederic Guillot
  */

@@ -3,8 +3,6 @@
 namespace Kanboard\Core\Cache;
 
 /**
- * Interface CacheInterface
- *
  * @package Kanboard\Core\Cache
  * @author  Frederic Guillot
  */

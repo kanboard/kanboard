@@ -13,8 +13,6 @@ use RuntimeException;
 class File extends Base
 {
     /**
-     * Filename
-     *
      * @access protected
      * @var string
      */

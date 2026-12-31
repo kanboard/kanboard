@@ -13,8 +13,6 @@ use Kanboard\Core\Base;
 abstract class MetadataModel extends Base
 {
     /**
-     * Get the table
-     *
      * @abstract
      * @access protected
      * @return string

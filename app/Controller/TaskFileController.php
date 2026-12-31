@@ -11,8 +11,6 @@ namespace Kanboard\Controller;
 class TaskFileController extends BaseController
 {
     /**
-     * Screenshot
-     *
      * @access public
      */
     public function screenshot()

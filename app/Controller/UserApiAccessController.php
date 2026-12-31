@@ -5,8 +5,6 @@ namespace Kanboard\Controller;
 use Kanboard\Core\Security\Token;
 
 /**
- * Class UserApiAccessController
- *
  * @package Kanboard\Controller
  * @author  Frederic Guillot
  */

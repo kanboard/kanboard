@@ -153,8 +153,6 @@ class SubtaskTimeTrackingModel extends Base
     }
 
     /**
-     * Log start time
-     *
      * @access public
      * @param  integer   $subtask_id
      * @param  integer   $user_id
@@ -187,8 +185,6 @@ class SubtaskTimeTrackingModel extends Base
     }
 
     /**
-     * Log end time
-     *
      * @access public
      * @param  integer   $subtask_id
      * @param  integer   $user_id
@@ -251,8 +247,6 @@ class SubtaskTimeTrackingModel extends Base
     }
 
     /**
-     * Update subtask time spent
-     *
      * @access public
      * @param  integer   $subtask_id
      * @param  float     $time_spent

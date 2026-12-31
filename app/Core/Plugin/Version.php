@@ -3,8 +3,6 @@
 namespace Kanboard\Core\Plugin;
 
 /**
- * Class Version
- *
  * @package Kanboard\Core\Plugin
  * @author  Frederic Guillot
  */

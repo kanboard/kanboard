@@ -5,8 +5,6 @@ namespace Kanboard\Model;
 use Kanboard\Core\Base;
 
 /**
- * Class TaskTagModel
- *
  * @package Kanboard\Model
  * @author  Frederic Guillot
  */

@@ -60,8 +60,6 @@ class UserSync extends Base
     }
 
     /**
-     * Create user
-     *
      * @access public
      * @return array
      */

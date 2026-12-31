@@ -11,8 +11,6 @@ namespace Kanboard\Core\Group;
 interface GroupProviderInterface
 {
     /**
-     * Get internal id
-     *
      * You must return 0 if the group come from an external backend
      *
      * @access public
@@ -21,8 +19,6 @@ interface GroupProviderInterface
     public function getInternalId();
 
     /**
-     * Get external id
-     *
      * You must return a unique id if the group come from an external provider
      *
      * @access public

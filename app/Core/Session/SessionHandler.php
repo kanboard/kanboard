@@ -8,8 +8,6 @@ use SessionIdInterface;
 use SessionUpdateTimestampHandlerInterface;
 
 /**
- * Class SessionHandler
- *
  * @package Kanboard\Core\Session
  */
 class SessionHandler implements SessionHandlerInterface, SessionIdInterface, SessionUpdateTimestampHandlerInterface

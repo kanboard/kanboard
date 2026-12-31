@@ -3,8 +3,6 @@
 namespace Kanboard\Controller;
 
 /**
- * Class SubtaskConverterController
- *
  * @package Kanboard\Controller
  * @author  Frederic Guillot
  */

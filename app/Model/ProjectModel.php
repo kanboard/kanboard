@@ -438,8 +438,6 @@ class ProjectModel extends Base
     }
 
     /**
-     * Update modification date
-     *
      * @access public
      * @param  integer   $project_id    Project id
      * @return bool

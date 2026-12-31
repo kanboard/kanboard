@@ -8,8 +8,6 @@ use Kanboard\Notification\MailNotification;
 use Kanboard\Notification\WebNotification;
 
 /**
- * Class UserInviteController
- *
  * @package Kanboard\Controller
  * @author  Frederic Guillot
  */

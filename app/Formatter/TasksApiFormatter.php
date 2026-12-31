@@ -5,8 +5,6 @@ namespace Kanboard\Formatter;
 use Kanboard\Core\Filter\FormatterInterface;
 
 /**
- * Class TasksApiFormatter
- *
  * @package Kanboard\Formatter
  */
 class TasksApiFormatter extends BaseFormatter implements FormatterInterface

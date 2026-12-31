@@ -5,8 +5,6 @@ namespace Kanboard\Core\Plugin;
 use Kanboard\Core\Base as BaseCore;
 
 /**
- * Class Directory
- *
  * @package Kanboard\Core\Plugin
  * @author  Frederic Guillot
  */

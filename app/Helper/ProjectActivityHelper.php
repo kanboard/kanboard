@@ -17,8 +17,6 @@ use Kanboard\Model\ProjectActivityModel;
 class ProjectActivityHelper extends Base
 {
     /**
-     * Search events
-     *
      * @access public
      * @param  string $search
      * @return array

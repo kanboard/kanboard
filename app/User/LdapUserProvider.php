@@ -38,8 +38,6 @@ class LdapUserProvider implements UserProviderInterface
     protected $name;
 
     /**
-     * Email
-     *
      * @access protected
      * @var string
      */
@@ -78,8 +76,6 @@ class LdapUserProvider implements UserProviderInterface
     protected $language = '';
 
     /**
-     * Constructor
-     *
      * @access public
      * @param  string   $dn
      * @param  string   $username
@@ -114,8 +110,6 @@ class LdapUserProvider implements UserProviderInterface
     }
 
     /**
-     * Get internal id
-     *
      * @access public
      * @return integer
      */
@@ -136,8 +130,6 @@ class LdapUserProvider implements UserProviderInterface
     }
 
     /**
-     * Get external id
-     *
      * @access public
      * @return string
      */
@@ -158,8 +150,6 @@ class LdapUserProvider implements UserProviderInterface
     }
 
     /**
-     * Get username
-     *
      * @access public
      * @return string
      */

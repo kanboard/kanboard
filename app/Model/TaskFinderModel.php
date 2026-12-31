@@ -182,8 +182,6 @@ class TaskFinderModel extends Base
     }
 
     /**
-     * Get overdue tasks query
-     *
      * @access public
      * @return \PicoDb\Table
      */
@@ -345,8 +343,6 @@ class TaskFinderModel extends Base
     }
 
     /**
-     * Get iCal query
-     *
      * @access public
      * @return \PicoDb\Table
      */
@@ -468,8 +464,6 @@ class TaskFinderModel extends Base
     }
 
     /**
-     * Get project token
-     *
      * @access public
      * @param  integer $task_id
      * @param  integer $project_id

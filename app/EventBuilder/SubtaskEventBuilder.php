@@ -7,16 +7,12 @@ use Kanboard\Event\GenericEvent;
 use Kanboard\Model\SubtaskModel;
 
 /**
- * Class SubtaskEventBuilder
- *
  * @package Kanboard\EventBuilder
  * @author  Frederic Guillot
  */
 class SubtaskEventBuilder extends BaseEventBuilder
 {
     /**
-     * SubtaskId
-     *
      * @access protected
      * @var int
      */

@@ -19,8 +19,6 @@ class FileStorage implements ObjectStorageInterface
     private $baseDir = '';
 
     /**
-     * Constructor
-     *
      * @access public
      * @param  string  $baseDir
      */

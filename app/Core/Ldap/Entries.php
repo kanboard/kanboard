@@ -19,8 +19,6 @@ class Entries
     protected $entries = [];
 
     /**
-     * Constructor
-     *
      * @access public
      */
     public function __construct(array $entries)
@@ -50,8 +48,6 @@ class Entries
     }
 
     /**
-     * Get first entry
-     *
      * @access public
      * @return Entry
      */

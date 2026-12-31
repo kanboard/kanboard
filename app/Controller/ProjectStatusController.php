@@ -3,8 +3,6 @@
 namespace Kanboard\Controller;
 
 /**
- * Class ProjectStatusController
- *
  * @package Kanboard\Controller
  * @author  Frederic Guillot
  */

@@ -96,8 +96,6 @@ class PasswordResetController extends BaseController
     }
 
     /**
-     * Send the email
-     *
      * @param string $username
      */
     protected function sendEmail($username)

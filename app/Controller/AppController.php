@@ -5,8 +5,6 @@ namespace Kanboard\Controller;
 use Kanboard\Core\Base;
 
 /**
- * Class AppController
- *
  * @package Kanboard\Controller
  * @author  Frederic Guillot
  */

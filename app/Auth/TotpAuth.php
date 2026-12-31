@@ -74,8 +74,6 @@ class TotpAuth extends Base implements PostAuthenticationProviderInterface
     }
 
     /**
-     * Generate secret
-     *
      * @access public
      * @return string
      */

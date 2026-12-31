@@ -5,8 +5,6 @@ namespace Kanboard\Formatter;
 use Kanboard\Core\Filter\FormatterInterface;
 
 /**
- * Class SubtaskListFormatter
- *
  * @package Kanboard\Formatter
  * @author  Frederic Guillot
  */

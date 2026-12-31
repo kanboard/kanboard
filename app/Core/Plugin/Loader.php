@@ -85,8 +85,6 @@ class Loader extends \Kanboard\Core\Base
     }
 
     /**
-     * Load plugin
-     *
      * @access public
      * @throws LogicException
      * @param  string $pluginName
@@ -104,8 +102,6 @@ class Loader extends \Kanboard\Core\Base
     }
 
     /**
-     * Initialize plugin
-     *
      * @access public
      * @param  string $pluginName
      */

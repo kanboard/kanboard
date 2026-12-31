@@ -53,8 +53,6 @@ class AverageLeadCycleTimeAnalytic extends Base
     }
 
     /**
-     * Calculate average
-     *
      * @access private
      * @param  integer|float $total
      * @param  integer       $count
@@ -70,8 +68,6 @@ class AverageLeadCycleTimeAnalytic extends Base
     }
 
     /**
-     * Calculate lead time
-     *
      * @access private
      * @param  array  &$task
      * @return integer
@@ -85,8 +81,6 @@ class AverageLeadCycleTimeAnalytic extends Base
     }
 
     /**
-     * Calculate cycle time
-     *
      * @access private
      * @param  array  &$task
      * @return integer|null

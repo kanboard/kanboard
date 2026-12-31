@@ -5,8 +5,6 @@ namespace Kanboard\Job;
 use Kanboard\Core\Base;
 
 /**
- * Class BaseJob
- *
  * @package Kanboard\Job
  * @author  Frederic Guillot
  */

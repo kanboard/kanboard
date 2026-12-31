@@ -35,8 +35,6 @@ abstract class NotificationTypeModel extends Base
     private array $hiddens = [];
 
     /**
-     * Constructor
-     *
      * @access public
      */
     public function __construct(Container $container)

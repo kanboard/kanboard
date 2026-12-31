@@ -3,8 +3,6 @@
 namespace Kanboard\Formatter;
 
 /**
- * Class TaskListSubtaskFormatter
- *
  * @package Kanboard\Formatter
  * @author  Frederic Guillot
  */

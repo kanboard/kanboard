@@ -7,8 +7,6 @@ use Kanboard\Event\GenericEvent;
 use Kanboard\Model\TaskFileModel;
 
 /**
- * Class TaskFileEventBuilder
- *
  * @package Kanboard\EventBuilder
  * @author  Frederic Guillot
  */

@@ -9,8 +9,6 @@ use Pimple\ServiceProviderInterface;
 use PicoDb\Database;
 
 /**
- * Class DatabaseProvider
- *
  * @package Kanboard\ServiceProvider
  * @author  Frederic Guillot
  */

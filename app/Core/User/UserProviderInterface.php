@@ -29,8 +29,6 @@ interface UserProviderInterface
     public function getExternalIdColumn();
 
     /**
-     * Get internal id
-     *
      * If a value is returned the user properties won't be updated in the local database
      *
      * @access public
@@ -39,8 +37,6 @@ interface UserProviderInterface
     public function getInternalId();
 
     /**
-     * Get external id
-     *
      * @access public
      * @return string
      */
@@ -57,8 +53,6 @@ interface UserProviderInterface
     public function getRole();
 
     /**
-     * Get username
-     *
      * @access public
      * @return string
      */
@@ -81,8 +75,6 @@ interface UserProviderInterface
     public function getEmail();
 
     /**
-     * Get external group ids
-     *
      * A synchronization is done at login time,
      * the user will be member of those groups if they exists in the database
      *

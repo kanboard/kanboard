@@ -15,8 +15,6 @@ class UserMetadataModel extends MetadataModel
     const KEY_TASK_SEARCH_ALL_FIELDS = 'task.search.all.fields';
 
     /**
-     * Get the table
-     *
      * @abstract
      * @access protected
      * @return string

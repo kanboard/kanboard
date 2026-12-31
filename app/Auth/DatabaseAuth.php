@@ -25,16 +25,12 @@ class DatabaseAuth extends Base implements PasswordAuthenticationProviderInterfa
     protected $userInfo = [];
 
     /**
-     * Username
-     *
      * @access protected
      * @var string
      */
     protected $username = '';
 
     /**
-     * Password
-     *
      * @access protected
      * @var string
      */
@@ -107,8 +103,6 @@ class DatabaseAuth extends Base implements PasswordAuthenticationProviderInterfa
     }
 
     /**
-     * Set username
-     *
      * @access public
      * @param  string $username
      */
@@ -118,8 +112,6 @@ class DatabaseAuth extends Base implements PasswordAuthenticationProviderInterfa
     }
 
     /**
-     * Set password
-     *
      * @access public
      * @param  string $password
      */

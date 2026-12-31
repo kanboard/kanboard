@@ -3,8 +3,6 @@
 namespace Kanboard\Job;
 
 /**
- * Class EmailJob
- *
  * @package Kanboard\Job
  * @author  Frederic Guillot
  */

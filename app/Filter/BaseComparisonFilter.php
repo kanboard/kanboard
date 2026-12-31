@@ -35,8 +35,6 @@ abstract class BaseComparisonFilter extends BaseFilter
     }
 
     /**
-     * Apply a comparison filter
-     *
      * @access protected
      * @param  string $field
      */

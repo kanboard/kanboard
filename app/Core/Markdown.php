@@ -31,15 +31,11 @@ class Markdown extends Parsedown
     private $projectId = 0;
 
     /**
-     * Container
-     *
      * @access private
      */
     private ?Container $container = null;
 
     /**
-     * Constructor
-     *
      * @access public
      * @param  boolean    $isPublicLink
      * @param  integer    $projectId
@@ -130,8 +126,6 @@ class Markdown extends Parsedown
     }
 
     /**
-     * Build task link
-     *
      * @access private
      * @param  integer $task_id
      * @return string

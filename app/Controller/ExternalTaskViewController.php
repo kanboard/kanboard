@@ -5,8 +5,6 @@ namespace Kanboard\Controller;
 use Kanboard\Core\ExternalTask\ExternalTaskException;
 
 /**
- * Class ExternalTaskViewController
- *
  * @package Kanboard\Controller
  * @author  Frederic Guillot
  */

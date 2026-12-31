@@ -5,8 +5,6 @@ namespace Kanboard\Core\Filter;
 use PicoDb\Table;
 
 /**
- * Class QueryBuilder
- *
  * @package filter
  * @author  Frederic Guillot
  */

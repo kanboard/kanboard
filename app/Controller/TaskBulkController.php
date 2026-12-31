@@ -3,8 +3,6 @@
 namespace Kanboard\Controller;
 
 /**
- * Class TaskBulkController
- *
  * @package Kanboard\Controller
  * @author  Frederic Guillot
  */

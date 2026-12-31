@@ -213,8 +213,6 @@ class TaskCreationController extends BaseController
     }
 
     /**
-     * Choose projects
-     *
      * @param integer $task_id
      */
     protected function chooseProjects(array $project, $task_id)

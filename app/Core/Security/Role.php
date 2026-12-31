@@ -20,8 +20,6 @@ class Role
     const PROJECT_VIEWER  = 'project-viewer';
 
     /**
-     * Get application roles
-     *
      * @access public
      * @return array
      */
@@ -35,8 +33,6 @@ class Role
     }
 
     /**
-     * Get project roles
-     *
      * @access public
      * @return array
      */
@@ -62,8 +58,6 @@ class Role
     }
 
     /**
-     * Get role name
-     *
      * @access public
      * @param  string $role
      * @return string
