@@ -235,6 +235,12 @@ define('MARKDOWN_ESCAPE_HTML', true);
 // API alternative authentication header, the default is HTTP Basic Authentication defined in RFC2617
 define('API_AUTHENTICATION_HEADER', '');
 
+// CORS headers for the JSON-RPC API (disabled by default). Set the origin to
+// the web application allowed to call the API from a browser, for example
+// 'https://example.com'. '*' allows any origin.
+define('API_CORS_ENABLED', false);
+define('API_CORS_ALLOW_ORIGIN', '*');
+
 // Enable/disable url rewrite
 define('ENABLE_URL_REWRITE', false);
 

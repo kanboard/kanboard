@@ -130,6 +130,12 @@ defined('MARKDOWN_ESCAPE_HTML') or define('MARKDOWN_ESCAPE_HTML', getenv('MARKDO
 // API alternative authentication header, the default is HTTP Basic Authentication defined in RFC2617
 defined('API_AUTHENTICATION_HEADER') or define('API_AUTHENTICATION_HEADER', getenv('API_AUTHENTICATION_HEADER') ?: '');
 
+// CORS headers for the JSON-RPC API, disabled by default. Only enable this
+// if browser applications on other origins need to call the API, and prefer
+// a specific origin over '*' where possible.
+defined('API_CORS_ENABLED') or define('API_CORS_ENABLED', strtolower(getenv('API_CORS_ENABLED') ?: '') === 'true');
+defined('API_CORS_ALLOW_ORIGIN') or define('API_CORS_ALLOW_ORIGIN', getenv('API_CORS_ALLOW_ORIGIN') ?: '*');
+
 // Enable/disable url rewrite
 defined('ENABLE_URL_REWRITE') or define('ENABLE_URL_REWRITE', getenv('ENABLE_URL_REWRITE') ?: isset($_SERVER['HTTP_MOD_REWRITE']));
 
