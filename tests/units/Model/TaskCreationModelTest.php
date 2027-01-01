@@ -305,6 +305,12 @@ class TaskCreationModelTest extends Base
         $task = $taskFinderModel->getById(3);
         $this->assertEquals(3, $task['id']);
         $this->assertEquals(0, $task['date_due']);
+
+        // Set only a date
+        $this->assertEquals(4, $taskCreationModel->create(['project_id' => 1, 'title' => 'test', 'date_due' => '2014-11-23']));
+
+        $task = $taskFinderModel->getById(4);
+        $this->assertEquals('2014-11-23 00:00:00', date('Y-m-d H:i:s', $task['date_due']));
     }
 
     public function testDateStarted(): void
@@ -319,7 +325,7 @@ class TaskCreationModelTest extends Base
         $this->assertEquals(1, $taskCreationModel->create(['project_id' => 1, 'title' => 'test', 'date_started' => '2014-11-24']));
 
         $task = $taskFinderModel->getById(1);
-        $this->assertEquals('2014-11-24 '.date('H:i'), date('Y-m-d H:i', $task['date_started']));
+        $this->assertEquals('2014-11-24 00:00:00', date('Y-m-d H:i:s', $task['date_started']));
 
         // Set a datetime
         $this->assertEquals(2, $taskCreationModel->create(['project_id' => 1, 'title' => 'test', 'date_started' => '2014-11-24 16:25']));

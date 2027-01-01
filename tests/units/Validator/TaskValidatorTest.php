@@ -6,6 +6,8 @@ use KanboardTests\units\Base;
 use Kanboard\Core\Security\Role;
 use Kanboard\Model\ProjectModel;
 use Kanboard\Model\ProjectUserRoleModel;
+use Kanboard\Model\TaskCreationModel;
+use Kanboard\Model\TaskFinderModel;
 use Kanboard\Model\UserModel;
 use Kanboard\Validator\TaskValidator;
 
@@ -95,6 +97,16 @@ class TaskValidatorTest extends Base
         $result = $taskValidator->validateCreation(['project_id' => 1, 'title' => 'test', 'date_due' => '09/11/2017 10:50', 'date_started' => '09/11/2017 11:50']);
         $this->assertFalse($result[0]);
 
+        // Due date without a time
+        $result = $taskValidator->validateCreation(['project_id' => 1, 'title' => 'test', 'date_due' => '09/11/2017', 'date_started' => '09/11/2017 11:50']);
+        $this->assertTrue($result[0]);
+
+        $result = $taskValidator->validateCreation(['project_id' => 1, 'title' => 'test', 'date_due' => '09/11/2017', 'date_started' => '09/11/2017']);
+        $this->assertTrue($result[0]);
+
+        $result = $taskValidator->validateCreation(['project_id' => 1, 'title' => 'test', 'date_due' => '09/11/2017', 'date_started' => '09/12/2017 11:50']);
+        $this->assertFalse($result[0]);
+
         // date_due
         // ISO dates
         $result = $taskValidator->validateCreation(['project_id' => 1, 'title' => 'test', 'date_due' => '2017-02-01']);
@@ -140,6 +152,42 @@ class TaskValidatorTest extends Base
         $this->assertTrue($result[0]);
         $result = $taskValidator->validateCreation(['project_id' => 1, 'title' => 'test', 'date_started' => '02/01/2017 1:15 pm']);
         $this->assertFalse($result[0]);
+    }
+
+    public function testDueDateWithoutTimeWhenDayHasNoMidnight(): void
+    {
+        // Clocks go from 00:00 to 01:00 on that day
+        date_default_timezone_set('America/Santiago');
+
+        $taskValidator = new TaskValidator($this->container);
+
+        $result = $taskValidator->validateCreation(['project_id' => 1, 'title' => 'test', 'date_due' => '2026-09-06', 'date_started' => '2026-09-06 11:50']);
+        $this->assertTrue($result[0]);
+    }
+
+    public function testModificationFromAnotherTimezone(): void
+    {
+        $taskValidator = new TaskValidator($this->container);
+        $projectModel = new ProjectModel($this->container);
+        $taskCreationModel = new TaskCreationModel($this->container);
+        $taskFinderModel = new TaskFinderModel($this->container);
+
+        date_default_timezone_set('America/New_York');
+        $this->assertEquals(1, $projectModel->create(['name' => 'Project #1']));
+        $this->assertEquals(1, $taskCreationModel->create(['project_id' => 1, 'title' => 'test', 'date_started' => strtotime('2026-12-28 10:15:30'), 'date_due' => '2026-12-28']));
+
+        date_default_timezone_set('Europe/Paris');
+        $values = $this->container['dateParser']->format($taskFinderModel->getById(1), ['date_started', 'date_due'], 'm/d/Y H:i');
+        $values['title'] = 'new title';
+
+        $this->assertEquals('12/28/2026 16:15', $values['date_started']);
+        $this->assertEquals('12/28/2026 06:00', $values['date_due']);
+        $this->assertTrue($taskValidator->validateModification($values)[0]);
+        $this->assertTrue($taskValidator->validateApiModification($values)[0]);
+
+        $values['date_started'] = '12/28/2026 16:16';
+        $this->assertFalse($taskValidator->validateModification($values)[0]);
+        $this->assertFalse($taskValidator->validateApiModification($values)[0]);
     }
 
     public function testValidateAssignee(): void
