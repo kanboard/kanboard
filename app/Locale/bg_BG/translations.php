@@ -1473,4 +1473,8 @@ return [
     'This user is not allowed to be assigned to this task' => 'Не е разрешено тази задача да бъде възложена на този потребител',
     'This user cannot be assigned to tasks of this project' => 'На този потребител не могат да бъдат възлагани задачи от този проект',
     'Search task title, description, and comments by default' => 'Търсене по подразбиране в заглавието, описанието и забележките на задачите',
+    // 'Email (grouped per task)' => '',
+    // '%d updates on the task #%d: %s' => '',
+    // '%d updates on this task:' => '',
+    // 'Email (grouped per task): the notifications of a task are sent together in one email, at most %d minute(s) after the first one. Mentions, closing and reopening a task are sent at once. If both email methods are selected, only the grouped one is used.' => '',
 ];

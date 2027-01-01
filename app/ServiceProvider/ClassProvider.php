@@ -47,6 +47,7 @@ class ClassProvider implements ServiceProviderInterface
             'LanguageModel',
             'LastLoginModel',
             'LinkModel',
+            'NotificationDigestModel',
             'NotificationModel',
             'PasswordResetModel',
             'PredefinedTaskDescriptionModel',

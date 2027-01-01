@@ -17,6 +17,7 @@ use Symfony\Component\Console\Command\Command;
  * @property \Kanboard\Export\TaskExport                        $taskExport
  * @property \Kanboard\Export\TransitionExport                  $transitionExport
  * @property \Kanboard\Model\NotificationModel                  $notificationModel
+ * @property \Kanboard\Model\NotificationDigestModel            $notificationDigestModel
  * @property \Kanboard\Model\ProjectModel                       $projectModel
  * @property \Kanboard\Model\ProjectActivityModel               $projectActivityModel
  * @property \Kanboard\Model\ProjectPermissionModel             $projectPermissionModel

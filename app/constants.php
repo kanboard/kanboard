@@ -118,6 +118,12 @@ defined('MAIL_SMTP_HELO_NAME') or define('MAIL_SMTP_HELO_NAME', getenv('MAIL_SMT
 defined('MAIL_SMTP_ENCRYPTION') or define('MAIL_SMTP_ENCRYPTION', getenv('MAIL_SMTP_ENCRYPTION') ?: null);
 defined('MAIL_SENDMAIL_COMMAND') or define('MAIL_SENDMAIL_COMMAND', getenv('MAIL_SENDMAIL_COMMAND') ?: '/usr/sbin/sendmail -bs');
 
+// Grouped email notifications ("Email (grouped per task)" notification method)
+defined('NOTIFICATION_DIGEST') or define('NOTIFICATION_DIGEST', strtolower(getenv('NOTIFICATION_DIGEST')) === 'true');
+// An invalid value stays a string, so that it is reported as a configuration error instead of being replaced
+defined('NOTIFICATION_DIGEST_QUIET_PERIOD') or define('NOTIFICATION_DIGEST_QUIET_PERIOD', in_array(getenv('NOTIFICATION_DIGEST_QUIET_PERIOD'), [false, ''], true) ? 120 : (filter_var(getenv('NOTIFICATION_DIGEST_QUIET_PERIOD'), FILTER_VALIDATE_INT, FILTER_NULL_ON_FAILURE) ?? getenv('NOTIFICATION_DIGEST_QUIET_PERIOD')));
+defined('NOTIFICATION_DIGEST_MAX_DELAY') or define('NOTIFICATION_DIGEST_MAX_DELAY', in_array(getenv('NOTIFICATION_DIGEST_MAX_DELAY'), [false, ''], true) ? 600 : (filter_var(getenv('NOTIFICATION_DIGEST_MAX_DELAY'), FILTER_VALIDATE_INT, FILTER_NULL_ON_FAILURE) ?? getenv('NOTIFICATION_DIGEST_MAX_DELAY')));
+
 // Enable or disable "Strict-Transport-Security" HTTP header
 defined('ENABLE_HSTS') or define('ENABLE_HSTS', getenv('ENABLE_HSTS') ? strtolower(getenv('ENABLE_HSTS')) === 'true' : true);
 

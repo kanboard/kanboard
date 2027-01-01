@@ -1,1 +1,2 @@
 0 8 * * * cd /var/www/app && php85 ./cli cronjob >/dev/null 2>&1
+* * * * * [ "$(echo "$NOTIFICATION_DIGEST" | tr A-Z a-z)" = "true" ] && cd /var/www/app && DB_RUN_MIGRATIONS=false php85 ./cli notification:digests >/dev/null 2>&1

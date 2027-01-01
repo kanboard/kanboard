@@ -106,6 +106,7 @@ use Pimple\Container;
  * @property \Kanboard\Model\LastLoginModel                          $lastLoginModel
  * @property \Kanboard\Model\LinkModel                               $linkModel
  * @property \Kanboard\Model\NotificationModel                       $notificationModel
+ * @property \Kanboard\Model\NotificationDigestModel                 $notificationDigestModel
  * @property \Kanboard\Model\PasswordResetModel                      $passwordResetModel
  * @property \Kanboard\Model\PredefinedTaskDescriptionModel          $predefinedTaskDescriptionModel
  * @property \Kanboard\Model\ProjectModel                            $projectModel

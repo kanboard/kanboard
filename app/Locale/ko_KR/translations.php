@@ -1473,4 +1473,8 @@ return [
     'This user is not allowed to be assigned to this task' => '이 사용자를 이 할일에 할당하는 것은 허용되지 않습니다',
     'This user cannot be assigned to tasks of this project' => '이 사용자는 이 프로젝트의 할일에 할당될 수 없습니다',
     'Search task title, description, and comments by default' => '기본적으로 할일 제목, 설명, 댓글에서 검색',
+    // 'Email (grouped per task)' => '',
+    // '%d updates on the task #%d: %s' => '',
+    // '%d updates on this task:' => '',
+    // 'Email (grouped per task): the notifications of a task are sent together in one email, at most %d minute(s) after the first one. Mentions, closing and reopening a task are sent at once. If both email methods are selected, only the grouped one is used.' => '',
 ];

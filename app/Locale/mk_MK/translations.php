@@ -1473,4 +1473,8 @@ return [
     'This user is not allowed to be assigned to this task' => 'На овој корисник не му е дозволено да биде доделен на оваа задача',
     'This user cannot be assigned to tasks of this project' => 'Овој корисник не може да биде доделен на задачи од овој проект',
     'Search task title, description, and comments by default' => 'Пребарувај во насловот, описот и коментарите на задачата по подразбирање',
+    // 'Email (grouped per task)' => '',
+    // '%d updates on the task #%d: %s' => '',
+    // '%d updates on this task:' => '',
+    // 'Email (grouped per task): the notifications of a task are sent together in one email, at most %d minute(s) after the first one. Mentions, closing and reopening a task are sent at once. If both email methods are selected, only the grouped one is used.' => '',
 ];

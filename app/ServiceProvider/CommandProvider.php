@@ -8,6 +8,7 @@ use Kanboard\Console\DatabaseVersionCommand;
 use Kanboard\Console\JobCommand;
 use Kanboard\Console\LocaleComparatorCommand;
 use Kanboard\Console\LocaleSyncCommand;
+use Kanboard\Console\NotificationDigestCommand;
 use Kanboard\Console\PluginInstallCommand;
 use Kanboard\Console\PluginUninstallCommand;
 use Kanboard\Console\PluginUpgradeCommand;
@@ -47,6 +48,7 @@ class CommandProvider implements ServiceProviderInterface
     {
         $application = new Application('Kanboard', APP_VERSION);
         $application->add(new TaskOverdueNotificationCommand($container));
+        $application->add(new NotificationDigestCommand($container));
         $application->add(new SubtaskExportCommand($container));
         $application->add(new TaskExportCommand($container));
         $application->add(new ProjectArchiveCommand($container));

@@ -58,6 +58,18 @@ define('MAIL_SMTP_ENCRYPTION', null); // Valid values are null (not a string "nu
 // Sendmail command to use when the transport is "sendmail"
 define('MAIL_SENDMAIL_COMMAND', '/usr/sbin/sendmail -bs');
 
+// Offer the "Email (grouped per task)" notification method: a user's email notifications for one task
+// are collected and sent as one email. Mentions and closing or reopening a task are sent at once.
+// Grouped emails are sent by "./cli notification:digests", which must run from cron every minute
+// Before turning it off again, run "./cli notification:digests --all" to send the notifications that are still waiting
+define('NOTIFICATION_DIGEST', false);
+
+// Send a task's grouped email when no new notification arrived for this many seconds...
+define('NOTIFICATION_DIGEST_QUIET_PERIOD', 120);
+
+// ...but at the latest this many seconds after the first one (must be greater than or equal to the quiet period)
+define('NOTIFICATION_DIGEST_MAX_DELAY', 600);
+
 // Run automatically database migrations
 // If set to false, you will have to run manually the SQL migrations from the CLI during the next Kanboard upgrade
 // Do not run the migrations from multiple processes at the same time (example: web page + background worker)

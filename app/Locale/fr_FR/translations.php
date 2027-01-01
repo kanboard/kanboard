@@ -1473,4 +1473,8 @@ return [
     'This user is not allowed to be assigned to this task' => 'Cet utilisateur n\'est pas autorisé à être assigné à cette tâche',
     'This user cannot be assigned to tasks of this project' => 'Cet utilisateur ne peut pas être assigné aux tâches de ce projet',
     'Search task title, description, and comments by default' => 'Rechercher par défaut dans le titre, la description et les commentaires des tâches',
+    'Email (grouped per task)' => 'Email (groupé par tâche)',
+    '%d updates on the task #%d: %s' => '%d mises à jour de la tâche n°%d : %s',
+    '%d updates on this task:' => '%d mises à jour de cette tâche :',
+    'Email (grouped per task): the notifications of a task are sent together in one email, at most %d minute(s) after the first one. Mentions, closing and reopening a task are sent at once. If both email methods are selected, only the grouped one is used.' => 'Email (groupé par tâche) : les notifications d\'une tâche sont envoyées ensemble dans un seul email, au plus tard %d minute(s) après la première. Les mentions, la fermeture et la réouverture d\'une tâche sont envoyées immédiatement. Si les deux méthodes email sont sélectionnées, seule la méthode groupée est utilisée.',
 ];
